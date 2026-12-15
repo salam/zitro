@@ -60,7 +60,19 @@ function initDatabase() {
             $db->exec("ALTER TABLE orders ADD COLUMN device TEXT DEFAULT 'plus2'");
         }
 
+        // Download requests keep what the limits count: the address as one inbox (normalizedEmail), the connecting
+        // address (REMOTE_ADDR, not a header the client sets) and what happened to the visitor's mail
+        // (sending, sent, failed, held), and the page's language (lang). Older requests have none and count for nothing.
+        $downloadColumns = $db->query("PRAGMA table_info(download_requests)")->fetchAll(PDO::FETCH_COLUMN, 1);
+        foreach (['email_key', 'remote_addr', 'visitor_mail', 'lang'] as $column) {
+            if (!in_array($column, $downloadColumns, true)) {
+                $db->exec("ALTER TABLE download_requests ADD COLUMN $column TEXT");
+            }
+        }
+
         // Create indexes for better performance
+        $db->exec("CREATE INDEX IF NOT EXISTS idx_downloads_email_key ON download_requests(email_key, requested_at)");
+        $db->exec("CREATE INDEX IF NOT EXISTS idx_downloads_remote_addr ON download_requests(remote_addr, requested_at)");
         $db->exec("CREATE INDEX IF NOT EXISTS idx_newsletter_email ON newsletter_subscriptions(email)");
         $db->exec("CREATE INDEX IF NOT EXISTS idx_downloads_email ON download_requests(email)");
         $db->exec("CREATE INDEX IF NOT EXISTS idx_orders_email ON orders(email)");
@@ -106,7 +118,48 @@ function validateEmail($email) {
 }
 
 /**
- * Get client IP address
+ * One key per inbox, for counting requests: lowercase, without a +tag, and for Gmail without dots
+ * (with or without a +tag, the mail reaches the same person)
+ */
+function normalizedEmail($email) {
+    $email = strtolower(trim($email));
+    $at = strrpos($email, '@');
+    if ($at === false) {
+        return $email;
+    }
+    $local = substr($email, 0, $at);
+    $domain = substr($email, $at + 1);
+    $plus = strpos($local, '+');
+    if ($plus !== false) {
+        $local = substr($local, 0, $plus);
+    }
+    if ($domain === 'gmail.com' || $domain === 'googlemail.com') {
+        $local = str_replace('.', '', $local);
+        $domain = 'gmail.com';
+    }
+    return $local . '@' . $domain;
+}
+
+/**
+ * The connection a request comes from, for limits: REMOTE_ADDR (no header the client sets), an IPv6 address by
+ * its /64 network, as one household or server usually holds a whole /64
+ */
+function connectionKey($remoteAddr) {
+    $packed = filter_var($remoteAddr, FILTER_VALIDATE_IP) !== false ? inet_pton($remoteAddr) : false;
+    if ($packed === false) {
+        return 'unknown';
+    }
+    if (strlen($packed) === 16) {
+        if (substr($packed, 0, 12) === str_repeat("\0", 10) . "\xff\xff") {
+            return inet_ntop(substr($packed, 12));  // IPv4 written as IPv6
+        }
+        return inet_ntop(substr($packed, 0, 8) . str_repeat("\0", 8)) . '/64';
+    }
+    return inet_ntop($packed);
+}
+
+/**
+ * Get client IP address (for display and logs: it trusts headers the client can set, so limits use REMOTE_ADDR)
  */
 function getClientIp() {
     if (!empty($_SERVER['HTTP_CLIENT_IP'])) {

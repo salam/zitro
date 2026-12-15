@@ -72,7 +72,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Instrument+Sans:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="images/zitro-hero-2.webp" imagesrcset="images/zitro-hero-2.webp 1x, images/zitro-hero-2@2x.webp 2x">
-    <link rel="stylesheet" href="styles.css?v=1.1.10">
+    <link rel="stylesheet" href="styles.css?v=1.1.12">
     <script>/* Languages: keep the English text hidden until site.js has put in the translation (at most 2 s) */try{var zl=new URLSearchParams(location.search).get('lang')||localStorage.getItem('zitroLang')||navigator.language||'en';if(zl.slice(0,2).toLowerCase()!=='en'){document.documentElement.classList.add('i18n-wait');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2000)}}catch(e){}</script>
 </head>
 <body>
@@ -141,7 +141,11 @@
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="20 6 9 17 4 12"></polyline>
                         </svg>
-                        <p data-i18n="8cd69dec">Check your email for the download link.</p>
+                        <div class="success-text">
+                            <p class="success-ready" data-i18n="4af28d5e">Thanks! The download link is on its way to your inbox.</p>
+                            <p class="success-coming hidden" data-i18n="491b44fd">Thanks! We've sent you an e-mail. The StickS3 installer is on its way, and we'll write again as soon as it's ready.</p>
+                            <p class="success-windows hidden" data-i18n="4f02f7e0">Zitro installs from a Mac for now. The e-mail tells you more.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -670,6 +674,6 @@
     </footer>
 
     <script src="site.js?v=1.1.0"></script>
-    <script src="script.js?v=1.3.0"></script>
+    <script src="script.js?v=1.3.1"></script>
 </body>
 </html>

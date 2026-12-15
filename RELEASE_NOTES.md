@@ -1,5 +1,9 @@
 # Release Notes
 
+## Tue 15 Dec, 2026
+
+- **Install Zitro on your StickS3**: the installer now puts Zitro on the M5Stack StickS3 too. Plug in either stick, and the installer sees which one it is and installs the right Zitro. Your WiFi and settings stay. Stick asleep? Press its power button once and it shows up.
+
 ## Mon 23 Nov, 2026
 
 - **A smooth tone in the wave lab**: tilt Zitro a little or a lot, and the tone glides along without clicking. Switch to a square or a sawtooth, and the old sound finishes its wave before the new one starts.

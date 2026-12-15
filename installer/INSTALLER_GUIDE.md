@@ -16,29 +16,44 @@ The script stops at the first problem. An earlier DMG stays in place until the n
 
 | Step | What it does | What it protects against |
 |---|---|---|
-| Compile | Fresh build folder every time, from the sketch as it is now | Shipping old firmware |
-| Package | Each part must match the build's merged image at its offset; the partition table must match; nothing may overlap the settings | Wrong offsets, stale files |
+| Compile | Both sticks, each in a fresh build folder, from the sketch as it is now (StickS3: `scripts/sticks3_libraries.sh`) | Shipping old firmware |
+| Package | One package per stick, `firmware/plus2` and `firmware/sticks3`. Each part must match its build's merged image at its offset; the partition table must match; nothing may overlap the settings; bootloader and app must carry the stick's chip ID | Wrong offsets, stale files, one stick's firmware in the other's package |
 | Scan | No credentials in the firmware | Keys compiled in |
-| Test | The real flasher against a simulated ESP32 | Regressions, including failures a real stick can't produce |
+| Test | The real flasher against a simulated ESP32 and ESP32-S3 | Regressions, including failures a real stick can't produce |
 | Sign, notarize | Developer ID, hardened runtime, Apple's notary | Gatekeeper blocking the app |
-| Check | Opens the final DMG and checks what's really inside | Everything above going wrong anyway |
+| Check | Opens the final DMG and checks what's really inside: both packages, each for its chip, from the same build | Everything above going wrong anyway |
 
 Output goes to ignored folders. Nothing built is checked into git: an old build in git is how an API key spread.
 
 ## How an install works
 
-The app offers only USB serial ports with a known USB vendor ID: WCH (`0x1A86`) is an M5StickC Plus2. Espressif (`0x303A`) is a StickS3, which the app names but doesn't install on yet. Everything else is left out, because a device that never reads its port is exactly what once made the installer hang.
+The app offers only USB serial ports with a known USB vendor ID: WCH (`0x1A86`) is an M5StickC Plus2, Espressif (`0x303A`) a StickS3. Everything else is left out, because a device that never reads its port is exactly what once made the installer hang. The app picks the firmware package by that vendor ID: `firmware/plus2` or `firmware/sticks3`.
 
-1. `esp32flash` checks every firmware file against `manifest.json`. A mismatch stops here, before the stick is touched.
-2. It resets the stick into the ROM loader and reads the chip ID. Anything but an ESP32 stops here.
-3. It uploads esptool's stub (the tests pin its hash) and reads the flash size. Under 8 MB stops here.
-4. It writes each region, compressed, at 460800 baud. The chip then computes an MD5 from its flash and it must match. On failure it retries once at 115200. 921600 loses data on this board.
-5. It restarts the stick.
-6. With settings: it waits for the firmware to answer, then sends them, and waits for its answer.
+| | M5StickC Plus2 | StickS3 |
+|---|---|---|
+| Chip | ESP32 | ESP32-S3 |
+| USB | WCH USB serial chip | The chip's own USB-Serial/JTAG port |
+| Into the ROM loader | Classic DTR/RTS sequence | esptool's USB-JTAG sequence |
+| Bootloader at | `0x1000` | `0x0` |
+| Partitions, boot selector, app | `0x8000`, `0xe000`, `0x10000` | the same |
+| Speed | 460800 baud, retry at 115200 | USB speed, no baud rate |
+| Old installer's SPIFFS wipe | yes | no (none ever ran on it) |
+
+1. `esp32flash` checks every firmware file against `manifest.json`, and that the bootloader and the app are built for the chip the manifest names (`"chip": "esp32"` or `"esp32s3"`). A mismatch stops here, before the stick is touched.
+2. It resets the stick into the ROM loader (the reset style comes from the port's USB vendor) and reads the chip's magic value. Anything but the manifest's chip stops here: an ESP32-S3 doesn't take the Plus2's firmware and an ESP32 doesn't take the StickS3's.
+3. On an ESP32-S3 it does what esptool does over USB-Serial/JTAG: switches off the RTC watchdog and lets the super watchdog feed itself, or else nothing feeds them during the write and they reset the chip.
+4. It uploads the chip's esptool stub (v4.7.0, the tests pin both hashes) and reads the flash size. Under 8 MB stops here.
+5. It writes each region, compressed. On the Plus2 at 460800 baud with one retry at 115200; 921600 loses data on this board. The chip then computes an MD5 from its flash and it must match.
+6. It restarts the stick.
+7. With settings: it waits for the firmware to answer, then sends them, and waits for its answer. The StickS3's firmware reads them on its USB CDC serial (`USBMode=hwcdc`), the same commands as on the Plus2.
+
+The StickS3's port belongs to the chip, so a reset can take it away for a moment, and it can come back under another name. `esp32flash` waits up to 15 s for it, while connecting and before sending settings, and prints a line every few seconds so the app's watchdog stays quiet. It only takes the same device back: same USB serial number (the chip's MAC), or the same USB location if it has none. Settings never go to another device that shows up meanwhile. If it doesn't come back: `@@ERROR port-gone`, or `settings-failed` once the firmware is written.
+
+A StickS3 in deep sleep isn't on USB at all, and in light sleep its port is listed but doesn't answer. The app says to press the power button once. If the USB reset still can't reach the ROM loader (asleep, or firmware such as UiFlow2 that took over the USB port), the app shows M5Stack's manual way into download mode: hold the power button for about 2 seconds until the green LED blinks, let go, and try again. "Try again" takes the StickS3's new port when its name changed.
 
 Nothing waits forever. The port stays non-blocking. If the device takes no data for 5 s, `esp32flash` ends with `@@ERROR stalled`, and its exit doesn't wait for unsent data either. On a blocking port, a StickS3 running UiFlow2 left the flasher stuck for good in its exit. It still held the port, so the next install hung in `open()`, which no time limit inside `esp32flash` can catch. That's why the app also gives up: when there's no line within 20 s before the port is open, or 150 s of silence after that. It then shows `not-responding` and doesn't wait for the flasher to end.
 
-`0x9000-0xDFFF` (settings) is never written, so an update keeps the keys and WiFi networks. The first sector of the unused SPIFFS partition is wiped, because installers before 1.1 left credentials there in plain text.
+`0x9000-0xDFFF` (settings) is never written, so an update keeps the keys and WiFi networks. On the Plus2 the first sector of the unused SPIFFS partition is wiped, because installers before 1.1 left credentials there in plain text.
 
 ## Settings over USB
 
@@ -61,10 +76,13 @@ python3 native_flasher/tests/run_tests.py    # no hardware needed
 ../test/host/run_tests.sh                    # firmware's settings rules
 ```
 
+The simulated stick can't show real USB timing. Not checked on hardware yet (StickS3, installer 1.3): whether its port re-enumerates across the resets, the watchdog writes on real silicon, the stub on real silicon, provisioning over its USB CDC serial, the way back out of manual download mode, and a StickS3 with M5Stack's factory firmware or UiFlow2.
+
 Testing on a real stick overwrites its firmware. Back up its settings first if they matter:
 
 ```bash
-esptool.py --chip esp32 --port <port> --baud 115200 read_flash 0x9000 0x5000 nvs.bin
+esptool.py --chip esp32 --port <port> --baud 115200 read_flash 0x9000 0x5000 nvs.bin     # Plus2
+esptool.py --chip esp32s3 --port <port> read_flash 0x9000 0x5000 nvs.bin                 # StickS3
 ```
 
 That file holds API keys and WiFi passwords in plain text: `chmod 600` it and delete it afterwards.

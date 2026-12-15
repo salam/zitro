@@ -65,7 +65,8 @@ func usbSerialPorts() -> [USBPort] {
               let vendor = property("idVendor") as? Int
         else { continue }
         ports.append(USBPort(path: path, vendor: vendor,
-                             serial: property("USB Serial Number") as? String,
+                             // The older name, then the newer USB stack's (IOKit's USBSpec.h has both)
+                             serial: (property("USB Serial Number") ?? property("kUSBSerialNumberString")) as? String,
                              location: property("locationID") as? Int))
     }
     return ports.sorted { $0.path < $1.path }

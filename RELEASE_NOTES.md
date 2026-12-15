@@ -2,6 +2,7 @@
 
 ## Tue 15 Dec, 2026
 
+- **Order the gray stick**: the shop now sends Zitro on the gray M5Stack StickS3. The yellow M5StickC PLUS2 is not available right now.
 - **Your installer, straight to your inbox**: on zitro.spot, tap "Get Zitro", pick your stick and enter your e-mail. The download link arrives right away, in the language you're reading the page in, with what to do next. Have a StickS3? You get a note that its installer is on its way, and another mail as soon as it's ready.
 - **Buy the bare stick at Chipdepot or the M5Stack store and install Zitro yourself**: the shop page now links right to both, the StickS3 at Chipdepot in Switzerland and the PLUS2 at the M5Stack store, with the way to the installer just below.
 

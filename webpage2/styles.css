@@ -1854,6 +1854,27 @@ a.footer-col-head:hover {
     color: var(--ink-soft);
 }
 
+/* A stick that can't be ordered right now: greyed out, with the reason on its own line */
+.stick-choice .stick-option-out {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    cursor: not-allowed;
+    background: transparent;
+}
+
+.stick-option-out .stick-dot,
+.stick-option-out .stick-name,
+.stick-option-out .stick-color {
+    opacity: 0.45;
+}
+
+.stick-note {
+    flex-basis: 100%;
+    padding-left: 34px;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+}
+
 .summary-line {
     display: flex;
     justify-content: space-between;

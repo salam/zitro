@@ -68,6 +68,9 @@ $deviceLabel = deviceName($device);
 if (!$deviceLabel) {
     jsonResponse(false, 'Please choose a stick');
 }
+if (!deviceAvailable($device)) {
+    jsonResponse(false, "The $deviceLabel is not available right now. Please reload the page and choose another stick.");
+}
 
 // Check if US order (which should be blocked)
 if (strtoupper($input['country']) === 'US') {

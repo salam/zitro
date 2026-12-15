@@ -92,6 +92,13 @@ function deviceName($code) {
 }
 
 /**
+ * Sticks the shop can send right now. The yellow PLUS2 is out; shop.html shows it greyed out
+ */
+function deviceAvailable($code) {
+    return in_array($code, ['s3'], true);
+}
+
+/**
  * Validate email address
  */
 function validateEmail($email) {

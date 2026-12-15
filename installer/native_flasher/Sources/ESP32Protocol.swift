@@ -125,6 +125,33 @@ final class ESP32Protocol {
         try port.setRTS(false)
     }
 
+    /// Out of the loader and into the firmware. hardReset() is enough unless a StickS3 was put into
+    /// download mode by hand (power button): the RTS pulse doesn't read the boot pins again, so it
+    /// only brings the ROM loader back. Then the RTC watchdog resets the whole system, as in esptool.
+    func startFirmware() throws {
+        if chip == .esp32s3 {
+            let strap = try readRegister(ESP32S3USB.strapRegister)
+            let forced = try readRegister(ESP32S3USB.option1) & ESP32S3USB.forceDownloadBoot != 0
+            if strap & ESP32S3USB.strapNormalBoot == 0 && !forced {
+                try watchdogReset()
+                return
+            }
+            if forced {
+                try writeRegister(ESP32S3USB.option1, 0, mask: ESP32S3USB.forceDownloadBoot)
+            }
+        }
+        try hardReset()
+    }
+
+    private func watchdogReset() throws {
+        try writeRegister(ESP32S3USB.wdtWriteProtect, ESP32S3USB.wdtKey)
+        try writeRegister(ESP32S3USB.wdtConfig1, 2000)  // Slow clock ticks, some 15 ms
+        // The chip may be gone before it answers this one. The reset locks the watchdog again.
+        try? writeRegister(ESP32S3USB.wdtConfig0, ESP32S3USB.wdtResetSystem, timeout: 0.5)
+        usingStub = false
+        usleep(500_000)
+    }
+
     // MARK: Connecting
 
     func sync() throws {
@@ -319,9 +346,9 @@ final class ESP32Protocol {
         return try readResponse(Command.readReg, timeout: timeout).value
     }
 
-    private func writeRegister(_ address: UInt32, _ value: UInt32) throws {
-        try send(Command.writeReg, args(address, value, 0xffff_ffff, 0))
-        _ = try readResponse(Command.writeReg)
+    private func writeRegister(_ address: UInt32, _ value: UInt32, mask: UInt32 = 0xffff_ffff, timeout: TimeInterval = 3) throws {
+        try send(Command.writeReg, args(address, value, mask, 0))
+        _ = try readResponse(Command.writeReg, timeout: timeout)
     }
 
     // MARK: Frames

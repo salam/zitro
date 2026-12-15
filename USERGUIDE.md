@@ -66,7 +66,7 @@ It takes about a minute. Your stick restarts on its own when it's done. The inst
 - **Something failed?** Click "Try again". Your stick is fine and can always be installed again.
 - **Wrong board plugged in?** The installer checks the chip first and leaves anything but an M5StickC Plus2 or a StickS3 untouched.
 - **StickS3 not found?** A sleeping StickS3 disappears from USB: press its power button once to wake it.
-- **StickS3 doesn't answer?** Hold its power button for about 2 seconds, until the green light blinks, let go and click "Try again". This puts it into download mode by hand, for example when it still runs M5Stack's own firmware. If it doesn't restart by itself when it's done, press the power button once.
+- **StickS3 doesn't answer?** Hold its power button for about 2 seconds, until the green light blinks, let go and click "Try again". This puts it into download mode by hand, for example when it still runs M5Stack's own firmware. From installer 1.4 on, it then starts Zitro by itself and checks that it runs. Screen still dark? Press the power button once.
 
 There's no Windows installer yet.
 

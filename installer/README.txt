@@ -34,8 +34,8 @@ Stick not found:   Some USB-C cables only charge. Try another one, and turn the 
                    A sleeping StickS3 disappears from USB: press its power button once.
 No answer:         Unplug the stick, plug it back in and click "Try again".
 StickS3 silent:    Hold its power button for about 2 seconds, until the green light
-                   blinks. Let go and click "Try again". If it doesn't restart by itself
-                   when it's done, press the power button once.
+                   blinks. Let go and click "Try again". It restarts by itself when it's
+                   done. Screen still dark? Press the power button once.
 Port in use:       Close Arduino and any serial monitor.
 Install failed:    Click "Try again". Your stick is fine; it can always be installed again.
 

@@ -5,7 +5,7 @@ set -euo pipefail
 GUI_DIR="$(cd "$(dirname "$0")" && pwd)"
 INSTALLER_DIR="$(dirname "$GUI_DIR")"
 APP_NAME="Install Zitro"
-VERSION="${INSTALLER_VERSION:-1.3}"
+VERSION="${INSTALLER_VERSION:-1.4}"
 BUILD_NUMBER="$(date +%Y%m%d%H%M)"
 BUILD_DIR="$GUI_DIR/build"
 APP="$BUILD_DIR/$APP_NAME.app"

@@ -145,7 +145,7 @@
   "006ab0a3": "Prenumerera",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "AI:n du frågar och lägger ifrån dig.",
-  "27b56f28": "<span class=\"footer-col-head\">Utforska</span> <a href=\"learn.html\">Unga hjärnor</a> <a href=\"detox.html\">Skärmdetox</a> <a href=\"create.html\">Kreativitet</a> <a href=\"shop.html\">Butik</a> <a href=\"#about\">Om</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Utforska</span> <a href=\"learn.html\">Unga hjärnor</a> <a href=\"detox.html\">Skärmdetox</a> <a href=\"create.html\">Kreativitet</a> <a href=\"shop.html\">Butik</a> <a href=\"install.html\">Linux-installation</a> <a href=\"#about\">Om</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Jämför</a> <a href=\"compare.html#glasses\">Meta Ray-Ban-glasögon</a> <a href=\"compare.html#pins\">Humane, Limitless &amp; Bee-pins</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Mobil + chattapp</a> <a href=\"compare.html#speaker\">Smarta högtalare</a> <a href=\"compare.html#compare\">Hela specifikationstabellen</a>",
   "a2c773d1": "Källor",
   "a0b85ff3": "3D-data för molekyler: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Ge nyfikenheten ett verktyg, inte en fälla",
   "68154b58": "Zitro kostar $25, har ingen prenumeration och är klar två minuter efter att du tagit upp den ur förpackningen.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Skaffa Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Beställ med firmware installerad</a>",
-  "6173962d": "<span class=\"footer-col-head\">Utforska</span> <a href=\"learn.html\">Unga hjärnor</a> <a href=\"detox.html\">Skärmdetox</a> <a href=\"create.html\">Kreativitet</a> <a href=\"shop.html\">Butik</a> <a href=\"index.html#about\">Om</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Utforska</span> <a href=\"learn.html\">Unga hjärnor</a> <a href=\"detox.html\">Skärmdetox</a> <a href=\"create.html\">Kreativitet</a> <a href=\"shop.html\">Butik</a> <a href=\"install.html\">Linux-installation</a> <a href=\"index.html#about\">Om</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro är en första AI för barn: de frågar, läser svaret och lär sig att kontrollera det. Känsla och omdöme för AI, byggda genom övning i vardagen – med skyddsräcken som föräldrar kan lita på.",
   "a89bfe4b": "Zitro för skärmdetox – var i stunden",
   "8b6d9aea": "Zitro för skärmdetox",
@@ -581,7 +581,9 @@
   "05bf6449": "gul",
   "ba9ab39a": "grå",
   "5237d7d3": "inte tillgänglig just nu",
-  "1f04c966": "Har du din sticka? <a href=\"index.html?download=true\">Hämta installationsprogrammet</a>. En app installerar Zitro på båda stickorna: den ser vilken du har kopplat in."
+  "1f04c966": "Har du din sticka? <a href=\"index.html?download=true\">Hämta installationsprogrammet</a>. En app installerar Zitro på båda stickorna: den ser vilken du har kopplat in.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Sitter du redan vid din Linux-dator? <a href=\"install.html\">Installera Zitro direkt</a>."
  },
  "js": {
   "+ Full list": "+ Hela listan",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro för din {stick} är på väg",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Tack för ditt intresse för Zitro! Installationsprogrammet för {stick} är inte klart än, men det är på väg. Vi skickar ett mejl så snart det är klart.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Du valde Windows: tills vidare installeras Zitro från en Mac (macOS 11 eller senare).",
-  "All the best,": "Varma hälsningar"
+  "All the best,": "Varma hälsningar",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Öppna den här sidan på din Linux-dator i Chrome, Chromium eller Edge. Anslut din stick med en USB-C-datakabel och klicka på ”Install Zitro”. Det tar ungefär en minut."
  }
 }

@@ -1,0 +1,231 @@
+// The installer page's flasher (webpage2/flasher.js, with the real esptool-js) against simulated sticks.
+import assert from 'node:assert/strict';
+import { createHash, randomBytes } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { inflateSync } from 'node:zlib';
+import { InstallError, install, loadPackage, md5, stickFor } from '../../webpage2/flasher.js';
+import { FakeStick } from './fake_stick.mjs';
+
+const nodeMd5 = (data) => createHash('md5').update(data).digest('hex');
+const sha256 = (data) => createHash('sha256').update(data).digest('hex');
+const BASE = 'https://zitro.test/downloads/firmware/test/';
+const BOARDS = {
+    plus2: { chip: 'esp32', id: 0, bootloader: 0x1000, wipes: [{ name: 'Old installer settings', offset: 0x670000, size: 4096 }] },
+    sticks3: { chip: 'esp32s3', id: 9, bootloader: 0, wipes: [] }
+};
+
+function makePackage(board) {
+    const { chip, id, bootloader, wipes } = BOARDS[board];
+    const files = {};
+    const parts = [['bootloader.bin', bootloader, 20224], ['partitions.bin', 0x8000, 3072],
+        ['boot_app0.bin', 0xe000, 8192], ['application.bin', 0x10000, 400000]].map(([file, offset, size]) => {
+        // Half random, half zeros; random bytes include those SLIP has to escape
+        const data = new Uint8Array(Buffer.concat([randomBytes(size / 2), Buffer.alloc(size / 2)]));
+        if (file === 'bootloader.bin' || file === 'application.bin') {
+            data.set([0xe9, 4, 2, 0x2f]);
+            data.set([id, 0], 12);
+        }
+        files[`${board}/${file}`] = data;
+        return { name: file, file, offset, size, sha256: sha256(data) };
+    });
+    return { manifest: { firmware: 'test', chip, minFlashBytes: 8388608, parts, wipes }, files };
+}
+
+const serve = ({ manifest, files }) => async (url) => {
+    const path = String(url).slice(BASE.length);
+    const body = path.endsWith('manifest.json') ? Buffer.from(JSON.stringify(manifest)) : files[path];
+    return body ? new Response(body) : new Response('', { status: 404 });
+};
+
+const fails = (promise, code) => assert.rejects(promise, (e) => {
+    assert.ok(e instanceof InstallError, `an InstallError, not ${e.stack}`);
+    assert.equal(e.code, code, e.message);
+    return true;
+});
+
+async function setUp(chip, options = {}) {
+    const pack = makePackage(chip);
+    const port = new FakeStick({ chip, inflate: (d) => new Uint8Array(inflateSync(d)), md5: nodeMd5, ...options });
+    const stick = stickFor(port);
+    const { images } = await loadPackage(stick, BASE, serve(pack));
+    const before = port.flash.slice();
+    const steps = [], progress = [], lines = [];
+    const run = (more = {}) => install({ port, stick, images, onStep: s => steps.push(s), onProgress: p => progress.push(p),
+        log: l => lines.push(l), ...more });
+    return { pack, port, images, before, steps, progress, lines, run };
+}
+
+function assertInstalled({ port, images, before, pack }) {
+    const expected = before.slice();
+    for (const { data, address } of images) expected.set(data, address);
+    assert.ok(Buffer.from(port.flash).equals(Buffer.from(expected)), 'the flash holds the package and nothing else changed');
+    assert.ok(port.flash.slice(0x9000, 0xe000).every(b => b === 0x4e), 'the settings stay');
+    assert.equal(images.length, 4 + pack.manifest.wipes.length);
+    assert.equal(port.state, 'firmware', 'the stick runs its firmware');
+    assert.equal(port.restarts, 1);
+    assert.equal(port.readable, null, 'the port is closed');
+}
+
+const untouched = (s) => assert.ok(Buffer.from(s.port.flash).equals(Buffer.from(s.before)), 'nothing was written');
+
+const tests = {
+    'the library is the published one': () => {
+        const file = readFileSync(new URL('../../webpage2/vendor/esptool-js-0.7.1/esptool.js', import.meta.url));
+        assert.equal(sha256(file), 'd6a4b0b7c9b747a7370cfa976164a962f56332d5faa7c3b45cdb95a2a8b1d456');
+    },
+    'md5 agrees with Node': () => {
+        for (const n of [0, 1, 55, 56, 63, 64, 65, 119, 120, 1000, 300001]) {
+            const data = new Uint8Array(randomBytes(n));
+            assert.equal(md5(data), nodeMd5(data), `${n} bytes`);
+        }
+    },
+    'only the two sticks are known': () => {
+        const of = (vendor) => stickFor({ getInfo: () => ({ usbVendorId: vendor }) });
+        assert.equal(of(0x1a86).board, 'plus2');
+        assert.equal(of(0x303a).board, 'sticks3');
+        assert.equal(of(0x0403), null);
+        assert.equal(of(undefined), null);
+    },
+
+    'PLUS2: installs': async () => {
+        const s = await setUp('plus2');
+        await s.run();
+        assertInstalled(s);
+        assert.deepEqual(s.port.opened, [115200, 460800]);
+        assert.deepEqual(s.steps, ['connecting', 'writing', 'restarting']);
+        assert.ok(s.progress.every((p, i) => p >= 0 && p <= 1 && (!i || p >= s.progress[i - 1])), 'progress only grows');
+        assert.equal(s.progress.at(-1), 1);
+        assert.ok(!s.port.ops.includes(0xd0), 'the flash is never erased as a whole');
+    },
+    'StickS3: installs, watchdogs off, no change of speed': async () => {
+        const s = await setUp('sticks3');
+        assert.deepEqual(await s.run(), { running: true });
+        assertInstalled(s);
+        assert.deepEqual(s.port.opened, [115200]);
+        assert.ok(s.port.blocks > 3, 'the write is long enough for the watchdog to matter');
+    },
+    'StickS3: a port that goes away in the restart is fine': async () => {
+        const s = await setUp('sticks3', { vanishOnRestart: true });
+        assert.deepEqual(await s.run({ bootLimit: 3000 }), { running: false });
+        for (const { data, address } of s.images) {
+            assert.ok(Buffer.from(s.port.flash.slice(address, address + data.length)).equals(Buffer.from(data)));
+        }
+    },
+    'StickS3 with firmware that shows another USB product still gets the USB reset': async () => {
+        const s = await setUp('sticks3', { product: 0x832b });
+        await s.run();
+        assertInstalled(s);
+    },
+    'StickS3 put into download mode by hand: Zitro really starts': async () => {
+        const s = await setUp('sticks3', { manualLoader: true });
+        assert.deepEqual(await s.run(), { running: true });
+        assertInstalled(s);
+    },
+    'StickS3: says so when Zitro does not answer after the restart': async () => {
+        const s = await setUp('sticks3', { mute: true });
+        assert.deepEqual(await s.run({ bootLimit: 1500 }), { running: false });
+        assertInstalled(s);
+    },
+    'PLUS2: falls back to the slow speed': async () => {
+        const s = await setUp('plus2', { slowOnly: true });
+        await s.run();
+        assertInstalled(s);
+        assert.equal(s.port.opened.at(-1), 115200);
+    },
+    'PLUS2: a bad write is noticed and written again': async () => {
+        const s = await setUp('plus2', { badWrites: 1 });
+        await s.run();
+        assertInstalled(s);
+        assert.ok(s.lines.some(l => l.startsWith('verify-failed')));
+    },
+    'a write that stays bad is never reported as done': async () => {
+        await fails((await setUp('plus2', { badWrites: 99 })).run(), 'verify-failed');
+        await fails((await setUp('sticks3', { badWrites: 99 })).run(), 'verify-failed');
+    },
+    'the wrong chip is refused, nothing written': async () => {
+        for (const [chip, options] of [['sticks3', { imageId: 5 }], ['plus2', { actual: 'sticks3' }],
+            ['plus2', { magic: 0x1b31506f }], ['plus2', { magic: 0x12345678 }]]) {
+            const s = await setUp(chip, options);
+            await fails(s.run(), 'wrong-board');
+            untouched(s);
+            assert.equal(s.port.state, 'firmware', 'it runs its own firmware again');
+        }
+    },
+    'too little flash is refused, nothing written': async () => {
+        for (const flashBits of [22, 0, 0xff]) {
+            const s = await setUp('plus2', { flashBits });
+            await fails(s.run(), 'wrong-board');
+            untouched(s);
+        }
+    },
+    'a port that does not open': async () => {
+        const s = await setUp('plus2', { openFails: true });
+        await fails(s.run(), 'port-open');
+        untouched(s);
+    },
+    'a stick that does not answer': async () => {
+        const s = await setUp('sticks3', { neverInLoader: true });
+        await fails(s.run(), 'no-answer');
+        untouched(s);
+        assert.equal(s.port.readable, null, 'the port is free for the next try');
+    },
+    'a device that takes no data ends after the limit': async () => {
+        // UiFlow2 on a new StickS3 is like this: the page then explains download mode
+        for (const [chip, code] of [['sticks3', 'no-answer'], ['plus2', 'stalled']]) {
+            const s = await setUp(chip, { deaf: true });
+            await fails(s.run({ connectLimit: 1000 }), code);
+            untouched(s);
+        }
+    },
+    'unplugged in the middle': async () => {
+        const s = await setUp('plus2', { unplugAfter: 8 });
+        const start = Date.now();
+        await fails(s.run(), 'unplugged');
+        assert.ok(Date.now() - start < 8000, 'says so soon');
+    },
+
+    'a damaged or foreign package is refused': async () => {
+        const stick = stickFor({ getInfo: () => ({ usbVendorId: 0x1a86 }) });
+        const refuse = async (change, code = 'firmware-damaged') => {
+            const pack = makePackage('plus2');
+            change(pack);
+            await fails(loadPackage(stick, BASE, serve(pack)), code);
+        };
+        const rehash = (pack, i) => {
+            const part = pack.manifest.parts[i];
+            part.size = pack.files[`plus2/${part.file}`].length;
+            part.sha256 = sha256(pack.files[`plus2/${part.file}`]);
+        };
+        await refuse(p => { p.files['plus2/application.bin'][5000] ^= 1; });
+        await refuse(p => { p.files['plus2/application.bin'] = p.files['plus2/application.bin'].slice(0, 1000); });
+        await refuse(p => { p.files['plus2/application.bin'][12] = 9; rehash(p, 3); });  // The StickS3's app
+        await refuse(p => { p.files['plus2/bootloader.bin'][0] = 0; rehash(p, 0); });
+        await refuse(p => { p.manifest.chip = 'esp32s3'; });
+        await refuse(p => { p.manifest.parts = []; });
+        await refuse(p => { p.manifest.parts[3].file = '../sticks3/application.bin'; });
+        await refuse(p => { p.manifest.wipes[0].offset = 0x9000; });   // The settings
+        await refuse(p => { p.manifest.wipes[0].offset = 0x20000; });  // Inside the app
+        await refuse(p => { p.manifest.wipes[0].offset = 0x7ff800; });
+        await refuse(p => { p.manifest.wipes[0].offset = 0x800000; });
+        await refuse(p => { delete p.files['plus2/application.bin']; }, 'download-failed');
+    }
+};
+
+const only = process.argv[2];
+// esptool-js reports every closed port on the console
+const say = console.log;
+console.log = () => {};
+let failed = 0;
+for (const [name, test] of Object.entries(tests)) {
+    if (only && !name.includes(only)) continue;
+    const start = Date.now();
+    try {
+        await test();
+        say(`  ok    ${name} (${((Date.now() - start) / 1000).toFixed(1)} s)`);
+    } catch (e) {
+        failed++;
+        say(`  FAIL  ${name}\n${e.stack}`);
+    }
+}
+say(failed ? `${failed} failed` : 'web installer: all tests passed');
+process.exit(failed ? 1 : 0);

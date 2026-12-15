@@ -145,7 +145,7 @@
   "006ab0a3": "Abbonna",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "L-AI li tistaqsi u titfa’ l-ġenb.",
-  "27b56f28": "<span class=\"footer-col-head\">Esplora</span> <a href=\"learn.html\">Moħħ żagħżugħ</a> <a href=\"detox.html\">Detox mill-iskrin</a> <a href=\"create.html\">Kreattività</a> <a href=\"shop.html\">Ħanut</a> <a href=\"#about\">Dwarna</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Esplora</span> <a href=\"learn.html\">Moħħ żagħżugħ</a> <a href=\"detox.html\">Detox mill-iskrin</a> <a href=\"create.html\">Kreattività</a> <a href=\"shop.html\">Ħanut</a> <a href=\"install.html\">Installatur għal Linux</a> <a href=\"#about\">Dwarna</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Qabbel</a> <a href=\"compare.html#glasses\">Nuċċalijiet Meta Ray-Ban</a> <a href=\"compare.html#pins\">Pins ta’ Humane, Limitless u Bee</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Telefon + app tat-chat</a> <a href=\"compare.html#speaker\">Speakers intelliġenti</a> <a href=\"compare.html#compare\">Tabella sħiħa tal-ispeċifikazzjonijiet</a>",
   "a2c773d1": "Sorsi",
   "a0b85ff3": "Dejta tal-molekuli 3D: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Agħti l-kurżità għodda, mhux nassa",
   "68154b58": "Zitro jiswa $25, m’għandu l-ebda abbonament, u jkun lest f’żewġ minuti mill-kaxxa.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Ġib Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Ordna bil-firmware diġà installat</a>",
-  "6173962d": "<span class=\"footer-col-head\">Esplora</span> <a href=\"learn.html\">Moħħ żagħżugħ</a> <a href=\"detox.html\">Detox mill-iskrin</a> <a href=\"create.html\">Kreattività</a> <a href=\"shop.html\">Ħanut</a> <a href=\"index.html#about\">Dwarna</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Esplora</span> <a href=\"learn.html\">Moħħ żagħżugħ</a> <a href=\"detox.html\">Detox mill-iskrin</a> <a href=\"create.html\">Kreattività</a> <a href=\"shop.html\">Ħanut</a> <a href=\"install.html\">Installatur għal Linux</a> <a href=\"index.html#about\">Dwarna</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro huwa l-ewwel AI għat-tfal: jistaqsu, jaqraw it-tweġiba, u jitgħallmu jiċċekkjawha. Sensittività u ġudizzju dwar l-AI, mibnija permezz ta’ prattika ta’ kuljum — b’salvagwardji li l-ġenituri jistgħu jafdaw.",
   "a89bfe4b": "Zitro għad-detox mill-iskrin — kun fil-mument",
   "8b6d9aea": "Zitro għad-detox mill-iskrin",
@@ -581,7 +581,9 @@
   "05bf6449": "isfar",
   "ba9ab39a": "griż",
   "5237d7d3": "mhux disponibbli bħalissa",
-  "1f04c966": "Għandek l-istick? <a href=\"index.html?download=true\">Ikseb l-installer</a>. App waħda tinstalla Zitro fuq iż-żewġ sticks: tagħraf liema wieħed qabbadt."
+  "1f04c966": "Għandek l-istick? <a href=\"index.html?download=true\">Ikseb l-installer</a>. App waħda tinstalla Zitro fuq iż-żewġ sticks: tagħraf liema wieħed qabbadt.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Diġà qiegħed fuq il-kompjuter Linux tiegħek? <a href=\"install.html\">Installa Zitro issa stess</a>."
  },
  "js": {
   "+ Full list": "+ Lista sħiħa",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro għall-{stick} tiegħek qed jasal",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Grazzi tal-interess tiegħek f’Zitro! L-installer għall-{stick} għadu mhux lest, iżda qed jasal. Nibagħtulek email malli jkun lest.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Għażilt Windows: għalissa, Zitro jiġi installat minn Mac (macOS 11 jew aktar ġdid).",
-  "All the best,": "L-aqwa xewqat,"
+  "All the best,": "L-aqwa xewqat,",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Iftaħ din il-paġna fuq il-kompjuter Linux tiegħek fi Chrome, Chromium jew Edge. Qabbad l-istick b’kejbil tad-data USB-C u kklikkja fuq “Install Zitro”. Tieħu madwar minuta."
  }
 }

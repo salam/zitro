@@ -145,7 +145,7 @@
   "006ab0a3": "Odoberať",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "AI, ktorej sa opýtaš a odložíš ju.",
-  "27b56f28": "<span class=\"footer-col-head\">Preskúmaj</span> <a href=\"learn.html\">Mladé hlavy</a> <a href=\"detox.html\">Digitálny detox</a> <a href=\"create.html\">Tvorivosť</a> <a href=\"shop.html\">Obchod</a> <a href=\"#about\">O projekte</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Preskúmaj</span> <a href=\"learn.html\">Mladé hlavy</a> <a href=\"detox.html\">Digitálny detox</a> <a href=\"create.html\">Tvorivosť</a> <a href=\"shop.html\">Obchod</a> <a href=\"install.html\">Inštalátor pre Linux</a> <a href=\"#about\">O projekte</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Porovnanie</a> <a href=\"compare.html#glasses\">Okuliare Meta Ray-Ban</a> <a href=\"compare.html#pins\">Prívesky Humane, Limitless a Bee</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Telefón + chatovacia aplikácia</a> <a href=\"compare.html#speaker\">Inteligentné reproduktory</a> <a href=\"compare.html#compare\">Celá tabuľka parametrov</a>",
   "a2c773d1": "Zdroje",
   "a0b85ff3": "Dáta 3D molekúl: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Daj zvedavosti nástroj, nie pascu",
   "68154b58": "Zitro stojí $25, bez predplatného, a je pripravené dve minúty po vybalení.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Získaj Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Objednať s nainštalovaným firmvérom</a>",
-  "6173962d": "<span class=\"footer-col-head\">Preskúmaj</span> <a href=\"learn.html\">Mladé hlavy</a> <a href=\"detox.html\">Digitálny detox</a> <a href=\"create.html\">Tvorivosť</a> <a href=\"shop.html\">Obchod</a> <a href=\"index.html#about\">O projekte</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Preskúmaj</span> <a href=\"learn.html\">Mladé hlavy</a> <a href=\"detox.html\">Digitálny detox</a> <a href=\"create.html\">Tvorivosť</a> <a href=\"shop.html\">Obchod</a> <a href=\"install.html\">Inštalátor pre Linux</a> <a href=\"index.html#about\">O projekte</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro je prvá AI pre deti: pýtajú sa, čítajú odpoveď a učia sa ju overovať. Citlivosť a úsudok ohľadom AI, budované každodennou praxou – s poistkami, ktorým môžu rodičia veriť.",
   "a89bfe4b": "Zitro pre digitálny detox – buď vo chvíli",
   "8b6d9aea": "Zitro pre digitálny detox",
@@ -581,7 +581,9 @@
   "05bf6449": "žltý",
   "ba9ab39a": "sivý",
   "5237d7d3": "momentálne nie je k dispozícii",
-  "1f04c966": "Máš už zariadenie? <a href=\"index.html?download=true\">Stiahni si inštalátor</a>. Jedna aplikácia nainštaluje Zitro na obe zariadenia: sama spozná, ktoré si pripojil."
+  "1f04c966": "Máš už zariadenie? <a href=\"index.html?download=true\">Stiahni si inštalátor</a>. Jedna aplikácia nainštaluje Zitro na obe zariadenia: sama spozná, ktoré si pripojil.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Sedíš už pri svojom počítači s Linuxom? <a href=\"install.html\">Nainštaluj Zitro hneď</a>."
  },
  "js": {
   "+ Full list": "+ Celý zoznam",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro pre tvoje zariadenie {stick} je na ceste",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Vďaka za záujem o Zitro! Inštalátor pre zariadenie {stick} ešte nie je hotový, ale je na ceste. Pošleme ti e-mail, hneď ako bude.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Vybral(a) si Windows: Zitro sa zatiaľ inštaluje z Macu (macOS 11 alebo novší).",
-  "All the best,": "Maj sa pekne"
+  "All the best,": "Maj sa pekne",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Otvor túto stránku na svojom počítači s Linuxom v prehliadači Chrome, Chromium alebo Edge. Pripoj zariadenie dátovým káblom USB-C a klikni na „Install Zitro“. Trvá to asi minútu."
  }
 }

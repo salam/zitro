@@ -39,7 +39,7 @@ Zitro can answer with different AI providers. Pick one on the setup page under *
 [zitro.spot](https://zitro.spot) (folder `webpage2/`) has:
 - Product overview and feature showcase
 - Product comparison table vs other AI gadgets (Meta glasses, Bee, Rabbit R1, and more)
-- Get Zitro: say which stick you have, the M5Stack StickS3 or the M5StickC PLUS2, enter your e-mail, and the installer link arrives right away, in the language the page is in. Both sticks get the same installer (1.3), which sees which stick is plugged in. Zitro installs from a Mac; if you pick Windows, the mail says so
+- Get Zitro: say which stick you have, the M5Stack StickS3 or the M5StickC PLUS2, enter your e-mail, and the installer link arrives right away, in the language the page is in. Both sticks get the same installer (1.3), which sees which stick is plugged in. Zitro installs from a Mac, or from the browser on Linux; if you pick Windows, the mail says it needs a Mac for now
 - The shop, with Zitro pre-flashed on the gray StickS3. The yellow PLUS2 is not available right now: the order form shows it greyed out
   - Pay right away by card on Stripe's secure payment page, in US dollars. Back in the shop you see your order number and that it's paid. If you cancel the payment, nothing is charged and you can order again
 - Pages for young minds, screen detox and creativity
@@ -69,6 +69,23 @@ It takes about a minute. Your stick restarts on its own when it's done. The inst
 - **StickS3 doesn't answer?** Hold its power button for about 2 seconds, until the green light blinks, let go and click "Try again". This puts it into download mode by hand, for example when it still runs M5Stack's own firmware. If it doesn't restart by itself when it's done, press the power button once.
 
 There's no Windows installer yet.
+
+### Install Zitro on Linux
+
+1. Open [zitro.spot/install.html](https://zitro.spot/install.html) in Chrome, Chromium or Edge
+2. Plug in your M5StickC PLUS2 or StickS3 with a USB-C data cable
+3. Click "Install Zitro" and choose the stick in your browser's list ("USB Single Serial", "USB JTAG/serial debug unit" or "StickS3")
+
+New StickS3, straight from M5Stack? Hold its power button for about 2 seconds, until the green light blinks, and let go before you click.
+
+It takes about a minute. Your keys, WiFi networks and settings stay. New to Zitro? Join the WiFi called "zitro" afterwards and open zitro.local to enter your WiFi and AI key.
+
+- **The browser can't open the stick?** Many Linux systems lock it at first. The page has a command to paste into a terminal once; then unplug the stick and plug it in again. Chromium from the Snap store needs `sudo snap connect chromium:raw-usb` too.
+- **Stick not in the list, or no answer?** Same as on the Mac: try another cable, wake a StickS3 with its power button, or hold that button for about 2 seconds until the green light blinks and try again.
+
+### Publishing the Firmware for the Installer Page (Developers)
+
+After a release build of the Mac installer, `ZITRO_DEPLOY_HOST=<ssh host> installer/publish_web.sh` puts the same firmware online for the installer page and prints the folder to enter as `FIRMWARE` in `webpage2/install.js`. Test without a stick: `tests/run_all.sh web-installer`. To try the page locally, copy `installer/firmware` to `webpage2/downloads/firmware/<date>-<commit>` and run `php -S localhost:8000 -t webpage2`.
 
 ### Rebuilding the Installer (Developers)
 

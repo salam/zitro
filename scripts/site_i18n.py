@@ -23,8 +23,8 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "webpage2"
 I18N = SITE / "i18n"
-PAGES = ["index.html", "learn.html", "detox.html", "create.html", "compare.html", "shop.html"]
-SCRIPTS = ["site.js", "script.js", "shop.js"]
+PAGES = ["index.html", "learn.html", "detox.html", "create.html", "compare.html", "shop.html", "install.html"]
+SCRIPTS = ["site.js", "script.js", "shop.js", "install.js"]
 MAIL_SCRIPTS = ["send-download.php"]
 
 # Code, name in the language itself, writing direction. Europe's languages plus the 7 most spoken worldwide.

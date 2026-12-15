@@ -145,7 +145,7 @@
   "006ab0a3": "Feliratkozás",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "Az MI, amit megkérdezel, aztán leteszel.",
-  "27b56f28": "<span class=\"footer-col-head\">Fedezd fel</span> <a href=\"learn.html\">Fiatal elmék</a> <a href=\"detox.html\">Digitális detox</a> <a href=\"create.html\">Kreativitás</a> <a href=\"shop.html\">Webshop</a> <a href=\"#about\">Rólunk</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Fedezd fel</span> <a href=\"learn.html\">Fiatal elmék</a> <a href=\"detox.html\">Digitális detox</a> <a href=\"create.html\">Kreativitás</a> <a href=\"shop.html\">Webshop</a> <a href=\"install.html\">Linux-telepítő</a> <a href=\"#about\">Rólunk</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Összehasonlítás</a> <a href=\"compare.html#glasses\">Meta Ray-Ban szemüvegek</a> <a href=\"compare.html#pins\">Humane, Limitless és Bee medálok</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Telefon + csevegőalkalmazás</a> <a href=\"compare.html#speaker\">Okoshangszórók</a> <a href=\"compare.html#compare\">Teljes specifikációs táblázat</a>",
   "a2c773d1": "Források",
   "a0b85ff3": "3D molekulaadatok: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Adj a kíváncsiságnak eszközt, ne csapdát",
   "68154b58": "A Zitro $25, nincs előfizetés, és kicsomagolás után két perc alatt használható.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Szerezd meg a Zitrót</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Rendelés telepített firmware-rel</a>",
-  "6173962d": "<span class=\"footer-col-head\">Fedezd fel</span> <a href=\"learn.html\">Fiatal elmék</a> <a href=\"detox.html\">Digitális detox</a> <a href=\"create.html\">Kreativitás</a> <a href=\"shop.html\">Webshop</a> <a href=\"index.html#about\">Rólunk</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Fedezd fel</span> <a href=\"learn.html\">Fiatal elmék</a> <a href=\"detox.html\">Digitális detox</a> <a href=\"create.html\">Kreativitás</a> <a href=\"shop.html\">Webshop</a> <a href=\"install.html\">Linux-telepítő</a> <a href=\"index.html#about\">Rólunk</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "A Zitro egy első MI gyerekeknek: kérdeznek, elolvassák a választ, és megtanulják ellenőrizni. Az MI-vel kapcsolatos érzék és ítélőképesség, mindennapi gyakorlattal kialakítva – a szülők számára megbízható védőkorlátokkal.",
   "a89bfe4b": "Zitro digitális detoxhoz – légy jelen a pillanatban",
   "8b6d9aea": "Zitro digitális detoxhoz",
@@ -581,7 +581,9 @@
   "05bf6449": "sárga",
   "ba9ab39a": "szürke",
   "5237d7d3": "jelenleg nem kapható",
-  "1f04c966": "Megvan az eszközöd? <a href=\"index.html?download=true\">Töltsd le a telepítőt</a>. Egyetlen alkalmazás mindkét eszközre telepíti a Zitrót: felismeri, melyiket csatlakoztattad."
+  "1f04c966": "Megvan az eszközöd? <a href=\"index.html?download=true\">Töltsd le a telepítőt</a>. Egyetlen alkalmazás mindkét eszközre telepíti a Zitrót: felismeri, melyiket csatlakoztattad.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Már a linuxos gépednél ülsz? <a href=\"install.html\">Telepítsd a Zitrót most rögtön</a>."
  },
  "js": {
   "+ Full list": "+ Teljes lista",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Úton van a Zitro a(z) {stick} eszközödhöz",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Köszönjük, hogy érdeklődsz a Zitro iránt! A(z) {stick} telepítője még nincs kész, de már úton van. Küldünk egy e-mailt, amint elkészül.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "A Windowst választottad: a Zitrót egyelőre Macről lehet telepíteni (macOS 11 vagy újabb).",
-  "All the best,": "Üdvözlettel"
+  "All the best,": "Üdvözlettel",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Nyisd meg ezt az oldalt a linuxos gépeden Chrome, Chromium vagy Edge böngészőben. Csatlakoztasd az eszközt USB-C adatkábellel, és kattints az „Install Zitro” gombra. Nagyjából egy percig tart."
  }
 }

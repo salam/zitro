@@ -6,6 +6,8 @@ require_once 'db.php';
 // To go back to the old installer for the PLUS2: 'plus2' => 'Install-Zitro-1.1.dmg', 's3' => null.
 $INSTALLERS = ['plus2' => 'Install-Zitro-1.3.dmg', 's3' => 'Install-Zitro-1.3.dmg'];
 const DOWNLOAD_BASE = 'https://zitro.spot/downloads/';
+// Linux has no installer file: this page installs on both sticks from the browser
+const LINUX_PAGE = 'https://zitro.spot/install.html';
 
 // Limits, as every request e-mails the address it names. Over the first two, the request is refused.
 const MAX_PER_EMAIL_PER_DAY = 3;      // one inbox (normalizedEmail: no +tags, no Gmail dots): no mail bombing
@@ -55,13 +57,19 @@ function loadMailStrings($lang) {
 }
 
 /**
- * E-mail to the visitor: the download link, or that the installer for their stick is on its way.
+ * E-mail to the visitor: the download link (for Linux, the installer page), or that the installer for their stick is on its way.
  * $to has passed filter_var(FILTER_VALIDATE_EMAIL) and goes only into mail()'s recipient, never into a header.
  */
-function sendVisitorEmail($to, $stickCode, $platform, $file) {
+function sendVisitorEmail($to, $stickCode, $platform, $file, $lang) {
     $stick = deviceName($stickCode);
     $lines = [mailT('Hello,'), ''];
-    if ($file !== null) {
+    if ($platform === 'linux') {
+        $subject = mailT('Your Zitro installer');
+        $lines[] = str_replace('{stick}', $stick, mailT('Thanks for your interest in Zitro! Here is the installer for your {stick}:'));
+        $lines[] = LINUX_PAGE . ($lang === 'en' ? '' : "?lang=$lang");
+        $lines[] = '';
+        $lines[] = mailT('Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click "Install Zitro". It takes about a minute.');
+    } elseif ($file !== null) {
         $subject = mailT('Your Zitro installer');
         $lines[] = str_replace('{stick}', $stick, mailT('Thanks for your interest in Zitro! Here is the installer for your {stick}:'));
         $lines[] = DOWNLOAD_BASE . $file;
@@ -118,7 +126,7 @@ if (!validateEmail($email) || preg_match('/[\r\n]/', $email)
     jsonResponse(false, 'Invalid email address');
 }
 
-if (empty($platform) || !in_array($platform, ['mac', 'windows'], true)) {
+if (empty($platform) || !in_array($platform, ['mac', 'windows', 'linux'], true)) {
     jsonResponse(false, 'Invalid platform');
 }
 
@@ -177,13 +185,13 @@ try {
     error_log("New download request: $email ($platform, device: $hasDevice, lang: $lang)");
 
     // E-mail the visitor in the page's language
-    $file = $INSTALLERS[$stickCode] ?? null;
+    $file = $platform === 'linux' ? basename(LINUX_PAGE) : $INSTALLERS[$stickCode] ?? null;
     $mailStrings = loadMailStrings($lang);
     $sent = false;
     if ($held) {
         error_log("Download e-mail held (hourly ceiling reached), to be sent by hand: $email");
     } else {
-        $sent = sendVisitorEmail($email, $stickCode, $platform, $file);
+        $sent = sendVisitorEmail($email, $stickCode, $platform, $file, $lang);
         if (!$sent) {
             error_log("Failed to send the download e-mail to $email");
         }

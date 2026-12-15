@@ -145,7 +145,7 @@
   "006ab0a3": "Prenumeruoti",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "Dirbtinis intelektas, kurio paklausiate ir padedate į šalį.",
-  "27b56f28": "<span class=\"footer-col-head\">Naršykite</span> <a href=\"learn.html\">Jauni protai</a> <a href=\"detox.html\">Ekranų detoksas</a> <a href=\"create.html\">Kūryba</a> <a href=\"shop.html\">Parduotuvė</a> <a href=\"#about\">Apie mus</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Naršykite</span> <a href=\"learn.html\">Jauni protai</a> <a href=\"detox.html\">Ekranų detoksas</a> <a href=\"create.html\">Kūryba</a> <a href=\"shop.html\">Parduotuvė</a> <a href=\"install.html\">„Linux“ diegimo programa</a> <a href=\"#about\">Apie mus</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Palyginimas</a> <a href=\"compare.html#glasses\">Meta Ray-Ban akiniai</a> <a href=\"compare.html#pins\">Humane, Limitless ir Bee pakabukai</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Telefonas + pokalbių programėlė</a> <a href=\"compare.html#speaker\">Išmanieji garsiakalbiai</a> <a href=\"compare.html#compare\">Pilna specifikacijų lentelė</a>",
   "a2c773d1": "Šaltiniai",
   "a0b85ff3": "3D molekulių duomenys: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Duokite smalsumui įrankį, o ne spąstus",
   "68154b58": "Zitro kainuoja $25, be prenumeratos ir paruoštas per dvi minutes išėmus iš dėžutės.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Gaukite Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Užsisakykite su jau įdiegta Zitro programine įranga</a>",
-  "6173962d": "<span class=\"footer-col-head\">Naršykite</span> <a href=\"learn.html\">Jauni protai</a> <a href=\"detox.html\">Ekranų detoksas</a> <a href=\"create.html\">Kūryba</a> <a href=\"shop.html\">Parduotuvė</a> <a href=\"index.html#about\">Apie mus</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Naršykite</span> <a href=\"learn.html\">Jauni protai</a> <a href=\"detox.html\">Ekranų detoksas</a> <a href=\"create.html\">Kūryba</a> <a href=\"shop.html\">Parduotuvė</a> <a href=\"install.html\">„Linux“ diegimo programa</a> <a href=\"index.html#about\">Apie mus</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro yra pirmasis dirbtinis intelektas vaikams: jie klausia, skaito atsakymą ir mokosi jį tikrinti. Jautrumas dirbtiniam intelektui ir sprendimo geba, ugdomi kasdiene praktika – su apsaugomis, kuriomis tėvai gali pasitikėti.",
   "a89bfe4b": "Zitro ekranų detoksui – būkite akimirkoje",
   "8b6d9aea": "Zitro ekranų detoksui",
@@ -581,7 +581,9 @@
   "05bf6449": "geltonas",
   "ba9ab39a": "pilkas",
   "5237d7d3": "šiuo metu neturime",
-  "1f04c966": "Jau turite įrenginį? <a href=\"index.html?download=true\">Gaukite diegimo programą</a>. Viena programa įdiegia Zitro abiejuose įrenginiuose: ji pati atpažįsta, kurį prijungėte."
+  "1f04c966": "Jau turite įrenginį? <a href=\"index.html?download=true\">Gaukite diegimo programą</a>. Viena programa įdiegia Zitro abiejuose įrenginiuose: ji pati atpažįsta, kurį prijungėte.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Jau esate prie savo „Linux“ kompiuterio? <a href=\"install.html\">Įdiekite Zitro iš karto</a>."
  },
  "js": {
   "+ Full list": "+ Pilnas sąrašas",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro jūsų įrenginiui {stick} jau ruošiamas",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Ačiū, kad domitės Zitro! Diegimo programa įrenginiui {stick} dar neparuošta, bet jau ruošiama. Atsiųsime jums el. laišką, kai tik ji bus paruošta.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Pasirinkote „Windows“: kol kas Zitro diegiamas iš „Mac“ kompiuterio (macOS 11 ar naujesnės).",
-  "All the best,": "Geriausi linkėjimai"
+  "All the best,": "Geriausi linkėjimai",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Atidarykite šį puslapį savo „Linux“ kompiuteryje per „Chrome“, „Chromium“ arba „Edge“. Prijunkite įrenginį USB-C duomenų kabeliu ir spustelėkite „Install Zitro“. Tai užtrunka maždaug minutę."
  }
 }

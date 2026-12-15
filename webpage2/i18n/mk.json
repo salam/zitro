@@ -145,7 +145,7 @@
   "006ab0a3": "Претплати се",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "АИ што ја прашуваш и ја оставаш.",
-  "27b56f28": "<span class=\"footer-col-head\">Истражи</span> <a href=\"learn.html\">Млади умови</a> <a href=\"detox.html\">Одмор од екраните</a> <a href=\"create.html\">Креативност</a> <a href=\"shop.html\">Продавница</a> <a href=\"#about\">За нас</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Истражи</span> <a href=\"learn.html\">Млади умови</a> <a href=\"detox.html\">Одмор од екраните</a> <a href=\"create.html\">Креативност</a> <a href=\"shop.html\">Продавница</a> <a href=\"install.html\">Инсталатер за Linux</a> <a href=\"#about\">За нас</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Спореди</a> <a href=\"compare.html#glasses\">Meta Ray-Ban очила</a> <a href=\"compare.html#pins\">Humane, Limitless &amp; Bee приврзоци</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Телефон + апликација за разговор</a> <a href=\"compare.html#speaker\">Паметни звучници</a> <a href=\"compare.html#compare\">Целосна табела со спецификации</a>",
   "a2c773d1": "Извори",
   "a0b85ff3": "3D податоци за молекули: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Дај му на љубопитноста алатка, а не стапица",
   "68154b58": "Zitro чини $25, нема претплата и е готов две минути по вадењето од кутијата.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Земи го Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Нарачај со веќе инсталиран фирмвер на Zitro</a>",
-  "6173962d": "<span class=\"footer-col-head\">Истражи</span> <a href=\"learn.html\">Млади умови</a> <a href=\"detox.html\">Одмор од екраните</a> <a href=\"create.html\">Креативност</a> <a href=\"shop.html\">Продавница</a> <a href=\"index.html#about\">За нас</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Истражи</span> <a href=\"learn.html\">Млади умови</a> <a href=\"detox.html\">Одмор од екраните</a> <a href=\"create.html\">Креативност</a> <a href=\"shop.html\">Продавница</a> <a href=\"install.html\">Инсталатер за Linux</a> <a href=\"index.html#about\">За нас</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro е прва АИ за деца: прашуваат, го читаат одговорот и учат да го проверуваат. Чувство и просудување за АИ, изградени преку секојдневно вежбање — со заштити на кои родителите можат да им веруваат.",
   "a89bfe4b": "Zitro за одмор од екраните — биди во моментот",
   "8b6d9aea": "Zitro за одмор од екраните",
@@ -581,7 +581,9 @@
   "05bf6449": "жолт",
   "ba9ab39a": "сив",
   "5237d7d3": "моментално не е достапен",
-  "1f04c966": "Го имаш стикот? <a href=\"index.html?download=true\">Земи го инсталерот</a>. Една апликација го инсталира Zitro на двата стика: сама препознава кој си го приклучил."
+  "1f04c966": "Го имаш стикот? <a href=\"index.html?download=true\">Земи го инсталерот</a>. Една апликација го инсталира Zitro на двата стика: сама препознава кој си го приклучил.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Веќе си пред својот компјутер со Linux? <a href=\"install.html\">Инсталирај го Zitro веднаш</a>."
  },
  "js": {
   "+ Full list": "+ Целосен список",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro за твојот {stick} е на пат",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Благодариме за интересот за Zitro! Инсталерот за {stick} сè уште не е готов, но е на пат. Ќе ти испратиме е-порака штом биде готов.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Избра Windows: засега Zitro се инсталира од Mac (macOS 11 или поново).",
-  "All the best,": "Сè најдобро,"
+  "All the best,": "Сè најдобро,",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Отвори ја оваа страница на својот компјутер со Linux во Chrome, Chromium или Edge. Поврзи го стикот со USB-C кабел за податоци и кликни на „Install Zitro“. Трае околу една минута."
  }
 }

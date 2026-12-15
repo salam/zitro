@@ -145,7 +145,7 @@
   "006ab0a3": "Iscriviti",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "L'IA che chiedi e poi appoggi.",
-  "27b56f28": "<span class=\"footer-col-head\">Esplora</span> <a href=\"learn.html\">Giovani menti</a> <a href=\"detox.html\">Detox digitale</a> <a href=\"create.html\">Creatività</a> <a href=\"shop.html\">Negozio</a> <a href=\"#about\">Chi siamo</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Esplora</span> <a href=\"learn.html\">Giovani menti</a> <a href=\"detox.html\">Detox digitale</a> <a href=\"create.html\">Creatività</a> <a href=\"shop.html\">Negozio</a> <a href=\"install.html\">Installer per Linux</a> <a href=\"#about\">Chi siamo</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Confronta</a> <a href=\"compare.html#glasses\">Occhiali Meta Ray-Ban</a> <a href=\"compare.html#pins\">Spille Humane, Limitless &amp; Bee</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Telefono + app di chat</a> <a href=\"compare.html#speaker\">Altoparlanti smart</a> <a href=\"compare.html#compare\">Tabella completa delle specifiche</a>",
   "a2c773d1": "Fonti",
   "a0b85ff3": "Dati delle molecole 3D: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Dai alla curiosità uno strumento, non una trappola",
   "68154b58": "Zitro costa $25, non ha abbonamento ed è pronto due minuti dopo averlo tolto dalla scatola.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Scarica Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Ordina già flashato</a>",
-  "6173962d": "<span class=\"footer-col-head\">Esplora</span> <a href=\"learn.html\">Giovani menti</a> <a href=\"detox.html\">Detox digitale</a> <a href=\"create.html\">Creatività</a> <a href=\"shop.html\">Negozio</a> <a href=\"index.html#about\">Chi siamo</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Esplora</span> <a href=\"learn.html\">Giovani menti</a> <a href=\"detox.html\">Detox digitale</a> <a href=\"create.html\">Creatività</a> <a href=\"shop.html\">Negozio</a> <a href=\"install.html\">Installer per Linux</a> <a href=\"index.html#about\">Chi siamo</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro è una prima IA per i bambini: chiedono, leggono la risposta e imparano a verificarla. Sensibilità verso l'IA e capacità di giudizio, costruite con la pratica di ogni giorno — con protezioni di cui i genitori possono fidarsi.",
   "a89bfe4b": "Zitro per la detox digitale — vivi il momento",
   "8b6d9aea": "Zitro per la detox digitale",
@@ -581,7 +581,9 @@
   "05bf6449": "giallo",
   "ba9ab39a": "grigio",
   "5237d7d3": "al momento non disponibile",
-  "1f04c966": "Hai il tuo stick? <a href=\"index.html?download=true\">Scarica l'installer</a>. Una sola app installa Zitro su entrambi gli stick: riconosce quello che hai collegato."
+  "1f04c966": "Hai il tuo stick? <a href=\"index.html?download=true\">Scarica l'installer</a>. Una sola app installa Zitro su entrambi gli stick: riconosce quello che hai collegato.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Sei già al tuo computer Linux? <a href=\"install.html\">Installa Zitro subito</a>."
  },
  "js": {
   "+ Full list": "+ Elenco completo",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro per il tuo {stick} è in arrivo",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Grazie per il tuo interesse per Zitro! L'installer per lo {stick} non è ancora pronto, ma è in arrivo. Ti manderemo un'e-mail appena lo sarà.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Hai scelto Windows: per ora Zitro si installa da un Mac (macOS 11 o successivo).",
-  "All the best,": "Un caro saluto,"
+  "All the best,": "Un caro saluto,",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Apri questa pagina sul tuo computer Linux in Chrome, Chromium o Edge. Collega lo stick con un cavo dati USB-C e fai clic su “Install Zitro”. Ci vuole circa un minuto."
  }
 }

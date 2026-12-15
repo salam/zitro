@@ -145,7 +145,7 @@
   "006ab0a3": "Падпісацца",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "ШІ, якога спыталі і адклалі.",
-  "27b56f28": "<span class=\"footer-col-head\">Раздзелы</span> <a href=\"learn.html\">Юныя розумы</a> <a href=\"detox.html\">Лічбавы дэтокс</a> <a href=\"create.html\">Творчасць</a> <a href=\"shop.html\">Крама</a> <a href=\"#about\">Пра нас</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Раздзелы</span> <a href=\"learn.html\">Юныя розумы</a> <a href=\"detox.html\">Лічбавы дэтокс</a> <a href=\"create.html\">Творчасць</a> <a href=\"shop.html\">Крама</a> <a href=\"install.html\">Усталёўшчык для Linux</a> <a href=\"#about\">Пра нас</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Параўнанне</a> <a href=\"compare.html#glasses\">Акуляры Meta Ray-Ban</a> <a href=\"compare.html#pins\">Значкі Humane, Limitless і Bee</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Тэлефон + чат-праграма</a> <a href=\"compare.html#speaker\">Разумныя калонкі</a> <a href=\"compare.html#compare\">Поўная табліца характарыстык</a>",
   "a2c773d1": "Крыніцы",
   "a0b85ff3": "Даныя 3D-малекул: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, Нацыянальная медыцынская бібліятэка ЗША.",
@@ -247,7 +247,7 @@
   "a807e889": "Дайце цікаўнасці інструмент, а не пастку",
   "68154b58": "Zitro каштуе $25, без падпіскі, і гатовы праз дзве хвіліны пасля распакоўкі.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Атрымаць Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Замовіць з ужо ўсталяванай прашыўкай</a>",
-  "6173962d": "<span class=\"footer-col-head\">Раздзелы</span> <a href=\"learn.html\">Юныя розумы</a> <a href=\"detox.html\">Лічбавы дэтокс</a> <a href=\"create.html\">Творчасць</a> <a href=\"shop.html\">Крама</a> <a href=\"index.html#about\">Пра нас</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Раздзелы</span> <a href=\"learn.html\">Юныя розумы</a> <a href=\"detox.html\">Лічбавы дэтокс</a> <a href=\"create.html\">Творчасць</a> <a href=\"shop.html\">Крама</a> <a href=\"install.html\">Усталёўшчык для Linux</a> <a href=\"index.html#about\">Пра нас</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro — першы ШІ для дзяцей: яны пытаюцца, чытаюць адказ і вучацца яго правяраць. Чуццё і меркаванне пра ШІ, выпрацаваныя штодзённай практыкай, — з абмежаваннямі, якім бацькі могуць давяраць.",
   "a89bfe4b": "Zitro для лічбавага дэтоксу — будзьце ў моманце",
   "8b6d9aea": "Zitro для лічбавага дэтоксу",
@@ -581,7 +581,9 @@
   "05bf6449": "жоўты",
   "ba9ab39a": "шэры",
   "5237d7d3": "зараз няма ў наяўнасці",
-  "1f04c966": "Прылада ўжо ў вас? <a href=\"index.html?download=true\">Атрымайце ўсталёўшчык</a>. Адна праграма ўсталёўвае Zitro на абедзве прылады: яна сама пазнае, якую вы падключылі."
+  "1f04c966": "Прылада ўжо ў вас? <a href=\"index.html?download=true\">Атрымайце ўсталёўшчык</a>. Адна праграма ўсталёўвае Zitro на абедзве прылады: яна сама пазнае, якую вы падключылі.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Вы ўжо за сваім камп'ютарам з Linux? <a href=\"install.html\">Усталюйце Zitro проста зараз</a>."
  },
  "js": {
   "+ Full list": "+ Поўны спіс",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro для вашага {stick} ужо ў дарозе",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Дзякуй за цікавасць да Zitro! Усталёўшчык для {stick} яшчэ не гатовы, але ўжо ў дарозе. Мы дашлём вам ліст, як толькі ён будзе гатовы.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Вы выбралі Windows: пакуль Zitro ўсталёўваецца з Mac (macOS 11 або навейшая).",
-  "All the best,": "З найлепшымі пажаданнямі,"
+  "All the best,": "З найлепшымі пажаданнямі,",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Адкрыйце гэту старонку на сваім камп'ютары з Linux у Chrome, Chromium або Edge. Падключыце прыладу кабелем USB-C для перадачы даных і націсніце «Install Zitro». Гэта займае каля хвіліны."
  }
 }

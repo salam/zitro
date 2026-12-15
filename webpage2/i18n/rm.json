@@ -145,7 +145,7 @@
   "006ab0a3": "Abunar",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "L’AI che ti dumondas e metts da vart.",
-  "27b56f28": "<span class=\"footer-col-head\">Scuvrir</span> <a href=\"learn.html\">Capos giuvnas</a> <a href=\"detox.html\">Detox da la visur</a> <a href=\"create.html\">Creativitad</a> <a href=\"shop.html\">Shop</a> <a href=\"#about\">Davart nus</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Scuvrir</span> <a href=\"learn.html\">Capos giuvnas</a> <a href=\"detox.html\">Detox da la visur</a> <a href=\"create.html\">Creativitad</a> <a href=\"shop.html\">Shop</a> <a href=\"install.html\">Installader per Linux</a> <a href=\"#about\">Davart nus</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Cumparegliaziun</a> <a href=\"compare.html#glasses\">Uglials Meta Ray-Ban</a> <a href=\"compare.html#pins\">Pins da Humane, Limitless &amp; Bee</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Telefonin + app da chat</a> <a href=\"compare.html#speaker\">Pledaders intelligents</a> <a href=\"compare.html#compare\">Tabella cumpletta da las spezificaziuns</a>",
   "a2c773d1": "Funtaunas",
   "a0b85ff3": "Datas da molecularas 3D: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Dai a la curiusadad in utensil, buc ina trapla",
   "68154b58": "Zitro custa $25, n’ha nagin abunament ed è pront duas minutas suenter avrir la scatla.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Survegnir Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Empustar cun firmware installà</a>",
-  "6173962d": "<span class=\"footer-col-head\">Scuvrir</span> <a href=\"learn.html\">Capos giuvnas</a> <a href=\"detox.html\">Detox da la visur</a> <a href=\"create.html\">Creativitad</a> <a href=\"shop.html\">Shop</a> <a href=\"index.html#about\">Davart nus</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Scuvrir</span> <a href=\"learn.html\">Capos giuvnas</a> <a href=\"detox.html\">Detox da la visur</a> <a href=\"create.html\">Creativitad</a> <a href=\"shop.html\">Shop</a> <a href=\"install.html\">Installader per Linux</a> <a href=\"index.html#about\">Davart nus</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro è ina emprima AI per uffants: els dumondan, legian la resposta ed emprendan da la controllar. Sensibilitad e giudicament davart l’AI, construì tras pratica da mintga di – cun cunfins en ils quals ils geniturs pon confidar.",
   "a89bfe4b": "Zitro per detox da la visur – esser en il mument",
   "8b6d9aea": "Zitro per detox da la visur",
@@ -581,7 +581,9 @@
   "05bf6449": "mellen",
   "ba9ab39a": "grisch",
   "5237d7d3": "actualmain betg disponibel",
-  "1f04c966": "Has ti tes stick? <a href=\"index.html?download=true\">Prenda l'installader</a>. Ina app installescha Zitro sin omadus sticks: ella renconuscha tgenin che ti has collià."
+  "1f04c966": "Has ti tes stick? <a href=\"index.html?download=true\">Prenda l'installader</a>. Ina app installescha Zitro sin omadus sticks: ella renconuscha tgenin che ti has collià.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Es ti gia vi da tes computer da Linux? <a href=\"install.html\">Installescha Zitro directamain</a>."
  },
  "js": {
   "+ Full list": "+ Glista cumpletta",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro per tes {stick} è sin via",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Grazia per tes interess per Zitro! L'installader per il {stick} n'è anc betg pront, ma el è sin via. Nus ta tramettain in e-mail uschespert ch'el è pront.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Ti has tschernì Windows: per il mument vegn Zitro installà dad in Mac (macOS 11 u pli nov).",
-  "All the best,": "Cordials salids,"
+  "All the best,": "Cordials salids,",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Avra questa pagina sin tes computer da Linux en Chrome, Chromium u Edge. Collia tes stick cun in cabel da datas USB-C e clicca sin “Install Zitro”. Quai dura circa ina minuta."
  }
 }

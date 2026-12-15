@@ -145,7 +145,7 @@
   "006ab0a3": "सब्सक्राइब करें",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "वह AI जिससे आप पूछते हैं और रख देते हैं।",
-  "27b56f28": "<span class=\"footer-col-head\">जानिए</span> <a href=\"learn.html\">नन्हे मन</a> <a href=\"detox.html\">स्क्रीन डिटॉक्स</a> <a href=\"create.html\">रचनात्मकता</a> <a href=\"shop.html\">शॉप</a> <a href=\"#about\">परिचय</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">जानिए</span> <a href=\"learn.html\">नन्हे मन</a> <a href=\"detox.html\">स्क्रीन डिटॉक्स</a> <a href=\"create.html\">रचनात्मकता</a> <a href=\"shop.html\">शॉप</a> <a href=\"install.html\">Linux इंस्टॉलर</a> <a href=\"#about\">परिचय</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">तुलना</a> <a href=\"compare.html#glasses\">Meta Ray-Ban चश्मे</a> <a href=\"compare.html#pins\">Humane, Limitless और Bee पिन</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">फ़ोन + चैट ऐप</a> <a href=\"compare.html#speaker\">स्मार्ट स्पीकर</a> <a href=\"compare.html#compare\">पूरी स्पेक तालिका</a>",
   "a2c773d1": "स्रोत",
   "a0b85ff3": "3D अणु डेटा: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine।",
@@ -247,7 +247,7 @@
   "a807e889": "जिज्ञासा को औज़ार दीजिए, जाल नहीं",
   "68154b58": "Zitro की क़ीमत $25 है, कोई सब्सक्रिप्शन नहीं, और बॉक्स से निकालने के दो मिनट बाद तैयार।",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Zitro पाएँ</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Zitro फ़र्मवेयर पहले से इंस्टॉल वाला ऑर्डर करें</a>",
-  "6173962d": "<span class=\"footer-col-head\">जानिए</span> <a href=\"learn.html\">नन्हे मन</a> <a href=\"detox.html\">स्क्रीन डिटॉक्स</a> <a href=\"create.html\">रचनात्मकता</a> <a href=\"shop.html\">शॉप</a> <a href=\"index.html#about\">परिचय</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">जानिए</span> <a href=\"learn.html\">नन्हे मन</a> <a href=\"detox.html\">स्क्रीन डिटॉक्स</a> <a href=\"create.html\">रचनात्मकता</a> <a href=\"shop.html\">शॉप</a> <a href=\"install.html\">Linux इंस्टॉलर</a> <a href=\"index.html#about\">परिचय</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro बच्चों का पहला AI है: वे पूछते हैं, जवाब पढ़ते हैं और उसे जाँचना सीखते हैं। AI की समझ और परख, रोज़मर्रा के अभ्यास से बनती है — ऐसे सुरक्षा-घेरों के साथ जिन पर माता-पिता भरोसा कर सकें।",
   "a89bfe4b": "स्क्रीन डिटॉक्स के लिए Zitro — इस पल में रहिए",
   "8b6d9aea": "स्क्रीन डिटॉक्स के लिए Zitro",
@@ -581,7 +581,9 @@
   "05bf6449": "पीला",
   "ba9ab39a": "स्लेटी",
   "5237d7d3": "अभी उपलब्ध नहीं है",
-  "1f04c966": "डिवाइस मिल गया? <a href=\"index.html?download=true\">इंस्टॉलर पाइए</a>। एक ही ऐप दोनों स्टिक पर Zitro इंस्टॉल करता है: वह खुद पहचान लेता है कि आपने कौन-सा लगाया है।"
+  "1f04c966": "डिवाइस मिल गया? <a href=\"index.html?download=true\">इंस्टॉलर पाइए</a>। एक ही ऐप दोनों स्टिक पर Zitro इंस्टॉल करता है: वह खुद पहचान लेता है कि आपने कौन-सा लगाया है।",
+  "94f302bd": "Linux",
+  "e77b0cd5": "क्या आप अभी अपने Linux कंप्यूटर पर हैं? <a href=\"install.html\">Zitro अभी इंस्टॉल कीजिए</a>।"
  },
  "js": {
   "+ Full list": "+ पूरी सूची",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "आपके {stick} के लिए Zitro जल्द आ रहा है",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Zitro में रुचि के लिए धन्यवाद! {stick} का इंस्टॉलर अभी तैयार नहीं है, लेकिन जल्द आ रहा है। तैयार होते ही हम आपको ईमेल भेजेंगे।",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "आपने Windows चुना: फ़िलहाल Zitro को Mac से इंस्टॉल किया जाता है (macOS 11 या नया)।",
-  "All the best,": "शुभकामनाओं सहित,"
+  "All the best,": "शुभकामनाओं सहित,",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "इस पेज को अपने Linux कंप्यूटर पर Chrome, Chromium या Edge में खोलिए। अपने डिवाइस को USB-C डेटा केबल से जोड़िए और “Install Zitro” पर क्लिक कीजिए। इसमें लगभग एक मिनट लगता है।"
  }
 }

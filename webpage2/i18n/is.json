@@ -145,7 +145,7 @@
   "006ab0a3": "Gerast áskrifandi",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "Gervigreindin sem þú spyrð og leggur svo frá þér.",
-  "27b56f28": "<span class=\"footer-col-head\">Kynntu þér</span> <a href=\"learn.html\">Unga huga</a> <a href=\"detox.html\">Skjáhvíld</a> <a href=\"create.html\">Sköpun</a> <a href=\"shop.html\">Verslun</a> <a href=\"#about\">Um okkur</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Kynntu þér</span> <a href=\"learn.html\">Unga huga</a> <a href=\"detox.html\">Skjáhvíld</a> <a href=\"create.html\">Sköpun</a> <a href=\"shop.html\">Verslun</a> <a href=\"install.html\">Uppsetning fyrir Linux</a> <a href=\"#about\">Um okkur</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Bera saman</a> <a href=\"compare.html#glasses\">Meta Ray-Ban gleraugu</a> <a href=\"compare.html#pins\">Humane, Limitless &amp; Bee næluskjáir</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Sími + spjallforrit</a> <a href=\"compare.html#speaker\">Snjallhátalarar</a> <a href=\"compare.html#compare\">Full tækniupplýsingatafla</a>",
   "a2c773d1": "Heimildir",
   "a0b85ff3": "3D-gögn um sameindir: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Gefðu forvitninni verkfæri, ekki gildru",
   "68154b58": "Zitro kostar $25, er án áskriftar og tilbúið tveimur mínútum eftir að það er tekið úr kassanum.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Fáðu þér Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Panta með fastbúnaðinn uppsettan</a>",
-  "6173962d": "<span class=\"footer-col-head\">Kynntu þér</span> <a href=\"learn.html\">Unga huga</a> <a href=\"detox.html\">Skjáhvíld</a> <a href=\"create.html\">Sköpun</a> <a href=\"shop.html\">Verslun</a> <a href=\"index.html#about\">Um okkur</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Kynntu þér</span> <a href=\"learn.html\">Unga huga</a> <a href=\"detox.html\">Skjáhvíld</a> <a href=\"create.html\">Sköpun</a> <a href=\"shop.html\">Verslun</a> <a href=\"install.html\">Uppsetning fyrir Linux</a> <a href=\"index.html#about\">Um okkur</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro er fyrsta gervigreindin fyrir börn: þau spyrja, lesa svarið og læra að sannreyna það. Næmi og dómgreind gagnvart gervigreind, byggð upp með daglegri æfingu – með vörnum sem foreldrar geta treyst.",
   "a89bfe4b": "Zitro fyrir skjáhvíld – vertu í núinu",
   "8b6d9aea": "Zitro fyrir skjáhvíld",
@@ -581,7 +581,9 @@
   "05bf6449": "gulur",
   "ba9ab39a": "grár",
   "5237d7d3": "ekki fáanlegt eins og er",
-  "1f04c966": "Komin(n) með stikuna? <a href=\"index.html?download=true\">Sæktu uppsetningarforritið</a>. Eitt forrit setur Zitro upp á báðar stikurnar: það sér hvora þú tengdir."
+  "1f04c966": "Komin(n) með stikuna? <a href=\"index.html?download=true\">Sæktu uppsetningarforritið</a>. Eitt forrit setur Zitro upp á báðar stikurnar: það sér hvora þú tengdir.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Ertu nú þegar við Linux-tölvuna þína? <a href=\"install.html\">Settu Zitro upp strax</a>."
  },
  "js": {
   "+ Full list": "+ Allur listinn",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro fyrir {stick} er á leiðinni",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Takk fyrir áhugann á Zitro! Uppsetningarforritið fyrir {stick} er ekki alveg tilbúið, en það er á leiðinni. Við sendum þér tölvupóst um leið og það er tilbúið.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Þú valdir Windows: í bili er Zitro sett upp úr Mac-tölvu (macOS 11 eða nýrra).",
-  "All the best,": "Bestu kveðjur,"
+  "All the best,": "Bestu kveðjur,",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Opnaðu þessa síðu á Linux-tölvunni þinni í Chrome, Chromium eða Edge. Tengdu stikuna með USB-C-gagnasnúru og smelltu á „Install Zitro“. Það tekur um eina mínútu."
  }
 }

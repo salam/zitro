@@ -145,7 +145,7 @@
   "006ab0a3": "Abonează-te",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "AI-ul pe care îl întrebi și apoi îl lași jos.",
-  "27b56f28": "<span class=\"footer-col-head\">Explorează</span> <a href=\"learn.html\">Minți tinere</a> <a href=\"detox.html\">Detox de ecrane</a> <a href=\"create.html\">Creativitate</a> <a href=\"shop.html\">Magazin</a> <a href=\"#about\">Despre</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Explorează</span> <a href=\"learn.html\">Minți tinere</a> <a href=\"detox.html\">Detox de ecrane</a> <a href=\"create.html\">Creativitate</a> <a href=\"shop.html\">Magazin</a> <a href=\"install.html\">Instalator pentru Linux</a> <a href=\"#about\">Despre</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Comparație</a> <a href=\"compare.html#glasses\">Ochelarii Meta Ray-Ban</a> <a href=\"compare.html#pins\">Pandantivele Humane, Limitless și Bee</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Telefon + aplicație de chat</a> <a href=\"compare.html#speaker\">Boxe inteligente</a> <a href=\"compare.html#compare\">Tabelul complet de specificații</a>",
   "a2c773d1": "Surse",
   "a0b85ff3": "Date moleculare 3D: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Dă curiozității o unealtă, nu o capcană",
   "68154b58": "Zitro costă $25, fără abonament, și este gata la două minute după despachetare.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Ia Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Comandă cu firmware instalat</a>",
-  "6173962d": "<span class=\"footer-col-head\">Explorează</span> <a href=\"learn.html\">Minți tinere</a> <a href=\"detox.html\">Detox de ecrane</a> <a href=\"create.html\">Creativitate</a> <a href=\"shop.html\">Magazin</a> <a href=\"index.html#about\">Despre</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Explorează</span> <a href=\"learn.html\">Minți tinere</a> <a href=\"detox.html\">Detox de ecrane</a> <a href=\"create.html\">Creativitate</a> <a href=\"shop.html\">Magazin</a> <a href=\"install.html\">Instalator pentru Linux</a> <a href=\"index.html#about\">Despre</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro este un prim AI pentru copii: întreabă, citesc răspunsul și învață să îl verifice. Sensibilitate și discernământ față de AI, construite prin practică zilnică – cu limite în care părinții pot avea încredere.",
   "a89bfe4b": "Zitro pentru detox de ecrane – fii în prezent",
   "8b6d9aea": "Zitro pentru detox de ecrane",
@@ -581,7 +581,9 @@
   "05bf6449": "galben",
   "ba9ab39a": "gri",
   "5237d7d3": "indisponibil momentan",
-  "1f04c966": "Ai dispozitivul? <a href=\"index.html?download=true\">Ia programul de instalare</a>. O singură aplicație instalează Zitro pe ambele dispozitive: recunoaște singură pe care l-ai conectat."
+  "1f04c966": "Ai dispozitivul? <a href=\"index.html?download=true\">Ia programul de instalare</a>. O singură aplicație instalează Zitro pe ambele dispozitive: recunoaște singură pe care l-ai conectat.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Ești deja la computerul tău cu Linux? <a href=\"install.html\">Instalează Zitro chiar acum</a>."
  },
  "js": {
   "+ Full list": "+ Lista completă",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro pentru {stick} e pe drum",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Mulțumim pentru interesul față de Zitro! Programul de instalare pentru {stick} nu e încă gata, dar e pe drum. Îți trimitem un e-mail imediat ce e gata.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Ai ales Windows: deocamdată, Zitro se instalează de pe un Mac (macOS 11 sau mai nou).",
-  "All the best,": "Toate cele bune,"
+  "All the best,": "Toate cele bune,",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Deschide această pagină pe computerul tău cu Linux, în Chrome, Chromium sau Edge. Conectează dispozitivul cu un cablu de date USB-C și dă clic pe „Install Zitro”. Durează cam un minut."
  }
 }

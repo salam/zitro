@@ -145,7 +145,7 @@
   "006ab0a3": "Liostáil",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "An AI a chuireann tú ceist uirthi agus a fhágann tú uait.",
-  "27b56f28": "<span class=\"footer-col-head\">Scrúdaigh</span> <a href=\"learn.html\">Aigne óga</a> <a href=\"detox.html\">Scíth ó scáileáin</a> <a href=\"create.html\">Cruthaitheacht</a> <a href=\"shop.html\">Siopa</a> <a href=\"#about\">Fúinn</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Scrúdaigh</span> <a href=\"learn.html\">Aigne óga</a> <a href=\"detox.html\">Scíth ó scáileáin</a> <a href=\"create.html\">Cruthaitheacht</a> <a href=\"shop.html\">Siopa</a> <a href=\"install.html\">Suiteálaí Linux</a> <a href=\"#about\">Fúinn</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Cuir i gcomparáid</a> <a href=\"compare.html#glasses\">Spéaclaí Meta Ray-Ban</a> <a href=\"compare.html#pins\">Bioráin Humane, Limitless &amp; Bee</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Guthán + aip comhrá</a> <a href=\"compare.html#speaker\">Callairí cliste</a> <a href=\"compare.html#compare\">Tábla iomlán sonraíochtaí</a>",
   "a2c773d1": "Foinsí",
   "a0b85ff3": "Sonraí móilíní 3D: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, Leabharlann Náisiúnta Leighis na Stát Aontaithe.",
@@ -247,7 +247,7 @@
   "a807e889": "Tabhair uirlis don fhiosracht, ní gaiste",
   "68154b58": "Cosnaíonn Zitro $25, gan síntiús, agus tá sé réidh dhá nóiméad tar éis é a thógáil as an mbosca.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Faigh Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Ordaigh le firmware Zitro suiteáilte</a>",
-  "6173962d": "<span class=\"footer-col-head\">Scrúdaigh</span> <a href=\"learn.html\">Aigne óga</a> <a href=\"detox.html\">Scíth ó scáileáin</a> <a href=\"create.html\">Cruthaitheacht</a> <a href=\"shop.html\">Siopa</a> <a href=\"index.html#about\">Fúinn</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Scrúdaigh</span> <a href=\"learn.html\">Aigne óga</a> <a href=\"detox.html\">Scíth ó scáileáin</a> <a href=\"create.html\">Cruthaitheacht</a> <a href=\"shop.html\">Siopa</a> <a href=\"install.html\">Suiteálaí Linux</a> <a href=\"index.html#about\">Fúinn</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Is é Zitro céad AI do pháistí: cuireann siad ceist, léann siad an freagra, agus foghlaimíonn siad é a sheiceáil. Íogaireacht agus breithiúnas faoin AI, tógtha trí chleachtadh laethúil — le cosaintí ar féidir le tuismitheoirí muinín a bheith acu astu.",
   "a89bfe4b": "Zitro chun scíth a thabhairt do scáileáin — bí sa nóiméad",
   "8b6d9aea": "Zitro chun scíth a thabhairt do scáileáin",
@@ -581,7 +581,9 @@
   "05bf6449": "buí",
   "ba9ab39a": "liath",
   "5237d7d3": "níl sé ar fáil faoi láthair",
-  "1f04c966": "An bhfuil do mhaide agat? <a href=\"index.html?download=true\">Faigh an suiteálaí</a>. Suiteálann aip amháin Zitro ar an dá mhaide: aithníonn sí cé acu atá plugáilte isteach agat."
+  "1f04c966": "An bhfuil do mhaide agat? <a href=\"index.html?download=true\">Faigh an suiteálaí</a>. Suiteálann aip amháin Zitro ar an dá mhaide: aithníonn sí cé acu atá plugáilte isteach agat.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "An bhfuil tú ag do ríomhaire Linux cheana féin? <a href=\"install.html\">Suiteáil Zitro láithreach</a>."
  },
  "js": {
   "+ Full list": "+ Liosta iomlán",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Tá Zitro do do {stick} ar a bhealach",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Go raibh maith agat as do spéis in Zitro! Níl an suiteálaí don {stick} réidh fós, ach tá sé ar a bhealach. Seolfaimid ríomhphost chugat chomh luath agus a bheidh.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Roghnaigh tú Windows: faoi láthair, suiteáiltear Zitro ó Mac (macOS 11 nó níos nuaí).",
-  "All the best,": "Gach dea-ghuí,"
+  "All the best,": "Gach dea-ghuí,",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Oscail an leathanach seo ar do ríomhaire Linux in Chrome, Chromium nó Edge. Ceangail do mhaide le cábla sonraí USB-C agus cliceáil ar “Install Zitro”. Tógann sé thart ar nóiméad."
  }
 }

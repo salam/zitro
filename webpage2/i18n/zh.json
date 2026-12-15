@@ -145,7 +145,7 @@
   "006ab0a3": "订阅",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "问一问，就放下的 AI。",
-  "27b56f28": "<span class=\"footer-col-head\">探索</span> <a href=\"learn.html\">年轻的头脑</a> <a href=\"detox.html\">屏幕断舍离</a> <a href=\"create.html\">创造力</a> <a href=\"shop.html\">商店</a> <a href=\"#about\">关于</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">探索</span> <a href=\"learn.html\">年轻的头脑</a> <a href=\"detox.html\">屏幕断舍离</a> <a href=\"create.html\">创造力</a> <a href=\"shop.html\">商店</a> <a href=\"install.html\">Linux 安装程序</a> <a href=\"#about\">关于</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">对比</a> <a href=\"compare.html#glasses\">Meta Ray-Ban 眼镜</a> <a href=\"compare.html#pins\">Humane、Limitless 和 Bee 别针</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">手机＋聊天 App</a> <a href=\"compare.html#speaker\">智能音箱</a> <a href=\"compare.html#compare\">完整规格表</a>",
   "a2c773d1": "来源",
   "a0b85ff3": "3D 分子数据：<a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>，美国国家医学图书馆。",
@@ -247,7 +247,7 @@
   "a807e889": "给好奇心一件工具，而不是一个陷阱",
   "68154b58": "Zitro 售价 $25，无需订阅，开箱两分钟就能用。",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">获取 Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">订购已预装版</a>",
-  "6173962d": "<span class=\"footer-col-head\">探索</span> <a href=\"learn.html\">年轻的头脑</a> <a href=\"detox.html\">屏幕断舍离</a> <a href=\"create.html\">创造力</a> <a href=\"shop.html\">商店</a> <a href=\"index.html#about\">关于</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">探索</span> <a href=\"learn.html\">年轻的头脑</a> <a href=\"detox.html\">屏幕断舍离</a> <a href=\"create.html\">创造力</a> <a href=\"shop.html\">商店</a> <a href=\"install.html\">Linux 安装程序</a> <a href=\"index.html#about\">关于</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro 是给孩子的第一个 AI：他们提问，阅读答案，并学会核实。AI 敏感度和判断力，在日常练习中养成——配有家长可以信赖的护栏。",
   "a89bfe4b": "Zitro 屏幕断舍离——活在当下",
   "8b6d9aea": "Zitro 屏幕断舍离",
@@ -581,7 +581,9 @@
   "05bf6449": "黄色",
   "ba9ab39a": "灰色",
   "5237d7d3": "暂时缺货",
-  "1f04c966": "已经有设备了？<a href=\"index.html?download=true\">获取安装程序</a>。一个应用就能把 Zitro 装到两款设备上：它会自动识别你插上的是哪一款。"
+  "1f04c966": "已经有设备了？<a href=\"index.html?download=true\">获取安装程序</a>。一个应用就能把 Zitro 装到两款设备上：它会自动识别你插上的是哪一款。",
+  "94f302bd": "Linux",
+  "e77b0cd5": "已经在用你的 Linux 电脑了？<a href=\"install.html\">现在就安装 Zitro</a>。"
  },
  "js": {
   "+ Full list": "+ 完整列表",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "适用于你的 {stick} 的 Zitro 即将到来",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "感谢你对 Zitro 的关注！{stick} 的安装程序还没有准备好，但已在路上。一旦准备好，我们会给你发邮件。",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "你选择了 Windows：目前需要用 Mac 安装 Zitro（macOS 11 或更新版本）。",
-  "All the best,": "祝好，"
+  "All the best,": "祝好，",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "请在你的 Linux 电脑上用 Chrome、Chromium 或 Edge 打开此页面。用 USB-C 数据线连接你的设备，然后点击“Install Zitro”。大约需要一分钟。"
  }
 }

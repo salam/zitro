@@ -25,6 +25,10 @@ The script stops at the first problem. An earlier DMG stays in place until the n
 
 Output goes to ignored folders. Nothing built is checked into git: an old build in git is how an API key spread.
 
+## The installer page for Linux
+
+`https://zitro.spot/install.html` (`webpage2/install.html`, `install.js`, `flasher.js`) installs the same packages from the browser. After `./publish.sh`, run `./publish_web.sh`: it checks both packages again, uploads them to a folder of their own and prints its name for `FIRMWARE` in `install.js`. Change that line and upload the page only after the folder is online. `tests/web-installer` runs the page's flasher against simulated sticks.
+
 ## How an install works
 
 The app offers only USB serial ports with a known USB vendor ID: WCH (`0x1A86`) is an M5StickC Plus2, Espressif (`0x303A`) a StickS3. Everything else is left out, because a device that never reads its port is exactly what once made the installer hang. The app picks the firmware package by that vendor ID: `firmware/plus2` or `firmware/sticks3`.

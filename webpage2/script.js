@@ -62,6 +62,11 @@ platformBtns.forEach(btn => {
     });
 });
 
+// On a Linux computer, Linux is chosen from the start (Android says Linux too)
+if (/Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) {
+    document.querySelector('.platform-btn[data-platform="linux"]')?.click();
+}
+
 // Form submission
 downloadForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -95,6 +100,7 @@ downloadForm.addEventListener('submit', async (e) => {
             successMessage.querySelector('.success-ready')?.classList.toggle('hidden', !ready);
             successMessage.querySelector('.success-coming')?.classList.toggle('hidden', ready);
             successMessage.querySelector('.success-windows')?.classList.toggle('hidden', selectedPlatform !== 'windows');
+            successMessage.querySelector('.success-linux')?.classList.toggle('hidden', selectedPlatform !== 'linux');
             emailForm.classList.add('hidden');
             successMessage.classList.remove('hidden');
         } else if (data.data && data.data.code === 'too_many') {

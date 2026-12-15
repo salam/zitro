@@ -145,7 +145,7 @@
   "006ab0a3": "Abonnéieren",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "D’KI, déi s de freets an erëm ewech leëss.",
-  "27b56f28": "<span class=\"footer-col-head\">Entdecken</span> <a href=\"learn.html\">Jonk Käpp</a> <a href=\"detox.html\">Screen-Detox</a> <a href=\"create.html\">Kreativitéit</a> <a href=\"shop.html\">Shop</a> <a href=\"#about\">Iwwer eis</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Entdecken</span> <a href=\"learn.html\">Jonk Käpp</a> <a href=\"detox.html\">Screen-Detox</a> <a href=\"create.html\">Kreativitéit</a> <a href=\"shop.html\">Shop</a> <a href=\"install.html\">Linux-Installer</a> <a href=\"#about\">Iwwer eis</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Vergläich</a> <a href=\"compare.html#glasses\">Meta-Ray-Ban-Brëllen</a> <a href=\"compare.html#pins\">Humane-, Limitless- &amp; Bee-Pinnen</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Handy + Chat-App</a> <a href=\"compare.html#speaker\">Smart Speaker</a> <a href=\"compare.html#compare\">Ganzt Spezifikatiounstabell</a>",
   "a2c773d1": "Quellen",
   "a0b85ff3": "3D-Molekülendaten: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Gëff der Virwëtz e Werkzeug, keng Fal",
   "68154b58": "Zitro kascht $25, huet keen Abonnement a ass zwou Minutten nom Auspacke prett.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Zitro kréien</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Mat Firmware bestellen</a>",
-  "6173962d": "<span class=\"footer-col-head\">Entdecken</span> <a href=\"learn.html\">Jonk Käpp</a> <a href=\"detox.html\">Screen-Detox</a> <a href=\"create.html\">Kreativitéit</a> <a href=\"shop.html\">Shop</a> <a href=\"index.html#about\">Iwwer eis</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Entdecken</span> <a href=\"learn.html\">Jonk Käpp</a> <a href=\"detox.html\">Screen-Detox</a> <a href=\"create.html\">Kreativitéit</a> <a href=\"shop.html\">Shop</a> <a href=\"install.html\">Linux-Installer</a> <a href=\"index.html#about\">Iwwer eis</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro ass eng éischt KI fir Kanner: si froen, liesen d’Äntwert a léieren, se ze kontrolléieren. Gespiér a Urteilsvermöge fir KI, duerch alldäglecht Üben opgebaut — mat Schutzmoossnamen, deenen Elteren däerfe vertrauen.",
   "a89bfe4b": "Zitro fir Screen-Detox — sief am Moment",
   "8b6d9aea": "Zitro fir Screen-Detox",
@@ -581,7 +581,9 @@
   "05bf6449": "giel",
   "ba9ab39a": "gro",
   "5237d7d3": "am Moment net ze kréien",
-  "1f04c966": "Hues du däi Stick? <a href=\"index.html?download=true\">Hol dir den Installer</a>. Eng App installéiert Zitro op béide Sticken: si erkennt, wéi ee s du ugeschloss hues."
+  "1f04c966": "Hues du däi Stick? <a href=\"index.html?download=true\">Hol dir den Installer</a>. Eng App installéiert Zitro op béide Sticken: si erkennt, wéi ee s du ugeschloss hues.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Sëtz du schonn un dengem Linux-Computer? <a href=\"install.html\">Installéier Zitro direkt</a>."
  },
  "js": {
   "+ Full list": "+ Ganz Lëscht",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro fir däin {stick} ass ënnerwee",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Merci fir däin Interessi un Zitro! Den Installer fir de {stick} ass nach net prett, mee en ass ënnerwee. Mir schécken dir eng E-Mail, soubal en prett ass.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Du hues Windows gewielt: Zitro gëtt fir de Moment vun engem Mac aus installéiert (macOS 11 oder méi nei).",
-  "All the best,": "Léif Gréiss"
+  "All the best,": "Léif Gréiss",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Maach dës Säit op dengem Linux-Computer a Chrome, Chromium oder Edge op. Stiech däi Stick mat engem USB-C-Datekabel un a klick op „Install Zitro“. Dat dauert ongeféier eng Minutt."
  }
 }

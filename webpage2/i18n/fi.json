@@ -145,7 +145,7 @@
   "006ab0a3": "Tilaa",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "Tekoäly, jolta kysyt ja jonka laitat sitten pois.",
-  "27b56f28": "<span class=\"footer-col-head\">Tutustu</span> <a href=\"learn.html\">Nuoret mielet</a> <a href=\"detox.html\">Ruutuaikaloma</a> <a href=\"create.html\">Luovuus</a> <a href=\"shop.html\">Kauppa</a> <a href=\"#about\">Tietoa</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Tutustu</span> <a href=\"learn.html\">Nuoret mielet</a> <a href=\"detox.html\">Ruutuaikaloma</a> <a href=\"create.html\">Luovuus</a> <a href=\"shop.html\">Kauppa</a> <a href=\"install.html\">Linux-asennusohjelma</a> <a href=\"#about\">Tietoa</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Vertaa</a> <a href=\"compare.html#glasses\">Meta Ray-Ban -lasit</a> <a href=\"compare.html#pins\">Humane-, Limitless- &amp; Bee-nastat</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Puhelin + chat-sovellus</a> <a href=\"compare.html#speaker\">Älykaiuttimet</a> <a href=\"compare.html#compare\">Täysi tekninen taulukko</a>",
   "a2c773d1": "Lähteet",
   "a0b85ff3": "Molekyylien 3D-data: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, U.S. National Library of Medicine.",
@@ -247,7 +247,7 @@
   "a807e889": "Anna uteliaisuudelle työkalu, ei ansaa",
   "68154b58": "Zitro maksaa $25, siinä ei ole tilausta, ja se on valmis kaksi minuuttia pakkauksesta ottamisen jälkeen.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Hanki Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Tilaa valmiiksi asennettuna</a>",
-  "6173962d": "<span class=\"footer-col-head\">Tutustu</span> <a href=\"learn.html\">Nuoret mielet</a> <a href=\"detox.html\">Ruutuaikaloma</a> <a href=\"create.html\">Luovuus</a> <a href=\"shop.html\">Kauppa</a> <a href=\"index.html#about\">Tietoa</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Tutustu</span> <a href=\"learn.html\">Nuoret mielet</a> <a href=\"detox.html\">Ruutuaikaloma</a> <a href=\"create.html\">Luovuus</a> <a href=\"shop.html\">Kauppa</a> <a href=\"install.html\">Linux-asennusohjelma</a> <a href=\"index.html#about\">Tietoa</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Zitro on ensimmäinen tekoäly lapsille: he kysyvät, lukevat vastauksen ja oppivat tarkistamaan sen. Tekoälyherkkyyttä ja harkintaa arjen harjoittelun kautta – rajoilla, joihin vanhemmat voivat luottaa.",
   "a89bfe4b": "Zitro ruutuaikalomalle – ole hetkessä",
   "8b6d9aea": "Zitro ruutuaikalomalle",
@@ -581,7 +581,9 @@
   "05bf6449": "keltainen",
   "ba9ab39a": "harmaa",
   "5237d7d3": "ei saatavilla juuri nyt",
-  "1f04c966": "Onko tikku jo sinulla? <a href=\"index.html?download=true\">Hae asennusohjelma</a>. Yksi sovellus asentaa Zitron kumpaankin tikkuun: se tunnistaa, kumman kytkit."
+  "1f04c966": "Onko tikku jo sinulla? <a href=\"index.html?download=true\">Hae asennusohjelma</a>. Yksi sovellus asentaa Zitron kumpaankin tikkuun: se tunnistaa, kumman kytkit.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Oletko jo Linux-tietokoneesi ääressä? <a href=\"install.html\">Asenna Zitro heti</a>."
  },
  "js": {
   "+ Full list": "+ Koko lista",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Zitro laitteellesi {stick} on tulossa",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Kiitos kiinnostuksestasi Zitroa kohtaan! Asennusohjelma laitteelle {stick} ei ole vielä valmis, mutta se on tulossa. Lähetämme sinulle sähköpostin heti, kun se on valmis.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Valitsit Windowsin: toistaiseksi Zitro asennetaan Macilta (macOS 11 tai uudempi).",
-  "All the best,": "Lämpimin terveisin"
+  "All the best,": "Lämpimin terveisin",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Avaa tämä sivu Linux-tietokoneellasi Chromessa, Chromiumissa tai Edgessä. Kytke tikku USB-C-datakaapelilla ja napsauta ”Install Zitro”. Se kestää noin minuutin."
  }
 }

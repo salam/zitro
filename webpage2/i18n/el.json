@@ -145,7 +145,7 @@
   "006ab0a3": "Εγγραφή",
   "6e7cf95f": "zitro<span class=\"wordmark-dot\">.</span>spot",
   "03797f9a": "Το AI που ρωτάς και αφήνεις κάτω.",
-  "27b56f28": "<span class=\"footer-col-head\">Εξερεύνηση</span> <a href=\"learn.html\">Νεαρά μυαλά</a> <a href=\"detox.html\">Αποτοξίνωση από τις οθόνες</a> <a href=\"create.html\">Δημιουργικότητα</a> <a href=\"shop.html\">Κατάστημα</a> <a href=\"#about\">Σχετικά</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "94c107c1": "<span class=\"footer-col-head\">Εξερεύνηση</span> <a href=\"learn.html\">Νεαρά μυαλά</a> <a href=\"detox.html\">Αποτοξίνωση από τις οθόνες</a> <a href=\"create.html\">Δημιουργικότητα</a> <a href=\"shop.html\">Κατάστημα</a> <a href=\"install.html\">Εγκατάσταση για Linux</a> <a href=\"#about\">Σχετικά</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "01101f3a": "<a class=\"footer-col-head\" href=\"compare.html\">Σύγκριση</a> <a href=\"compare.html#glasses\">Γυαλιά Meta Ray-Ban</a> <a href=\"compare.html#pins\">Humane, Limitless και Bee</a> <a href=\"compare.html#rabbit\">Rabbit R1</a> <a href=\"compare.html#phone\">Κινητό + εφαρμογή συνομιλίας</a> <a href=\"compare.html#speaker\">Έξυπνα ηχεία</a> <a href=\"compare.html#compare\">Πλήρης πίνακας προδιαγραφών</a>",
   "a2c773d1": "Πηγές",
   "a0b85ff3": "Τρισδιάστατα δεδομένα μορίων: <a href=\"https://pubchem.ncbi.nlm.nih.gov/\" target=\"_blank\" rel=\"noopener\">PubChem</a>, Εθνική Βιβλιοθήκη Ιατρικής των ΗΠΑ.",
@@ -247,7 +247,7 @@
   "a807e889": "Δώσε στην περιέργεια ένα εργαλείο, όχι μια παγίδα",
   "68154b58": "Το Zitro κοστίζει $25, δεν έχει συνδρομή και είναι έτοιμο δύο λεπτά μετά το άνοιγμα του κουτιού.",
   "16c20ae2": "<a href=\"index.html?download=true\" class=\"btn btn-primary\">Απόκτησε το Zitro</a> <a href=\"shop.html\" class=\"btn btn-ghost\">Παράγγειλε με το firmware ήδη εγκατεστημένο</a>",
-  "6173962d": "<span class=\"footer-col-head\">Εξερεύνηση</span> <a href=\"learn.html\">Νεαρά μυαλά</a> <a href=\"detox.html\">Αποτοξίνωση από τις οθόνες</a> <a href=\"create.html\">Δημιουργικότητα</a> <a href=\"shop.html\">Κατάστημα</a> <a href=\"index.html#about\">Σχετικά</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
+  "45b7260c": "<span class=\"footer-col-head\">Εξερεύνηση</span> <a href=\"learn.html\">Νεαρά μυαλά</a> <a href=\"detox.html\">Αποτοξίνωση από τις οθόνες</a> <a href=\"create.html\">Δημιουργικότητα</a> <a href=\"shop.html\">Κατάστημα</a> <a href=\"install.html\">Εγκατάσταση για Linux</a> <a href=\"index.html#about\">Σχετικά</a> <a href=\"https://github.com/salam/zitro\" target=\"_blank\" rel=\"noopener\">GitHub</a>",
   "952e0827": "Το Zitro είναι ένα πρώτο AI για παιδιά: ρωτούν, διαβάζουν την απάντηση και μαθαίνουν να την ελέγχουν. Ευαισθησία και κρίση για το AI, χτισμένες μέσα από την καθημερινή πράξη — με προστατευτικά όρια που οι γονείς μπορούν να εμπιστευτούν.",
   "a89bfe4b": "Zitro για αποτοξίνωση από τις οθόνες — μείνε στη στιγμή",
   "8b6d9aea": "Zitro για αποτοξίνωση από τις οθόνες",
@@ -581,7 +581,9 @@
   "05bf6449": "κίτρινο",
   "ba9ab39a": "γκρι",
   "5237d7d3": "μη διαθέσιμο προς το παρόν",
-  "1f04c966": "Έχεις το stick σου; <a href=\"index.html?download=true\">Πάρε το πρόγραμμα εγκατάστασης</a>. Μία εφαρμογή εγκαθιστά το Zitro και στα δύο stick: καταλαβαίνει ποιο σύνδεσες."
+  "1f04c966": "Έχεις το stick σου; <a href=\"index.html?download=true\">Πάρε το πρόγραμμα εγκατάστασης</a>. Μία εφαρμογή εγκαθιστά το Zitro και στα δύο stick: καταλαβαίνει ποιο σύνδεσες.",
+  "94f302bd": "Linux",
+  "e77b0cd5": "Είσαι ήδη στον υπολογιστή σου με Linux; <a href=\"install.html\">Εγκατάστησε το Zitro τώρα</a>."
  },
  "js": {
   "+ Full list": "+ Πλήρης λίστα",
@@ -611,6 +613,7 @@
   "Zitro for your {stick} is on its way": "Το Zitro για το {stick} σου έρχεται σύντομα",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Ευχαριστούμε για το ενδιαφέρον σου για το Zitro! Το πρόγραμμα εγκατάστασης για το {stick} δεν είναι ακόμη έτοιμο, αλλά έρχεται. Θα σου στείλουμε email μόλις είναι.",
   "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Επέλεξες Windows: προς το παρόν, το Zitro εγκαθίσταται από Mac (macOS 11 ή νεότερο).",
-  "All the best,": "Με τις καλύτερες ευχές,"
+  "All the best,": "Με τις καλύτερες ευχές,",
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Άνοιξε αυτή τη σελίδα στον υπολογιστή σου με Linux σε Chrome, Chromium ή Edge. Σύνδεσε το stick με ένα καλώδιο δεδομένων USB-C και κάνε κλικ στο «Install Zitro». Διαρκεί περίπου ένα λεπτό."
  }
 }

@@ -541,7 +541,6 @@
   "16be8d0c": "Ya da cihazı kendiniz satın alın",
   "c47c9432": "Zitro, bu mağazalardan sipariş edebileceğiniz iki M5Stack cihazında çalışır. Ardından Zitro'yu Mac için ücretsiz yükleyicimizle kurun.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>Chipdepot'ta, İsviçre</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>M5Stack mağazasında</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Cihazınız elinizde mi? <a href=\"index.html?download=true\">Yükleyiciyi alın</a>. StickS3 için yükleyici yolda: e-postanızı orada bırakın, hazır olur olmaz size yazalım.",
   "ebc7f692": "Zitro'nuzu sipariş edin",
   "9abbc007": "Teslimat adresi",
   "0fe2b40f": "Ad Soyad",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "sarı",
   "ba9ab39a": "gri",
-  "5237d7d3": "şu anda mevcut değil"
+  "5237d7d3": "şu anda mevcut değil",
+  "1f04c966": "Cihazınız elinizde mi? <a href=\"index.html?download=true\">Yükleyiciyi alın</a>. Tek bir uygulama Zitro'yu iki cihaza da kurar: hangisini taktığınızı kendisi anlar."
  },
  "js": {
   "+ Full list": "+ Tam liste",

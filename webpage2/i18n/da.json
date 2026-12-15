@@ -541,7 +541,6 @@
   "16be8d0c": "Eller køb selv sticken",
   "c47c9432": "Zitro kører på to sticks fra M5Stack, som du kan bestille i disse butikker. Sæt derefter Zitro på med vores gratis installationsprogram til Mac.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>hos Chipdepot, Schweiz</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>i M5Stack-butikken</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Har du din stick? <a href=\"index.html?download=true\">Hent installationsprogrammet</a>. Installationsprogrammet til StickS3 er på vej: Skriv din e-mail der, så skriver vi, så snart det er klar.",
   "ebc7f692": "Bestil din Zitro",
   "9abbc007": "Leveringsadresse",
   "0fe2b40f": "Fulde navn",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "gul",
   "ba9ab39a": "grå",
-  "5237d7d3": "ikke tilgængelig lige nu"
+  "5237d7d3": "ikke tilgængelig lige nu",
+  "1f04c966": "Har du din stick? <a href=\"index.html?download=true\">Hent installationsprogrammet</a>. Én app installerer Zitro på begge sticks: den kan se, hvilken du har sat i."
  },
  "js": {
   "+ Full list": "+ Fuld liste",

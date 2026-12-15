@@ -541,7 +541,6 @@
   "16be8d0c": "Või osta pulk ise",
   "c47c9432": "Zitro töötab kahel M5Stacki pulgal, mida saad tellida nendest poodidest. Seejärel paigalda Zitro meie tasuta Maci paigaldajaga.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>Chipdepotist, Šveits</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>M5Stacki poest</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Pulk olemas? <a href=\"index.html?download=true\">Hangi paigaldaja</a>. StickS3 paigaldaja on teel: jäta sinna oma e-posti aadress ja kirjutame kohe, kui see valmis on.",
   "ebc7f692": "Telli oma Zitro",
   "9abbc007": "Tarneaadress",
   "0fe2b40f": "Täisnimi",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "kollane",
   "ba9ab39a": "hall",
-  "5237d7d3": "praegu ei ole saadaval"
+  "5237d7d3": "praegu ei ole saadaval",
+  "1f04c966": "Pulk olemas? <a href=\"index.html?download=true\">Hangi paigaldaja</a>. Üks rakendus paigaldab Zitro mõlemale pulgale: see tunneb ise ära, kumma sa ühendasid."
  },
  "js": {
   "+ Full list": "+ Täielik loend",

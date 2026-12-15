@@ -541,7 +541,6 @@
   "16be8d0c": "Vagy vedd meg magad az eszközt",
   "c47c9432": "A Zitro két M5Stack eszközön fut, amelyeket ezekben a boltokban rendelhetsz meg. Utána telepítsd a Zitrót az ingyenes Mac-telepítőnkkel.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>a Chipdepotnál, Svájc</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>az M5Stack boltban</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Megvan az eszközöd? <a href=\"index.html?download=true\">Töltsd le a telepítőt</a>. A StickS3 telepítője úton van: hagyd ott az e-mail-címedet, és írunk, amint elkészül.",
   "ebc7f692": "Rendeld meg a Zitrót",
   "9abbc007": "Szállítási cím",
   "0fe2b40f": "Teljes név",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "sárga",
   "ba9ab39a": "szürke",
-  "5237d7d3": "jelenleg nem kapható"
+  "5237d7d3": "jelenleg nem kapható",
+  "1f04c966": "Megvan az eszközöd? <a href=\"index.html?download=true\">Töltsd le a telepítőt</a>. Egyetlen alkalmazás mindkét eszközre telepíti a Zitrót: felismeri, melyiket csatlakoztattad."
  },
  "js": {
   "+ Full list": "+ Teljes lista",

@@ -541,7 +541,6 @@
   "16be8d0c": "Nebo si zařízení kup sám",
   "c47c9432": "Zitro běží na dvou zařízeních od M5Stack, která si můžeš objednat v těchto obchodech. Pak na ně Zitro nahraješ naším bezplatným instalátorem pro Mac.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>u Chipdepot, Švýcarsko</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>v obchodě M5Stack</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Máš už zařízení? <a href=\"index.html?download=true\">Stáhni si instalátor</a>. Instalátor pro StickS3 je na cestě: nech tam svůj e-mail a ozveme se, jakmile bude hotový.",
   "ebc7f692": "Objednej si Zitro",
   "9abbc007": "Doručovací adresa",
   "0fe2b40f": "Celé jméno",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "žlutý",
   "ba9ab39a": "šedý",
-  "5237d7d3": "momentálně není k dispozici"
+  "5237d7d3": "momentálně není k dispozici",
+  "1f04c966": "Máš už zařízení? <a href=\"index.html?download=true\">Stáhni si instalátor</a>. Jedna aplikace nainstaluje Zitro na obě zařízení: sama pozná, které jsi připojil."
  },
  "js": {
   "+ Full list": "+ Celý seznam",

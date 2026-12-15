@@ -541,7 +541,7 @@
   "16be8d0c": "Or buy the stick yourself",
   "c47c9432": "Zitro runs on two sticks from M5Stack that you can order from these shops. Then put Zitro on it with our free installer for the Mac.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>at Chipdepot, Switzerland</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>at the M5Stack store</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Got your stick? <a href=\"index.html?download=true\">Get the installer</a>. The installer for the StickS3 is on its way: leave your e-mail there and we'll write as soon as it's ready.",
+  "1f04c966": "Got your stick? <a href=\"index.html?download=true\">Get the installer</a>. One app installs Zitro on both sticks: it sees which one you plugged in.",
   "ebc7f692": "Order your Zitro",
   "66168606": "Your stick",
   "c8bfa751": "Which stick should Zitro come on?",

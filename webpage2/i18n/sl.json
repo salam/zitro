@@ -598,7 +598,10 @@
   "Processing...": "Obdelava...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Naročilo prejeto!\n\nŠtevilka naročila: #{id}\nSkupaj: {total}\n\nNa {email} se ti bomo javili glede podatkov za plačilo.",
   "Proceed to Payment": "Nadaljuj na plačilo",
-  "An error occurred. Please try again.": "Prišlo je do napake. Poskusi znova."
+  "An error occurred. Please try again.": "Prišlo je do napake. Poskusi znova.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Plačilo je bilo preklicano in nič ni bilo zaračunano. Spodaj lahko naročiš znova.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Hvala! Tvoje plačilo je na poti. Takoj ko bo potrjeno, bomo tvoj Zitro zapakirali.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Hvala! Naročilo #{id} je plačano. Tvoj Zitro bo kmalu na poti."
  },
  "mail": {
   "Hello,": "Živijo,",

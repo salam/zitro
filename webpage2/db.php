@@ -1,10 +1,21 @@
 <?php
+require_once __DIR__ . '/mail_lib.php';
+
 // Database configuration
-define('DB_PATH', __DIR__ . '/firebird.db');
+// The database (orders, addresses) lives in the private folder outside the web root. Where there is none
+// (a local test server), it stays next to this file; .htaccess refuses to hand it out either way.
+// ZITRO_DB: tests only
+define('DB_PATH', getenv('ZITRO_DB') ?: (is_dir(privateDir()) ? privateDir() : __DIR__) . '/firebird.db');
+
+// The same for what PHP logs from these pages (addresses of buyers): not into the web root
+if (is_dir(privateDir()) && is_writable(privateDir())) {
+    ini_set('log_errors', '1');
+    ini_set('error_log', privateDir() . '/php-error.log');
+}
 
 // Email configuration
 define('NOTIFICATION_EMAIL', 'matthias+firebird@sala.ch');
-define('FROM_EMAIL', 'noreply@firebird.ai');
+define('FROM_EMAIL', 'shop@zitro.spot');
 define('SITE_NAME', 'Zitro');
 
 /**
@@ -59,6 +70,17 @@ function initDatabase() {
         if (!in_array('device', $orderColumns, true)) {
             $db->exec("ALTER TABLE orders ADD COLUMN device TEXT DEFAULT 'plus2'");
         }
+
+        // Orders paid with Stripe: the payment page they were sent to, the payment itself and when it came in;
+        // remote_addr is the connection (connectionKey) that the order limits count
+        foreach (['stripe_session_id' => 'TEXT', 'stripe_payment_intent' => 'TEXT', 'paid_at' => 'DATETIME',
+                  'remote_addr' => 'TEXT'] as $column => $type) {
+            if (!in_array($column, $orderColumns, true)) {
+                $db->exec("ALTER TABLE orders ADD COLUMN $column $type");
+            }
+        }
+        $db->exec("CREATE INDEX IF NOT EXISTS idx_orders_stripe_session ON orders(stripe_session_id)");
+        $db->exec("CREATE INDEX IF NOT EXISTS idx_orders_remote_addr ON orders(remote_addr, ordered_at)");
 
         // Download requests keep what the limits count: the address as one inbox (normalizedEmail), the connecting
         // address (REMOTE_ADDR, not a header the client sets) and what happened to the visitor's mail
@@ -115,6 +137,21 @@ function deviceAvailable($code) {
  */
 function orderNumber($id) {
     return 47380 + (int)$id;
+}
+
+/** What a Zitro costs in the shop, in US dollars. shop.js shows the same number (tests/shop-server checks) */
+define('PRODUCT_PRICE', 50.00);
+
+/**
+ * Shipping in US dollars for a country the shop sends to; null for any other country.
+ * shop.js has the same table for the order summary (tests/shop-server checks that they agree)
+ */
+function shippingCostFor($country) {
+    $rates = [
+        'CA' => 20.00, 'GB' => 15.00, 'DE' => 15.00, 'FR' => 15.00, 'IT' => 15.00, 'ES' => 15.00, 'NL' => 15.00,
+        'BE' => 15.00, 'CH' => 5.00, 'AT' => 15.00, 'AU' => 20.00, 'NZ' => 20.00, 'JP' => 20.00,
+    ];
+    return $rates[$country] ?? null;
 }
 
 /**
@@ -202,13 +239,6 @@ function jsonResponse($success, $message, $data = []) {
  * Send notification email to admin
  */
 function sendNotificationEmail($subject, $body) {
-    $headers = [
-        'From: ' . FROM_EMAIL,
-        'Reply-To: ' . FROM_EMAIL,
-        'X-Mailer: PHP/' . phpversion(),
-        'Content-Type: text/plain; charset=UTF-8'
-    ];
-
     $fullSubject = '[' . SITE_NAME . '] ' . $subject;
 
     // Add timestamp to body
@@ -218,12 +248,7 @@ function sendNotificationEmail($subject, $body) {
     $fullBody .= $body;
 
     try {
-        $result = mail(
-            NOTIFICATION_EMAIL,
-            $fullSubject,
-            $fullBody,
-            implode("\r\n", $headers)
-        );
+        $result = sendMail(NOTIFICATION_EMAIL, $fullSubject, $fullBody);
 
         if ($result) {
             error_log("Notification email sent: $subject");

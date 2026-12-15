@@ -598,7 +598,10 @@
   "Processing...": "Przetwarzanie...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Zamówienie przyjęte!\n\nNumer zamówienia: #{id}\nRazem: {total}\n\nSkontaktujemy się z tobą pod adresem {email} w sprawie płatności.",
   "Proceed to Payment": "Przejdź do płatności",
-  "An error occurred. Please try again.": "Wystąpił błąd. Spróbuj ponownie."
+  "An error occurred. Please try again.": "Wystąpił błąd. Spróbuj ponownie.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Płatność została anulowana i nic nie pobrano. Możesz zamówić ponownie poniżej.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Dziękujemy! Twoja płatność jest w drodze. Gdy tylko zostanie potwierdzona, zapakujemy Twojego Zitro.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Dziękujemy! Zamówienie #{id} jest opłacone. Twój Zitro wkrótce wyruszy."
  },
  "mail": {
   "Hello,": "Cześć,",

@@ -598,7 +598,10 @@
   "Processing...": "Apdorojama...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Užsakymas gautas!\n\nUžsakymo ID: #{id}\nIš viso: {total}\n\nDėl mokėjimo informacijos susisieksime su jumis adresu {email}.",
   "Proceed to Payment": "Pereiti prie mokėjimo",
-  "An error occurred. Please try again.": "Įvyko klaida. Bandykite dar kartą."
+  "An error occurred. Please try again.": "Įvyko klaida. Bandykite dar kartą.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Mokėjimas atšauktas, niekas nenuskaičiuota. Gali užsisakyti dar kartą žemiau.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Ačiū! Tavo mokėjimas pakeliui. Kai tik jis bus patvirtintas, tavo Zitro bus supakuotas.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Ačiū! Užsakymas #{id} apmokėtas. Tavo Zitro netrukus iškeliaus."
  },
  "mail": {
   "Hello,": "Sveiki,",

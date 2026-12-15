@@ -598,7 +598,10 @@
   "Processing...": "Po përpunohet ...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Porosia u pranua!\n\nNumri i porosisë: #{id}\nTotali: {total}\n\nDo të të kontaktojmë te {email} për detajet e pagesës.",
   "Proceed to Payment": "Vazhdo te pagesa",
-  "An error occurred. Please try again.": "Ndodhi një gabim. Provo përsëri."
+  "An error occurred. Please try again.": "Ndodhi një gabim. Provo përsëri.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Pagesa u anulua dhe nuk u tarifua asgjë. Mund të porosisësh përsëri më poshtë.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Faleminderit! Pagesa jote është rrugës. Sapo të konfirmohet, Zitro yt do të paketohet.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Faleminderit! Porosia #{id} është paguar. Zitro yt niset së shpejti."
  },
  "mail": {
   "Hello,": "Përshëndetje,",

@@ -79,22 +79,7 @@ function sendVisitorEmail($to, $stickCode, $platform, $file) {
     $lines[] = mailT('All the best,');
     $lines[] = SITE_NAME;
 
-    // Our own text only, still: no line breaks in the subject
-    $subject = str_replace(["\r", "\n"], ' ', $subject);
-    $headers = [
-        'From: ' . FROM_EMAIL,
-        'Reply-To: ' . FROM_EMAIL,
-        'MIME-Version: 1.0',
-        'Content-Type: text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding: 8bit',
-        'X-Mailer: PHP/' . phpversion()
-    ];
-    return mail(
-        $to,
-        mb_encode_mimeheader($subject, 'UTF-8', 'B', "\r\n"),
-        implode("\r\n", $lines) . "\r\n",
-        implode("\r\n", $headers)
-    );
+    return sendMail($to, $subject, implode("\r\n", $lines) . "\r\n");
 }
 
 // Get JSON input

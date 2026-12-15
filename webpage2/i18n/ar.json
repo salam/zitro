@@ -598,7 +598,10 @@
   "Processing...": "جارٍ المعالجة...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "تم استلام الطلب!\n\nرقم الطلب: #{id}\nالإجمالي: {total}\n\nسنتواصل معك على {email} لإرسال تفاصيل الدفع.",
   "Proceed to Payment": "المتابعة إلى الدفع",
-  "An error occurred. Please try again.": "حدث خطأ. يُرجى المحاولة مرة أخرى."
+  "An error occurred. Please try again.": "حدث خطأ. يُرجى المحاولة مرة أخرى.",
+  "The payment was canceled and nothing was charged. You can order again below.": "تم إلغاء الدفع ولم يُخصم أي مبلغ. يمكنك الطلب مرة أخرى أدناه.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "شكرًا لك! دفعتك في الطريق. فور تأكيدها سنجهّز Zitro الخاص بك.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "شكرًا لك! تم دفع الطلب #{id}. سيكون Zitro في طريقه إليك قريبًا."
  },
  "mail": {
   "Hello,": "مرحبًا،",

@@ -598,7 +598,10 @@
   "Processing...": "Behandler …",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Bestillingen er mottatt!\n\nOrdrenummer: #{id}\nTotalt: {total}\n\nVi kontakter deg på {email} om betalingen.",
   "Proceed to Payment": "Gå videre til betaling",
-  "An error occurred. Please try again.": "Noe gikk galt. Prøv igjen."
+  "An error occurred. Please try again.": "Noe gikk galt. Prøv igjen.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Betalingen ble avbrutt, og ingenting er belastet. Du kan bestille på nytt nedenfor.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Takk! Betalingen din er på vei. Så snart den er bekreftet, blir Zitro pakket.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Takk! Bestilling #{id} er betalt. Zitro er snart på vei."
  },
  "mail": {
   "Hello,": "Hei!",

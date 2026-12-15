@@ -598,7 +598,10 @@
   "Processing...": "Zpracovávám …",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Objednávka přijata!\n\nČíslo objednávky: #{id}\nCelkem: {total}\n\nPlatební údaje ti pošleme na {email}.",
   "Proceed to Payment": "Pokračovat k platbě",
-  "An error occurred. Please try again.": "Něco se pokazilo. Zkus to prosím znovu."
+  "An error occurred. Please try again.": "Něco se pokazilo. Zkus to prosím znovu.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Platba byla zrušena a nic nebylo strženo. Níže můžeš objednat znovu.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Děkujeme! Tvoje platba je na cestě. Jakmile bude potvrzena, tvůj Zitro zabalíme.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Děkujeme! Objednávka #{id} je zaplacena. Tvůj Zitro se brzy vydá na cestu."
  },
  "mail": {
   "Hello,": "Ahoj,",

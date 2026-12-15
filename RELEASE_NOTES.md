@@ -2,6 +2,8 @@
 
 ## Tue 15 Dec, 2026
 
+- **Pay in the shop**: order your Zitro and pay right away on Stripe's secure payment page. Back in the shop, you see your order number and that it's paid.
+- **Mail from the shop**: e-mails from Zitro now come from shop@zitro.spot.
 - **Proper order numbers**: your order confirmation now shows a five-digit number, starting at #47381.
 - **Order the gray stick**: the shop now sends Zitro on the gray M5Stack StickS3. The yellow M5StickC PLUS2 is not available right now.
 - **Your installer, straight to your inbox**: on zitro.spot, tap "Get Zitro", pick your stick and enter your e-mail. The download link arrives right away, in the language you're reading the page in, with what to do next. The same installer works for both sticks.

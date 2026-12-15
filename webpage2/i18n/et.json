@@ -598,7 +598,10 @@
   "Processing...": "Töötlen...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Tellimus kätte saadud!\n\nTellimuse number: #{id}\nKokku: {total}\n\nVõtame maksedetailide jaoks sinuga ühendust aadressil {email}.",
   "Proceed to Payment": "Jätka maksmisega",
-  "An error occurred. Please try again.": "Tekkis viga. Palun proovi uuesti."
+  "An error occurred. Please try again.": "Tekkis viga. Palun proovi uuesti.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Makse katkestati ja midagi ei võetud. Saad allpool uuesti tellida.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Aitäh! Sinu makse on teel. Niipea kui see on kinnitatud, pakitakse sinu Zitro.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Aitäh! Tellimus #{id} on makstud. Sinu Zitro asub peagi teele."
  },
  "mail": {
   "Hello,": "Tere,",

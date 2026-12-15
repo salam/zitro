@@ -598,7 +598,10 @@
   "Processing...": "处理中……",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "订单已收到！\n\n订单号：#{id}\n合计：{total}\n\n我们会通过 {email} 与你联系，告知付款详情。",
   "Proceed to Payment": "前往付款",
-  "An error occurred. Please try again.": "出错了，请再试一次。"
+  "An error occurred. Please try again.": "出错了，请再试一次。",
+  "The payment was canceled and nothing was charged. You can order again below.": "付款已取消，未扣除任何费用。你可以在下方重新下单。",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "谢谢！你的付款正在处理中。一经确认，我们就会为你的 Zitro 打包。",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "谢谢！订单 #{id} 已付款。你的 Zitro 很快就会发出。"
  },
  "mail": {
   "Hello,": "你好，",

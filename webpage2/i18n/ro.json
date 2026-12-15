@@ -598,7 +598,10 @@
   "Processing...": "Se procesează …",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Comandă primită!\n\nNumăr comandă: #{id}\nTotal: {total}\n\nTe vom contacta la {email} pentru detaliile de plată.",
   "Proceed to Payment": "Continuă spre plată",
-  "An error occurred. Please try again.": "Ceva nu a mers bine. Te rugăm să încerci din nou."
+  "An error occurred. Please try again.": "Ceva nu a mers bine. Te rugăm să încerci din nou.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Plata a fost anulată și nu s-a retras nimic. Poți comanda din nou mai jos.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Mulțumim! Plata ta este pe drum. De îndată ce este confirmată, Zitro al tău va fi împachetat.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Mulțumim! Comanda #{id} este plătită. Zitro al tău pornește în curând."
  },
  "mail": {
   "Hello,": "Salut,",

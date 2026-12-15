@@ -598,7 +598,10 @@
   "Processing...": "Vinn úr beiðni …",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Pöntun móttekin!\n\nPöntunarnúmer: #{id}\nSamtals: {total}\n\nVið höfum samband við þig á {email} vegna greiðslunnar.",
   "Proceed to Payment": "Áfram í greiðslu",
-  "An error occurred. Please try again.": "Eitthvað fór úrskeiðis. Reyndu aftur."
+  "An error occurred. Please try again.": "Eitthvað fór úrskeiðis. Reyndu aftur.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Hætt var við greiðsluna og ekkert var skuldfært. Þú getur pantað aftur hér fyrir neðan.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Takk! Greiðslan þín er á leiðinni. Um leið og hún er staðfest verður Zitro pakkað.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Takk! Pöntun #{id} er greidd. Zitro leggur bráðum af stað."
  },
  "mail": {
   "Hello,": "Halló,",

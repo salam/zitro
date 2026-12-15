@@ -598,7 +598,10 @@
   "Processing...": "Käsitellään …",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Tilaus vastaanotettu!\n\nTilausnumero: #{id}\nYhteensä: {total}\n\nOtamme sinuun yhteyttä osoitteessa {email} maksuun liittyen.",
   "Proceed to Payment": "Siirry maksamaan",
-  "An error occurred. Please try again.": "Jotain meni pieleen. Yritä uudelleen."
+  "An error occurred. Please try again.": "Jotain meni pieleen. Yritä uudelleen.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Maksu peruttiin, eikä mitään veloitettu. Voit tilata uudelleen alla.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Kiitos! Maksusi on matkalla. Heti kun se on vahvistettu, Zitrosi pakataan.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Kiitos! Tilaus #{id} on maksettu. Zitrosi lähtee pian matkaan."
  },
  "mail": {
   "Hello,": "Hei,",

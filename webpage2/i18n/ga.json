@@ -598,7 +598,10 @@
   "Processing...": "Á phróiseáil...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Ordú faighte!\n\nIdent. ordaithe: #{id}\nIomlán: {total}\n\nBeimid i dteagmháil leat ag {email} le sonraí íocaíochta.",
   "Proceed to Payment": "Lean ar aghaidh chuig íocaíocht",
-  "An error occurred. Please try again.": "Tharla earráid. Bain triail eile as."
+  "An error occurred. Please try again.": "Tharla earráid. Bain triail eile as.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Cuireadh an íocaíocht ar ceal agus níor gearradh aon rud. Is féidir leat ordú arís thíos.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Go raibh maith agat! Tá d'íocaíocht ar an mbealach. A luaithe a dheimhnítear í, pacálfar do Zitro.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Go raibh maith agat! Tá ordú #{id} íoctha. Beidh do Zitro ar a bhealach go luath."
  },
  "mail": {
   "Hello,": "Dia duit,",

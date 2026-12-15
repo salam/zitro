@@ -1,0 +1,4 @@
+# Nobody downloads the database (orders, addresses), the server's log or the code's helper files
+<FilesMatch "(\.db|\.db-journal|\.db-wal|\.db-shm|\.sqlite|_lib\.php|^error_log)$">
+    Require all denied
+</FilesMatch>

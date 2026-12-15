@@ -108,10 +108,20 @@ enum ESP32S3USB {
 
     static let rtcBase: UInt32 = 0x6000_8000
     static let wdtConfig0 = rtcBase + 0x98
+    static let wdtConfig1 = rtcBase + 0x9c
+    /// Enabled, first stage "reset system and RTC", with esptool's pulse lengths (its watchdog reset)
+    static let wdtResetSystem: UInt32 = 1 << 31 | 5 << 28 | 1 << 8 | 2
     static let wdtWriteProtect = rtcBase + 0xb0
     static let wdtKey: UInt32 = 0x50d8_3aa1
     static let swdConfig = rtcBase + 0xb4
     static let swdAutoFeed: UInt32 = 1 << 31
     static let swdWriteProtect = rtcBase + 0xb8
     static let swdKey: UInt32 = 0x8f1d_312a
+
+    /// The boot pins as they were read at the last reset of the whole system. Bit 3 clear: ROM loader
+    static let strapRegister: UInt32 = 0x6000_4038
+    static let strapNormalBoot: UInt32 = 1 << 3
+    /// Firmware can ask for the ROM loader at the next reset here
+    static let option1 = rtcBase + 0x12c
+    static let forceDownloadBoot: UInt32 = 1
 }

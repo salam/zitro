@@ -428,7 +428,7 @@ private struct StickS3Rescue: View {
             Hint(text: "If its screen is dark, it's asleep: press its power button once and click “Try again”. If that doesn't help:", color: .inkSoft)
             Step(number: 1, text: "Hold its power button for about 2 seconds, until the green light blinks")
             Step(number: 2, text: "Let go and click “Try again”")
-            Hint(text: "If it doesn't restart by itself when it's done, press the power button once.", color: .inkSoft)
+            Hint(text: "It restarts by itself when it's done. Screen still dark? Press the power button once.", color: .inkSoft)
         }
         .padding(14)
         .background(RoundedRectangle(cornerRadius: 10).fill(Color.card))
@@ -462,6 +462,10 @@ struct DoneScreen: View {
                     Step(number: 2, text: "Open zitro.local in the browser")
                     Step(number: 3, text: "Add your WiFi and your AI key")
                 }
+            }
+
+            if model.notStarted {
+                Hint(text: "Screen still dark? Press the stick's power button once.", color: .alert)
             }
 
             if let warning = model.settingsWarning {

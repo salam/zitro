@@ -5,6 +5,7 @@ import Foundation
 // Lines on stdout starting with @@ are for the app:
 //   @@PROGRESS <0-100> <text>
 //   @@ERROR <code> <message>
+//   @@NOT-STARTED                (firmware written and verified, but a StickS3 didn't start it)
 // Settings arrive on stdin only (--provision), never as arguments: arguments are visible in `ps`.
 
 let usage = """
@@ -216,6 +217,18 @@ func run() {
             fail(FlashFailure(code: "settings-failed", message: "The stick's USB port didn't come back after its restart, so the settings weren't sent. Press its power button once, then try again."))
         } catch {
             fail(FlashFailure(code: "settings-failed", message: "The connection was lost while sending the settings."))
+        }
+    }
+
+    // Sending settings has already heard from the firmware. Without them, a StickS3 that is still in its
+    // loader would pass for installed. A Plus2 isn't asked: its reset line always starts the firmware.
+    if let package = package, package.chip == .esp32s3, settings == nil {
+        print("@@PROGRESS 97 Starting Zitro")
+        // A port that never comes back, or is lost again, is a stick that wasn't heard from too
+        if (try? flasher.waitUntilRunning(timeout: 20)) == true {
+            print("Zitro is running")
+        } else {
+            print("@@NOT-STARTED")
         }
     }
 

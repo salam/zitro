@@ -21,7 +21,7 @@ SKETCH="$PROJECT_ROOT/sketch/sketch_jan12a/sketch_jan12a.ino"
 # (the core has no StickS3 entry) with newer M5Stack libraries
 FQBN_PLUS2="esp32:esp32:m5stack_stickc_plus2"
 FQBN_STICKS3="esp32:esp32:esp32s3:PSRAM=opi,FlashSize=8M,FlashMode=qio,PartitionScheme=default_8MB,CDCOnBoot=cdc,USBMode=hwcdc"
-export INSTALLER_VERSION="1.3"
+export INSTALLER_VERSION="1.4"
 
 # Release firmware shows the logo alone: no development build info on the splash
 # (scripts/zitro_build_info.sh, run by a hook inside every compile on this Mac)

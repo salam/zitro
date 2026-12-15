@@ -159,6 +159,8 @@ final class WizardViewModel: ObservableObject {
     @Published var settingsWarning: String?
     @Published var settingsWereSent = false
     @Published var sentWiFi = false
+    /// Firmware is installed, but the stick wasn't heard from after its restart
+    @Published var notStarted = false
 
     private var scanTimer: Timer?
     private let flasherURL: URL
@@ -345,6 +347,7 @@ final class WizardViewModel: ObservableObject {
         errorCode = nil
         settingsWarning = nil
         firmwareWritten = false
+        notStarted = false
 
         let settings = settingsJSON()
         settingsWereSent = settings != nil && useAI
@@ -455,6 +458,11 @@ final class WizardViewModel: ObservableObject {
                 self.progress = percent
                 self.status = text
             }
+            return nil
+        }
+        if line == "@@NOT-STARTED" {
+            append("Zitro hasn't answered after the restart")
+            DispatchQueue.main.async { self.notStarted = true }
             return nil
         }
         if line.hasPrefix("@@ERROR ") {

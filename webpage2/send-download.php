@@ -8,10 +8,12 @@ require_once 'db.php';
 $INSTALLERS = ['plus2' => 'Install-Zitro-1.1.dmg', 's3' => null];
 const DOWNLOAD_BASE = 'https://zitro.spot/downloads/';
 
-// Basic limits, as every request e-mails the address it names
-const MAX_PER_EMAIL_PER_DAY = 3;   // the same address: no mail bombing through the form
-const MAX_PER_IP_PER_HOUR = 10;    // the same visitor (the IP as stored, which a client can fake)
-const MAX_PER_HOUR = 100;          // the whole site: a ceiling on mails sent to strangers
+// Limits, as every request e-mails the address it names. Over the first two, the request is refused.
+const MAX_PER_EMAIL_PER_DAY = 3;      // one inbox (normalizedEmail: no +tags, no Gmail dots): no mail bombing
+const MAX_PER_IP_PER_HOUR = 10;       // one connection address (REMOTE_ADDR, which a client can't set)
+// Over this one nobody is refused: the request is stored and the admin told, but the mail waits to be sent by
+// hand, so a flood can neither lock out real visitors nor make the site mail hundreds of strangers
+const MAX_AUTO_MAILS_PER_HOUR = 200;
 
 // Enable CORS for local testing
 header('Access-Control-Allow-Origin: *');
@@ -135,23 +137,29 @@ if (empty($platform) || !in_array($platform, ['mac', 'windows'], true)) {
 try {
     $db = getDb();
 
-    // Rate limits, counted from the stored requests (SQLite's CURRENT_TIMESTAMP and datetime('now') are both UTC)
+    // Limits, counted from the stored requests (SQLite's CURRENT_TIMESTAMP and datetime('now') are both UTC).
+    // Count and insert in one write transaction, so parallel requests can't all slip under a limit.
+    $emailKey = normalizedEmail($email);
+    $remoteAddr = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
     $count = function ($where, $args) use ($db) {
         $stmt = $db->prepare("SELECT COUNT(*) FROM download_requests WHERE $where");
         $stmt->execute($args);
         return (int) $stmt->fetchColumn();
     };
-    if ($count("lower(email) = lower(?) AND requested_at > datetime('now', '-1 day')", [$email]) >= MAX_PER_EMAIL_PER_DAY
-        || $count("ip_address = ? AND requested_at > datetime('now', '-1 hour')", [getClientIp()]) >= MAX_PER_IP_PER_HOUR
-        || $count("requested_at > datetime('now', '-1 hour')", []) >= MAX_PER_HOUR) {
-        error_log("Download request refused (too many): $email");
+    $db->exec('BEGIN IMMEDIATE');
+    if ($count("email_key = ? AND requested_at > datetime('now', '-1 day')", [$emailKey]) >= MAX_PER_EMAIL_PER_DAY
+        || $count("remote_addr = ? AND requested_at > datetime('now', '-1 hour')", [$remoteAddr]) >= MAX_PER_IP_PER_HOUR) {
+        $db->exec('ROLLBACK');
+        error_log("Download request refused (too many): $email from $remoteAddr");
         jsonResponse(false, 'Too many requests. Please try again later.', ['code' => 'too_many']);
     }
+    $held = $count("visitor_mail IN ('sending', 'sent') AND requested_at > datetime('now', '-1 hour')", [])
+        >= MAX_AUTO_MAILS_PER_HOUR;
 
     // Insert download request
     $stmt = $db->prepare("
-        INSERT INTO download_requests (email, platform, has_device, ip_address, user_agent)
-        VALUES (?, ?, ?, ?, ?)
+        INSERT INTO download_requests (email, platform, has_device, ip_address, user_agent, email_key, remote_addr, visitor_mail)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     ");
 
     $stmt->execute([
@@ -159,8 +167,13 @@ try {
         $platform,
         $hasDevice,
         getClientIp(),
-        getUserAgent()
+        getUserAgent(),
+        $emailKey,
+        $remoteAddr,
+        $held ? 'held' : 'sending'
     ]);
+    $requestId = $db->lastInsertId();
+    $db->exec('COMMIT');
 
     // Log download request
     error_log("New download request: $email ($platform, device: $hasDevice, lang: $lang)");
@@ -168,9 +181,16 @@ try {
     // E-mail the visitor in the page's language
     $file = $INSTALLERS[$stickCode] ?? null;
     $mailStrings = loadMailStrings($lang);
-    $sent = sendVisitorEmail($email, $stickCode, $platform, $file);
-    if (!$sent) {
-        error_log("Failed to send the download e-mail to $email");
+    $sent = false;
+    if ($held) {
+        error_log("Download e-mail held (hourly ceiling reached), to be sent by hand: $email");
+    } else {
+        $sent = sendVisitorEmail($email, $stickCode, $platform, $file);
+        if (!$sent) {
+            error_log("Failed to send the download e-mail to $email");
+        }
+        $db->prepare("UPDATE download_requests SET visitor_mail = ? WHERE id = ?")
+            ->execute([$sent ? 'sent' : 'failed', $requestId]);
     }
 
     // Send notification email to admin
@@ -179,14 +199,16 @@ try {
     $notificationBody .= "Platform: $platform\n";
     $notificationBody .= "Stick: $deviceLabel\n";
     $notificationBody .= "Language: $lang\n";
-    $notificationBody .= "Visitor mail: " . ($sent ? 'sent' : 'FAILED, please write by hand') . ', '
+    $notificationBody .= "Visitor mail: "
+        . ($held ? 'NOT SENT, over ' . MAX_AUTO_MAILS_PER_HOUR . ' an hour, please write by hand'
+            : ($sent ? 'sent' : 'FAILED, please write by hand')) . ', '
         . ($file !== null ? "link to $file" : 'no installer yet for this stick, write when it is ready') . "\n";
     $notificationBody .= "IP Address: " . getClientIp() . "\n";
     $notificationBody .= "User Agent: " . getUserAgent() . "\n";
 
     sendNotificationEmail("New Download Request ($deviceLabel)", $notificationBody);
 
-    if (!$sent) {
+    if (!$sent && !$held) {
         jsonResponse(false, 'Failed to send the e-mail. Please try again.', ['code' => 'mail_failed']);
     }
 
@@ -197,6 +219,12 @@ try {
     ]);
 
 } catch (PDOException $e) {
+    if (isset($db)) {
+        try {
+            $db->exec('ROLLBACK');  // when the error came inside the count and insert; else there is nothing to undo
+        } catch (PDOException $none) {
+        }
+    }
     error_log("Download request error: " . $e->getMessage());
     jsonResponse(false, 'Failed to process request. Please try again later.');
 }

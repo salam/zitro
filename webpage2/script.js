@@ -92,9 +92,9 @@ downloadForm.addEventListener('submit', async (e) => {
         if (data.success) {
             // Show success message: the link is in the mail, or (no installer for this stick yet) we'll write when it's ready
             const ready = !(data.data && data.data.ready === false);
-            successMessage.querySelector('.success-ready').classList.toggle('hidden', !ready);
-            successMessage.querySelector('.success-coming').classList.toggle('hidden', ready);
-            successMessage.querySelector('.success-windows').classList.toggle('hidden', selectedPlatform !== 'windows');
+            successMessage.querySelector('.success-ready')?.classList.toggle('hidden', !ready);
+            successMessage.querySelector('.success-coming')?.classList.toggle('hidden', ready);
+            successMessage.querySelector('.success-windows')?.classList.toggle('hidden', selectedPlatform !== 'windows');
             emailForm.classList.add('hidden');
             successMessage.classList.remove('hidden');
         } else if (data.data && data.data.code === 'too_many') {

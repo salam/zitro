@@ -81,16 +81,30 @@ downloadForm.addEventListener('submit', async (e) => {
             body: JSON.stringify({
                 email,
                 platform: selectedPlatform,
-                hasDevice: hasDevice
+                hasDevice: hasDevice,
+                // The visitor's mail comes in the page's language (site.js sets it)
+                lang: document.documentElement.lang || 'en'
             })
         });
 
         const data = await response.json();
 
         if (data.success) {
-            // Show success message
+            // Show success message: the link is in the mail, or (no installer for this stick yet) we'll write when it's ready
+            const ready = !(data.data && data.data.ready === false);
+            successMessage.querySelector('.success-ready').classList.toggle('hidden', !ready);
+            successMessage.querySelector('.success-coming').classList.toggle('hidden', ready);
+            successMessage.querySelector('.success-windows').classList.toggle('hidden', selectedPlatform !== 'windows');
             emailForm.classList.add('hidden');
             successMessage.classList.remove('hidden');
+        } else if (data.data && data.data.code === 'too_many') {
+            alert(T('Too many requests. Please try again later.'));
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        } else if (data.data && data.data.code === 'mail_failed') {
+            alert(T('Failed to send download link. Please try again.'));
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
         } else {
             alert(T('Error: {message}').replace('{message}', data.message));
             submitBtn.disabled = false;

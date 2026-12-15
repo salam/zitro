@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Poslať odkaz na stiahnutie",
   "1f97232a": "Odkaz na stiahnutie ti pošleme e-mailom. Keď sa produkt posunie ďalej, dostaneš novinky. Vážime si tvoje súkromie. Odhlásiť sa môžeš kedykoľvek.",
-  "8cd69dec": "Skontroluj e-mail, poslali sme ti odkaz na stiahnutie.",
+  "4af28d5e": "Vďaka! Odkaz na stiahnutie je už na ceste do tvojej schránky.",
+  "491b44fd": "Vďaka! Poslali sme ti e-mail. Inštalátor pre StickS3 je na ceste a ozveme sa znova, keď bude hotový.",
+  "4f02f7e0": "Zitro sa zatiaľ inštaluje z Macu. Viac sa dozvieš v e-maile.",
   "8ee3507d": "zitro · 17 g · zmestí sa do vrecka, na zips aj na šnúrku na krk",
   "b2c94434": "<span>0 feedov</span><span class=\"proof-dot\">·</span><span>0 upozornení</span><span class=\"proof-dot\">·</span><span>0 reklám</span>",
   "8aac746a": "odpovie a potom zhasne",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Celý zoznam",
   "– Hide extras": "– Zobraziť menej",
   "Sending...": "Odosielam …",
+  "Too many requests. Please try again later.": "Príliš veľa požiadaviek. Skús to, prosím, neskôr.",
   "Error: {message}": "Chyba: {message}",
   "Failed to send download link. Please try again.": "Odkaz na stiahnutie sa nepodarilo odoslať. Skús to, prosím, znova.",
   "Subscribing...": "Prihlasujem …",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Objednávka prijatá!\n\nČíslo objednávky: #{id}\nCelkom: {total}\n\nPlatobné údaje ti pošleme na {email}.",
   "Proceed to Payment": "Pokračovať na platbu",
   "An error occurred. Please try again.": "Niečo sa pokazilo. Skús to, prosím, znova."
+ },
+ "mail": {
+  "Hello,": "Ahoj,",
+  "Your Zitro installer": "Tvoj inštalátor Zitro",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Vďaka za záujem o Zitro! Tu je inštalátor pre tvoje zariadenie {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Otvor stiahnutý súbor a spusti „Install Zitro“. Pripoj zariadenie dátovým káblom USB-C a postupuj podľa aplikácie. Trvá to asi minútu.",
+  "Zitro for your {stick} is on its way": "Zitro pre tvoje zariadenie {stick} je na ceste",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Vďaka za záujem o Zitro! Inštalátor pre zariadenie {stick} ešte nie je hotový, ale je na ceste. Pošleme ti e-mail, hneď ako bude.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Vybral(a) si Windows: Zitro sa zatiaľ inštaluje z Macu (macOS 11 alebo novší).",
+  "All the best,": "Maj sa pekne"
  }
 }

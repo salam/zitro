@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Надіслати посилання для завантаження",
   "1f97232a": "Посилання для завантаження прийде вам на пошту. Ми повідомлятимемо вас про розвиток продукту. Ми поважаємо вашу приватність. Ви можете будь-коли відписатися.",
-  "8cd69dec": "Перевірте пошту: там посилання для завантаження.",
+  "4af28d5e": "Дякуємо! Посилання для завантаження вже прямує до вашої скриньки.",
+  "491b44fd": "Дякуємо! Ми надіслали вам лист. Інсталятор для StickS3 уже в дорозі, і ми напишемо знову, щойно він буде готовий.",
+  "4f02f7e0": "Поки що Zitro встановлюється з Mac. Більше — у листі.",
   "8ee3507d": "zitro · 17 г · поміщається в кишені, на блискавці, на шнурку",
   "b2c94434": "<span>0 стрічок</span><span class=\"proof-dot\">·</span><span>0 сповіщень</span><span class=\"proof-dot\">·</span><span>0 реклами</span>",
   "8aac746a": "відповідає — і гасне",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Повний список",
   "– Hide extras": "– Згорнути",
   "Sending...": "Надсилання...",
+  "Too many requests. Please try again later.": "Забагато запитів. Спробуйте пізніше.",
   "Error: {message}": "Помилка: {message}",
   "Failed to send download link. Please try again.": "Не вдалося надіслати посилання для завантаження. Спробуйте ще раз.",
   "Subscribing...": "Підписка...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Замовлення отримано!\n\nНомер замовлення: #{id}\nРазом: {total}\n\nМи зв'яжемося з вами за адресою {email} щодо оплати.",
   "Proceed to Payment": "Перейти до оплати",
   "An error occurred. Please try again.": "Сталася помилка. Спробуйте ще раз."
+ },
+ "mail": {
+  "Hello,": "Вітаємо!",
+  "Your Zitro installer": "Ваш інсталятор Zitro",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Дякуємо за інтерес до Zitro! Ось інсталятор для вашого {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Відкрийте завантажений файл і запустіть «Install Zitro». Під'єднайте пристрій кабелем USB-C для передавання даних і дотримуйтеся вказівок застосунку. Це займає близько хвилини.",
+  "Zitro for your {stick} is on its way": "Zitro для вашого {stick} уже в дорозі",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Дякуємо за інтерес до Zitro! Інсталятор для {stick} ще не готовий, але вже в дорозі. Ми надішлемо вам лист, щойно він буде готовий.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Ви обрали Windows: поки що Zitro встановлюється з Mac (macOS 11 або новіша).",
+  "All the best,": "З найкращими побажаннями,"
  }
 }

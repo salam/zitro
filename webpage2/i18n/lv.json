@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Nosūtīt lejupielādes saiti",
   "1f97232a": "Lejupielādes saite tiks nosūtīta jums. Jūs saņemsiet jaunumus, kad produkts attīstīsies. Mēs cienām jūsu privātumu. Jūs jebkurā laikā varat atteikties.",
-  "8cd69dec": "Pārbaudiet savu e-pastu – tur ir lejupielādes saite.",
+  "4af28d5e": "Paldies! Lejupielādes saite jau ceļo uz jūsu pastkastīti.",
+  "491b44fd": "Paldies! Mēs jums nosūtījām e-pastu. StickS3 instalētājs ir ceļā, un mēs jums atkal uzrakstīsim, tiklīdz tas būs gatavs.",
+  "4f02f7e0": "Pagaidām Zitro instalē no Mac datora. Vairāk ir e-pastā.",
   "8ee3507d": "zitro · 17 g · ietilpst kabatā, rāvējslēdzēja kabatā vai pie lentes ap kaklu",
   "b2c94434": "<span>0 plūsmu</span><span class=\"proof-dot\">·</span><span>0 paziņojumu</span><span class=\"proof-dot\">·</span><span>0 reklāmu</span>",
   "8aac746a": "tas atbild un tad nodziest",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Pilns saraksts",
   "– Hide extras": "– Rādīt mazāk",
   "Sending...": "Sūta...",
+  "Too many requests. Please try again later.": "Pārāk daudz pieprasījumu. Lūdzu, mēģiniet vēlāk vēlreiz.",
   "Error: {message}": "Kļūda: {message}",
   "Failed to send download link. Please try again.": "Neizdevās nosūtīt lejupielādes saiti. Lūdzu, mēģiniet vēlreiz.",
   "Subscribing...": "Abonē...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Pasūtījums saņemts!\n\nPasūtījuma ID: #{id}\nKopā: {total}\n\nMēs sazināsimies ar jums pa {email}, lai pārrunātu maksājuma informāciju.",
   "Proceed to Payment": "Turpināt uz maksājumu",
   "An error occurred. Please try again.": "Radās kļūda. Lūdzu, mēģiniet vēlreiz."
+ },
+ "mail": {
+  "Hello,": "Sveiki!",
+  "Your Zitro installer": "Jūsu Zitro instalētājs",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Paldies par interesi par Zitro! Šeit ir instalētājs jūsu ierīcei {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Atveriet lejupielādēto failu un palaidiet “Install Zitro”. Pievienojiet ierīci ar USB-C datu kabeli un sekojiet lietotnei. Tas aizņem apmēram minūti.",
+  "Zitro for your {stick} is on its way": "Zitro jūsu ierīcei {stick} ir ceļā",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Paldies par interesi par Zitro! Instalētājs ierīcei {stick} vēl nav gatavs, bet tas ir ceļā. Mēs jums nosūtīsim e-pastu, tiklīdz tas būs gatavs.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Jūs izvēlējāties Windows: pagaidām Zitro instalē no Mac datora (macOS 11 vai jaunāka).",
+  "All the best,": "Ar labākajiem vēlējumiem"
  }
 }

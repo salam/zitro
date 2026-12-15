@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Dërgo lidhjen e shkarkimit",
   "1f97232a": "Lidhja e shkarkimit do të të vijë me e-mail. Do të marrësh lajme kur produkti përparon. E respektojmë privatësinë tënde. Mund të çabonohesh kurdo.",
-  "8cd69dec": "Kontrollo e-mailin, aty është lidhja e shkarkimit.",
+  "4af28d5e": "Faleminderit! Lidhja e shkarkimit po vjen në kutinë tënde postare.",
+  "491b44fd": "Faleminderit! Të dërguam një e-mail. Instaluesi për StickS3 është rrugës dhe do të të shkruajmë sërish sapo të jetë gati.",
+  "4f02f7e0": "Për momentin, Zitro instalohet nga një Mac. Më shumë në e-mail.",
   "8ee3507d": "zitro · 17 g · hyn në xhep, në zinxhir, në një shirit qafe",
   "b2c94434": "<span>0 feed-e</span><span class=\"proof-dot\">·</span><span>0 njoftime</span><span class=\"proof-dot\">·</span><span>0 reklama</span>",
   "8aac746a": "përgjigjet, pastaj errësohet",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Lista e plotë",
   "– Hide extras": "– Shfaq më pak",
   "Sending...": "Po dërgohet ...",
+  "Too many requests. Please try again later.": "Shumë kërkesa. Provo përsëri më vonë.",
   "Error: {message}": "Gabim: {message}",
   "Failed to send download link. Please try again.": "Lidhja e shkarkimit nuk u dërgua. Provo përsëri.",
   "Subscribing...": "Po abonohesh ...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Porosia u pranua!\n\nNumri i porosisë: #{id}\nTotali: {total}\n\nDo të të kontaktojmë te {email} për detajet e pagesës.",
   "Proceed to Payment": "Vazhdo te pagesa",
   "An error occurred. Please try again.": "Ndodhi një gabim. Provo përsëri."
+ },
+ "mail": {
+  "Hello,": "Përshëndetje,",
+  "Your Zitro installer": "Instaluesi yt i Zitro",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Faleminderit për interesin për Zitro! Ja instaluesi për {stick} tënd:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Hap skedarin e shkarkuar dhe nis “Install Zitro”. Lidhe stick-un me një kabllo të dhënash USB-C dhe ndiq aplikacionin. Zgjat rreth një minutë.",
+  "Zitro for your {stick} is on its way": "Zitro për {stick} tënd është rrugës",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Faleminderit për interesin për Zitro! Instaluesi për {stick} nuk është ende gati, por është rrugës. Do të të dërgojmë një e-mail sapo të jetë gati.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Zgjodhe Windows: për momentin, Zitro instalohet nga një Mac (macOS 11 ose më i ri).",
+  "All the best,": "Të fala të përzemërta,"
  }
 }

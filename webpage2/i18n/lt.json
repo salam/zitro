@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Siųsti atsisiuntimo nuorodą",
   "1f97232a": "Atsisiuntimo nuoroda bus atsiųsta jums. Gausite naujienų, kai produktas tobulės. Gerbiame jūsų privatumą. Bet kada galite atsisakyti.",
-  "8cd69dec": "Patikrinkite savo el. paštą – ten rasite atsisiuntimo nuorodą.",
+  "4af28d5e": "Ačiū! Atsisiuntimo nuoroda jau keliauja į jūsų pašto dėžutę.",
+  "491b44fd": "Ačiū! Išsiuntėme jums el. laišką. StickS3 diegimo programa jau ruošiama, ir parašysime jums vėl, kai tik ji bus paruošta.",
+  "4f02f7e0": "Kol kas Zitro diegiamas iš „Mac“ kompiuterio. Daugiau rasite el. laiške.",
   "8ee3507d": "zitro · 17 g · telpa kišenėje, užtrauktuko kišenėje, ant kaklo juostelės",
   "b2c94434": "<span>0 srautų</span><span class=\"proof-dot\">·</span><span>0 pranešimų</span><span class=\"proof-dot\">·</span><span>0 reklamų</span>",
   "8aac746a": "jis atsako ir tada užgęsta",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Pilnas sąrašas",
   "– Hide extras": "– Rodyti mažiau",
   "Sending...": "Siunčiama...",
+  "Too many requests. Please try again later.": "Per daug užklausų. Bandykite vėliau.",
   "Error: {message}": "Klaida: {message}",
   "Failed to send download link. Please try again.": "Nepavyko išsiųsti atsisiuntimo nuorodos. Bandykite dar kartą.",
   "Subscribing...": "Prenumeruojama...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Užsakymas gautas!\n\nUžsakymo ID: #{id}\nIš viso: {total}\n\nDėl mokėjimo informacijos susisieksime su jumis adresu {email}.",
   "Proceed to Payment": "Pereiti prie mokėjimo",
   "An error occurred. Please try again.": "Įvyko klaida. Bandykite dar kartą."
+ },
+ "mail": {
+  "Hello,": "Sveiki,",
+  "Your Zitro installer": "Jūsų Zitro diegimo programa",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Ačiū, kad domitės Zitro! Štai diegimo programa jūsų įrenginiui {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Atidarykite atsisiųstą failą ir paleiskite „Install Zitro“. Prijunkite įrenginį USB-C duomenų kabeliu ir sekite programos nurodymus. Tai užtrunka maždaug minutę.",
+  "Zitro for your {stick} is on its way": "Zitro jūsų įrenginiui {stick} jau ruošiamas",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Ačiū, kad domitės Zitro! Diegimo programa įrenginiui {stick} dar neparuošta, bet jau ruošiama. Atsiųsime jums el. laišką, kai tik ji bus paruošta.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Pasirinkote „Windows“: kol kas Zitro diegiamas iš „Mac“ kompiuterio (macOS 11 ar naujesnės).",
+  "All the best,": "Geriausi linkėjimai"
  }
 }

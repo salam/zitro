@@ -548,6 +548,10 @@ html[lang="bn"] {
     flex-shrink: 0;
 }
 
+.success-text p + p {
+    margin-top: 6px;
+}
+
 /* Hero figure */
 
 .hero-figure-wrap {

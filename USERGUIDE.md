@@ -39,7 +39,7 @@ Zitro can answer with different AI providers. Pick one on the setup page under *
 [zitro.spot](https://zitro.spot) (folder `webpage2/`) has:
 - Product overview and feature showcase
 - Product comparison table vs other AI gadgets (Meta glasses, Bee, Rabbit R1, and more)
-- Get Zitro: say which stick you have, the M5Stack StickS3 or the M5StickC PLUS2, and get the installer link by e-mail. The StickS3 gets its own installer
+- Get Zitro: say which stick you have, the M5Stack StickS3 or the M5StickC PLUS2, enter your e-mail, and the installer link arrives right away, in the language the page is in. The installer for the StickS3 isn't out yet: StickS3 owners get a mail saying so, and another one when it's ready. Zitro installs from a Mac; if you pick Windows, the mail says so
 - The shop, with Zitro pre-flashed on either stick: pick the yellow PLUS2 or the gray StickS3 when you order
 - Pages for young minds, screen detox and creativity
 - Direct access to the GitHub repository

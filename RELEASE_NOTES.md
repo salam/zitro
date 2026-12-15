@@ -1,5 +1,9 @@
 # Release Notes
 
+## Tue 15 Dec, 2026
+
+- **Your installer, straight to your inbox**: on zitro.spot, tap "Get Zitro", pick your stick and enter your e-mail. The download link arrives right away, in the language you're reading the page in, with what to do next. Have a StickS3? You get a note that its installer is on its way, and another mail as soon as it's ready.
+
 ## Mon 23 Nov, 2026
 
 - **A smooth tone in the wave lab**: tilt Zitro a little or a lot, and the tone glides along without clicking. Switch to a square or a sawtooth, and the old sound finishes its wave before the new one starts.

@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Ibgħat il-link tat-tniżżil",
   "1f97232a": "Se tasal għandek link tat-tniżżil. Se tirċievi aġġornamenti meta l-prodott jiżviluppa. Nirrispettaw il-privatezza tiegħek. Tista’ dejjem tħassar l-abbonament.",
-  "8cd69dec": "Iċċekkja l-email tiegħek għall-link tat-tniżżil.",
+  "4af28d5e": "Grazzi! Il-link tat-tniżżil qed jasal fl-inbox tiegħek.",
+  "491b44fd": "Grazzi! Bgħatnielek email. L-installer għall-StickS3 qed jasal, u niktbulek mill-ġdid malli jkun lest.",
+  "4f02f7e0": "Għalissa, Zitro jiġi installat minn Mac. L-email tgħidlek iktar.",
   "8ee3507d": "zitro · 17 g · jiddaħħal fil-but, fiż-zipp, fil-lanyard",
   "b2c94434": "<span>0 feeds</span><span class=\"proof-dot\">·</span><span>0 notifiki</span><span class=\"proof-dot\">·</span><span>0 reklami</span>",
   "8aac746a": "iwieġeb, imbagħad jinżamm mudlam",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Lista sħiħa",
   "– Hide extras": "– Aħbi l-extras",
   "Sending...": "Qed jintbagħat...",
+  "Too many requests. Please try again later.": "Wisq talbiet. Erġa’ pprova aktar tard.",
   "Error: {message}": "Żball: {message}",
   "Failed to send download link. Please try again.": "Ma rnexxilniex nibagħtu l-link tat-tniżżil. Erġa’ pprova.",
   "Subscribing...": "Qed tabbona...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Ordni riċevuta!\n\nID tal-ordni: #{id}\nTotal: {total}\n\nSa nikkuntattjawk fuq {email} għad-dettalji tal-ħlas.",
   "Proceed to Payment": "Kompli għall-ħlas",
   "An error occurred. Please try again.": "Seħħ żball. Erġa’ pprova."
+ },
+ "mail": {
+  "Hello,": "Bonġu,",
+  "Your Zitro installer": "L-installer tiegħek ta’ Zitro",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Grazzi tal-interess tiegħek f’Zitro! Hawn hu l-installer għall-{stick} tiegħek:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Iftaħ il-fajl li niżżilt u ibda “Install Zitro”. Qabbad l-istick b’kejbil tad-data USB-C u segwi l-app. Tieħu madwar minuta.",
+  "Zitro for your {stick} is on its way": "Zitro għall-{stick} tiegħek qed jasal",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Grazzi tal-interess tiegħek f’Zitro! L-installer għall-{stick} għadu mhux lest, iżda qed jasal. Nibagħtulek email malli jkun lest.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Għażilt Windows: għalissa, Zitro jiġi installat minn Mac (macOS 11 jew aktar ġdid).",
+  "All the best,": "L-aqwa xewqat,"
  }
 }

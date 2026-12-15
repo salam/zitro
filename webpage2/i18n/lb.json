@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Download-Link schécken",
   "1f97232a": "Du kriss en Download-Link geschéckt. Wann et Neies gëtt, kriss du Updates. Mir respektéieren deng Privatsphär. Du kanns dech jidderzäit ofmellen.",
-  "8cd69dec": "Kuck an dengem E-Mail-Postfach no dengem Download-Link.",
+  "4af28d5e": "Merci! Den Download-Link ass ënnerwee an däi Postfach.",
+  "491b44fd": "Merci! Mir hunn dir eng E-Mail geschéckt. Den Installer fir de StickS3 ass ënnerwee, a mir schreiwen dir nees, soubal en prett ass.",
+  "4f02f7e0": "Zitro gëtt fir de Moment vun engem Mac aus installéiert. Méi steet an der E-Mail.",
   "8ee3507d": "zitro · 17 g · passt an d’Täsch, un de Reißverschluss, un de Lanyard",
   "b2c94434": "<span>0 Feeds</span><span class=\"proof-dot\">·</span><span>0 Notifikatiounen</span><span class=\"proof-dot\">·</span><span>0 Annoncen</span>",
   "8aac746a": "et äntwert, dunn gëtt et däischter",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Ganz Lëscht",
   "– Hide extras": "– Extrae verstoppen",
   "Sending...": "Gëtt geschéckt...",
+  "Too many requests. Please try again later.": "Ze vill Ufroen. Probéier et w.e.g. méi spéit nach eng Kéier.",
   "Error: {message}": "Feeler: {message}",
   "Failed to send download link. Please try again.": "Den Download-Link konnt net geschéckt ginn. Probéier et w.e.g. nach eng Kéier.",
   "Subscribing...": "Gëtt abonnéiert...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Bestellung krut!\n\nBestellnummer: #{id}\nTotal: {total}\n\nMir mellen eis bei dir op {email} fir d’Detailer zur Bezuelung.",
   "Proceed to Payment": "Weider zur Bezuelung",
   "An error occurred. Please try again.": "Et ass e Feeler geschitt. Probéier et w.e.g. nach eng Kéier."
+ },
+ "mail": {
+  "Hello,": "Moien,",
+  "Your Zitro installer": "Däin Zitro-Installer",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Merci fir däin Interessi un Zitro! Hei ass den Installer fir däin {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Maach déi erofgeluede Datei op a start „Install Zitro“. Stiech däi Stick mat engem USB-C-Datekabel un a folleg der App. Dat dauert ongeféier eng Minutt.",
+  "Zitro for your {stick} is on its way": "Zitro fir däin {stick} ass ënnerwee",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Merci fir däin Interessi un Zitro! Den Installer fir de {stick} ass nach net prett, mee en ass ënnerwee. Mir schécken dir eng E-Mail, soubal en prett ass.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Du hues Windows gewielt: Zitro gëtt fir de Moment vun engem Mac aus installéiert (macOS 11 oder méi nei).",
+  "All the best,": "Léif Gréiss"
  }
 }

@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Trimite linkul de descărcare",
   "1f97232a": "Îți vom trimite un link de descărcare. Vei primi noutăți când produsul avansează. Îți respectăm confidențialitatea. Te poți dezabona oricând.",
-  "8cd69dec": "Verifică-ți e-mailul pentru linkul de descărcare.",
+  "4af28d5e": "Mulțumim! Linkul de descărcare e pe drum spre căsuța ta de e-mail.",
+  "491b44fd": "Mulțumim! Ți-am trimis un e-mail. Programul de instalare pentru StickS3 e pe drum și îți scriem din nou imediat ce e gata.",
+  "4f02f7e0": "Deocamdată, Zitro se instalează de pe un Mac. Găsești mai multe în e-mail.",
   "8ee3507d": "zitro · 17 g · încape în buzunar, pe fermoar sau pe un șnur la gât",
   "b2c94434": "<span>0 feeduri</span><span class=\"proof-dot\">·</span><span>0 notificări</span><span class=\"proof-dot\">·</span><span>0 reclame</span>",
   "8aac746a": "răspunde, apoi se stinge",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Lista completă",
   "– Hide extras": "– Mai puține",
   "Sending...": "Se trimite …",
+  "Too many requests. Please try again later.": "Prea multe cereri. Te rugăm să încerci mai târziu.",
   "Error: {message}": "Eroare: {message}",
   "Failed to send download link. Please try again.": "Linkul de descărcare nu a putut fi trimis. Te rugăm să încerci din nou.",
   "Subscribing...": "Se face abonarea …",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Comandă primită!\n\nNumăr comandă: #{id}\nTotal: {total}\n\nTe vom contacta la {email} pentru detaliile de plată.",
   "Proceed to Payment": "Continuă spre plată",
   "An error occurred. Please try again.": "Ceva nu a mers bine. Te rugăm să încerci din nou."
+ },
+ "mail": {
+  "Hello,": "Salut,",
+  "Your Zitro installer": "Programul tău de instalare Zitro",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Mulțumim pentru interesul față de Zitro! Iată programul de instalare pentru {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Deschide fișierul descărcat și pornește „Install Zitro”. Conectează dispozitivul cu un cablu de date USB-C și urmează aplicația. Durează cam un minut.",
+  "Zitro for your {stick} is on its way": "Zitro pentru {stick} e pe drum",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Mulțumim pentru interesul față de Zitro! Programul de instalare pentru {stick} nu e încă gata, dar e pe drum. Îți trimitem un e-mail imediat ce e gata.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Ai ales Windows: deocamdată, Zitro se instalează de pe un Mac (macOS 11 sau mai nou).",
+  "All the best,": "Toate cele bune,"
  }
 }

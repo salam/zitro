@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "发送下载链接",
   "1f97232a": "下载链接会发送给你。产品有新进展时，你会收到更新。我们尊重你的隐私，你随时可以退订。",
-  "8cd69dec": "请查收邮件中的下载链接。",
+  "4af28d5e": "谢谢！下载链接正在发往你的邮箱。",
+  "491b44fd": "谢谢！我们已给你发了一封邮件。StickS3 的安装程序正在准备中，准备好后我们会再写信告诉你。",
+  "4f02f7e0": "目前需要用 Mac 安装 Zitro。详情请看邮件。",
   "8ee3507d": "zitro · 17 克 · 口袋、拉链、挂绳都放得下",
   "b2c94434": "<span>0 个信息流</span><span class=\"proof-dot\">·</span><span>0 条通知</span><span class=\"proof-dot\">·</span><span>0 条广告</span>",
   "8aac746a": "回答完，屏幕就暗下来",
@@ -580,6 +582,7 @@
   "+ Full list": "+ 完整列表",
   "– Hide extras": "– 收起更多",
   "Sending...": "发送中……",
+  "Too many requests. Please try again later.": "请求过多，请稍后再试。",
   "Error: {message}": "错误：{message}",
   "Failed to send download link. Please try again.": "下载链接发送失败，请再试一次。",
   "Subscribing...": "订阅中……",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "订单已收到！\n\n订单号：#{id}\n合计：{total}\n\n我们会通过 {email} 与你联系，告知付款详情。",
   "Proceed to Payment": "前往付款",
   "An error occurred. Please try again.": "出错了，请再试一次。"
+ },
+ "mail": {
+  "Hello,": "你好，",
+  "Your Zitro installer": "你的 Zitro 安装程序",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "感谢你对 Zitro 的关注！这是适用于你的 {stick} 的安装程序：",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "打开下载的文件，启动“Install Zitro”。用 USB-C 数据线连接你的设备，然后按应用的提示操作。大约需要一分钟。",
+  "Zitro for your {stick} is on its way": "适用于你的 {stick} 的 Zitro 即将到来",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "感谢你对 Zitro 的关注！{stick} 的安装程序还没有准备好，但已在路上。一旦准备好，我们会给你发邮件。",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "你选择了 Windows：目前需要用 Mac 安装 Zitro（macOS 11 或更新版本）。",
+  "All the best,": "祝好，"
  }
 }

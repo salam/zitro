@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "डाउनलोड लिंक भेजें",
   "1f97232a": "डाउनलोड लिंक आपको भेज दिया जाएगा। प्रोडक्ट में कुछ नया आने पर आपको अपडेट मिलेंगे। हम आपकी निजता का सम्मान करते हैं। आप जब चाहें सदस्यता छोड़ सकते हैं।",
-  "8cd69dec": "डाउनलोड लिंक के लिए अपना ईमेल देखिए।",
+  "4af28d5e": "धन्यवाद! डाउनलोड लिंक आपके इनबॉक्स की ओर रवाना हो चुका है।",
+  "491b44fd": "धन्यवाद! हमने आपको एक ईमेल भेजा है। StickS3 का इंस्टॉलर तैयार हो रहा है, और तैयार होते ही हम आपको फिर लिखेंगे।",
+  "4f02f7e0": "फ़िलहाल Zitro को Mac से इंस्टॉल किया जाता है। ज़्यादा जानकारी ईमेल में है।",
   "8ee3507d": "zitro · 17 g · जेब, ज़िप या लैनयार्ड में समा जाता है",
   "b2c94434": "<span>0 फ़ीड</span><span class=\"proof-dot\">·</span><span>0 नोटिफ़िकेशन</span><span class=\"proof-dot\">·</span><span>0 विज्ञापन</span>",
   "8aac746a": "यह जवाब देता है, फिर अँधेरा हो जाता है",
@@ -580,6 +582,7 @@
   "+ Full list": "+ पूरी सूची",
   "– Hide extras": "– अतिरिक्त छिपाएँ",
   "Sending...": "भेजा जा रहा है...",
+  "Too many requests. Please try again later.": "बहुत ज़्यादा अनुरोध। कृपया थोड़ी देर बाद फिर कोशिश कीजिए।",
   "Error: {message}": "त्रुटि: {message}",
   "Failed to send download link. Please try again.": "डाउनलोड लिंक नहीं भेजा जा सका। कृपया दोबारा कोशिश कीजिए।",
   "Subscribing...": "सदस्यता ली जा रही है...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "ऑर्डर मिल गया!\n\nऑर्डर ID: #{id}\nकुल: {total}\n\nभुगतान की जानकारी के लिए हम {email} पर आपसे संपर्क करेंगे।",
   "Proceed to Payment": "भुगतान के लिए आगे बढ़ें",
   "An error occurred. Please try again.": "कोई गड़बड़ हो गई। कृपया दोबारा कोशिश कीजिए।"
+ },
+ "mail": {
+  "Hello,": "नमस्ते,",
+  "Your Zitro installer": "आपका Zitro इंस्टॉलर",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Zitro में रुचि के लिए धन्यवाद! आपके {stick} के लिए इंस्टॉलर यह रहा:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "डाउनलोड की गई फ़ाइल खोलिए और “Install Zitro” शुरू कीजिए। अपने डिवाइस को USB-C डेटा केबल से जोड़िए और ऐप के निर्देश मानिए। इसमें लगभग एक मिनट लगता है।",
+  "Zitro for your {stick} is on its way": "आपके {stick} के लिए Zitro जल्द आ रहा है",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Zitro में रुचि के लिए धन्यवाद! {stick} का इंस्टॉलर अभी तैयार नहीं है, लेकिन जल्द आ रहा है। तैयार होते ही हम आपको ईमेल भेजेंगे।",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "आपने Windows चुना: फ़िलहाल Zitro को Mac से इंस्टॉल किया जाता है (macOS 11 या नया)।",
+  "All the best,": "शुभकामनाओं सहित,"
  }
 }

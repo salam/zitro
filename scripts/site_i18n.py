@@ -10,6 +10,9 @@ old translation is never shown: the sentence stays English until it is translate
   python3 scripts/site_i18n.py extract   # set the keys in the pages, write i18n/en.json
   python3 scripts/site_i18n.py check     # every translation: same markup, no unknown keys, coverage
   python3 scripts/site_i18n.py todo de   # the English entries that de.json lacks (to translate)
+
+The e-mails the server sends (send-download.php) are translated the same way: the text of every mailT call goes
+into the "mail" section, keyed by its English text, and the PHP reads i18n/<lang>.json, English as fallback.
 """
 import html as htmllib
 import json
@@ -22,6 +25,7 @@ SITE = Path(__file__).resolve().parent.parent / "webpage2"
 I18N = SITE / "i18n"
 PAGES = ["index.html", "learn.html", "detox.html", "create.html", "compare.html", "shop.html"]
 SCRIPTS = ["site.js", "script.js", "shop.js"]
+MAIL_SCRIPTS = ["send-download.php"]
 
 # Code, name in the language itself, writing direction. Europe's languages plus the 7 most spoken worldwide.
 LANGUAGES = [
@@ -234,18 +238,33 @@ def js_strings():
     return found
 
 
+MAIL_STRING = re.compile(r"""\bmailT\(\s*'((?:\\.|[^'\\])*)'""", re.S)
+
+
+def mail_strings():
+    """The mailT('...') strings of the PHP files, as PHP reads a single-quoted string."""
+    found = {}
+    for name in MAIL_SCRIPTS:
+        src = (SITE / name).read_text(encoding="utf-8")
+        for m in MAIL_STRING.finditer(src):
+            text = re.sub(r"\\([\\'])", r"\1", m.group(1))
+            found[text] = text
+    return found
+
+
 def extract():
     strings = {}
     for page in PAGES:
         n_blocks, n_attrs, _ = extract_page(SITE / page, strings)
         print(f"{page}: {n_blocks} text blocks, {n_attrs} attributes")
-    data = {"lang": "en", "dir": "ltr", "t": strings, "js": js_strings(),
+    data = {"lang": "en", "dir": "ltr", "t": strings, "js": js_strings(), "mail": mail_strings(),
             "languages": [[c, n, d] for c, n, d in LANGUAGES]}
     I18N.mkdir(exist_ok=True)
     (I18N / "en.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     write_language_list()
     words = sum(len(re.sub(r"<[^>]+>", " ", v).split()) for v in list(strings.values()) + list(data["js"]))
-    print(f"en.json: {len(strings)} entries, {len(data['js'])} script strings, about {words} words")
+    print(f"en.json: {len(strings)} entries, {len(data['js'])} script strings, {len(data['mail'])} mail strings, "
+          f"about {words} words")
 
 
 def write_language_list():
@@ -284,7 +303,7 @@ def check():
         if extract_page(SITE / page, strings, write=False)[2]:
             print(f"{page}: keys are out of date, run: python3 scripts/site_i18n.py extract")
             problems += 1
-    if strings != en["t"] or js_strings() != en["js"]:
+    if strings != en["t"] or js_strings() != en["js"] or mail_strings() != en.get("mail", {}):
         print("en.json is out of date, run: python3 scripts/site_i18n.py extract")
         problems += 1
     for path in sorted(I18N.glob("*.json")):
@@ -296,7 +315,7 @@ def check():
             problems += 1
             continue
         tr = json.loads(path.read_text(encoding="utf-8"))
-        t, js = tr.get("t", {}), tr.get("js", {})
+        t, js, mail = tr.get("t", {}), tr.get("js", {}), tr.get("mail", {})
         bad = []
         for k, v in t.items():
             if k not in en["t"]:
@@ -311,8 +330,16 @@ def check():
         for k, v in js.items():
             if k in en["js"] and sorted(re.findall(r"\{\w+\}", v)) != sorted(re.findall(r"\{\w+\}", k)):
                 bad.append(f"placeholders differ in script string {k[:40]}")
-        have = len([k for k in en["t"] if k in t]) + len([k for k in en["js"] if k in js])
-        total = len(en["t"]) + len(en["js"])
+        for k, v in mail.items():
+            if k not in en["mail"]:
+                bad.append(f"unknown mail string {k[:40]}")
+            elif sorted(re.findall(r"\{\w+\}", v)) != sorted(re.findall(r"\{\w+\}", k)):
+                bad.append(f"placeholders differ in mail string {k[:40]}")
+            elif "\n" in v or "\r" in v:
+                bad.append(f"line break in mail string {k[:40]}")
+        have = (len([k for k in en["t"] if k in t]) + len([k for k in en["js"] if k in js])
+                + len([k for k in en["mail"] if k in mail]))
+        total = len(en["t"]) + len(en["js"]) + len(en["mail"])
         print(f"{code}: {have}/{total} translated" + (f", {len(bad)} problems" if bad else ""))
         for b in bad[:20]:
             print("   ", b)
@@ -325,7 +352,8 @@ def todo(code):
     path = I18N / f"{code}.json"
     tr = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"t": {}, "js": {}}
     missing = {"t": {k: v for k, v in en["t"].items() if k not in tr.get("t", {})},
-               "js": {k: v for k, v in en["js"].items() if k not in tr.get("js", {})}}
+               "js": {k: v for k, v in en["js"].items() if k not in tr.get("js", {})},
+               "mail": {k: v for k, v in en.get("mail", {}).items() if k not in tr.get("mail", {})}}
     print(json.dumps(missing, ensure_ascii=False, indent=1))
 
 

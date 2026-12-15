@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Στείλε σύνδεσμο λήψης",
   "1f97232a": "Θα σου σταλεί ένας σύνδεσμος λήψης. Θα λαμβάνεις ενημερώσεις όσο το προϊόν εξελίσσεται. Σεβόμαστε την ιδιωτικότητά σου. Μπορείς να διαγραφείς οποιαδήποτε στιγμή.",
-  "8cd69dec": "Έλεγξε το email σου για τον σύνδεσμο λήψης.",
+  "4af28d5e": "Ευχαριστούμε! Ο σύνδεσμος λήψης έρχεται στα εισερχόμενά σου.",
+  "491b44fd": "Ευχαριστούμε! Σου στείλαμε ένα email. Το πρόγραμμα εγκατάστασης για το StickS3 έρχεται σύντομα, και θα σου ξαναγράψουμε μόλις είναι έτοιμο.",
+  "4f02f7e0": "Προς το παρόν, το Zitro εγκαθίσταται από Mac. Περισσότερα στο email.",
   "8ee3507d": "zitro · 17 g · χωράει σε τσέπη, σε φερμουάρ, σε κορδόνι λαιμού",
   "b2c94434": "<span>0 ροές</span><span class=\"proof-dot\">·</span><span>0 ειδοποιήσεις</span><span class=\"proof-dot\">·</span><span>0 διαφημίσεις</span>",
   "8aac746a": "απαντά και μετά σβήνει",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Πλήρης λίστα",
   "– Hide extras": "– Απόκρυψη επιπλέον",
   "Sending...": "Αποστολή...",
+  "Too many requests. Please try again later.": "Πάρα πολλά αιτήματα. Δοκίμασε ξανά αργότερα.",
   "Error: {message}": "Σφάλμα: {message}",
   "Failed to send download link. Please try again.": "Η αποστολή του συνδέσμου λήψης απέτυχε. Δοκίμασε ξανά.",
   "Subscribing...": "Εγγραφή...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Η παραγγελία παραλήφθηκε!\n\nΑριθμός παραγγελίας: #{id}\nΣύνολο: {total}\n\nΘα επικοινωνήσουμε μαζί σου στο {email} για τα στοιχεία πληρωμής.",
   "Proceed to Payment": "Συνέχεια στην πληρωμή",
   "An error occurred. Please try again.": "Παρουσιάστηκε σφάλμα. Δοκίμασε ξανά."
+ },
+ "mail": {
+  "Hello,": "Γεια σου,",
+  "Your Zitro installer": "Το πρόγραμμα εγκατάστασης του Zitro",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Ευχαριστούμε για το ενδιαφέρον σου για το Zitro! Ορίστε το πρόγραμμα εγκατάστασης για το {stick} σου:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Άνοιξε το αρχείο που κατέβασες και ξεκίνα το «Install Zitro». Σύνδεσε το stick με ένα καλώδιο δεδομένων USB-C και ακολούθησε την εφαρμογή. Διαρκεί περίπου ένα λεπτό.",
+  "Zitro for your {stick} is on its way": "Το Zitro για το {stick} σου έρχεται σύντομα",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Ευχαριστούμε για το ενδιαφέρον σου για το Zitro! Το πρόγραμμα εγκατάστασης για το {stick} δεν είναι ακόμη έτοιμο, αλλά έρχεται. Θα σου στείλουμε email μόλις είναι.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Επέλεξες Windows: προς το παρόν, το Zitro εγκαθίσταται από Mac (macOS 11 ή νεότερο).",
+  "All the best,": "Με τις καλύτερες ευχές,"
  }
 }

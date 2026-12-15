@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Saada allalaadimise link",
   "1f97232a": "Allalaadimise link saadetakse sulle. Saad uudiseid, kui toode edeneb. Austame sinu privaatsust. Saad alati loobuda.",
-  "8cd69dec": "Vaata oma e-posti: allalaadimise link on seal.",
+  "4af28d5e": "Aitäh! Allalaadimise link on teel sinu postkasti.",
+  "491b44fd": "Aitäh! Saatsime sulle e-kirja. StickS3 paigaldaja on teel ja kirjutame sulle uuesti, kui see valmis on.",
+  "4f02f7e0": "Praegu paigaldatakse Zitro Maci arvutist. E-kirjas on rohkem infot.",
   "8ee3507d": "zitro · 17 g · mahub taskusse, tõmbluku taha või kaelapaela otsa",
   "b2c94434": "<span>0 voogu</span><span class=\"proof-dot\">·</span><span>0 teavitust</span><span class=\"proof-dot\">·</span><span>0 reklaami</span>",
   "8aac746a": "vastab ja läheb siis tumedaks",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Täielik loend",
   "– Hide extras": "– Näita vähem",
   "Sending...": "Saadan...",
+  "Too many requests. Please try again later.": "Liiga palju päringuid. Palun proovi hiljem uuesti.",
   "Error: {message}": "Viga: {message}",
   "Failed to send download link. Please try again.": "Allalaadimise linki ei õnnestunud saata. Palun proovi uuesti.",
   "Subscribing...": "Tellin...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Tellimus kätte saadud!\n\nTellimuse number: #{id}\nKokku: {total}\n\nVõtame maksedetailide jaoks sinuga ühendust aadressil {email}.",
   "Proceed to Payment": "Jätka maksmisega",
   "An error occurred. Please try again.": "Tekkis viga. Palun proovi uuesti."
+ },
+ "mail": {
+  "Hello,": "Tere,",
+  "Your Zitro installer": "Sinu Zitro paigaldaja",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Aitäh, et tunned Zitro vastu huvi! Siin on paigaldaja sinu seadmele {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Ava allalaaditud fail ja käivita „Install Zitro“. Ühenda pulk USB-C-andmekaabliga ja järgi rakenduse juhiseid. See võtab umbes minuti.",
+  "Zitro for your {stick} is on its way": "Zitro sinu seadmele {stick} on teel",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Aitäh, et tunned Zitro vastu huvi! Paigaldaja seadmele {stick} pole veel valmis, kuid see on teel. Saadame sulle e-kirja kohe, kui see valmis on.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Valisid Windowsi: praegu paigaldatakse Zitro Maci arvutist (macOS 11 või uuem).",
+  "All the best,": "Parimate soovidega"
  }
 }

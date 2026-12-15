@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Send downloadlink",
   "1f97232a": "Du får tilsendt et downloadlink. Du modtager opdateringer, når produktet udvikler sig. Vi respekterer dit privatliv. Du kan altid framelde dig.",
-  "8cd69dec": "Tjek din e-mail for downloadlinket.",
+  "4af28d5e": "Tak! Downloadlinket er på vej til din indbakke.",
+  "491b44fd": "Tak! Vi har sendt dig en e-mail. Installationsprogrammet til StickS3 er på vej, og vi skriver igen, så snart det er klar.",
+  "4f02f7e0": "Indtil videre installeres Zitro fra en Mac. Du kan læse mere i e-mailen.",
   "8ee3507d": "zitro · 17 g · kan være i en lomme, en lynlås, en nøglesnor",
   "b2c94434": "<span>0 feeds</span><span class=\"proof-dot\">·</span><span>0 notifikationer</span><span class=\"proof-dot\">·</span><span>0 reklamer</span>",
   "8aac746a": "den svarer og går så i sort",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Fuld liste",
   "– Hide extras": "– Vis mindre",
   "Sending...": "Sender...",
+  "Too many requests. Please try again later.": "For mange forespørgsler. Prøv igen senere.",
   "Error: {message}": "Fejl: {message}",
   "Failed to send download link. Please try again.": "Downloadlinket kunne ikke sendes. Prøv igen.",
   "Subscribing...": "Tilmelder...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Ordre modtaget!\n\nOrdrenummer: #{id}\nTotal: {total}\n\nVi kontakter dig på {email} angående betalingsoplysninger.",
   "Proceed to Payment": "Fortsæt til betaling",
   "An error occurred. Please try again.": "Der opstod en fejl. Prøv igen."
+ },
+ "mail": {
+  "Hello,": "Hej",
+  "Your Zitro installer": "Dit Zitro-installationsprogram",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Tak for din interesse i Zitro! Her er installationsprogrammet til din {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Åbn den downloadede fil, og start “Install Zitro”. Sæt din stick i med et USB-C-datakabel, og følg appen. Det tager cirka et minut.",
+  "Zitro for your {stick} is on its way": "Zitro til din {stick} er på vej",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Tak for din interesse i Zitro! Installationsprogrammet til {stick} er ikke klar endnu, men det er på vej. Vi sender dig en e-mail, så snart det er klar.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Du valgte Windows: indtil videre installeres Zitro fra en Mac (macOS 11 eller nyere).",
+  "All the best,": "Venlig hilsen"
  }
 }

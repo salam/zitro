@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Letöltési link küldése",
   "1f97232a": "A letöltési linket elküldjük neked. Ha a termék fejlődik, értesítünk. Tiszteletben tartjuk a magánszférádat. Bármikor leiratkozhatsz.",
-  "8cd69dec": "Nézd meg az e-mailedet, ott van a letöltési link.",
+  "4af28d5e": "Köszönjük! A letöltési link már úton van a postafiókodba.",
+  "491b44fd": "Köszönjük! Küldtünk neked egy e-mailt. A StickS3 telepítője úton van, és amint elkészül, újra írunk.",
+  "4f02f7e0": "A Zitrót egyelőre Macről lehet telepíteni. A részleteket az e-mailben találod.",
   "8ee3507d": "zitro · 17 g · elfér a zsebben, a cipzáron és a nyakbavalón",
   "b2c94434": "<span>0 hírfolyam</span><span class=\"proof-dot\">·</span><span>0 értesítés</span><span class=\"proof-dot\">·</span><span>0 reklám</span>",
   "8aac746a": "válaszol, aztán elsötétül",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Teljes lista",
   "– Hide extras": "– Kevesebb",
   "Sending...": "Küldés …",
+  "Too many requests. Please try again later.": "Túl sok kérés. Próbáld meg később.",
   "Error: {message}": "Hiba: {message}",
   "Failed to send download link. Please try again.": "A letöltési linket nem sikerült elküldeni. Próbáld meg újra.",
   "Subscribing...": "Feliratkozás …",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Rendelés megérkezett!\n\nRendelésszám: #{id}\nÖsszesen: {total}\n\nA fizetés részleteivel a(z) {email} címen keresünk.",
   "Proceed to Payment": "Tovább a fizetéshez",
   "An error occurred. Please try again.": "Valami elromlott. Próbáld meg újra."
+ },
+ "mail": {
+  "Hello,": "Szia!",
+  "Your Zitro installer": "A Zitro-telepítőd",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Köszönjük, hogy érdeklődsz a Zitro iránt! Itt a telepítő a(z) {stick} eszközödhöz:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Nyisd meg a letöltött fájlt, és indítsd el az „Install Zitro” alkalmazást. Csatlakoztasd az eszközt USB-C adatkábellel, és kövesd az alkalmazást. Nagyjából egy percig tart.",
+  "Zitro for your {stick} is on its way": "Úton van a Zitro a(z) {stick} eszközödhöz",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Köszönjük, hogy érdeklődsz a Zitro iránt! A(z) {stick} telepítője még nincs kész, de már úton van. Küldünk egy e-mailt, amint elkészül.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "A Windowst választottad: a Zitrót egyelőre Macről lehet telepíteni (macOS 11 vagy újabb).",
+  "All the best,": "Üdvözlettel"
  }
 }

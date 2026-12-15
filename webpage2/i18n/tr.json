@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "İndirme bağlantısını gönder",
   "1f97232a": "İndirme bağlantısı size iletilecek. Ürün geliştikçe güncellemeler alacaksınız. Gizliliğinize saygı duyuyoruz. İstediğiniz zaman aboneliği bırakabilirsiniz.",
-  "8cd69dec": "İndirme bağlantısı için e-postanızı kontrol edin.",
+  "4af28d5e": "Teşekkürler! İndirme bağlantısı gelen kutunuza doğru yolda.",
+  "491b44fd": "Teşekkürler! Size bir e-posta gönderdik. StickS3 için yükleyici yolda; hazır olur olmaz size yeniden yazacağız.",
+  "4f02f7e0": "Zitro şimdilik bir Mac'ten kuruluyor. Ayrıntılar e-postada.",
   "8ee3507d": "zitro · 17 g · cebe, fermuara, boyun ipine sığar",
   "b2c94434": "<span>0 akış</span><span class=\"proof-dot\">·</span><span>0 bildirim</span><span class=\"proof-dot\">·</span><span>0 reklam</span>",
   "8aac746a": "cevaplar, sonra kararır",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Tam liste",
   "– Hide extras": "– Fazlalıkları gizle",
   "Sending...": "Gönderiliyor...",
+  "Too many requests. Please try again later.": "Çok fazla istek. Lütfen daha sonra tekrar deneyin.",
   "Error: {message}": "Hata: {message}",
   "Failed to send download link. Please try again.": "İndirme bağlantısı gönderilemedi. Lütfen tekrar deneyin.",
   "Subscribing...": "Abone olunuyor...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Sipariş alındı!\n\nSipariş no: #{id}\nToplam: {total}\n\nÖdeme ayrıntıları için {email} adresinden size ulaşacağız.",
   "Proceed to Payment": "Ödemeye geç",
   "An error occurred. Please try again.": "Bir hata oluştu. Lütfen tekrar deneyin."
+ },
+ "mail": {
+  "Hello,": "Merhaba,",
+  "Your Zitro installer": "Zitro yükleyiciniz",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Zitro'ya gösterdiğiniz ilgi için teşekkürler! {stick} için yükleyici burada:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "İndirdiğiniz dosyayı açın ve “Install Zitro” uygulamasını başlatın. Cihazınızı bir USB-C veri kablosuyla bağlayın ve uygulamayı izleyin. Yaklaşık bir dakika sürer.",
+  "Zitro for your {stick} is on its way": "{stick} için Zitro yolda",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Zitro'ya gösterdiğiniz ilgi için teşekkürler! {stick} için yükleyici henüz hazır değil ama yolda. Hazır olur olmaz size bir e-posta göndereceğiz.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Windows'u seçtiniz: Zitro şimdilik bir Mac'ten kuruluyor (macOS 11 veya daha yenisi).",
+  "All the best,": "Sevgiler,"
  }
 }

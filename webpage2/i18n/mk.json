@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Испрати линк за преземање",
   "1f97232a": "Линкот за преземање ќе ти пристигне на е-пошта. Ќе добиваш новости кога производот ќе напредува. Ја почитуваме твојата приватност. Можеш да се отпишеш во секое време.",
-  "8cd69dec": "Провери ја е-поштата, таму е линкот за преземање.",
+  "4af28d5e": "Благодариме! Линкот за преземање е на пат до твоето сандаче.",
+  "491b44fd": "Благодариме! Ти испративме е-порака. Инсталерот за StickS3 е на пат, а ќе ти пишеме повторно штом биде готов.",
+  "4f02f7e0": "Засега Zitro се инсталира од Mac. Повеќе пишува во е-пораката.",
   "8ee3507d": "zitro · 17 g · собира во џеб, на цип, на врвца околу вратот",
   "b2c94434": "<span>0 фидови</span><span class=\"proof-dot\">·</span><span>0 известувања</span><span class=\"proof-dot\">·</span><span>0 реклами</span>",
   "8aac746a": "одговара, па се затемнува",
@@ -580,6 +582,7 @@
   "+ Full list": "+ Целосен список",
   "– Hide extras": "– Прикажи помалку",
   "Sending...": "Се испраќа ...",
+  "Too many requests. Please try again later.": "Премногу барања. Обиди се повторно подоцна.",
   "Error: {message}": "Грешка: {message}",
   "Failed to send download link. Please try again.": "Линкот за преземање не можеше да се испрати. Обиди се повторно.",
   "Subscribing...": "Се пријавува ...",
@@ -591,5 +594,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Нарачката е примена!\n\nБрој на нарачка: #{id}\nВкупно: {total}\n\nЌе ти се јавиме на {email} за плаќањето.",
   "Proceed to Payment": "Продолжи кон плаќање",
   "An error occurred. Please try again.": "Настана грешка. Обиди се повторно."
+ },
+ "mail": {
+  "Hello,": "Здраво,",
+  "Your Zitro installer": "Твојот инсталер за Zitro",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Благодариме за интересот за Zitro! Еве го инсталерот за твојот {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Отвори ја преземената датотека и стартувај „Install Zitro“. Поврзи го стикот со USB-C кабел за податоци и следи ја апликацијата. Трае околу една минута.",
+  "Zitro for your {stick} is on its way": "Zitro за твојот {stick} е на пат",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Благодариме за интересот за Zitro! Инсталерот за {stick} сè уште не е готов, но е на пат. Ќе ти испратиме е-порака штом биде готов.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Избра Windows: засега Zitro се инсталира од Mac (macOS 11 или поново).",
+  "All the best,": "Сè најдобро,"
  }
 }

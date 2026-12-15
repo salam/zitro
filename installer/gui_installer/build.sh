@@ -1,11 +1,11 @@
 #!/bin/bash
-# Build "Install Zitro.app" (universal, not yet signed) from the firmware package in ../firmware.
+# Build "Install Zitro.app" (universal, not yet signed) from the firmware packages in ../firmware/plus2 and ../firmware/sticks3.
 set -euo pipefail
 
 GUI_DIR="$(cd "$(dirname "$0")" && pwd)"
 INSTALLER_DIR="$(dirname "$GUI_DIR")"
 APP_NAME="Install Zitro"
-VERSION="${INSTALLER_VERSION:-1.1}"
+VERSION="${INSTALLER_VERSION:-1.3}"
 BUILD_NUMBER="$(date +%Y%m%d%H%M)"
 BUILD_DIR="$GUI_DIR/build"
 APP="$BUILD_DIR/$APP_NAME.app"
@@ -14,7 +14,9 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
 [ -x "$INSTALLER_DIR/native_flasher/bin/esp32flash" ] || { echo "Error: build esp32flash first" >&2; exit 1; }
-[ -f "$INSTALLER_DIR/firmware/manifest.json" ] || { echo "Error: no firmware package in firmware/" >&2; exit 1; }
+for board in plus2 sticks3; do
+    [ -f "$INSTALLER_DIR/firmware/$board/manifest.json" ] || { echo "Error: no $board firmware package in firmware/$board" >&2; exit 1; }
+done
 
 rm -rf "$BUILD_DIR"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/firmware"
@@ -36,14 +38,16 @@ lipo -create "$WORK/app-arm64" "$WORK/app-x86_64" -output "$APP/Contents/MacOS/$
 # The flasher sits next to the app binary, where macOS expects helper executables
 cp "$INSTALLER_DIR/native_flasher/bin/esp32flash" "$APP/Contents/MacOS/esp32flash"
 
-# Only the files the manifest names go in: nothing stale can slip into a release
-python3 - "$INSTALLER_DIR/firmware/manifest.json" "$APP/Contents/Resources/firmware" <<'PY'
+# Only the files each manifest names go in: nothing stale can slip into a release
+python3 - "$INSTALLER_DIR/firmware" "$APP/Contents/Resources/firmware" <<'PY'
 import json, os, shutil, sys
-manifest, dest = sys.argv[1], sys.argv[2]
-src = os.path.dirname(manifest)
-for part in json.load(open(manifest))["parts"]:
-    shutil.copy(os.path.join(src, part["file"]), dest)
-shutil.copy(manifest, dest)
+source, dest = sys.argv[1], sys.argv[2]
+for board in ("plus2", "sticks3"):
+    os.makedirs(os.path.join(dest, board))
+    manifest = os.path.join(source, board, "manifest.json")
+    for part in json.load(open(manifest))["parts"]:
+        shutil.copy(os.path.join(source, board, part["file"]), os.path.join(dest, board))
+    shutil.copy(manifest, os.path.join(dest, board))
 PY
 
 cp "$INSTALLER_DIR/assets/AppIcon.icns" "$INSTALLER_DIR/assets/plug-in.png" "$INSTALLER_DIR/assets/zitro-mark.png" "$APP/Contents/Resources/"

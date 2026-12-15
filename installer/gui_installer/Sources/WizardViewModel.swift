@@ -7,8 +7,31 @@ import IOKit.serial
 enum BoardKind {
     /// M5StickC Plus2: an ESP32 behind a WCH USB serial chip
     case plus2
-    /// M5Stack StickS3: an ESP32-S3 on its own USB (Espressif). Zitro can't be installed on it yet
+    /// M5Stack StickS3: an ESP32-S3 on its own USB (Espressif)
     case stickS3
+
+    var name: String {
+        switch self {
+        case .plus2: return "M5StickC Plus2"
+        case .stickS3: return "StickS3"
+        }
+    }
+
+    /// Its firmware package inside the app. The flasher refuses it on the other stick's chip.
+    var firmwareFolder: String {
+        switch self {
+        case .plus2: return "plus2"
+        case .stickS3: return "sticks3"
+        }
+    }
+
+    /// The button that asks a question
+    var askButton: String {
+        switch self {
+        case .plus2: return "the M5 button"
+        case .stickS3: return "the front button"
+        }
+    }
 
     static let wchVendor = 0x1A86
     static let espressifVendor = 0x303A
@@ -27,6 +50,7 @@ struct Device: Identifiable, Hashable {
     let kind: BoardKind
     var id: String { path }
     var name: String { (path as NSString).lastPathComponent }
+    var label: String { "\(kind.name) (\(name))" }
 }
 
 /// Serial ports of USB devices we recognise. Any other port is left out: a device that doesn't
@@ -120,8 +144,6 @@ final class WizardViewModel: ObservableObject {
     // Stick
     @Published var devices: [Device] = []
     @Published var selectedDevice: Device?
-    /// A StickS3 is plugged in and no stick Zitro can be installed on
-    @Published var onlyStickS3 = false
 
     // Install
     @Published var isInstalling = false
@@ -129,6 +151,10 @@ final class WizardViewModel: ObservableObject {
     @Published var status = ""
     @Published var log: [String] = []
     @Published var errorMessage: String?
+    /// The flasher's code for the last failure, e.g. no-answer
+    @Published var errorCode: String?
+    /// The stick of the install that's running or just ended
+    @Published var installingKind: BoardKind?
     /// Firmware is installed but the settings didn't make it.
     @Published var settingsWarning: String?
     @Published var settingsWereSent = false
@@ -136,6 +162,7 @@ final class WizardViewModel: ObservableObject {
 
     private var scanTimer: Timer?
     private let flasherURL: URL
+    /// Holds one package per stick: plus2/ and sticks3/
     private let firmwareDirectory: URL
     private var firmwareWritten = false
     /// The install in progress. A run ends once: by the flasher's exit or by the watchdog, whichever comes first
@@ -159,9 +186,19 @@ final class WizardViewModel: ObservableObject {
             ?? URL(fileURLWithPath: "firmware")
         self.firmwareDirectory = firmware
 
-        let manifest = (try? Data(contentsOf: firmware.appendingPathComponent("manifest.json")))
-            .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+        // Both packages come from the same build, so they carry the same label
+        let manifest = [BoardKind.plus2, .stickS3].lazy
+            .compactMap { try? Data(contentsOf: firmware.appendingPathComponent($0.firmwareFolder).appendingPathComponent("manifest.json")) }
+            .compactMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
+            .first
         firmwareVersion = manifest?["firmware"] as? String ?? "unknown"
+    }
+
+    /// The failure is one where a StickS3 may need a hand: asleep, or running firmware that
+    /// keeps the USB reset from reaching its ROM loader
+    var showsStickS3Rescue: Bool {
+        guard installingKind == .stickS3, let code = errorCode else { return false }
+        return ["no-answer", "not-responding", "port-gone", "unplugged", "stalled", "port-open", "transfer-failed"].contains(code)
     }
 
     // MARK: Navigation
@@ -263,11 +300,8 @@ final class WizardViewModel: ObservableObject {
     }
 
     func refreshDevices() {
-        let boards = findBoards()
-        let found = boards.filter { $0.kind == .plus2 }
-        let stickS3 = found.isEmpty && boards.contains { $0.kind == .stickS3 }
+        let found = findBoards()
         if found != devices { devices = found }
-        if stickS3 != onlyStickS3 { onlyStickS3 = stickS3 }
         // The flasher still checks the chip before it writes
         if let selected = selectedDevice, found.contains(selected) { return }
         selectedDevice = found.first
@@ -303,31 +337,35 @@ final class WizardViewModel: ObservableObject {
 
         screen = .installing
         isInstalling = true
+        installingKind = device.kind
         progress = 0
         status = "Getting ready"
         log = []
         errorMessage = nil
+        errorCode = nil
         settingsWarning = nil
         firmwareWritten = false
 
         let settings = settingsJSON()
         settingsWereSent = settings != nil && useAI
         sentWiFi = settings != nil && useWiFi
+        append("Stick: \(device.kind.name)")
         append("Port: \(device.path)")
         append("Firmware: \(firmwareVersion)")
         append(settings == nil ? "Settings: stay as they are" : "Settings: will be sent over USB")
 
+        let firmware = firmwareDirectory.appendingPathComponent(device.kind.firmwareFolder)
         let run = UUID()
         currentRun = run
         DispatchQueue.global(qos: .userInitiated).async {
-            self.runFlasher(run: run, port: device.path, settings: settings)
+            self.runFlasher(run: run, port: device.path, firmware: firmware, settings: settings)
         }
     }
 
-    private func runFlasher(run: UUID, port: String, settings: Data?) {
+    private func runFlasher(run: UUID, port: String, firmware: URL, settings: Data?) {
         let process = Process()
         process.executableURL = flasherURL
-        process.arguments = ["--port", port, "--install", firmwareDirectory.path]
+        process.arguments = ["--port", port, "--install", firmware.path]
         if settings != nil { process.arguments?.append("--provision") }
 
         let output = Pipe()
@@ -439,6 +477,7 @@ final class WizardViewModel: ObservableObject {
                     self.settingsWarning = failure.message
                     self.screen = .done
                 } else {
+                    self.errorCode = failure.code
                     self.errorMessage = failure.message
                 }
                 return
@@ -455,18 +494,35 @@ final class WizardViewModel: ObservableObject {
         wifiPassword = ""
     }
 
+    /// A StickS3 can come back under another port name, e.g. after it was put into download mode
+    /// by hand. Then the same kind of stick is taken, if it's the only one; otherwise the user picks.
     func retry() {
-        startInstall()
+        let boards = findBoards()
+        devices = boards
+        if let selected = selectedDevice, boards.contains(selected) {
+            startInstall()
+            return
+        }
+        let sameKind = boards.filter { $0.kind == installingKind }
+        if sameKind.count == 1 {
+            selectedDevice = sameKind[0]
+            startInstall()
+        } else {
+            selectedDevice = nil
+            backToConnect()
+        }
     }
 
     func backToSettings() {
         errorMessage = nil
+        errorCode = nil
         settingsWarning = nil
         show(.ai)
     }
 
     func backToConnect() {
         errorMessage = nil
+        errorCode = nil
         show(.connect)
     }
 

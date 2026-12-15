@@ -19,19 +19,32 @@ APP="$MOUNT/Install Zitro.app"
 echo "- Scanning every file for credentials"
 python3 "$SCRIPTS/scan_secrets.py" "$MOUNT"
 
-echo "- Comparing the firmware inside with the package built just now"
+echo "- Comparing the firmware inside with the packages built just now"
 diff -r -x '.DS_Store' "$APP/Contents/Resources/firmware" "$FIRMWARE"
 
 echo "- Checking the firmware package with the shipped flasher"
 "$APP/Contents/MacOS/esp32flash" --help >/dev/null
 python3 - "$APP/Contents/Resources/firmware" <<'PY'
 import hashlib, json, os, sys
-d = sys.argv[1]
-m = json.load(open(os.path.join(d, "manifest.json")))
-for p in m["parts"]:
-    if hashlib.sha256(open(os.path.join(d, p["file"]), "rb").read()).hexdigest() != p["sha256"]:
-        sys.exit(f"Error: {p['file']} doesn't match its manifest")
-print(f"  firmware {m['firmware']}, {len(m['parts'])} parts")
+root = sys.argv[1]
+# One package per stick, each for its own chip, and nothing else
+expected = {"plus2": "esp32", "sticks3": "esp32s3"}
+found = sorted(n for n in os.listdir(root) if n != ".DS_Store")
+if found != sorted(expected):
+    sys.exit(f"Error: firmware folder holds {found}, expected {sorted(expected)}")
+labels = set()
+for board, chip in expected.items():
+    d = os.path.join(root, board)
+    m = json.load(open(os.path.join(d, "manifest.json")))
+    if m.get("chip") != chip or m.get("board") != board:
+        sys.exit(f"Error: the {board} package is for {m.get('board')} / {m.get('chip')}")
+    for p in m["parts"]:
+        if hashlib.sha256(open(os.path.join(d, p["file"]), "rb").read()).hexdigest() != p["sha256"]:
+            sys.exit(f"Error: {board}/{p['file']} doesn't match its manifest")
+    labels.add(m["firmware"])
+    print(f"  {board}: firmware {m['firmware']}, {chip}, {len(m['parts'])} parts")
+if len(labels) != 1:
+    sys.exit(f"Error: the two sticks' firmware come from different builds: {sorted(labels)}")
 PY
 
 echo "- Both binaries run on Intel and Apple Silicon"

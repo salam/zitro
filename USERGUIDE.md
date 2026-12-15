@@ -54,16 +54,18 @@ The site is available in 40 languages: pick one with the globe at the top, or li
 2. Double-click to open it, then double-click "Install Zitro"
 3. Choose your AI service and enter its key, or click "Set up later"
 4. Enter your WiFi, or click "Set up later"
-5. Plug in your M5StickC Plus2 with a USB-C data cable and click "Install Zitro"
+5. Plug in your M5StickC Plus2 or StickS3 with a USB-C data cable and click "Install Zitro"
 
-It takes about a minute. Your stick restarts on its own when it's done.
+It takes about a minute. Your stick restarts on its own when it's done. The installer sees which stick you plugged in and puts the right Zitro on it (the StickS3 from installer 1.3 on).
 
 - **Already using Zitro?** Click "Set up later" twice to just update. Your keys, WiFi networks and settings stay.
 - **Set something up later?** Join the WiFi called "zitro" and open zitro.local.
 - **Your keys:** they go from the app straight to the stick over the USB cable. They aren't saved on your Mac or sent anywhere else.
 - **If the WiFi list is full:** the stick keeps 5 networks. Adding a sixth replaces the one it hasn't used for the longest time.
 - **Something failed?** Click "Try again". Your stick is fine and can always be installed again.
-- **Wrong board plugged in?** The installer checks the chip first and leaves anything but an M5StickC Plus2 untouched.
+- **Wrong board plugged in?** The installer checks the chip first and leaves anything but an M5StickC Plus2 or a StickS3 untouched.
+- **StickS3 not found?** A sleeping StickS3 disappears from USB: press its power button once to wake it.
+- **StickS3 doesn't answer?** Hold its power button for about 2 seconds, until the green light blinks, let go and click "Try again". This puts it into download mode by hand, for example when it still runs M5Stack's own firmware. If it doesn't restart by itself when it's done, press the power button once.
 
 There's no Windows installer yet.
 
@@ -145,7 +147,7 @@ Development builds show two small grey lines under the logo at power-on: the new
   - Timer list: show the next timer.
 
 ### Buttons on the M5Stack StickS3
-Zitro's firmware also runs on the StickS3, but the installer can't put it there yet. For developers: `./verify.sh` builds it into `sketch/sketch_jan12a/build/esp32s3/`. A StickS3 that already runs Zitro takes an update of the app alone, which keeps its WiFi and settings: `esptool --chip esp32s3 -p /dev/cu.usbmodem<…> write-flash 0x10000 sketch_jan12a.ino.bin`. A new StickS3 comes with M5Stack's own firmware and needs the whole image instead, which also clears its settings: `write-flash 0x0 sketch_jan12a.ino.merged.bin` (not tried yet).
+Zitro's firmware also runs on the StickS3, and the installer puts it there (from 1.3), keeping its WiFi and settings. For developers: `./verify.sh` builds it into `sketch/sketch_jan12a/build/esp32s3/`. A StickS3 that already runs Zitro takes an update of the app alone, which keeps its WiFi and settings: `esptool --chip esp32s3 -p /dev/cu.usbmodem<…> write-flash 0x10000 sketch_jan12a.ino.bin`. A new StickS3 comes with M5Stack's own firmware and needs the whole image instead, which also clears its settings: `write-flash 0x0 sketch_jan12a.ino.merged.bin` (not tried yet).
 
 The StickS3 has a front button (A) and a side button (B). Its power button only switches the stick on and off, so Button B also takes over Button C's job:
 - Button A: the same as on the Plus2.

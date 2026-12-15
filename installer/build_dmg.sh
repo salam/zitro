@@ -5,7 +5,7 @@ set -euo pipefail
 
 INSTALLER_DIR="$(cd "$(dirname "$0")" && pwd)"
 APP_NAME="Install Zitro"
-VERSION="${INSTALLER_VERSION:-1.1}"
+VERSION="${INSTALLER_VERSION:-1.3}"
 VOLUME_NAME="Install Zitro"
 SOURCE_APP="$INSTALLER_DIR/gui_installer/build/$APP_NAME.app"
 FINAL="$INSTALLER_DIR/Install-Zitro-$VERSION.dmg"

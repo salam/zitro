@@ -9,6 +9,8 @@ enum SerialPortError: Error {
     case readFailed(String)
     /// The device doesn't take what we send, e.g. a board whose firmware never reads its USB port
     case stalled
+    /// The port went away (a StickS3 resetting) and didn't come back in time
+    case gone
 }
 
 /// Only there so SIGALRM interrupts tcdrain() instead of ending the process
@@ -22,7 +24,8 @@ final class SerialPort {
     static let stallSeconds = 5
 
     private var fd: Int32 = -1
-    private let path: String
+    /// Can change when a StickS3's port comes back under another name
+    var path: String
 
     init(path: String) {
         self.path = path
@@ -144,6 +147,7 @@ final class SerialPort {
 
         var buffer = Data(count: maxBytes)
         let deadline = Date().addingTimeInterval(timeout)
+        var hangups = 0
         repeat {
             let count = buffer.withUnsafeMutableBytes { Darwin.read(fd, $0.baseAddress!, maxBytes) }
             if count > 0 { return buffer.prefix(count) }
@@ -154,6 +158,15 @@ final class SerialPort {
             let milliseconds = Int32(max(1, min(100, deadline.timeIntervalSinceNow * 1000)))
             var waiting = pollfd(fd: fd, events: Int16(POLLIN), revents: 0)
             _ = poll(&waiting, 1, milliseconds)
+            // A device that's gone (unplugged, or a StickS3 resetting) hangs up instead of sending:
+            // without this, a dead port would look like a quiet one until some time limit ran out
+            if waiting.revents & Int16(POLLHUP | POLLNVAL | POLLERR) != 0 {
+                // Bytes that came before the hangup are still read first
+                hangups += 1
+                if waiting.revents & Int16(POLLIN) == 0 || hangups > 1 {
+                    throw SerialPortError.readFailed("The device went away")
+                }
+            }
         } while Date() < deadline
         return Data()
     }

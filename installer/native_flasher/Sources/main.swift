@@ -8,18 +8,19 @@ import Foundation
 // Settings arrive on stdin only (--provision), never as arguments: arguments are visible in `ps`.
 
 let usage = """
-esp32flash - installs Zitro firmware on an M5StickC Plus2
+esp32flash - installs Zitro firmware on an M5StickC Plus2 (ESP32) or a StickS3 (ESP32-S3)
 
   esp32flash --detect
   esp32flash --port <device> --info
   esp32flash --port <device> --install <firmware dir> [--provision] [--baud <rate>]
   esp32flash --port <device> --provision
 
-  --detect     List serial ports
+  --detect     List serial ports, with the stick when its USB vendor is known
   --info       Identify the board. Only reads; changes nothing
-  --install    Write the firmware package. Stored settings stay on the stick
+  --install    Write the firmware package. Stored settings stay on the stick.
+               The package's manifest names its chip: any other chip is refused
   --provision  Send settings (a one-line JSON object on stdin) to the running firmware
-  --baud       Write speed (default 460800, falls back to 115200)
+  --baud       Write speed (default 460800, falls back to 115200). The StickS3's own USB has none
 """
 
 func fail(_ failure: FlashFailure) -> Never {
@@ -41,10 +42,14 @@ func describe(_ error: Error, port: String) -> FlashFailure {
         return FlashFailure(code: "stalled", message: "The device on this USB port doesn't take any data, so it isn't a stick Zitro can be installed on. Nothing was changed on it.")
     case SerialPortError.readFailed, SerialPortError.writeFailed:
         return FlashFailure(code: "unplugged", message: "The connection to the stick was lost. Check the USB cable and try again.")
+    case SerialPortError.gone:
+        return FlashFailure(code: "port-gone", message: "The stick's USB port went away and didn't come back. Press the stick's power button once to wake it, then try again.")
     case ESP32Error.wrongChip:
-        return FlashFailure(code: "wrong-board", message: "This device is not an M5StickC Plus2 (wrong chip). Nothing was changed on it.")
+        return FlashFailure(code: "wrong-board", message: "This device is not an M5StickC Plus2 or a StickS3 (wrong chip). Nothing was changed on it.")
+    case ESP32Error.chipMismatch(let found, let expected):
+        return FlashFailure(code: "wrong-board", message: "This is not \(expected.aBoard): it has an \(found.name) chip, and this firmware is for the \(expected.name). Nothing was changed on it.")
     case ESP32Error.flashTooSmall(let size):
-        return FlashFailure(code: "wrong-board", message: "This device has \(size / 1_048_576) MB of flash and Zitro needs 8 MB, so it isn't an M5StickC Plus2. Nothing was changed on it.")
+        return FlashFailure(code: "wrong-board", message: "This device has \(size / 1_048_576) MB of flash and Zitro needs 8 MB, so it isn't an M5StickC Plus2 or a StickS3. Nothing was changed on it.")
     case ESP32Error.flashUnreadable:
         return FlashFailure(code: "wrong-board", message: "Could not identify this device's memory. Nothing was changed on it.")
     case ESP32Error.syncFailed:
@@ -87,7 +92,14 @@ func run() {
         exit(0)
     }
     if options.contains("--detect") {
-        findSerialPorts().forEach { print($0) }
+        let vendors = Dictionary(usbSerialPorts().map { ($0.path, $0.vendor) }, uniquingKeysWith: { first, _ in first })
+        for path in findSerialPorts() {
+            switch vendors[path] {
+            case USBVendor.wch: print("\(path)\tM5StickC Plus2")
+            case USBVendor.espressif: print("\(path)\tStickS3")
+            default: print(path)
+            }
+        }
         exit(0)
     }
     guard let port = values["--port"] else {
@@ -111,7 +123,7 @@ func run() {
         settings = compact
     }
 
-    var package: (manifest: FirmwareManifest, images: [FlashImage])?
+    var package: (manifest: FirmwareManifest, chip: Chip, images: [FlashImage])?
     if let installDir = installDir {
         do {
             package = try loadFirmwarePackage(directory: installDir)
@@ -130,9 +142,18 @@ func run() {
         preferredBaud = baud
     }
 
+    // The USB vendor tells the two sticks apart before a single byte is sent. A port without one
+    // (the tests' pseudo-terminal) goes by the firmware's chip.
+    let resetStyle: ResetStyle
+    switch usbVendor(ofPort: port) {
+    case USBVendor.espressif: resetStyle = .usbJTAG
+    case USBVendor.wch: resetStyle = .classic
+    default: resetStyle = package?.chip == .esp32s3 ? .usbJTAG : .classic
+    }
+
     let flasher: Flasher
     do {
-        flasher = try Flasher(portPath: port)
+        flasher = try Flasher(portPath: port, resetStyle: resetStyle)
     } catch {
         fail(describe(error, port: port))
     }
@@ -141,8 +162,8 @@ func run() {
     if options.contains("--info") {
         do {
             print("@@PROGRESS 0 Looking for the stick")
-            let size = try flasher.connect(minFlashBytes: 1, baud: 115200)
-            print("ESP32, \(size / 1_048_576) MB flash")
+            let found = try flasher.connect(expected: nil, minFlashBytes: 1, baud: 115200)
+            print("\(found.chip.name), \(found.flashSize / 1_048_576) MB flash")
             try flasher.restartStick()
         } catch {
             fail(describe(error, port: port))
@@ -151,13 +172,15 @@ func run() {
     }
 
     if let package = package {
-        let bauds = preferredBaud == 115200 ? [115200] : [preferredBaud, 115200]
+        // The StickS3's own USB has no baud rate, so a slower second try would be the same try
+        let bauds = preferredBaud == 115200 || flasher.isNativeUSB ? [preferredBaud] : [preferredBaud, 115200]
         var finished = false
         for (attempt, baud) in bauds.enumerated() where !finished {
             do {
                 print("@@PROGRESS 1 Connecting to the stick")
-                let size = try flasher.connect(minFlashBytes: package.manifest.minFlashBytes, baud: baud)
-                print("ESP32 with \(size / 1_048_576) MB flash found, writing at \(baud) baud")
+                let found = try flasher.connect(expected: package.chip, minFlashBytes: package.manifest.minFlashBytes, baud: baud)
+                let speed = flasher.isNativeUSB ? "over its own USB" : "at \(baud) baud"
+                print("\(found.chip.name) with \(found.flashSize / 1_048_576) MB flash found, writing \(speed)")
                 print("@@PROGRESS 5 Writing firmware")
                 try flasher.write(package.images) { percent, name in
                     print("@@PROGRESS \(5 + percent * 88 / 100) Writing \(name)")
@@ -168,7 +191,7 @@ func run() {
                 finished = true
             } catch {
                 let failure = describe(error, port: port)
-                let retryable = !["wrong-board", "port-busy", "port-open", "unplugged", "stalled"].contains(failure.code)
+                let retryable = !["wrong-board", "port-busy", "port-open", "unplugged", "stalled", "port-gone"].contains(failure.code)
                 if attempt + 1 < bauds.count && retryable {
                     print("Writing at \(baud) baud failed (\(failure.code)), trying again more slowly")
                     continue
@@ -181,13 +204,16 @@ func run() {
     if let settings = settings {
         do {
             print("@@PROGRESS 95 Saving your settings on the stick")
-            // Opening a port toggles the reset lines and can leave the chip in its bootloader.
+            // Opening a Plus2's port toggles the reset lines and can leave the chip in its bootloader.
             // After an install the port stayed open, so the firmware is already starting.
+            // A StickS3 restarts the same way; its port may go away for a moment, which provision() waits out.
             if package == nil { try flasher.restartStick() }
             try flasher.provision(settings: settings)
             print("Settings stored on the stick")
         } catch let failure as FlashFailure {
             fail(failure)
+        } catch SerialPortError.gone {
+            fail(FlashFailure(code: "settings-failed", message: "The stick's USB port didn't come back after its restart, so the settings weren't sent. Press its power button once, then try again."))
         } catch {
             fail(FlashFailure(code: "settings-failed", message: "The connection was lost while sending the settings."))
         }

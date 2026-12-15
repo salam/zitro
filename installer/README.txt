@@ -1,7 +1,8 @@
 Install Zitro
 =============
 
-Puts Zitro on your M5StickC Plus2. Needs macOS 11 or newer. Nothing else to install.
+Puts Zitro on your M5StickC Plus2 or M5Stack StickS3. Needs macOS 11 or newer.
+Nothing else to install. The installer sees which stick you plug in.
 
 HOW TO
 ------
@@ -30,8 +31,11 @@ wipes the copy on the stick, and a restart of your Mac clears the temp folder.
 IF IT DOESN'T WORK
 ------------------
 Stick not found:   Some USB-C cables only charge. Try another one, and turn the stick on.
-StickS3:           This installer can't put Zitro on a StickS3 yet. Use an M5StickC Plus2.
+                   A sleeping StickS3 disappears from USB: press its power button once.
 No answer:         Unplug the stick, plug it back in and click "Try again".
+StickS3 silent:    Hold its power button for about 2 seconds, until the green light
+                   blinks. Let go and click "Try again". If it doesn't restart by itself
+                   when it's done, press the power button once.
 Port in use:       Close Arduino and any serial monitor.
 Install failed:    Click "Try again". Your stick is fine; it can always be installed again.
 

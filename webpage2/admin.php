@@ -190,6 +190,7 @@ try {
                             <th>Email</th>
                             <th>Platform</th>
                             <th>Stick</th>
+                            <th>Mail</th>
                             <th>Date</th>
                         </tr>
                     </thead>
@@ -199,6 +200,7 @@ try {
                                 <td><?php echo htmlspecialchars($download['email']); ?></td>
                                 <td><span class="badge badge-<?php echo $download['platform']; ?>"><?php echo htmlspecialchars($download['platform']); ?></span></td>
                                 <td><span class="badge badge-<?php echo (deviceName($download['has_device']) || $download['has_device'] === 'yes') ? 'yes' : 'no'; ?>"><?php echo htmlspecialchars(deviceName($download['has_device']) ?? $download['has_device']); ?></span></td>
+                                <td><?php echo htmlspecialchars($download['visitor_mail'] ?? ''); ?></td>
                                 <td><?php echo date('M j, Y H:i', strtotime($download['requested_at'])); ?></td>
                             </tr>
                         <?php endforeach; ?>

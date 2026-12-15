@@ -134,6 +134,24 @@ function normalizedEmail($email) {
 }
 
 /**
+ * The connection a request comes from, for limits: REMOTE_ADDR (no header the client sets), an IPv6 address by
+ * its /64 network, as one household or server usually holds a whole /64
+ */
+function connectionKey($remoteAddr) {
+    $packed = filter_var($remoteAddr, FILTER_VALIDATE_IP) !== false ? inet_pton($remoteAddr) : false;
+    if ($packed === false) {
+        return 'unknown';
+    }
+    if (strlen($packed) === 16) {
+        if (substr($packed, 0, 12) === str_repeat("\0", 10) . "\xff\xff") {
+            return inet_ntop(substr($packed, 12));  // IPv4 written as IPv6
+        }
+        return inet_ntop(substr($packed, 0, 8) . str_repeat("\0", 8)) . '/64';
+    }
+    return inet_ntop($packed);
+}
+
+/**
  * Get client IP address (for display and logs: it trusts headers the client can set, so limits use REMOTE_ADDR)
  */
 function getClientIp() {

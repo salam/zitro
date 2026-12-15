@@ -10,9 +10,10 @@ const DOWNLOAD_BASE = 'https://zitro.spot/downloads/';
 
 // Limits, as every request e-mails the address it names. Over the first two, the request is refused.
 const MAX_PER_EMAIL_PER_DAY = 3;      // one inbox (normalizedEmail: no +tags, no Gmail dots): no mail bombing
-const MAX_PER_IP_PER_HOUR = 10;       // one connection address (REMOTE_ADDR, which a client can't set)
+const MAX_PER_IP_PER_HOUR = 10;       // one connection (connectionKey: REMOTE_ADDR, an IPv6 address by its /64)
+const MAX_REQUESTS_PER_HOUR = 500;    // the whole site: beyond this, refused, nothing stored or sent
 // Over this one nobody is refused: the request is stored and the admin told, but the mail waits to be sent by
-// hand, so a flood can neither lock out real visitors nor make the site mail hundreds of strangers
+// hand, so a flood can't make the site mail hundreds of strangers. The admin hears once an hour about these.
 const MAX_AUTO_MAILS_PER_HOUR = 200;
 
 // Enable CORS for local testing
@@ -126,7 +127,9 @@ if (empty($email)) {
 }
 
 // filter_var refuses line breaks, so the address can't add headers; checked again to be sure
-if (!validateEmail($email) || preg_match('/[\r\n]/', $email)) {
+// Also only plain addresses: no quoted names, no [IP] domains, nothing the per-inbox count could read differently
+if (!validateEmail($email) || preg_match('/[\r\n]/', $email)
+    || !preg_match('/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i', $email)) {
     jsonResponse(false, 'Invalid email address');
 }
 
@@ -140,7 +143,7 @@ try {
     // Limits, counted from the stored requests (SQLite's CURRENT_TIMESTAMP and datetime('now') are both UTC).
     // Count and insert in one write transaction, so parallel requests can't all slip under a limit.
     $emailKey = normalizedEmail($email);
-    $remoteAddr = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    $remoteAddr = connectionKey($_SERVER['REMOTE_ADDR'] ?? '');
     $count = function ($where, $args) use ($db) {
         $stmt = $db->prepare("SELECT COUNT(*) FROM download_requests WHERE $where");
         $stmt->execute($args);
@@ -148,13 +151,16 @@ try {
     };
     $db->exec('BEGIN IMMEDIATE');
     if ($count("email_key = ? AND requested_at > datetime('now', '-1 day')", [$emailKey]) >= MAX_PER_EMAIL_PER_DAY
-        || $count("remote_addr = ? AND requested_at > datetime('now', '-1 hour')", [$remoteAddr]) >= MAX_PER_IP_PER_HOUR) {
+        || $count("remote_addr = ? AND requested_at > datetime('now', '-1 hour')", [$remoteAddr]) >= MAX_PER_IP_PER_HOUR
+        || $count("requested_at > datetime('now', '-1 hour')", []) >= MAX_REQUESTS_PER_HOUR) {
         $db->exec('ROLLBACK');
         error_log("Download request refused (too many): $email from $remoteAddr");
         jsonResponse(false, 'Too many requests. Please try again later.', ['code' => 'too_many']);
     }
     $held = $count("visitor_mail IN ('sending', 'sent') AND requested_at > datetime('now', '-1 hour')", [])
         >= MAX_AUTO_MAILS_PER_HOUR;
+    // Held requests: the admin is told about the first one in an hour only
+    $firstHeld = $held && $count("visitor_mail = 'held' AND requested_at > datetime('now', '-1 hour')", []) === 0;
 
     // Insert download request
     $stmt = $db->prepare("
@@ -195,6 +201,11 @@ try {
 
     // Send notification email to admin
     $notificationBody = "New download request!\n\n";
+    if ($firstHeld) {
+        $notificationBody .= "Over " . MAX_AUTO_MAILS_PER_HOUR . " download mails this hour: from now on, requests are stored"
+            . " without a mail to the visitor, and this is the only notification about them this hour."
+            . " The admin page lists them with Mail = held; please write to them by hand.\n\n";
+    }
     $notificationBody .= "Email: $email\n";
     $notificationBody .= "Platform: $platform\n";
     $notificationBody .= "Stick: $deviceLabel\n";
@@ -206,7 +217,9 @@ try {
     $notificationBody .= "IP Address: " . getClientIp() . "\n";
     $notificationBody .= "User Agent: " . getUserAgent() . "\n";
 
-    sendNotificationEmail("New Download Request ($deviceLabel)", $notificationBody);
+    if (!$held || $firstHeld) {
+        sendNotificationEmail(($firstHeld ? 'Download mails held: ' : '') . "New Download Request ($deviceLabel)", $notificationBody);
+    }
 
     if (!$sent && !$held) {
         jsonResponse(false, 'Failed to send the e-mail. Please try again.', ['code' => 'mail_failed']);

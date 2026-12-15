@@ -1,5 +1,9 @@
 # Release Notes
 
+## Tue 15 Dec, 2026
+
+- **Order the gray stick**: the shop now sends Zitro on the gray M5Stack StickS3. The yellow M5StickC PLUS2 is not available right now.
+
 ## Mon 23 Nov, 2026
 
 - **A smooth tone in the wave lab**: tilt Zitro a little or a lot, and the tone glides along without clicking. Switch to a square or a sawtooth, and the old sound finishes its wave before the new one starts.

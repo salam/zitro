@@ -59,7 +59,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Instrument+Sans:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1.1.10">
+    <link rel="stylesheet" href="styles.css?v=1.1.11">
     <script>/* Languages: keep the English text hidden until site.js has put in the translation (at most 2 s) */try{var zl=new URLSearchParams(location.search).get('lang')||localStorage.getItem('zitroLang')||navigator.language||'en';if(zl.slice(0,2).toLowerCase()!=='en'){document.documentElement.classList.add('i18n-wait');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2000)}}catch(e){}</script>
     <script src="https://js.stripe.com/v3/"></script>
 </head>
@@ -120,16 +120,17 @@
                                 <fieldset class="form-group stick-choice">
                                     <legend data-i18n="c8bfa751">Which stick should Zitro come on?</legend>
                                     <label class="stick-option">
-                                        <input type="radio" name="device" value="plus2" checked>
-                                        <span class="stick-dot stick-dot-plus2" aria-hidden="true"></span>
-                                        <span class="stick-name" data-i18n="36840f3c">M5StickC PLUS2</span>
-                                        <span class="stick-color" data-i18n="05bf6449">yellow</span>
-                                    </label>
-                                    <label class="stick-option">
-                                        <input type="radio" name="device" value="s3">
+                                        <input type="radio" name="device" value="s3" checked>
                                         <span class="stick-dot stick-dot-s3" aria-hidden="true"></span>
                                         <span class="stick-name" data-i18n="c38dd1a3">M5Stack StickS3</span>
                                         <span class="stick-color" data-i18n="ba9ab39a">gray</span>
+                                    </label>
+                                    <label class="stick-option stick-option-out">
+                                        <input type="radio" name="device" value="plus2" disabled>
+                                        <span class="stick-dot stick-dot-plus2" aria-hidden="true"></span>
+                                        <span class="stick-name" data-i18n="36840f3c">M5StickC PLUS2</span>
+                                        <span class="stick-color" data-i18n="05bf6449">yellow</span>
+                                        <span class="stick-note" data-i18n="5237d7d3">not available right now</span>
                                     </label>
                                 </fieldset>
                             </div>

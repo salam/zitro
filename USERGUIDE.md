@@ -40,7 +40,7 @@ Zitro can answer with different AI providers. Pick one on the setup page under *
 - Product overview and feature showcase
 - Product comparison table vs other AI gadgets (Meta glasses, Bee, Rabbit R1, and more)
 - Get Zitro: say which stick you have, the M5Stack StickS3 or the M5StickC PLUS2, and get the installer link by e-mail. The StickS3 gets its own installer
-- The shop, with Zitro pre-flashed on either stick: pick the yellow PLUS2 or the gray StickS3 when you order
+- The shop, with Zitro pre-flashed on the gray StickS3. The yellow PLUS2 is not available right now: the order form shows it greyed out
 - Pages for young minds, screen detox and creativity
 - Direct access to the GitHub repository
 

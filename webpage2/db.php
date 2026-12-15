@@ -62,9 +62,9 @@ function initDatabase() {
 
         // Download requests keep what the limits count: the address as one inbox (normalizedEmail), the connecting
         // address (REMOTE_ADDR, not a header the client sets) and what happened to the visitor's mail
-        // (sending, sent, failed, held). Older requests have none and count for nothing.
+        // (sending, sent, failed, held), and the page's language (lang). Older requests have none and count for nothing.
         $downloadColumns = $db->query("PRAGMA table_info(download_requests)")->fetchAll(PDO::FETCH_COLUMN, 1);
-        foreach (['email_key', 'remote_addr', 'visitor_mail'] as $column) {
+        foreach (['email_key', 'remote_addr', 'visitor_mail', 'lang'] as $column) {
             if (!in_array($column, $downloadColumns, true)) {
                 $db->exec("ALTER TABLE download_requests ADD COLUMN $column TEXT");
             }

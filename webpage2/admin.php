@@ -80,6 +80,8 @@ try {
     $newsletters = $db->query("SELECT * FROM newsletter_subscriptions ORDER BY subscribed_at DESC LIMIT 50")->fetchAll(PDO::FETCH_ASSOC);
     $downloads = $db->query("SELECT * FROM download_requests ORDER BY requested_at DESC LIMIT 50")->fetchAll(PDO::FETCH_ASSOC);
     $orders = $db->query("SELECT * FROM orders ORDER BY ordered_at DESC LIMIT 50")->fetchAll(PDO::FETCH_ASSOC);
+    // Every request whose mail was held (hourly ceiling): all of them, as each one still needs a mail by hand
+    $heldDownloads = $db->query("SELECT * FROM download_requests WHERE visitor_mail = 'held' ORDER BY requested_at DESC, id DESC")->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
     die("Database error: " . $e->getMessage());
@@ -171,6 +173,37 @@ try {
                                 <td>$<?php echo number_format($order['total_cost'], 2); ?></td>
                                 <td><span class="badge badge-pending"><?php echo htmlspecialchars($order['order_status']); ?></span></td>
                                 <td><?php echo date('M j, Y H:i', strtotime($order['ordered_at'])); ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php endif; ?>
+        </div>
+
+        <!-- Held download mails: every one, not just the latest 50 -->
+        <div class="section" id="held">
+            <div class="section-header">Held Download Mails, to send by hand (<?php echo count($heldDownloads); ?>)</div>
+            <?php if (empty($heldDownloads)): ?>
+                <div class="empty">No held download mails</div>
+            <?php else: ?>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Platform</th>
+                            <th>Stick</th>
+                            <th>Language</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($heldDownloads as $download): ?>
+                            <tr>
+                                <td><?php echo htmlspecialchars($download['email']); ?></td>
+                                <td><?php echo htmlspecialchars($download['platform']); ?></td>
+                                <td><?php echo htmlspecialchars(deviceName($download['has_device']) ?? $download['has_device']); ?></td>
+                                <td><?php echo htmlspecialchars($download['lang'] ?? ''); ?></td>
+                                <td><?php echo date('M j, Y H:i', strtotime($download['requested_at'])); ?></td>
                             </tr>
                         <?php endforeach; ?>
                     </tbody>

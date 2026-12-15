@@ -15,6 +15,7 @@ const MAX_REQUESTS_PER_HOUR = 500;    // the whole site: beyond this, refused, n
 // Over this one nobody is refused: the request is stored and the admin told, but the mail waits to be sent by
 // hand, so a flood can't make the site mail hundreds of strangers. The admin hears once an hour about these.
 const MAX_AUTO_MAILS_PER_HOUR = 200;
+const MAX_HELD_PER_IP_PER_HOUR = 3;   // held requests per connection: one source can't bury the real ones
 
 // Enable CORS for local testing
 header('Access-Control-Allow-Origin: *');
@@ -159,13 +160,19 @@ try {
     }
     $held = $count("visitor_mail IN ('sending', 'sent') AND requested_at > datetime('now', '-1 hour')", [])
         >= MAX_AUTO_MAILS_PER_HOUR;
+    if ($held && $count("visitor_mail = 'held' AND remote_addr = ? AND requested_at > datetime('now', '-1 hour')", [$remoteAddr])
+            >= MAX_HELD_PER_IP_PER_HOUR) {
+        $db->exec('ROLLBACK');
+        error_log("Download request refused (too many held): $email from $remoteAddr");
+        jsonResponse(false, 'Too many requests. Please try again later.', ['code' => 'too_many']);
+    }
     // Held requests: the admin is told about the first one in an hour only
     $firstHeld = $held && $count("visitor_mail = 'held' AND requested_at > datetime('now', '-1 hour')", []) === 0;
 
     // Insert download request
     $stmt = $db->prepare("
-        INSERT INTO download_requests (email, platform, has_device, ip_address, user_agent, email_key, remote_addr, visitor_mail)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO download_requests (email, platform, has_device, ip_address, user_agent, email_key, remote_addr, visitor_mail, lang)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
     ");
 
     $stmt->execute([
@@ -176,7 +183,8 @@ try {
         getUserAgent(),
         $emailKey,
         $remoteAddr,
-        $held ? 'held' : 'sending'
+        $held ? 'held' : 'sending',
+        $lang
     ]);
     $requestId = $db->lastInsertId();
     $db->exec('COMMIT');
@@ -204,7 +212,8 @@ try {
     if ($firstHeld) {
         $notificationBody .= "Over " . MAX_AUTO_MAILS_PER_HOUR . " download mails this hour: from now on, requests are stored"
             . " without a mail to the visitor, and this is the only notification about them this hour."
-            . " The admin page lists them with Mail = held; please write to them by hand.\n\n";
+            . " The admin page lists every one of them under \"Held Download Mails, to send by hand\" (admin.php#held),"
+            . " with e-mail, stick and language; please write to them by hand.\n\n";
     }
     $notificationBody .= "Email: $email\n";
     $notificationBody .= "Platform: $platform\n";

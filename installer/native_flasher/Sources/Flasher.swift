@@ -138,8 +138,9 @@ final class Flasher {
     private let port: SerialPort
     private let esp32: ESP32Protocol
     private let resetStyle: ResetStyle
-    /// Other StickS3 ports that were there before: never mistaken for ours when it comes back
-    private let otherPorts: Set<String>
+    /// The USB device we opened, nil when it isn't one (the tests' pseudo-terminal). After a reset,
+    /// the settings may only go to a port that is this same device: same serial number (the chip's MAC).
+    private let device: USBPort?
     /// Tells the user what's going on during long waits. Any line also keeps the app's watchdog quiet.
     var note: (String) -> Void = { print($0) }
 
@@ -151,9 +152,7 @@ final class Flasher {
         esp32 = ESP32Protocol(port: port)
         esp32.resetStyle = resetStyle
         self.resetStyle = resetStyle
-        otherPorts = resetStyle == .usbJTAG
-            ? Set(usbSerialPorts().filter { $0.vendor == USBVendor.espressif && $0.path != portPath }.map { $0.path })
-            : []
+        device = usbPort(atPath: portPath)
         try port.open()
     }
 
@@ -209,7 +208,8 @@ final class Flasher {
         }
     }
 
-    /// Waits for the StickS3's port to come back: under its old name, or as the one new StickS3 port.
+    /// Waits for the StickS3's port to come back. Only the same device counts: the settings sent next
+    /// hold WiFi passwords and keys, and must never go to another device that shows up meanwhile.
     private func reconnect(until deadline: Date) throws {
         port.close()
         var lastNote = Date.distantPast
@@ -218,16 +218,7 @@ final class Flasher {
                 note("Waiting for the stick's USB port to come back")
                 lastNote = Date()
             }
-            var candidates: [String] = []
-            if FileManager.default.fileExists(atPath: port.path) {
-                candidates = [port.path]
-            } else {
-                let appeared = usbSerialPorts()
-                    .filter { $0.vendor == USBVendor.espressif && !otherPorts.contains($0.path) }
-                    .map { $0.path }
-                if appeared.count == 1 { candidates = appeared }
-            }
-            if let path = candidates.first {
+            if let path = returningPort() {
                 // A port that's just appearing may not open at once
                 usleep(300_000)
                 port.path = path
@@ -244,6 +235,18 @@ final class Flasher {
             usleep(250_000)
         }
         throw SerialPortError.gone
+    }
+
+    /// Our device's port, if it's back. A USB device must show the same serial number (or, without
+    /// one, sit at the same USB location), under its old name or a new one. A port we can't identify
+    /// only counts under its old name, and only if what we opened couldn't be identified either.
+    private func returningPort() -> String? {
+        guard let device = device else {
+            return FileManager.default.fileExists(atPath: port.path) && usbPort(atPath: port.path) == nil ? port.path : nil
+        }
+        let ports = usbSerialPorts().filter { $0.isSameDevice(as: device) }
+        if ports.contains(where: { $0.path == port.path }) { return port.path }
+        return ports.count == 1 ? ports[0].path : nil
     }
 
     /// Writes all images and has the chip confirm each one from its flash.

@@ -59,7 +59,7 @@ class FakeESP32(threading.Thread):
 
     def __init__(self, master, link, chip="esp32", magic=None, capacity=0x17, flip_byte_times=0, silent=False,
                  provision_reply=b"@@PROVISION OK", firmware_answers=True, deaf=False, uart_no=4,
-                 vanish_on_sync=0, vanish_after_flash=False, vanish_for=1.0):
+                 vanish_on_sync=0, vanish_after_flash=False, vanish_for=1.0, usb_serial=None, return_as=None):
         super().__init__(daemon=True)
         self.master = master
         # The port's path is a symlink to the pseudo-terminal, so the port can go away and come back
@@ -73,6 +73,12 @@ class FakeESP32(threading.Thread):
         self.vanish_after_flash = vanish_after_flash
         # None: never comes back
         self.vanish_for = vanish_for
+        # As what USB device the port shows up (vendor Espressif, this serial number). None: no USB
+        # device at all, like a pseudo-terminal. return_as: (port name, serial) it comes back as.
+        self.usb_file = os.path.join(PORTS, "usb.json") if usb_serial else None
+        self.return_as = return_as
+        if self.usb_file:
+            self.describe_usb(link, usb_serial)
         self.vanished = 0
         self.segments = {}
         self.segment = None
@@ -109,7 +115,15 @@ class FakeESP32(threading.Thread):
         if self.vanish_for is None:
             return
         time.sleep(self.vanish_for)
+        if self.return_as:
+            name, serial = self.return_as
+            self.link = os.path.join(PORTS, name)
+            self.describe_usb(self.link, serial)
         self.master = new_port(self.link)
+
+    def describe_usb(self, path, serial):
+        with open(self.usb_file, "w") as handle:
+            json.dump([{"path": path, "vendor": 0x303A, "serial": serial, "location": 0x01100000}], handle)
 
     def run(self):
         while self.running:
@@ -298,8 +312,12 @@ def run_flasher(fake_options, args, stdin=b"", timeout=120):
     fake = FakeESP32(master, port, **fake_options)
     fake.start()
     started = time.monotonic()
+    env = dict(os.environ)
+    env.pop("ESP32FLASH_TEST_USB_PORTS", None)
+    if fake.usb_file:
+        env["ESP32FLASH_TEST_USB_PORTS"] = fake.usb_file
     process = subprocess.Popen([FLASHER, "--port", port] + args, stdin=subprocess.PIPE,
-                               stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+                               stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=env)
     hung = False
     try:
         stdout, stderr = process.communicate(stdin, timeout=timeout)
@@ -318,8 +336,8 @@ def run_flasher(fake_options, args, stdin=b"", timeout=120):
         fake.join(1)
         if fake.master is not None:
             os.close(fake.master)
-        if os.path.lexists(port):
-            os.unlink(port)
+        for name in os.listdir(PORTS):
+            os.unlink(os.path.join(PORTS, name))
     return Finished(process.returncode, stdout, stderr, time.monotonic() - started, hung), fake
 
 
@@ -501,6 +519,21 @@ def main():
         check("never comes back after the install: firmware written, settings not",
               done.returncode == 3 and error_code(done) == "settings-failed" and b"@@PROGRESS 94" in done.stdout,
               done.stdout[-300:])
+
+        print("StickS3 port coming back: the settings only go to the same stick")
+        mac, other_mac = "7C:E8:B1:00:00:01", "7C:E8:B1:00:00:02"
+        done, fake = run_flasher({"chip": "esp32s3", "vanish_after_flash": True, "usb_serial": mac,
+                                  "return_as": ("cu.usbmodem-renamed", mac)}, install + ["--provision"], settings)
+        check("same stick under a new name: the settings arrive", done.returncode == 0 and fake.provisioned is not None
+              and b"cu.usbmodem-renamed" in done.stdout, done.stdout[-300:])
+        done, fake = run_flasher({"chip": "esp32s3", "vanish_after_flash": True, "usb_serial": mac,
+                                  "return_as": ("cu.usbmodem-other", other_mac)}, install + ["--provision"], settings, timeout=60)
+        check("another StickS3 shows up instead: nothing sent to it", fake.provisioned is None
+              and error_code(done) == "settings-failed", done.stdout[-300:])
+        done, fake = run_flasher({"chip": "esp32s3", "vanish_after_flash": True, "usb_serial": mac,
+                                  "return_as": ("cu.usbmodem-test", other_mac)}, install + ["--provision"], settings, timeout=60)
+        check("another StickS3 under the old name: nothing sent to it either", fake.provisioned is None
+              and error_code(done) == "settings-failed", done.stdout[-300:])
 
         print("Firmware for the other stick: nothing may be written")
         done, fake = run_flasher({"chip": "esp32s3"}, ["--install", plus2, "--baud", "115200"])

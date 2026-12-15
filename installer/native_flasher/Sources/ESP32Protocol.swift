@@ -5,6 +5,8 @@ enum ESP32Error: Error {
     case commandFailed(String)
     case invalidResponse(String)
     case wrongChip(UInt32)
+    /// A chip we know, but not the one the firmware package is for
+    case chipMismatch(found: Chip, expected: Chip)
     case flashTooSmall(Int)
     case flashUnreadable(UInt32)
     case verifyFailed(String)
@@ -29,7 +31,15 @@ struct ESP32Response {
     let payload: Data
 }
 
-/// ESP32 serial bootloader protocol, ROM loader and stub.
+/// How the chip is put into its ROM loader through the USB port's DTR and RTS lines
+enum ResetStyle {
+    /// A USB serial chip whose DTR and RTS drive IO0 and EN through transistors (M5StickC Plus2)
+    case classic
+    /// The ESP32-S3's own USB-Serial/JTAG port, which reads DTR and RTS itself (StickS3)
+    case usbJTAG
+}
+
+/// ESP32 and ESP32-S3 serial bootloader protocol, ROM loader and stub.
 final class ESP32Protocol {
     private enum Command {
         static let flashBegin: UInt8 = 0x02
@@ -50,12 +60,14 @@ final class ESP32Protocol {
         static let flashMD5: UInt8 = 0x13
     }
 
-    /// Only the original ESP32 has this value here; every other Espressif chip differs.
-    private static let chipMagicRegister: UInt32 = 0x4000_1000
-    static let esp32ChipMagic: UInt32 = 0x00f0_1d83
-
     private let port: SerialPort
     private(set) var usingStub = false
+    var resetStyle: ResetStyle = .classic
+    /// Known once detectChip() has read it
+    private(set) var chip: Chip?
+    /// Largest block for a RAM upload and for a compressed flash write. Smaller over USB-OTG.
+    private(set) var ramBlockSize = 0x1800
+    private(set) var flashWriteSize = 0x4000
 
     init(port: SerialPort) {
         self.port = port
@@ -63,10 +75,18 @@ final class ESP32Protocol {
 
     // MARK: Reset
 
-    /// Classic esptool sequence. DTR drives IO0 and RTS drives EN, both active low through the
-    /// board's transistors: the chip leaves reset with IO0 low and starts the ROM loader.
     func enterBootloader() throws {
         usingStub = false
+        switch resetStyle {
+        case .classic: try classicReset()
+        case .usbJTAG: try usbJTAGReset()
+        }
+        port.flush()
+    }
+
+    /// Classic esptool sequence. DTR drives IO0 and RTS drives EN, both active low through the
+    /// board's transistors: the chip leaves reset with IO0 low and starts the ROM loader.
+    private func classicReset() throws {
         try port.setDTR(false)
         try port.setRTS(true)
         usleep(100_000)
@@ -75,10 +95,28 @@ final class ESP32Protocol {
         usleep(50_000)
         try port.setDTR(false)
         usleep(50_000)
-        port.flush()
     }
 
-    /// Reset into the firmware.
+    /// esptool's USBJTAGSerialReset, line by line. The USB-Serial/JTAG port takes DTR as IO0 and
+    /// RTS as reset, in its own logic rather than through pins. The lines go through (1,1), never
+    /// (0,0), on the way into reset.
+    private func usbJTAGReset() throws {
+        try port.setRTS(false)
+        try port.setDTR(false)  // Idle
+        usleep(100_000)
+        try port.setDTR(true)  // IO0 low
+        try port.setRTS(false)
+        usleep(100_000)
+        try port.setRTS(true)  // Reset
+        try port.setDTR(false)
+        try port.setRTS(true)
+        usleep(100_000)
+        try port.setDTR(false)
+        try port.setRTS(false)  // Out of reset, into the ROM loader
+        usleep(50_000)
+    }
+
+    /// Reset into the firmware. The same RTS pulse on both kinds of port (esptool's HardReset).
     func hardReset() throws {
         usingStub = false
         try port.setDTR(false)
@@ -118,10 +156,32 @@ final class ESP32Protocol {
         throw ESP32Error.syncFailed("No answer from the bootloader: \(String(describing: lastError))")
     }
 
-    /// Refuses anything but an ESP32, before anything is written.
-    func verifyChip() throws {
-        let magic = try readRegister(ESP32Protocol.chipMagicRegister)
-        guard magic == ESP32Protocol.esp32ChipMagic else { throw ESP32Error.wrongChip(magic) }
+    /// Refuses anything but an ESP32 or ESP32-S3, before anything is written.
+    func detectChip() throws -> Chip {
+        let magic = try readRegister(Chip.magicRegister)
+        guard let found = Chip(magic: magic) else { throw ESP32Error.wrongChip(magic) }
+        chip = found
+        return found
+    }
+
+    /// What esptool does on an ESP32-S3 right after connecting (esp32s3.py, _post_connect).
+    /// Over USB-Serial/JTAG nothing feeds the RTC watchdogs, which then reset the chip mid-write.
+    func prepareChip() throws {
+        guard chip == .esp32s3 else { return }
+        let uart = try readRegister(ESP32S3USB.uartNumberRegister) & 0xff
+        if uart == ESP32S3USB.usbOTG {
+            ramBlockSize = ESP32S3USB.otgBlockSize
+            flashWriteSize = ESP32S3USB.otgBlockSize
+        } else if uart == ESP32S3USB.usbSerialJTAG {
+            try writeRegister(ESP32S3USB.wdtWriteProtect, ESP32S3USB.wdtKey)
+            try writeRegister(ESP32S3USB.wdtConfig0, 0)
+            try writeRegister(ESP32S3USB.wdtWriteProtect, 0)
+
+            try writeRegister(ESP32S3USB.swdWriteProtect, ESP32S3USB.swdKey)
+            let swd = try readRegister(ESP32S3USB.swdConfig)
+            try writeRegister(ESP32S3USB.swdConfig, swd | ESP32S3USB.swdAutoFeed)
+            try writeRegister(ESP32S3USB.swdWriteProtect, 0)
+        }
     }
 
     func spiAttach() throws {
@@ -130,11 +190,13 @@ final class ESP32Protocol {
     }
 
     func uploadStub() throws {
-        try uploadSegment(ESP32Stub.textData, to: ESP32Stub.textStart)
-        try uploadSegment(ESP32Stub.dataData, to: ESP32Stub.dataStart)
+        guard let chip = chip else { throw ESP32Error.invalidResponse("Chip not identified") }
+        let stub = chip.stub
+        try uploadSegment(stub.text, to: stub.textStart)
+        try uploadSegment(stub.data, to: stub.dataStart)
 
         // The stub takes over right after this: its "OHAI" may arrive with or before the reply
-        try send(Command.memEnd, args(0, ESP32Stub.entry))
+        try send(Command.memEnd, args(0, stub.entry))
 
         let hello = Data("OHAI".utf8)
         let deadline = Date().addingTimeInterval(5)
@@ -152,7 +214,7 @@ final class ESP32Protocol {
     }
 
     private func uploadSegment(_ data: Data, to address: UInt32) throws {
-        let blockSize: UInt32 = 0x1800
+        let blockSize = UInt32(ramBlockSize)
         let blocks = (UInt32(data.count) + blockSize - 1) / blockSize
         try send(Command.memBegin, args(UInt32(data.count), blocks, blockSize, address))
         _ = try readResponse(Command.memBegin)
@@ -178,9 +240,9 @@ final class ESP32Protocol {
 
     /// Reads the flash's JEDEC ID by driving the SPI1 peripheral directly, like esptool.
     func flashSizeBytes() throws -> Int {
-        let base: UInt32 = 0x3ff4_2000
-        let cmdReg = base + 0x00, usrReg = base + 0x1c, usr2Reg = base + 0x24
-        let mosiLenReg = base + 0x28, misoLenReg = base + 0x2c, w0Reg = base + 0x80
+        guard let spi = chip?.spi else { throw ESP32Error.invalidResponse("Chip not identified") }
+        let cmdReg = spi.base, usrReg = spi.base + spi.usr, usr2Reg = spi.base + spi.usr2
+        let mosiLenReg = spi.base + spi.mosiLength, misoLenReg = spi.base + spi.misoLength, w0Reg = spi.base + spi.w0
         let usrCommand: UInt32 = 1 << 31, usrMiso: UInt32 = 1 << 28, cmdStart: UInt32 = 1 << 18
         let readID: UInt32 = 0x9f
 
@@ -228,7 +290,7 @@ final class ESP32Protocol {
     /// The stub acknowledges a block before writing it. A register read only gets
     /// its answer once every block is really in the flash.
     func waitForWrites(timeout: TimeInterval) throws {
-        _ = try readRegister(ESP32Protocol.chipMagicRegister, timeout: timeout)
+        _ = try readRegister(Chip.magicRegister, timeout: timeout)
     }
 
     /// MD5 the chip computes from what is really in its flash.
@@ -288,7 +350,7 @@ final class ESP32Protocol {
 
                 let value = UInt32(bytes[4]) | UInt32(bytes[5]) << 8 | UInt32(bytes[6]) << 16 | UInt32(bytes[7]) << 24
                 let payload = Data(bytes[8...])
-                // The status sits at the end: 4 bytes from the ROM, 2 from the stub
+                // The status sits at the end: 4 bytes from the ROM (ESP32 and ESP32-S3), 2 from the stub
                 let statusLength = usingStub ? 2 : 4
                 guard payload.count >= statusLength else {
                     throw ESP32Error.invalidResponse("Reply without status")

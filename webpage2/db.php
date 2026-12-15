@@ -14,7 +14,7 @@ if (is_dir(privateDir()) && is_writable(privateDir())) {
 }
 
 // Email configuration
-define('NOTIFICATION_EMAIL', 'matthias+firebird@sala.ch');
+define('NOTIFICATION_EMAIL', 'matthias+zitrospot@sala.ch');
 define('FROM_EMAIL', 'shop@zitro.spot');
 define('SITE_NAME', 'Zitro');
 

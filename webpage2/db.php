@@ -111,6 +111,13 @@ function deviceAvailable($code) {
 }
 
 /**
+ * Order number as people see it: the database id plus 47380, so the first order is #47381
+ */
+function orderNumber($id) {
+    return 47380 + (int)$id;
+}
+
+/**
  * Validate email address
  */
 function validateEmail($email) {

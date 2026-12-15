@@ -106,7 +106,8 @@ try {
         getUserAgent()
     ]);
 
-    $orderId = $db->lastInsertId();
+    // The number everybody sees (#47381 for the first order); the database keeps its own id
+    $orderId = orderNumber($db->lastInsertId());
 
     // Log order
     error_log("New order #$orderId: {$input['email']} - {$input['country']} - \${$totalCost}");

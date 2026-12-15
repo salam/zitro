@@ -165,7 +165,7 @@ try {
                     <tbody>
                         <?php foreach ($orders as $order): ?>
                             <tr>
-                                <td>#<?php echo $order['id']; ?></td>
+                                <td>#<?php echo orderNumber($order['id']); ?></td>
                                 <td><?php echo htmlspecialchars($order['full_name']); ?></td>
                                 <td><?php echo htmlspecialchars($order['email']); ?></td>
                                 <td><?php echo htmlspecialchars($order['country']); ?></td>

@@ -224,8 +224,12 @@ final class Flasher {
                 port.path = path
                 do {
                     try port.open()
-                    note("Back on \((path as NSString).lastPathComponent)")
-                    return
+                    // Still our device now that it's open: nothing else took the name in between
+                    if returningPort() == path {
+                        note("Back on \((path as NSString).lastPathComponent)")
+                        return
+                    }
+                    port.close()
                 } catch SerialPortError.busy(let detail) {
                     throw SerialPortError.busy(detail)
                 } catch {

@@ -548,6 +548,10 @@ html[lang="bn"] {
     flex-shrink: 0;
 }
 
+.success-text p + p {
+    margin-top: 6px;
+}
+
 /* Hero figure */
 
 .hero-figure-wrap {
@@ -1632,6 +1636,86 @@ a.footer-col-head:hover {
     border-bottom: none;
 }
 
+/* Shop: buy the bare stick at a shop and install Zitro yourself */
+.buy-yourself {
+    margin-top: 28px;
+    background: var(--leaf-soft);
+    border: 1px solid rgba(79, 118, 53, 0.25);
+    border-radius: var(--radius-md);
+    padding: 22px 22px 18px;
+}
+
+.buy-yourself h2 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    margin-bottom: 6px;
+}
+
+.buy-yourself p {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+}
+
+.buy-yourself-shops {
+    display: grid;
+    gap: 10px;
+    margin: 16px 0 14px;
+}
+
+.shop-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.shop-link:hover,
+.shop-link:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+    border-color: var(--leaf);
+}
+
+.shop-link-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    line-height: 1.3;
+}
+
+.shop-link-text span {
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+}
+
+.shop-link-arrow {
+    font-size: 1.2rem;
+    color: var(--leaf-deep);
+}
+
+.stick-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    flex: none;
+    border: 1px solid var(--line);
+}
+
+.stick-swatch-plus2 { background: var(--citrus); }
+.stick-swatch-s3 { background: #9a9a9a; }
+
+.buy-yourself-next a {
+    color: var(--leaf-deep);
+    font-weight: 600;
+}
+
 .order-form-container {
     background: var(--card);
     border: 1px solid var(--line);
@@ -1766,6 +1850,27 @@ a.footer-col-head:hover {
 
 .stick-color {
     margin-left: auto;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+}
+
+/* A stick that can't be ordered right now: greyed out, with the reason on its own line */
+.stick-choice .stick-option-out {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    cursor: not-allowed;
+    background: transparent;
+}
+
+.stick-option-out .stick-dot,
+.stick-option-out .stick-name,
+.stick-option-out .stick-color {
+    opacity: 0.45;
+}
+
+.stick-note {
+    flex-basis: 100%;
+    padding-left: 34px;
     font-size: 0.85rem;
     color: var(--ink-soft);
 }

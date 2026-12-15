@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Pošalji poveznicu za preuzimanje",
   "1f97232a": "Poslat ćemo ti poveznicu za preuzimanje. Primat ćeš novosti kad se proizvod razvija. Poštujemo tvoju privatnost. Odjaviti se možeš u svakom trenutku.",
-  "8cd69dec": "Provjeri e-poštu za poveznicu za preuzimanje.",
+  "4af28d5e": "Hvala! Poveznica za preuzimanje stiže u tvoj sandučić.",
+  "491b44fd": "Hvala! Poslali smo ti e-poruku. Instalacijski program za StickS3 je na putu, a javit ćemo ti se ponovno čim bude spreman.",
+  "4f02f7e0": "Zitro se zasad instalira s Maca. Više piše u e-poruci.",
   "8ee3507d": "zitro · 17 g · stane u džep, u patent, na vrpcu oko vrata",
   "b2c94434": "<span>0 feedova</span><span class=\"proof-dot\">·</span><span>0 obavijesti</span><span class=\"proof-dot\">·</span><span>0 reklama</span>",
   "8aac746a": "odgovori i ugasi se",
@@ -536,6 +538,10 @@
   "5f003a0e": "✓ Jednostavno postavljanje preko telefona (captive portal)",
   "87f34acf": "✓ USB-C kabel u kompletu",
   "331744fe": "✓ 30 dana jamstva",
+  "16be8d0c": "Ili kupi stick sam",
+  "c47c9432": "Zitro radi na dva sticka tvrtke M5Stack koje možeš naručiti u ovim trgovinama. Zatim instaliraj Zitro našim besplatnim instalacijskim programom za Mac.",
+  "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>u Chipdepotu, Švicarska</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>u trgovini M5Stack</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
+  "cc853be6": "Imaš stick? <a href=\"index.html?download=true\">Preuzmi instalacijski program</a>. Instalacijski program za StickS3 je na putu: ostavi ondje svoju e-poštu i javit ćemo ti se čim bude spreman.",
   "ebc7f692": "Naruči svoj Zitro",
   "9abbc007": "Adresa za dostavu",
   "0fe2b40f": "Ime i prezime",
@@ -565,7 +571,7 @@
   "dbfa1de3": "Dostava",
   "ad066d9d": "Ukupno",
   "5994dd24": "Nastavi na plaćanje",
-  "53614086": "Trenutačno ne dostavljamo u SAD. Stick možeš naručiti na <a href=\"https://www.amazon.de/-/en/Official-M5StickC-Development-ESP32-PICO-V3-02-Controller/dp/B0CWFN391J\" target=\"_blank\" rel=\"noopener\">Amazonu</a> i zatim instalirati Zitro aplikaciju našim <a href=\"index.html?download=true\">instalerom</a>.",
+  "af6a9905": "Trenutačno ne dostavljamo u SAD. Stick možeš naručiti u <a href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\">trgovini M5Stack</a> i zatim instalirati Zitro našim <a href=\"index.html?download=true\">instalacijskim programom</a>.",
   "707adee2": "Sigurno plaćanje omogućuje Stripe",
   "27542dda": "Naruči Zitro, džepni UI kojeg pitaš i odložiš. S već instaliranim firmverom i spreman za korištenje odmah iz kutije.",
   "ad2bbd6b": "Zitro AI stick",
@@ -574,12 +580,14 @@
   "c8bfa751": "Na kojem uređaju želiš Zitro?",
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "žuti",
-  "ba9ab39a": "sivi"
+  "ba9ab39a": "sivi",
+  "5237d7d3": "trenutačno nije dostupan"
  },
  "js": {
   "+ Full list": "+ Cijeli popis",
   "– Hide extras": "– Sakrij dodatno",
   "Sending...": "Slanje...",
+  "Too many requests. Please try again later.": "Previše zahtjeva. Pokušaj ponovo kasnije.",
   "Error: {message}": "Pogreška: {message}",
   "Failed to send download link. Please try again.": "Slanje poveznice za preuzimanje nije uspjelo. Pokušaj ponovo.",
   "Subscribing...": "Pretplaćivanje...",
@@ -591,5 +599,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Narudžba primljena!\n\nBroj narudžbe: #{id}\nUkupno: {total}\n\nJavit ćemo ti se na {email} s podacima za plaćanje.",
   "Proceed to Payment": "Nastavi na plaćanje",
   "An error occurred. Please try again.": "Došlo je do pogreške. Pokušaj ponovo."
+ },
+ "mail": {
+  "Hello,": "Bok,",
+  "Your Zitro installer": "Tvoj instalacijski program za Zitro",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Hvala na zanimanju za Zitro! Evo instalacijskog programa za tvoj {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Otvori preuzetu datoteku i pokreni „Install Zitro”. Spoji stick podatkovnim USB-C kabelom i prati aplikaciju. Traje otprilike minutu.",
+  "Zitro for your {stick} is on its way": "Zitro za tvoj {stick} je na putu",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Hvala na zanimanju za Zitro! Instalacijski program za {stick} još nije spreman, ali je na putu. Poslat ćemo ti e-poruku čim bude.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Odabrao si Windows: Zitro se zasad instalira s Maca (macOS 11 ili noviji).",
+  "All the best,": "Srdačan pozdrav,"
  }
 }

@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Отправить ссылку для скачивания",
   "1f97232a": "Ссылка для скачивания придёт вам на почту. Мы будем сообщать вам о развитии продукта. Мы уважаем вашу приватность. Отписаться можно в любой момент.",
-  "8cd69dec": "Проверьте почту: там ссылка для скачивания.",
+  "4af28d5e": "Спасибо! Ссылка для скачивания уже летит к вам на почту.",
+  "491b44fd": "Спасибо! Мы отправили вам письмо. Установщик для StickS3 уже в пути, и мы напишем снова, как только он будет готов.",
+  "4f02f7e0": "Пока Zitro устанавливается с Mac. Подробнее — в письме.",
   "8ee3507d": "zitro · 17 г · помещается в карман, на молнию, на шнурок",
   "b2c94434": "<span>0 лент</span><span class=\"proof-dot\">·</span><span>0 уведомлений</span><span class=\"proof-dot\">·</span><span>0 рекламы</span>",
   "8aac746a": "отвечает — и гаснет",
@@ -536,6 +538,10 @@
   "5f003a0e": "✓ Простая настройка через телефон (captive portal)",
   "87f34acf": "✓ Кабель USB-C в комплекте",
   "331744fe": "✓ 30 дней гарантии",
+  "16be8d0c": "Или купите устройство сами",
+  "c47c9432": "Zitro работает на двух устройствах от M5Stack, которые можно заказать в этих магазинах. Затем установите Zitro с помощью нашего бесплатного установщика для Mac.",
+  "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>в Chipdepot, Швейцария</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>в магазине M5Stack</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
+  "cc853be6": "Устройство уже у вас? <a href=\"index.html?download=true\">Получите установщик</a>. Установщик для StickS3 уже в пути: оставьте там свою почту, и мы напишем, как только он будет готов.",
   "ebc7f692": "Закажите свой Zitro",
   "9abbc007": "Адрес доставки",
   "0fe2b40f": "Полное имя",
@@ -565,7 +571,7 @@
   "dbfa1de3": "Доставка",
   "ad066d9d": "Итого",
   "5994dd24": "Перейти к оплате",
-  "53614086": "Сейчас мы не доставляем в США. Вы можете заказать Stick на <a href=\"https://www.amazon.de/-/en/Official-M5StickC-Development-ESP32-PICO-V3-02-Controller/dp/B0CWFN391J\" target=\"_blank\" rel=\"noopener\">Amazon</a>, а потом установить приложение Zitro нашим <a href=\"index.html?download=true\">установщиком</a>.",
+  "af6a9905": "Сейчас мы не доставляем в США. Устройство можно заказать в <a href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\">магазине M5Stack</a>, а затем установить Zitro с помощью нашего <a href=\"index.html?download=true\">установщика</a>.",
   "707adee2": "Безопасная оплата на базе Stripe",
   "27542dda": "Закажите Zitro — карманный ИИ, которого спрашивают и откладывают. С уже установленной прошивкой, готов к работе сразу из коробки.",
   "ad2bbd6b": "ИИ-стик Zitro",
@@ -574,12 +580,14 @@
   "c8bfa751": "На каком устройстве должен быть Zitro?",
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "жёлтый",
-  "ba9ab39a": "серый"
+  "ba9ab39a": "серый",
+  "5237d7d3": "сейчас нет в наличии"
  },
  "js": {
   "+ Full list": "+ Полный список",
   "– Hide extras": "– Свернуть",
   "Sending...": "Отправка...",
+  "Too many requests. Please try again later.": "Слишком много запросов. Попробуйте позже.",
   "Error: {message}": "Ошибка: {message}",
   "Failed to send download link. Please try again.": "Не удалось отправить ссылку для скачивания. Попробуйте ещё раз.",
   "Subscribing...": "Подписка...",
@@ -591,5 +599,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Заказ получен!\n\nНомер заказа: #{id}\nИтого: {total}\n\nМы свяжемся с вами по адресу {email} по поводу оплаты.",
   "Proceed to Payment": "Перейти к оплате",
   "An error occurred. Please try again.": "Произошла ошибка. Попробуйте ещё раз."
+ },
+ "mail": {
+  "Hello,": "Здравствуйте!",
+  "Your Zitro installer": "Ваш установщик Zitro",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Спасибо за интерес к Zitro! Вот установщик для вашего {stick}:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Откройте скачанный файл и запустите «Install Zitro». Подключите устройство кабелем USB-C для передачи данных и следуйте указаниям приложения. Это займёт около минуты.",
+  "Zitro for your {stick} is on its way": "Zitro для вашего {stick} уже в пути",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Спасибо за интерес к Zitro! Установщик для {stick} ещё не готов, но уже в пути. Мы пришлём вам письмо, как только он будет готов.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Вы выбрали Windows: пока Zitro устанавливается с Mac (macOS 11 или новее).",
+  "All the best,": "Всего доброго,"
  }
 }

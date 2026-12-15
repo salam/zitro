@@ -22,7 +22,9 @@
   "0640028a": "Windows",
   "bf70a6e7": "Στείλε σύνδεσμο λήψης",
   "1f97232a": "Θα σου σταλεί ένας σύνδεσμος λήψης. Θα λαμβάνεις ενημερώσεις όσο το προϊόν εξελίσσεται. Σεβόμαστε την ιδιωτικότητά σου. Μπορείς να διαγραφείς οποιαδήποτε στιγμή.",
-  "8cd69dec": "Έλεγξε το email σου για τον σύνδεσμο λήψης.",
+  "4af28d5e": "Ευχαριστούμε! Ο σύνδεσμος λήψης έρχεται στα εισερχόμενά σου.",
+  "491b44fd": "Ευχαριστούμε! Σου στείλαμε ένα email. Το πρόγραμμα εγκατάστασης για το StickS3 έρχεται σύντομα, και θα σου ξαναγράψουμε μόλις είναι έτοιμο.",
+  "4f02f7e0": "Προς το παρόν, το Zitro εγκαθίσταται από Mac. Περισσότερα στο email.",
   "8ee3507d": "zitro · 17 g · χωράει σε τσέπη, σε φερμουάρ, σε κορδόνι λαιμού",
   "b2c94434": "<span>0 ροές</span><span class=\"proof-dot\">·</span><span>0 ειδοποιήσεις</span><span class=\"proof-dot\">·</span><span>0 διαφημίσεις</span>",
   "8aac746a": "απαντά και μετά σβήνει",
@@ -536,6 +538,10 @@
   "5f003a0e": "✓ Εύκολη ρύθμιση από το κινητό (captive portal)",
   "87f34acf": "✓ Καλώδιο USB-C περιλαμβάνεται",
   "331744fe": "✓ 30 ημέρες εγγύηση",
+  "16be8d0c": "Ή αγόρασε μόνος σου το stick",
+  "c47c9432": "Το Zitro τρέχει σε δύο sticks της M5Stack που μπορείς να παραγγείλεις από αυτά τα καταστήματα. Μετά εγκατέστησε το Zitro με το δωρεάν πρόγραμμα εγκατάστασης για Mac.",
+  "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>στο Chipdepot, Ελβετία</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>στο κατάστημα της M5Stack</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
+  "cc853be6": "Έχεις το stick σου; <a href=\"index.html?download=true\">Πάρε το πρόγραμμα εγκατάστασης</a>. Το πρόγραμμα εγκατάστασης για το StickS3 έρχεται: άφησε εκεί το email σου και θα σου γράψουμε μόλις είναι έτοιμο.",
   "ebc7f692": "Παράγγειλε το Zitro σου",
   "9abbc007": "Διεύθυνση αποστολής",
   "0fe2b40f": "Ονοματεπώνυμο",
@@ -565,7 +571,7 @@
   "dbfa1de3": "Αποστολή",
   "ad066d9d": "Σύνολο",
   "5994dd24": "Συνέχεια στην πληρωμή",
-  "53614086": "Προς το παρόν δεν στέλνουμε στις ΗΠΑ. Μπορείς να παραγγείλεις το Stick στο <a href=\"https://www.amazon.de/-/en/Official-M5StickC-Development-ESP32-PICO-V3-02-Controller/dp/B0CWFN391J\" target=\"_blank\" rel=\"noopener\">Amazon</a> και μετά να εγκαταστήσεις την εφαρμογή Zitro με τον <a href=\"index.html?download=true\">Installer</a> μας.",
+  "af6a9905": "Προς το παρόν δεν αποστέλλουμε στις ΗΠΑ. Μπορείς να παραγγείλεις το stick από το <a href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\">κατάστημα της M5Stack</a> και μετά να εγκαταστήσεις το Zitro με το <a href=\"index.html?download=true\">πρόγραμμα εγκατάστασης</a> μας.",
   "707adee2": "Ασφαλής πληρωμή με την τεχνολογία του Stripe",
   "27542dda": "Παράγγειλε το Zitro, το AI τσέπης που ρωτάς και αφήνεις κάτω. Με το firmware ήδη εγκατεστημένο και έτοιμο για χρήση κατευθείαν από το κουτί.",
   "ad2bbd6b": "Zitro AI stick",
@@ -574,12 +580,14 @@
   "c8bfa751": "Σε ποια συσκευή να έρθει το Zitro;",
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "κίτρινο",
-  "ba9ab39a": "γκρι"
+  "ba9ab39a": "γκρι",
+  "5237d7d3": "μη διαθέσιμο προς το παρόν"
  },
  "js": {
   "+ Full list": "+ Πλήρης λίστα",
   "– Hide extras": "– Απόκρυψη επιπλέον",
   "Sending...": "Αποστολή...",
+  "Too many requests. Please try again later.": "Πάρα πολλά αιτήματα. Δοκίμασε ξανά αργότερα.",
   "Error: {message}": "Σφάλμα: {message}",
   "Failed to send download link. Please try again.": "Η αποστολή του συνδέσμου λήψης απέτυχε. Δοκίμασε ξανά.",
   "Subscribing...": "Εγγραφή...",
@@ -591,5 +599,15 @@
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Η παραγγελία παραλήφθηκε!\n\nΑριθμός παραγγελίας: #{id}\nΣύνολο: {total}\n\nΘα επικοινωνήσουμε μαζί σου στο {email} για τα στοιχεία πληρωμής.",
   "Proceed to Payment": "Συνέχεια στην πληρωμή",
   "An error occurred. Please try again.": "Παρουσιάστηκε σφάλμα. Δοκίμασε ξανά."
+ },
+ "mail": {
+  "Hello,": "Γεια σου,",
+  "Your Zitro installer": "Το πρόγραμμα εγκατάστασης του Zitro",
+  "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Ευχαριστούμε για το ενδιαφέρον σου για το Zitro! Ορίστε το πρόγραμμα εγκατάστασης για το {stick} σου:",
+  "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Άνοιξε το αρχείο που κατέβασες και ξεκίνα το «Install Zitro». Σύνδεσε το stick με ένα καλώδιο δεδομένων USB-C και ακολούθησε την εφαρμογή. Διαρκεί περίπου ένα λεπτό.",
+  "Zitro for your {stick} is on its way": "Το Zitro για το {stick} σου έρχεται σύντομα",
+  "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Ευχαριστούμε για το ενδιαφέρον σου για το Zitro! Το πρόγραμμα εγκατάστασης για το {stick} δεν είναι ακόμη έτοιμο, αλλά έρχεται. Θα σου στείλουμε email μόλις είναι.",
+  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Επέλεξες Windows: προς το παρόν, το Zitro εγκαθίσταται από Mac (macOS 11 ή νεότερο).",
+  "All the best,": "Με τις καλύτερες ευχές,"
  }
 }

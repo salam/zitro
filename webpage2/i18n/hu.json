@@ -598,7 +598,10 @@
   "Processing...": "Feldolgozás …",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Rendelés megérkezett!\n\nRendelésszám: #{id}\nÖsszesen: {total}\n\nA fizetés részleteivel a(z) {email} címen keresünk.",
   "Proceed to Payment": "Tovább a fizetéshez",
-  "An error occurred. Please try again.": "Valami elromlott. Próbáld meg újra."
+  "An error occurred. Please try again.": "Valami elromlott. Próbáld meg újra.",
+  "The payment was canceled and nothing was charged. You can order again below.": "A fizetés megszakadt, semmit sem terheltünk. Lent újra rendelhetsz.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Köszönjük! A fizetésed úton van. Amint megerősítik, becsomagoljuk a Zitródat.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Köszönjük! A(z) #{id} számú rendelés ki van fizetve. A Zitród hamarosan útnak indul."
  },
  "mail": {
   "Hello,": "Szia!",

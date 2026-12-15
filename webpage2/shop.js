@@ -32,8 +32,52 @@ const usShippingMessage = document.getElementById('usShippingMessage');
 const newsletterForm = document.getElementById('newsletterForm');
 const newsletterEmail = document.getElementById('newsletterEmail');
 
-// Initialize Stripe (replace with your publishable key)
-const stripe = Stripe('pk_test_YOUR_PUBLISHABLE_KEY_HERE');
+const orderResult = document.getElementById('orderResult');
+
+// Shows what became of an order, above the form. `text` builds the message, so it can be built again in
+// another language: site.js sets <html lang> when a translation has arrived or the visitor picks a language
+let orderResultText = null;
+function showOrderResult(text, good) {
+    orderResultText = text;
+    orderResult.textContent = text();
+    orderResult.classList.toggle('order-result-good', !!good);
+    orderResult.classList.remove('hidden');
+    orderResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+new MutationObserver(() => {
+    if (orderResultText) orderResult.textContent = orderResultText();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+// Back from Stripe's payment page: shop.html?order=paid&session_id=… or ?order=canceled
+async function showReturnFromPayment() {
+    const query = new URLSearchParams(location.search);
+    const outcome = query.get('order');
+    if (!outcome) return;
+    // A reload shouldn't show the message again
+    history.replaceState(null, '', location.pathname);
+
+    if (outcome === 'canceled') {
+        showOrderResult(() => T('The payment was canceled and nothing was charged. You can order again below.'), false);
+        return;
+    }
+    if (outcome !== 'paid') return;
+
+    const waiting = () => T('Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.');
+    try {
+        const response = await fetch('order-status.php?session_id=' + encodeURIComponent(query.get('session_id') || ''));
+        const data = await response.json();
+        if (data.success && data.data.paid) {
+            showOrderResult(() => T('Thank you! Order #{id} is paid. Your Zitro will be on its way soon.')
+                .replace('{id}', data.data.orderId), true);
+        } else {
+            showOrderResult(waiting, true);
+        }
+    } catch (error) {
+        console.error('Error checking the order:', error);
+        showOrderResult(waiting, true);
+    }
+}
+showReturnFromPayment();
 
 // Calculate shipping
 function calculateShipping() {
@@ -113,21 +157,13 @@ orderForm.addEventListener('submit', async (e) => {
         const data = await response.json();
 
         if (data.success) {
-            // Order saved successfully
-            console.log('Order submitted:', data.data);
+            // With Stripe set up on the server, the buyer pays right away on Stripe's page
+            if (data.data.checkoutUrl) {
+                window.location.href = data.data.checkoutUrl;
+                return;
+            }
 
-            // In production with Stripe configured, you would:
-            // 1. Use the sessionId from the response to redirect to Stripe
-            // if (data.data.sessionId) {
-            //     const result = await stripe.redirectToCheckout({
-            //         sessionId: data.data.sessionId
-            //     });
-            //     if (result.error) {
-            //         alert(result.error.message);
-            //     }
-            // }
-
-            // For now, show success message
+            // No payment page: the order is stored, and payment is arranged by e-mail
             alert(T('Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe\'ll contact you at {email} for payment details.')
                 .replace('{id}', data.data.orderId).replace('{total}', '$' + totalCost.toFixed(2))
                 .replace('{email}', formData.email));

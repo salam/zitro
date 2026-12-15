@@ -598,7 +598,10 @@
   "Processing...": "प्रोसेस हो रहा है...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "ऑर्डर मिल गया!\n\nऑर्डर ID: #{id}\nकुल: {total}\n\nभुगतान की जानकारी के लिए हम {email} पर आपसे संपर्क करेंगे।",
   "Proceed to Payment": "भुगतान के लिए आगे बढ़ें",
-  "An error occurred. Please try again.": "कोई गड़बड़ हो गई। कृपया दोबारा कोशिश कीजिए।"
+  "An error occurred. Please try again.": "कोई गड़बड़ हो गई। कृपया दोबारा कोशिश कीजिए।",
+  "The payment was canceled and nothing was charged. You can order again below.": "भुगतान रद्द कर दिया गया और कोई शुल्क नहीं लिया गया। आप नीचे फिर से ऑर्डर कर सकते हैं।",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "धन्यवाद! आपका भुगतान प्रक्रिया में है। पुष्टि होते ही आपका Zitro पैक कर दिया जाएगा।",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "धन्यवाद! ऑर्डर #{id} का भुगतान हो गया है। आपका Zitro जल्द ही रवाना होगा।"
  },
  "mail": {
   "Hello,": "नमस्ते,",

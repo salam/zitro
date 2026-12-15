@@ -598,7 +598,10 @@
   "Processing...": "Обробка...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Замовлення отримано!\n\nНомер замовлення: #{id}\nРазом: {total}\n\nМи зв'яжемося з вами за адресою {email} щодо оплати.",
   "Proceed to Payment": "Перейти до оплати",
-  "An error occurred. Please try again.": "Сталася помилка. Спробуйте ще раз."
+  "An error occurred. Please try again.": "Сталася помилка. Спробуйте ще раз.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Оплату скасовано, нічого не списано. Нижче можна замовити ще раз.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Дякуємо! Твій платіж у дорозі. Щойно його підтвердять, ми запакуємо твій Zitro.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Дякуємо! Замовлення #{id} оплачено. Твій Zitro скоро вирушить у дорогу."
  },
  "mail": {
   "Hello,": "Вітаємо!",

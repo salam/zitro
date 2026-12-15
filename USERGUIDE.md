@@ -41,6 +41,7 @@ Zitro can answer with different AI providers. Pick one on the setup page under *
 - Product comparison table vs other AI gadgets (Meta glasses, Bee, Rabbit R1, and more)
 - Get Zitro: say which stick you have, the M5Stack StickS3 or the M5StickC PLUS2, enter your e-mail, and the installer link arrives right away, in the language the page is in. Both sticks get the same installer (1.3), which sees which stick is plugged in. Zitro installs from a Mac; if you pick Windows, the mail says so
 - The shop, with Zitro pre-flashed on the gray StickS3. The yellow PLUS2 is not available right now: the order form shows it greyed out
+  - Pay right away by card on Stripe's secure payment page, in US dollars. Back in the shop you see your order number and that it's paid. If you cancel the payment, nothing is charged and you can order again
 - Pages for young minds, screen detox and creativity
 - Direct access to the GitHub repository
 

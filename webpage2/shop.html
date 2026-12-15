@@ -59,9 +59,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Instrument+Sans:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1.1.12">
+    <link rel="stylesheet" href="styles.css?v=1.1.13">
     <script>/* Languages: keep the English text hidden until site.js has put in the translation (at most 2 s) */try{var zl=new URLSearchParams(location.search).get('lang')||localStorage.getItem('zitroLang')||navigator.language||'en';if(zl.slice(0,2).toLowerCase()!=='en'){document.documentElement.classList.add('i18n-wait');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2000)}}catch(e){}</script>
-    <script src="https://js.stripe.com/v3/"></script>
 </head>
 <body>
     <!-- Header -->
@@ -136,6 +135,8 @@
 
                     <div class="order-form-container reveal">
                         <h2 data-i18n="ebc7f692">Order your Zitro</h2>
+
+                        <div id="orderResult" class="order-result hidden" role="status"></div>
 
                         <form id="orderForm" class="order-form">
                             <div class="form-section">
@@ -310,6 +311,6 @@
     </footer>
 
     <script src="site.js?v=1.1.0"></script>
-    <script src="shop.js?v=1.3.0"></script>
+    <script src="shop.js?v=1.4.0"></script>
 </body>
 </html>

@@ -598,7 +598,10 @@
   "Processing...": "Apstrādā...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Pasūtījums saņemts!\n\nPasūtījuma ID: #{id}\nKopā: {total}\n\nMēs sazināsimies ar jums pa {email}, lai pārrunātu maksājuma informāciju.",
   "Proceed to Payment": "Turpināt uz maksājumu",
-  "An error occurred. Please try again.": "Radās kļūda. Lūdzu, mēģiniet vēlreiz."
+  "An error occurred. Please try again.": "Radās kļūda. Lūdzu, mēģiniet vēlreiz.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Maksājums tika atcelts, un nekas netika ieturēts. Vari pasūtīt vēlreiz zemāk.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Paldies! Tavs maksājums ir ceļā. Tiklīdz tas būs apstiprināts, tavs Zitro tiks iepakots.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Paldies! Pasūtījums #{id} ir apmaksāts. Tavs Zitro drīz dosies ceļā."
  },
  "mail": {
   "Hello,": "Sveiki!",

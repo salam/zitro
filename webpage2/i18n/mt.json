@@ -598,7 +598,10 @@
   "Processing...": "Qed jiġi pproċessat...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Ordni riċevuta!\n\nID tal-ordni: #{id}\nTotal: {total}\n\nSa nikkuntattjawk fuq {email} għad-dettalji tal-ħlas.",
   "Proceed to Payment": "Kompli għall-ħlas",
-  "An error occurred. Please try again.": "Seħħ żball. Erġa’ pprova."
+  "An error occurred. Please try again.": "Seħħ żball. Erġa’ pprova.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Il-ħlas ġie kkanċellat u ma ttieħed xejn. Tista' terġa' tordna hawn taħt.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Grazzi! Il-ħlas tiegħek jinsab fi triqtu. Hekk kif jiġi kkonfermat, iż-Zitro tiegħek jiġi ppakkjat.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Grazzi! L-ordni #{id} tħallset. Iż-Zitro tiegħek dalwaqt ikun fi triqtu."
  },
  "mail": {
   "Hello,": "Bonġu,",

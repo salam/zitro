@@ -598,7 +598,10 @@
   "Processing...": "Се обработува ...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Нарачката е примена!\n\nБрој на нарачка: #{id}\nВкупно: {total}\n\nЌе ти се јавиме на {email} за плаќањето.",
   "Proceed to Payment": "Продолжи кон плаќање",
-  "An error occurred. Please try again.": "Настана грешка. Обиди се повторно."
+  "An error occurred. Please try again.": "Настана грешка. Обиди се повторно.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Плаќањето е откажано и ништо не е наплатено. Подолу можеш повторно да нарачаш.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Благодариме! Твојата уплата е на пат. Штом биде потврдена, твојот Zitro ќе биде спакуван.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Благодариме! Нарачката #{id} е платена. Твојот Zitro наскоро тргнува."
  },
  "mail": {
   "Hello,": "Здраво,",

@@ -598,7 +598,10 @@
   "Processing...": "Elavurar...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Empustaziun retschertga!\n\nNumer d’empustaziun: #{id}\nTotal: {total}\n\nNus ta contactain sut {email} per ils detagls da pajament.",
   "Proceed to Payment": "Ir a la paja",
-  "An error occurred. Please try again.": "I è success in sbagl. Emprova anc ina giada."
+  "An error occurred. Please try again.": "I è success in sbagl. Emprova anc ina giada.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Il pajament è vegnì interrut, i n'è vegnì debità nagut. Ti pos empustar danovamain qua sutvart.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Grazia! Tes pajament è en viadi. Uschespert ch'el è confermà, vegn tes Zitro pachetà.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Grazia! L'empustaziun #{id} è pajada. Tes Zitro sa metta bainprest en viadi."
  },
  "mail": {
   "Hello,": "Allegra,",

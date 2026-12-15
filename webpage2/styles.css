@@ -1896,6 +1896,20 @@ a.footer-col-head:hover {
     width: 100%;
 }
 
+/* Shop: what became of an order, after coming back from the payment page */
+.order-result {
+    background: var(--citrus-soft);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    font-weight: 600;
+}
+
+.order-result-good {
+    background: #e6efdf;
+    color: #2f4a23;
+}
+
 .us-shipping-message {
     background: var(--citrus-soft);
     border-radius: var(--radius-md);

@@ -598,7 +598,10 @@
   "Processing...": "İşleniyor...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Sipariş alındı!\n\nSipariş no: #{id}\nToplam: {total}\n\nÖdeme ayrıntıları için {email} adresinden size ulaşacağız.",
   "Proceed to Payment": "Ödemeye geç",
-  "An error occurred. Please try again.": "Bir hata oluştu. Lütfen tekrar deneyin."
+  "An error occurred. Please try again.": "Bir hata oluştu. Lütfen tekrar deneyin.",
+  "The payment was canceled and nothing was charged. You can order again below.": "Ödeme iptal edildi ve hiçbir ücret alınmadı. Aşağıdan yeniden sipariş verebilirsin.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Teşekkürler! Ödemen yolda. Onaylanır onaylanmaz Zitro'n paketlenecek.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Teşekkürler! #{id} numaralı sipariş ödendi. Zitro'n yakında yola çıkacak."
  },
  "mail": {
   "Hello,": "Merhaba,",

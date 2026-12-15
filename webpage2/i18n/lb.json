@@ -598,7 +598,10 @@
   "Processing...": "Gëtt verschafft...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "Bestellung krut!\n\nBestellnummer: #{id}\nTotal: {total}\n\nMir mellen eis bei dir op {email} fir d’Detailer zur Bezuelung.",
   "Proceed to Payment": "Weider zur Bezuelung",
-  "An error occurred. Please try again.": "Et ass e Feeler geschitt. Probéier et w.e.g. nach eng Kéier."
+  "An error occurred. Please try again.": "Et ass e Feeler geschitt. Probéier et w.e.g. nach eng Kéier.",
+  "The payment was canceled and nothing was charged. You can order again below.": "D'Bezuelung gouf ofgebrach, et gouf näischt belaascht. Du kanns hei ënnen nach eng Kéier bestellen.",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "Merci! Deng Bezuelung ass ënnerwee. Soubal se bestätegt ass, gëtt däin Zitro agepaakt.",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "Merci! D'Bestellung #{id} ass bezuelt. Däin Zitro mécht sech geschwënn op de Wee."
  },
  "mail": {
   "Hello,": "Moien,",

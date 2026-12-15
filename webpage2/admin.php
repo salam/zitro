@@ -171,7 +171,7 @@ try {
                                 <td><?php echo htmlspecialchars($order['country']); ?></td>
                                 <td><?php echo htmlspecialchars(deviceName($order['device'] ?? 'plus2') ?? ($order['device'] ?? '')); ?></td>
                                 <td>$<?php echo number_format($order['total_cost'], 2); ?></td>
-                                <td><span class="badge badge-pending"><?php echo htmlspecialchars($order['order_status']); ?></span></td>
+                                <td><span class="badge badge-<?php echo $order['order_status'] === 'paid' ? 'yes' : 'pending'; ?>"><?php echo htmlspecialchars($order['order_status']); ?></span><?php if (!empty($order['stripe_payment_intent'])): ?> <a href="https://dashboard.stripe.com/payments/<?php echo rawurlencode($order['stripe_payment_intent']); ?>" target="_blank" rel="noopener">Stripe</a><?php endif; ?></td>
                                 <td><?php echo date('M j, Y H:i', strtotime($order['ordered_at'])); ?></td>
                             </tr>
                         <?php endforeach; ?>

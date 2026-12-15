@@ -598,7 +598,10 @@
   "Processing...": "প্রক্রিয়া চলছে...",
   "Order received!\n\nOrder ID: #{id}\nTotal: {total}\n\nWe'll contact you at {email} for payment details.": "অর্ডার পাওয়া গেছে!\n\nঅর্ডার আইডি: #{id}\nমোট: {total}\n\nপেমেন্টের বিস্তারিত জানাতে আমরা {email} ঠিকানায় যোগাযোগ করব।",
   "Proceed to Payment": "পেমেন্টে এগোন",
-  "An error occurred. Please try again.": "কিছু একটা ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+  "An error occurred. Please try again.": "কিছু একটা ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "The payment was canceled and nothing was charged. You can order again below.": "পেমেন্ট বাতিল হয়েছে এবং কোনো টাকা কাটা হয়নি। নিচে আবার অর্ডার করতে পারো।",
+  "Thank you! Your payment is on its way. As soon as it is confirmed, your Zitro will be packed.": "ধন্যবাদ! তোমার পেমেন্ট প্রক্রিয়াধীন। নিশ্চিত হলেই তোমার Zitro প্যাক করা হবে।",
+  "Thank you! Order #{id} is paid. Your Zitro will be on its way soon.": "ধন্যবাদ! অর্ডার #{id}-এর টাকা পরিশোধ হয়েছে। তোমার Zitro শিগগিরই রওনা দেবে।"
  },
  "mail": {
   "Hello,": "নমস্কার,",

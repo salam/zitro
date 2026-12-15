@@ -541,7 +541,6 @@
   "16be8d0c": "Arba įsigykite įrenginį patys",
   "c47c9432": "Zitro veikia dviejuose M5Stack įrenginiuose, kuriuos galite užsisakyti šiose parduotuvėse. Tada įdiekite Zitro mūsų nemokama diegimo programa, skirta „Mac“.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>Chipdepot, Šveicarija</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>M5Stack parduotuvėje</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Jau turite įrenginį? <a href=\"index.html?download=true\">Gaukite diegimo programą</a>. StickS3 diegimo programa jau ruošiama: palikite ten savo el. paštą ir parašysime, kai tik ji bus paruošta.",
   "ebc7f692": "Užsisakykite savo Zitro",
   "9abbc007": "Pristatymo adresas",
   "0fe2b40f": "Vardas ir pavardė",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "geltonas",
   "ba9ab39a": "pilkas",
-  "5237d7d3": "šiuo metu neturime"
+  "5237d7d3": "šiuo metu neturime",
+  "1f04c966": "Jau turite įrenginį? <a href=\"index.html?download=true\">Gaukite diegimo programą</a>. Viena programa įdiegia Zitro abiejuose įrenginiuose: ji pati atpažįsta, kurį prijungėte."
  },
  "js": {
   "+ Full list": "+ Pilnas sąrašas",

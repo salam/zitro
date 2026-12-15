@@ -541,7 +541,6 @@
   "16be8d0c": "或者自己购买设备",
   "c47c9432": "Zitro 可运行在 M5Stack 的两款设备上，你可以在以下商店订购。然后用我们免费的 Mac 安装程序装上 Zitro。",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>在 Chipdepot，瑞士</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>在 M5Stack 官方商店</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "已经有设备了？<a href=\"index.html?download=true\">获取安装程序</a>。StickS3 的安装程序正在准备中：在那里留下你的邮箱，准备好后我们会第一时间写信给你。",
   "ebc7f692": "订购你的 Zitro",
   "9abbc007": "收货地址",
   "0fe2b40f": "姓名",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "黄色",
   "ba9ab39a": "灰色",
-  "5237d7d3": "暂时缺货"
+  "5237d7d3": "暂时缺货",
+  "1f04c966": "已经有设备了？<a href=\"index.html?download=true\">获取安装程序</a>。一个应用就能把 Zitro 装到两款设备上：它会自动识别你插上的是哪一款。"
  },
  "js": {
   "+ Full list": "+ 完整列表",

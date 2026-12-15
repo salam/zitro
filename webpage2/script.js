@@ -37,7 +37,7 @@ downloadBtnTop.addEventListener('click', () => {
     }
 });
 
-// Device question handlers: the stick goes with the request, as the StickS3 gets its own installer
+// Device question handlers: the stick goes with the request, so the mail and the admin page name it
 function chooseDevice(device) {
     hasDevice = device;
     deviceQuestion.classList.add('hidden');

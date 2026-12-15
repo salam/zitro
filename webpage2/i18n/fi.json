@@ -541,7 +541,6 @@
   "16be8d0c": "Tai osta tikku itse",
   "c47c9432": "Zitro toimii kahdella M5Stackin tikulla, joita voit tilata näistä kaupoista. Asenna sitten Zitro ilmaisella Mac-asennusohjelmallamme.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>Chipdepotista, Sveitsi</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>M5Stackin kaupasta</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Onko tikku jo sinulla? <a href=\"index.html?download=true\">Hae asennusohjelma</a>. StickS3:n asennusohjelma on tulossa: jätä sähköpostiosoitteesi sinne, niin kirjoitamme heti, kun se on valmis.",
   "ebc7f692": "Tilaa Zitro",
   "9abbc007": "Toimitusosoite",
   "0fe2b40f": "Koko nimi",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "keltainen",
   "ba9ab39a": "harmaa",
-  "5237d7d3": "ei saatavilla juuri nyt"
+  "5237d7d3": "ei saatavilla juuri nyt",
+  "1f04c966": "Onko tikku jo sinulla? <a href=\"index.html?download=true\">Hae asennusohjelma</a>. Yksi sovellus asentaa Zitron kumpaankin tikkuun: se tunnistaa, kumman kytkit."
  },
  "js": {
   "+ Full list": "+ Koko lista",

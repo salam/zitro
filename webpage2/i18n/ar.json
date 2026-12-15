@@ -541,7 +541,6 @@
   "16be8d0c": "أو اشترِ الجهاز بنفسك",
   "c47c9432": "يعمل Zitro على جهازين من M5Stack يمكنك طلبهما من هذه المتاجر. ثم ثبّت Zitro باستخدام برنامج التثبيت المجاني لأجهزة Mac.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>من Chipdepot، سويسرا</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>من متجر M5Stack</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "هل لديك الجهاز؟ <a href=\"index.html?download=true\">احصل على برنامج التثبيت</a>. برنامج التثبيت لجهاز StickS3 في الطريق: اترك بريدك الإلكتروني هناك وسنكتب إليك فور جاهزيته.",
   "ebc7f692": "اطلب Zitro الخاص بك",
   "9abbc007": "عنوان الشحن",
   "0fe2b40f": "الاسم الكامل",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "أصفر",
   "ba9ab39a": "رمادي",
-  "5237d7d3": "غير متوفر حاليًا"
+  "5237d7d3": "غير متوفر حاليًا",
+  "1f04c966": "هل لديك الجهاز؟ <a href=\"index.html?download=true\">احصل على برنامج التثبيت</a>. تطبيق واحد يثبّت Zitro على الجهازين: يتعرّف على الجهاز الذي وصلته."
  },
  "js": {
   "+ Full list": "+ القائمة الكاملة",

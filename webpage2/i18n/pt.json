@@ -541,7 +541,6 @@
   "16be8d0c": "Ou compra tu o stick",
   "c47c9432": "O Zitro funciona em dois sticks da M5Stack que podes encomendar nestas lojas. Depois instala o Zitro com o nosso instalador gratuito para Mac.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>na Chipdepot, Suíça</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>na loja da M5Stack</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Já tens o teu stick? <a href=\"index.html?download=true\">Obtém o instalador</a>. O instalador para o StickS3 está a caminho: deixa lá o teu e-mail e escrevemos-te assim que estiver pronto.",
   "ebc7f692": "Encomenda o teu Zitro",
   "9abbc007": "Morada de envio",
   "0fe2b40f": "Nome completo",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "amarelo",
   "ba9ab39a": "cinzento",
-  "5237d7d3": "indisponível de momento"
+  "5237d7d3": "indisponível de momento",
+  "1f04c966": "Já tens o teu stick? <a href=\"index.html?download=true\">Obtém o instalador</a>. Uma só app instala o Zitro nos dois sticks: reconhece qual ligaste."
  },
  "js": {
   "+ Full list": "+ Lista completa",

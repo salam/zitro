@@ -541,7 +541,6 @@
   "16be8d0c": "Oder kaf de Stick selwer",
   "c47c9432": "Zitro leeft op zwee Sticks vun M5Stack, déi s du an dëse Buttéker bestelle kanns. Duerno spills du Zitro mat eisem gratis Installer fir de Mac drop.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>bei Chipdepot, Schwäiz</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>am M5Stack-Store</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Hues du däi Stick? <a href=\"index.html?download=true\">Hol dir den Installer</a>. Den Installer fir de StickS3 ass ënnerwee: Looss do deng E-Mail, a mir schreiwen dir, soubal en prett ass.",
   "ebc7f692": "Bestell däin Zitro",
   "9abbc007": "Liwweradress",
   "0fe2b40f": "Ganzen Numm",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "giel",
   "ba9ab39a": "gro",
-  "5237d7d3": "am Moment net ze kréien"
+  "5237d7d3": "am Moment net ze kréien",
+  "1f04c966": "Hues du däi Stick? <a href=\"index.html?download=true\">Hol dir den Installer</a>. Eng App installéiert Zitro op béide Sticken: si erkennt, wéi ee s du ugeschloss hues."
  },
  "js": {
   "+ Full list": "+ Ganz Lëscht",

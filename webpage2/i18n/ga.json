@@ -541,7 +541,6 @@
   "16be8d0c": "Nó ceannaigh an maide tú féin",
   "c47c9432": "Ritheann Zitro ar dhá mhaide ó M5Stack is féidir leat a ordú ó na siopaí seo. Ansin suiteáil Zitro lenár suiteálaí saor in aisce don Mac.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>ag Chipdepot, an Eilvéis</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>i siopa M5Stack</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "An bhfuil do mhaide agat? <a href=\"index.html?download=true\">Faigh an suiteálaí</a>. Tá an suiteálaí don StickS3 ar a bhealach: fág do ríomhphost ansin agus scríobhfaimid chomh luath agus a bheidh sé réidh.",
   "ebc7f692": "Ordaigh do Zitro",
   "9abbc007": "Seoladh seachadta",
   "0fe2b40f": "Ainm iomlán",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "buí",
   "ba9ab39a": "liath",
-  "5237d7d3": "níl sé ar fáil faoi láthair"
+  "5237d7d3": "níl sé ar fáil faoi láthair",
+  "1f04c966": "An bhfuil do mhaide agat? <a href=\"index.html?download=true\">Faigh an suiteálaí</a>. Suiteálann aip amháin Zitro ar an dá mhaide: aithníonn sí cé acu atá plugáilte isteach agat."
  },
  "js": {
   "+ Full list": "+ Liosta iomlán",

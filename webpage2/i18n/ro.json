@@ -541,7 +541,6 @@
   "16be8d0c": "Sau cumpără singur dispozitivul",
   "c47c9432": "Zitro rulează pe două dispozitive M5Stack pe care le poți comanda din aceste magazine. Apoi instalează Zitro cu programul nostru gratuit de instalare pentru Mac.",
   "d432d6dc": "<a class=\"shop-link\" href=\"https://chipdepot.ch/shop/m5sticks3-esp32s3-mini-iot-dev-kit/\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-s3\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5Stack StickS3</strong> <span>la Chipdepot, Elveția</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a> <a class=\"shop-link\" href=\"https://shop.m5stack.com/products/m5stickc-plus2-esp32-mini-iot-development-kit?variant=44269818216705\" target=\"_blank\" rel=\"noopener\"> <span class=\"stick-swatch stick-swatch-plus2\" aria-hidden=\"true\"></span> <span class=\"shop-link-text\"> <strong>M5StickC PLUS2</strong> <span>în magazinul M5Stack</span> </span> <span class=\"shop-link-arrow\" aria-hidden=\"true\">↗</span> </a>",
-  "cc853be6": "Ai dispozitivul? <a href=\"index.html?download=true\">Ia programul de instalare</a>. Programul de instalare pentru StickS3 e pe drum: lasă-ți acolo adresa de e-mail și îți scriem imediat ce e gata.",
   "ebc7f692": "Comandă-ți Zitro",
   "9abbc007": "Adresa de livrare",
   "0fe2b40f": "Nume complet",
@@ -581,7 +580,8 @@
   "c38dd1a3": "M5Stack StickS3",
   "05bf6449": "galben",
   "ba9ab39a": "gri",
-  "5237d7d3": "indisponibil momentan"
+  "5237d7d3": "indisponibil momentan",
+  "1f04c966": "Ai dispozitivul? <a href=\"index.html?download=true\">Ia programul de instalare</a>. O singură aplicație instalează Zitro pe ambele dispozitive: recunoaște singură pe care l-ai conectat."
  },
  "js": {
   "+ Full list": "+ Lista completă",

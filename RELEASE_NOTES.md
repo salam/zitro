@@ -2,7 +2,7 @@
 
 ## Tue 15 Dec, 2026
 
-- **Install Zitro on Linux**: open the new installer page on zitro.spot, plug in your stick and click. No download, straight from Chrome, Chromium or Edge. Works for both sticks, and your WiFi and settings stay.
+- **Install Zitro on Linux**: open the new installer page on zitro.spot, plug in your stick and click. No download, straight from Chrome, Chromium or Edge. Works for both sticks, and your WiFi and settings stay. The page speaks all 40 languages of the site.
 - **Pay in the shop**: order your Zitro and pay right away on Stripe's secure payment page. Back in the shop, you see your order number and that it's paid.
 - **Mail from the shop**: e-mails from Zitro now come from shop@zitro.spot.
 - **Proper order numbers**: your order confirmation now shows a five-digit number, starting at #47381.

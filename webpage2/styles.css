@@ -1079,9 +1079,10 @@ html[lang="bn"] {
 
 /* ---------- Device pro/con cards (compare page) ---------- */
 
+/* minmax(0, …): a long word must not push its column wider than the others */
 .device-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 44px 20px;
     margin-top: 8px;
 }
@@ -1093,6 +1094,7 @@ html[lang="bn"] {
         var(--card);
     border-radius: var(--radius-lg);
     padding: 34px 30px;
+    overflow-wrap: break-word;
 }
 
 .device-card.highlight {
@@ -2119,7 +2121,7 @@ a.footer-col-head:hover {
     .testimonials-grid,
     .edge-grid,
     .device-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .feature-card,

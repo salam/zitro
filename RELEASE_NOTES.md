@@ -1,5 +1,9 @@
 # Release Notes
 
+## Wed 16 Dec, 2026
+
+- **zitro.spot fits your phone**: pages no longer slide sideways, whichever of the 40 languages you read them in. Hold your phone sideways and the menu now fits too.
+
 ## Tue 15 Dec, 2026
 
 - **Print your getting-started sheet**: one A4 page, two sides. The front sets up Zitro with your phone, the back has eight questions to try and a list of everything else. Find it on zitro.spot under the "Get Zitro" button, in the language you're reading.

@@ -4,6 +4,7 @@
 
 - **zitro.spot fits your phone**: pages no longer slide sideways, whichever of the 40 languages you read them in. Hold your phone sideways and the menu now fits too.
 - **Tidy cards on the Compare page**: all device cards are now equally wide in every language, and long words break neatly.
+- **See the vocabulary trainer as it really looks**: the getting-started sheet now shows the real screen from the stick, in all 40 languages. Print it again if you like.
 
 ## Tue 15 Dec, 2026
 

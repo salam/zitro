@@ -72,9 +72,10 @@ function initDatabase() {
         }
 
         // Orders paid with Stripe: the payment page they were sent to, the payment itself and when it came in;
-        // remote_addr is the connection (connectionKey) that the order limits count
+        // remote_addr is the connection (connectionKey) that the order limits count. shipped_at: when the admin marked
+        // the order as shipped (admin.php). order_status stays 'paid' then, as the payment code and the limits go by it
         foreach (['stripe_session_id' => 'TEXT', 'stripe_payment_intent' => 'TEXT', 'paid_at' => 'DATETIME',
-                  'remote_addr' => 'TEXT'] as $column => $type) {
+                  'remote_addr' => 'TEXT', 'shipped_at' => 'DATETIME'] as $column => $type) {
             if (!in_array($column, $orderColumns, true)) {
                 $db->exec("ALTER TABLE orders ADD COLUMN $column $type");
             }

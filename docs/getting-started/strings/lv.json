@@ -1,0 +1,224 @@
+{
+  "lang": "lv",
+  "title": "Pirmie soļi ar Zitro",
+  "lead": "Vienreiz iestati Zitro ar tālruni. Pēc tam tikai nospied un runā.",
+  "have_h": "Sagatavo",
+  "have": [
+    "Savu tālruni",
+    "Sava WiFi nosaukumu un paroli",
+    "Mākslīgā intelekta (MI) atslēgu, visvienkāršāk no <b>platform.openai.com/api-keys</b>. <b>Nokopē to tagad:</b> iestatīšanas laikā tālrunim nav interneta."
+  ],
+  "setup_h": "Iestatīšana ar tālruni",
+  "steps": [
+    {
+      "h": "Ieslēdz",
+      "p": "StickS3: vienreiz nospied ieslēgšanas pogu. PLUS2: turi to 2 sekundes. Zitro rāda <b>SETUP</b>. Ekrāns paliek tumšs? Uzlādē ar USB-C."
+    },
+    {
+      "h": "Pievienojies WiFi „zitro”",
+      "p": "Noskenē šo kodu ar tālruņa kameru vai izvēlies <b>zitro</b> WiFi iestatījumos. Paroles nav. Atveras iestatīšanas lapa."
+    },
+    {
+      "h": "Izvēlies savu MI",
+      "p": "Pieskaries <b>Let’s start</b>, izvēlies pakalpojumu, ielīmē atslēgu un pieskaries <b>Save AI settings</b>."
+    },
+    {
+      "h": "Pievieno mājas WiFi",
+      "p": "Ievadi nosaukumu un paroli un pieskaries <b>Add network</b>. Zitro restartējas un pieslēdzas internetam."
+    }
+  ],
+  "tips": [
+    "<b>Lapa neatveras?</b> Paliec tīklā „zitro”, pat ja tālrunis saka, ka interneta nav. Pārlūkā atver <b>zitro.local</b> vai <b>192.168.4.1</b>.",
+    "<b>Izvēlnes ir vācu valodā.</b> Jautā latviski, un Zitro atbildēs latviski. Ja sadaļā <b>Settings</b> izvēlēsies angļu valodu, tas atbildēs angliski.",
+    "<b>Zitro nevar pieslēgties?</b> Pārbaudi paroli. Vajag 2,4 GHz WiFi, 5 GHz tīklus Zitro neredz."
+  ],
+  "use_h": "Kā lietot Zitro",
+  "btn_power": "Ieslēgšanas poga",
+  "btn_front": "Priekšējā poga",
+  "btn_side": "Sānu poga",
+  "s3_note": "StickS3: zila priekšējā poga",
+  "plus2_note": "PLUS2: priekšējā poga ar „M5”",
+  "use": [
+    {
+      "k": "front",
+      "h": "Jautā",
+      "p": "Nospied priekšējo pogu un runā, kamēr pildās lodziņi. Tev ir 5 sekundes."
+    },
+    {
+      "k": "front2",
+      "h": "Klausies atbildi",
+      "p": "Ātri nospied priekšējo pogu divreiz un tad jautā. Zitro nolasīs atbildi priekšā."
+    },
+    {
+      "k": "turn",
+      "h": "Apskati attēlu",
+      "p": "Pagriez ierīci vertikāli, tad atkal horizontāli. Tāpat tiksi atpakaļ pie teksta."
+    },
+    {
+      "k": "side",
+      "h": "Atver izvēlni",
+      "p": "Sākuma ekrānā nospied sānu pogu. Nospied vēlreiz, lai ietu uz leju. Izvēlies ar priekšējo pogu."
+    },
+    {
+      "k": "shake",
+      "h": "Saņem pārsteigumu",
+      "p": "Sakrati ierīci."
+    },
+    {
+      "k": "wake",
+      "h": "Pamodini",
+      "p": "Zitro guļ, lai taupītu bateriju. Nospied priekšējo pogu."
+    }
+  ],
+  "first_h": "Vispirms pamēģini šo",
+  "first_say": "„Cik tālu ir Mēness?”",
+  "first_p": "Pēc iestatīšanas Zitro pats tev visu izrādīs. Gribi redzēt vēlreiz? Saki „Ko tu proti?”",
+  "later_p": "<b>Jauns WiFi vai atslēga?</b> Izvēlnē izvēlies zobratus (Settings) vai saki „Atver iestatījumu lapu”. Tad atkal pievienojies „zitro”.",
+  "qr_guide": "Ceļvedis tālrunim: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Apgriez lapu: ko vari jautāt",
+  "back_title": "Ko es varu jautāt?",
+  "back_lead": "Visu, saviem vārdiem. Te ir astoņi jautājumi sākumam.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Zvaigznes",
+      "say": "„Kur ir Orions?”",
+      "p": "Grozi ierīci un aplūko debesis. Pazaudēji Orionu? Seko dzeltenajai bultiņai."
+    },
+    {
+      "img": "heart",
+      "t": "Sirds",
+      "say": "„Parādi man sirdi 3D”",
+      "p": "Pagriez ierīci, un sirds griežas līdzi. Pamēģini arī smadzenes, aci vai skeletu."
+    },
+    {
+      "img": "music",
+      "t": "Mūzika",
+      "say": "„Atskaņo Odu priekam”",
+      "p": "Nots uz dzeltenās līnijas ir tā, kas tieši tagad skan. Sānu poga ieslēdz pauzi."
+    },
+    {
+      "img": "print",
+      "t": "Drukāšana",
+      "say": "„Parādi man Mēness foto”",
+      "p": "Kad ekrānā ir foto, turi sānu pogu 1 sekundi un atlaid. Tālāk ekrāns tevi aizvedīs līdz WiFi printerim."
+    },
+    {
+      "img": "words",
+      "t": "Angļu valodas vārdi",
+      "say": "„Trenēsim angļu valodu, Unit 1”",
+      "p": "Tiem, kas runā vāciski: ieraugi vārdu un pasaki to angliski. Skolas sarakstam saki „Augšupielādē vārdu sarakstus”."
+    },
+    {
+      "img": "timeline",
+      "t": "Vēsture",
+      "say": "„Parādi kosmosa izpētes laika līniju”",
+      "p": "Sasver ierīci pa labi, lai redzētu nākamo notikumu, pa kreisi, lai ietu atpakaļ."
+    },
+    {
+      "img": "molecule",
+      "t": "Ķīmija",
+      "say": "„Kā ir uzbūvēts kofeīns?”",
+      "p": "Īsts 3D modelis. Katra krāsa ir viens atomu veids, piemēram, C ir ogleklis."
+    },
+    {
+      "img": "clock",
+      "t": "Pasaules pulkstenis",
+      "say": "„Cik pulkstenis ir Tokijā?”",
+      "p": "Uzzini, cik pulkstenis ir tur un mājās un kur uz Zemes tagad ir nakts."
+    }
+  ],
+  "more_h": "Un vēl daudz kas",
+  "more": [
+    [
+      "Fizika",
+      "„Kā darbojas svira?”"
+    ],
+    [
+      "Gadalaiki un planētas",
+      "„Kāpēc ir gadalaiki?”"
+    ],
+    [
+      "Mēness fāzes",
+      "„Parādi Mēness fāzes”"
+    ],
+    [
+      "Skaņas viļņi",
+      "„Kas ir viļņa garums?”"
+    ],
+    [
+      "Kosmosa stacija tiešraidē",
+      "„Kur ir ISS?”"
+    ],
+    [
+      "Globuss",
+      "„Kur ir Materhorns?”"
+    ],
+    [
+      "Dinozauri",
+      "„Cik liels bija brahiozaurs?”"
+    ],
+    [
+      "Šūnas",
+      "„Kā ir uzbūvēta augu šūna?”"
+    ],
+    [
+      "DNS un olbaltumvielas",
+      "„Parādi DNS 3D”"
+    ],
+    [
+      "Kristāli",
+      "„Parādi dimantu 3D”"
+    ],
+    [
+      "Formas",
+      "„Kā izskatās ikosaedrs?”"
+    ],
+    [
+      "Matemātika",
+      "„Cik ir 12 reiz 34?”"
+    ],
+    [
+      "Līknes",
+      "„Uzzīmē sin(x)”"
+    ],
+    [
+      "Receptes",
+      "„Kā pagatavot pankūkas?”"
+    ],
+    [
+      "Taimeri",
+      "„Taimeris uz 5 minūtēm”"
+    ],
+    [
+      "MI attēli",
+      "„Uzzīmē pūķi ar cepuri”"
+    ],
+    [
+      "Veikala spēle angliski",
+      "„Spēlēsim veikalu”"
+    ],
+    [
+      "Papildu jautājumi",
+      "„Un cik augsts tas ir?”"
+    ],
+    [
+      "Iestatījumi ar balsi",
+      "„Skaļums uz 150”"
+    ],
+    [
+      "Miers naktī",
+      "„Ieslēdz vecāku slēdzi” (plkst. 20–6)"
+    ]
+  ],
+  "idea_h": "Nezini, ko jautāt?",
+  "idea_p": "Sākuma ekrānā nospied sānu pogu. Izvēlnē ir 16 lietas, ko pamēģināt. Tām vajag WiFi, bet nevajag MI atslēgu, un tās neko nemaksā.",
+  "check_p": "MI var kļūdīties. Svarīgo pārbaudi.",
+  "foot": "Darbojas uz M5StickC PLUS2 un M5Stack StickS3",
+  "skip_p": "WiFi un atslēga jau ievadīti lietotnē Install Zitro? Pārej pie „Kā lietot Zitro”.",
+  "site": {
+    "pdf": "Izdrukā pirmo soļu lapu (PDF)",
+    "onboarding": "Sākt"
+  },
+  "wifi_label": "WiFi: zitro"
+}

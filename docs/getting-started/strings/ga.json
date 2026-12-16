@@ -1,0 +1,223 @@
+{
+  "lang": "ga",
+  "title": "Tosaigh le Zitro",
+  "lead": "Socraigh uair amháin é le do ghuthán. Ansin, brúigh agus labhair.",
+  "have_h": "Bíodh agat",
+  "have": [
+    "Do ghuthán",
+    "Ainm agus pasfhocal do WiFi",
+    "Eochair AI: ó <b>platform.openai.com/api-keys</b> is fusa. <b>Cóipeáil anois í:</b> beidh do ghuthán as líne le linn an tsocraithe."
+  ],
+  "setup_h": "Socrú le do ghuthán",
+  "steps": [
+    {
+      "h": "Cuir ar siúl é",
+      "p": "StickS3: brúigh an cnaipe cumhachta uair amháin. PLUS2: coinnigh é 2 shoicind. Feicfidh tú <b>SETUP</b>. Scáileán dorcha? Luchtaigh le USB-C é."
+    },
+    {
+      "h": "Ceangail le WiFi “zitro”",
+      "p": "Scan an cód seo le ceamara do ghutháin, nó roghnaigh <b>zitro</b> sna socruithe WiFi. Níl pasfhocal ann. Osclaíonn an leathanach socraithe."
+    },
+    {
+      "h": "Roghnaigh AI",
+      "p": "Tapáil <b>Let’s start</b>, roghnaigh soláthraí, greamaigh an eochair agus tapáil <b>Save AI settings</b>."
+    },
+    {
+      "h": "Cuir leis WiFi an tí",
+      "p": "Cuir isteach an t-ainm agus an pasfhocal agus tapáil <b>Add network</b>. Atosaíonn Zitro agus téann sé ar líne."
+    }
+  ],
+  "tips": [
+    "<b>An leathanach gan oscailt?</b> Fan ar “zitro” fiú má fheiceann tú “gan idirlíon”. Oscail <b>zitro.local</b> nó <b>192.168.4.1</b> sa bhrabhsálaí.",
+    "<b>Tá na roghchláir i nGearmáinis.</b> Cuir ceist i nGaeilge. Mura dtuigeann Zitro thú, bain triail as Béarla.",
+    "<b>Nach bhfuil Zitro ag ceangal?</b> Seiceáil an pasfhocal. Teastaíonn WiFi 2.4 GHz uaidh agus ní fheiceann sé WiFi 5 GHz."
+  ],
+  "use_h": "Conas é a úsáid",
+  "btn_power": "Cnaipe cumhachta",
+  "btn_front": "Cnaipe tosaigh",
+  "btn_side": " Cnaipe taoibh",
+  "s3_note": "StickS3: cnaipe tosaigh gorm",
+  "plus2_note": "PLUS2: cnaipe tosaigh le M5 air",
+  "use": [
+    {
+      "k": "front",
+      "h": "Cuir ceist",
+      "p": "Brúigh an cnaipe tosaigh, ansin labhair fad atá na boscaí ag líonadh. Tá 5 shoicind agat."
+    },
+    {
+      "k": "front2",
+      "h": "Freagra os ard",
+      "p": "Brúigh an cnaipe tosaigh faoi dhó go tapa agus cuir ceist. Léann Zitro an freagra duit."
+    },
+    {
+      "k": "turn",
+      "h": "Féach ar an bpictiúr",
+      "p": "Cuir an bata ina sheasamh, ansin leag ar a thaobh arís é. Déan arís é don téacs."
+    },
+    {
+      "k": "side",
+      "h": "Oscail an roghchlár",
+      "p": "Brúigh an cnaipe taoibh ar an scáileán tosaigh. Brúigh arís le dul síos. Roghnaíonn an cnaipe tosaigh."
+    },
+    {
+      "k": "shake",
+      "h": "Faigh iontas",
+      "p": "Croith an bata."
+    },
+    {
+      "k": "wake",
+      "h": "Dúisigh é",
+      "p": "Codlaíonn sé leis an gceallra a spáráil. Brúigh an cnaipe tosaigh."
+    }
+  ],
+  "first_h": "Triail é seo ar dtús",
+  "first_say": "“Cá fhad uainn an Ghealach?”",
+  "first_p": "Tar éis an tsocraithe, tugann Zitro turas duit. Leis an turas a fheiceáil arís, abair “Cad is féidir leat a dhéanamh?”",
+  "later_p": "<b>WiFi nó eochair nua?</b> Roghnaigh Settings (na giaranna) sa roghchlár, nó abair “Oscail an leathanach socruithe”. Ansin ceangail le “zitro” arís.",
+  "qr_guide": "Treoir don ghuthán: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Iompaigh an bhileog: ceisteanna le cur",
+  "back_title": "Cad a fhiafróidh mé?",
+  "back_lead": "Rud ar bith, i d’fhocail féin. Seo ocht gceist le tosú.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Réaltaí",
+      "say": "“Cá bhfuil Orion?”",
+      "p": "Cas an bata le breathnú timpeall na spéire. Orion caillte agat? Lean an tsaighead bhuí."
+    },
+    {
+      "img": "heart",
+      "t": "Croí",
+      "say": "“Taispeáin an croí dom i 3D”",
+      "p": "Cas an bata agus casann an croí freisin. Triail an inchinn, an tsúil nó an cnámharlach."
+    },
+    {
+      "img": "music",
+      "t": "Ceol",
+      "say": "“Seinn Óid don Áthas”",
+      "p": "Is é an nóta ar an líne bhuí an ceann a chloiseann tú. Cuireann an cnaipe taoibh an t-amhrán ar sos."
+    },
+    {
+      "img": "print",
+      "t": "Priontáil",
+      "say": "“Taispeáin grianghraf den Ghealach dom”",
+      "p": "Agus an grianghraf ar an scáileán, coinnigh an cnaipe taoibh síos soicind agus scaoil é. Ansin lean an scáileán chuig do phriontálaí WiFi."
+    },
+    {
+      "img": "words",
+      "t": "Focail Bhéarla",
+      "say": "“Cleacht Béarla, Aonad 1”",
+      "p": "Do lucht labhartha na Gearmáinise: feic focal, abair i mBéarla é. Le liosta na scoile a chur leis, abair “Uaslódáil liostaí focal”."
+    },
+    {
+      "img": "timeline",
+      "t": "Stair",
+      "say": "“Taispeáin amlíne thaiscéalaíocht an spáis”",
+      "p": "Claon an bata ar dheis don chéad imeacht eile, ar chlé le dul siar."
+    },
+    {
+      "img": "molecule",
+      "t": "Ceimic",
+      "say": "“Conas atá caiféin tógtha?”",
+      "p": "Fíormhúnla 3D. Is cineál amháin adaimh é gach dath, mar shampla C don charbón."
+    },
+    {
+      "img": "clock",
+      "t": "Clog domhanda",
+      "say": "“Cén t-am é i dTóiceo?”",
+      "p": "Féach an t-am ansin agus sa bhaile, agus cén áit ar Domhan a bhfuil sé ina oíche anois."
+    }
+  ],
+  "more_h": "Agus i bhfad níos mó",
+  "more": [
+    [
+      "Fisic",
+      "“Conas a oibríonn luamhán?”"
+    ],
+    [
+      "Séasúir agus pláinéid",
+      "“Cén fáth a bhfuil séasúir ann?”"
+    ],
+    [
+      "Céimeanna na Gealaí",
+      "“Taispeáin céimeanna na Gealaí”"
+    ],
+    [
+      "Tonnta fuaime",
+      "“Cad is tonnfhad ann?”"
+    ],
+    [
+      "Stáisiún spáis, beo",
+      "“Cá bhfuil an ISS?”"
+    ],
+    [
+      "Cruinneog",
+      "“Cá bhfuil an Matterhorn?”"
+    ],
+    [
+      "Dineasáir",
+      "“Cé chomh mór is a bhí Brachiosaurus?”"
+    ],
+    [
+      "Cealla",
+      "“Conas atá cill phlanda tógtha?”"
+    ],
+    [
+      "DNA agus próitéiní",
+      "“Taispeáin DNA i 3D”"
+    ],
+    [
+      "Criostail",
+      "“Taispeáin diamant i 3D”"
+    ],
+    [
+      "Cruthanna",
+      "“Cén chuma atá ar icosaihéadrán?”"
+    ],
+    [
+      "Matamaitic",
+      "“Cad é 12 faoi 34?”"
+    ],
+    [
+      "Cuair",
+      "“Tarraing sin(x)”"
+    ],
+    [
+      "Oidis",
+      "“Conas a dhéanaim pancóga?”"
+    ],
+    [
+      "Amadóirí",
+      "“Amadóir 5 nóiméad”"
+    ],
+    [
+      "Pictiúir AI",
+      "“Péinteáil dragan le hata”"
+    ],
+    [
+      "Cluiche siopa i mBéarla",
+      "“Imrímis siopa”"
+    ],
+    [
+      "Ceisteanna leantacha",
+      "“Agus cé chomh hard is atá sé?”"
+    ],
+    [
+      "Socruithe gutha",
+      "“Airde fuaime go 150”"
+    ],
+    [
+      "Oícheanta ciúine",
+      "“Glas tuismitheora ar siúl” (8 i.n.–6 r.n.)"
+    ]
+  ],
+  "idea_h": "Gan smaoineamh?",
+  "idea_p": "Brúigh an cnaipe taoibh ar an scáileán tosaigh. Tá 16 rud le triail sa roghchlár. Teastaíonn WiFi, ach ní theastaíonn eochair AI, agus tá siad saor in aisce.",
+  "check_p": "Bíonn AI mícheart uaireanta. Seiceáil aon rud tábhachtach.",
+  "foot": "Oibríonn sé ar an M5StickC PLUS2 agus ar an M5Stack StickS3",
+  "skip_p": "WiFi agus eochair san aip Install Zitro cheana féin? Léim go “Conas é a úsáid”.",
+  "site": {
+    "pdf": "Priontáil an bhileog tosaithe (PDF)",
+    "onboarding": "Tosaigh anois"
+  }
+}

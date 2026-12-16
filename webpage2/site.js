@@ -120,6 +120,10 @@ const ZITRO_LANGUAGES = [
         root.lang = code;
         root.dir = lang ? lang[2] : 'ltr';
         root.classList.remove('i18n-wait');
+        // The printable sheet exists in every language: the English link in the page becomes this language's
+        document.querySelectorAll('a[href*="zitro-getting-started-"]').forEach(a => {
+            a.setAttribute('href', a.getAttribute('href').replace(/started-[a-z]+\.pdf/, 'started-' + root.lang + '.pdf'));
+        });
         const pick = document.getElementById('langPick');
         if (pick) {
             pick.querySelector('select').value = code;

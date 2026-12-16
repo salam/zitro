@@ -1,0 +1,223 @@
+{
+  "lang": "sq",
+  "title": "Fillo me Zitro",
+  "lead": "Konfiguroje një herë me telefonin. Pastaj thjesht shtyp dhe fol.",
+  "have_h": "Përgatit",
+  "have": [
+    "Telefonin tënd",
+    "Emrin dhe fjalëkalimin e rrjetit WiFi",
+    "Një çelës IA, më thjesht nga <b>platform.openai.com/api-keys</b>. <b>Kopjoje tani:</b> gjatë konfigurimit telefoni është pa internet."
+  ],
+  "setup_h": "Konfigurimi",
+  "steps": [
+    {
+      "h": "Ndize",
+      "p": "StickS3: shtyp një herë butonin e ndezjes. PLUS2: mbaje shtypur 2 sekonda. Shfaqet <b>SETUP</b>. Ekrani i errët? Karikoje me USB-C."
+    },
+    {
+      "h": "Lidhu me «zitro»",
+      "p": "Skano këtë kod me kamerën e telefonit ose zgjidh <b>zitro</b> te cilësimet WiFi. Pa fjalëkalim. Hapet faqja e konfigurimit."
+    },
+    {
+      "h": "Zgjidh IA-në tënde",
+      "p": "Prek <b>Let’s start</b>, zgjidh ofruesin, ngjit çelësin dhe prek <b>Save AI settings</b>."
+    },
+    {
+      "h": "Shto WiFi-n e shtëpisë",
+      "p": "Fut emrin dhe fjalëkalimin, pastaj prek <b>Add network</b>. Zitro riniset dhe lidhet me internetin."
+    }
+  ],
+  "tips": [
+    "<b>Faqja nuk hapet?</b> Qëndro te «zitro», edhe nëse telefoni thotë se nuk ka internet. Hap <b>zitro.local</b> ose <b>192.168.4.1</b> në shfletues.",
+    "<b>Menutë janë në gjermanisht.</b> Pyet shqip dhe Zitro përgjigjet shqip. Nëse zgjedh anglishten te <b>Settings</b>, përgjigjet anglisht.",
+    "<b>Zitro nuk lidhet?</b> Kontrollo fjalëkalimin. Duhet WiFi 2,4 GHz, rrjetet 5 GHz nuk i sheh."
+  ],
+  "use_h": "Si përdoret",
+  "btn_power": "Butoni i ndezjes",
+  "btn_front": "Përpara",
+  "btn_side": "Butoni anësor",
+  "s3_note": "StickS3: butoni blu përpara",
+  "plus2_note": "PLUS2: butoni përpara me M5",
+  "use": [
+    {
+      "k": "front",
+      "h": "Pyet",
+      "p": "Shtyp butonin përpara dhe fol ndërsa mbushen katrorët. Ke 5 sekonda."
+    },
+    {
+      "k": "front2",
+      "h": "Dëgjo përgjigjen",
+      "p": "Shtyp butonin përpara dy herë shpejt, pastaj pyet. Zitro ta lexon përgjigjen me zë."
+    },
+    {
+      "k": "turn",
+      "h": "Shiko figurën",
+      "p": "Ktheje pajisjen vertikalisht, pastaj sërish horizontalisht. Po kështu kthehesh te teksti."
+    },
+    {
+      "k": "side",
+      "h": "Hap menunë",
+      "p": "Në ekranin fillestar shtyp butonin anësor. Sërish: një rresht më poshtë. Butoni përpara zgjedh."
+    },
+    {
+      "k": "shake",
+      "h": "Merr një surprizë",
+      "p": "Tunde pajisjen."
+    },
+    {
+      "k": "wake",
+      "h": "Zgjoje",
+      "p": "Zitro fle për të kursyer baterinë. Shtyp butonin përpara."
+    }
+  ],
+  "first_h": "Provo së pari këtë",
+  "first_say": "«Sa larg është Hëna?»",
+  "first_p": "Pas konfigurimit, Zitro të tregon vetë çfarë di të bëjë. Për ta parë sërish, thuaj «Çfarë di të bësh?»",
+  "later_p": "<b>WiFi ose çelës i ri?</b> Zgjidh cilësimet (ingranazhet) në menu ose thuaj «Hap faqen e cilësimeve». Pastaj lidhu sërish me «zitro».",
+  "qr_guide": "Udhëzuesi për telefonin: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Ktheje fletën: çfarë mund të pyesësh",
+  "back_title": "Çfarë mund të pyes?",
+  "back_lead": "Çfarëdo, me fjalët e tua. Ja tetë pyetje për fillim.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Yjet",
+      "say": "«Ku është Orioni?»",
+      "p": "Rrotullo pajisjen për të parë qiellin përreth. E humbe Orionin? Ndiq shigjetën e verdhë."
+    },
+    {
+      "img": "heart",
+      "t": "Zemra",
+      "say": "«Ma trego zemrën në 3D»",
+      "p": "Rrotullo pajisjen dhe rrotullohet edhe zemra. Provo edhe trurin, syrin ose skeletin."
+    },
+    {
+      "img": "music",
+      "t": "Muzika",
+      "say": "«Luaj Odën e Gëzimit»",
+      "p": "Nota te vija e verdhë është ajo që dëgjon. Butoni anësor e vë këngën në pauzë."
+    },
+    {
+      "img": "print",
+      "t": "Printimi",
+      "say": "«Më trego një foto të Hënës»",
+      "p": "Kur fotoja është në ekran, mbaje butonin anësor 1 sekondë dhe lëshoje. Pastaj ekrani të çon te printeri WiFi."
+    },
+    {
+      "img": "words",
+      "t": "Fjalë anglisht",
+      "say": "«Të ushtrojmë anglisht, Unit 1»",
+      "p": "Për gjermanishtfolës: sheh një fjalë dhe e thua anglisht. Për të shtuar listën e shkollës, thuaj «Ngarko lista fjalësh»."
+    },
+    {
+      "img": "timeline",
+      "t": "Historia",
+      "say": "«Më trego linjën kohore të udhëtimeve në hapësirë»",
+      "p": "Anoje pajisjen djathtas për ngjarjen tjetër, majtas për t’u kthyer."
+    },
+    {
+      "img": "molecule",
+      "t": "Kimia",
+      "say": "«Si është ndërtuar kafeina?»",
+      "p": "Një model i vërtetë 3D. Çdo ngjyrë është një lloj atomi, për shembull C për karbonin."
+    },
+    {
+      "img": "clock",
+      "t": "Ora botërore",
+      "say": "«Sa është ora në Tokio?»",
+      "p": "Shiko orën atje dhe në shtëpi, dhe ku në Tokë është natë tani."
+    }
+  ],
+  "more_h": "Dhe shumë më tepër",
+  "more": [
+    [
+      "Fizikë",
+      "«Si funksionon leva?»"
+    ],
+    [
+      "Stinët dhe planetët",
+      "«Pse ka stinë?»"
+    ],
+    [
+      "Fazat e Hënës",
+      "«Më trego fazat e Hënës»"
+    ],
+    [
+      "Valët e zërit",
+      "«Çfarë është gjatësia e valës?»"
+    ],
+    [
+      "Stacioni hapësinor, live",
+      "«Ku është ISS?»"
+    ],
+    [
+      "Globi",
+      "«Ku është Materhorni?»"
+    ],
+    [
+      "Dinosaurët",
+      "«Sa i madh ishte brakiozauri?»"
+    ],
+    [
+      "Qelizat",
+      "«Si është ndërtuar një qelizë bimore?»"
+    ],
+    [
+      "ADN dhe proteina",
+      "«Ma trego ADN-në në 3D»"
+    ],
+    [
+      "Kristale",
+      "«Më trego një diamant në 3D»"
+    ],
+    [
+      "Forma",
+      "«Si duket një ikozaedër?»"
+    ],
+    [
+      "Matematikë",
+      "«Sa bën 12 herë 34?»"
+    ],
+    [
+      "Lakore",
+      "«Vizato sin(x)»"
+    ],
+    [
+      "Receta",
+      "«Si bëhen petullat?»"
+    ],
+    [
+      "Kohëmatës",
+      "«Kohëmatës për 5 minuta»"
+    ],
+    [
+      "Figura me IA",
+      "«Vizato një dragua me kapele»"
+    ],
+    [
+      "Loja e dyqanit në anglisht",
+      "«Hajde të luajmë dyqanin»"
+    ],
+    [
+      "Pyetje vijuese",
+      "«Po sa i lartë është?»"
+    ],
+    [
+      "Cilësime me zë",
+      "«Vëre volumin në 150»"
+    ],
+    [
+      "Nata",
+      "«Aktivizo kyçjen prindërore» (20:00–6:00)"
+    ]
+  ],
+  "idea_h": "S’di çfarë të pyesësh?",
+  "idea_p": "Shtyp butonin anësor në ekranin fillestar. Menuja ka 16 gjëra për të provuar. Duan WiFi, por jo çelës IA, dhe nuk kushtojnë asgjë.",
+  "check_p": "IA mund të gabojë. Kontrollo gjërat e rëndësishme.",
+  "foot": "Punon në M5StickC PLUS2 dhe M5Stack StickS3",
+  "skip_p": "I ke futur WiFi-n dhe çelësin në aplikacionin Install Zitro? Kalo te «Si përdoret».",
+  "site": {
+    "pdf": "Printo fletën e hapave të parë (PDF)",
+    "onboarding": "Hapat e parë"
+  }
+}

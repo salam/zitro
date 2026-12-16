@@ -1,0 +1,224 @@
+{
+  "lang": "et",
+  "title": "Alusta Zitroga",
+  "lead": "Seadista üks kord telefoniga. Edaspidi lihtsalt vajuta ja räägi.",
+  "have_h": "Pane valmis",
+  "have": [
+    "Oma telefon",
+    "Koduse WiFi nimi ja parool",
+    "Tehisintellekti võti, lihtsaim koht on <b>platform.openai.com/api-keys</b>. <b>Kopeeri see kohe:</b> seadistamise ajal pole telefonil netti."
+  ],
+  "setup_h": "Seadista telefoniga",
+  "steps": [
+    {
+      "h": "Lülita sisse",
+      "p": "StickS3: vajuta korra toitenuppu. PLUS2: hoia seda 2 sekundit all. Näed kirja <b>SETUP</b>. Jääb pimedaks? Lae USB-C-ga."
+    },
+    {
+      "h": "Vali WiFi „zitro“",
+      "p": "Skanni kood telefoni kaameraga või vali WiFi seadetes <b>zitro</b>. Parooli pole. Avaneb seadistusleht."
+    },
+    {
+      "h": "Vali tehisintellekt",
+      "p": "Puuduta <b>Let’s start</b>, vali teenus, kleebi võti ja puuduta <b>Save AI settings</b>."
+    },
+    {
+      "h": "Lisa oma kodu WiFi",
+      "p": "Sisesta nimi ja parool ning puuduta <b>Add network</b>. Zitro taaskäivitub ja läheb võrku."
+    }
+  ],
+  "tips": [
+    "<b>Leht ei avane?</b> Jää võrku „zitro“ ka siis, kui telefon ütleb, et internetti pole. Ava brauseris <b>zitro.local</b> või <b>192.168.4.1</b>.",
+    "<b>Menüüd on saksa keeles.</b> Küsi eesti keeles ja Zitro vastab eesti keeles. Kui valid <b>Settings</b> all inglise keele, vastab ta inglise keeles.",
+    "<b>Zitro ei saa ühendust?</b> Kontrolli parooli. Zitro vajab 2,4 GHz WiFi-võrku ega näe 5 GHz võrke."
+  ],
+  "use_h": "Nii kasutad Zitrot",
+  "btn_power": "Toitenupp",
+  "btn_front": "Esinupp",
+  "btn_side": "Küljenupp",
+  "s3_note": "StickS3: sinine esinupp",
+  "plus2_note": "PLUS2: esinupp märgiga M5",
+  "use": [
+    {
+      "k": "front",
+      "h": "Küsi",
+      "p": "Vajuta esinuppu ja räägi, kuni ruudud täituvad. Aega on 5 sekundit."
+    },
+    {
+      "k": "front2",
+      "h": "Kuula vastust",
+      "p": "Vajuta esinuppu kaks korda kiiresti ja siis küsi. Zitro loeb vastuse ette."
+    },
+    {
+      "k": "turn",
+      "h": "Vaata pilti",
+      "p": "Tõsta seade püsti ja pane uuesti külili. Samamoodi saad teksti juurde tagasi."
+    },
+    {
+      "k": "side",
+      "h": "Ava menüü",
+      "p": "Vajuta avakuval küljenuppu. Uus vajutus viib alla. Esinupp valib."
+    },
+    {
+      "k": "shake",
+      "h": "Lase end üllatada",
+      "p": "Raputa seadet."
+    },
+    {
+      "k": "wake",
+      "h": "Ärata Zitro üles",
+      "p": "Zitro magab, et akut säästa. Vajuta esinuppu."
+    }
+  ],
+  "first_h": "Proovi kõigepealt seda",
+  "first_say": "„Kui kaugel on Kuu?“",
+  "first_p": "Pärast seadistamist tutvustab Zitro end ise. Tahad uuesti näha? Küsi „Mida sa oskad?“",
+  "later_p": "<b>Uus WiFi või võti?</b> Vali menüüst Settings (hammasrattad) või ütle „Ava seadete leht“. Seejärel ühendu uuesti võrguga „zitro“.",
+  "qr_guide": "Juhend telefonis: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Pööra leht ümber ja vaata, mida küsida",
+  "back_title": "Mida ma võin küsida?",
+  "back_lead": "Kõike, oma sõnadega. Siin on kaheksa küsimust alustuseks.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Tähed",
+      "say": "„Kus on Orion?“",
+      "p": "Pööra seadet ja vaata taevas ringi. Orion kadus ära? Järgi kollast noolt."
+    },
+    {
+      "img": "heart",
+      "t": "Süda",
+      "say": "„Näita südant 3D-s“",
+      "p": "Pööra seadet ja süda pöördub kaasa. Proovi ka aju, silma või luustikku."
+    },
+    {
+      "img": "music",
+      "t": "Muusika",
+      "say": "„Mängi Ood rõõmule“",
+      "p": "Kollasel joonel olev noot on see, mida kuuled. Küljenupp paneb loo pausile."
+    },
+    {
+      "img": "print",
+      "t": "Printimine",
+      "say": "„Näita mulle fotot Kuust“",
+      "p": "Kui foto on ekraanil, hoia küljenuppu 1 sekund all ja lase lahti. Ekraan juhatab sind WiFi-printerini."
+    },
+    {
+      "img": "words",
+      "t": "Inglise keele sõnad",
+      "say": "„Harjutame inglise keelt, Unit 1“",
+      "p": "Saksa keele rääkijatele: näed sõna ja ütled selle inglise keeles. Tahad lisada kooli sõnaloendi? Ütle „Laadi sõnaloendid üles“."
+    },
+    {
+      "img": "timeline",
+      "t": "Ajalugu",
+      "say": "„Näita kosmose uurimise ajajoont“",
+      "p": "Kalluta seadet paremale, et näha järgmist sündmust, ja vasakule, et minna tagasi."
+    },
+    {
+      "img": "molecule",
+      "t": "Keemia",
+      "say": "„Kuidas on kofeiin üles ehitatud?“",
+      "p": "Päris 3D-mudel. Iga värv on üht liiki aatom, näiteks C on süsinik."
+    },
+    {
+      "img": "clock",
+      "t": "Maailmakell",
+      "say": "„Mis kell on Tokyos?“",
+      "p": "Vaata, mis kell on seal ja kodus ning kus maakeral on praegu öö."
+    }
+  ],
+  "more_h": "Ja palju muud",
+  "more": [
+    [
+      "Füüsika",
+      "„Kuidas kang töötab?“"
+    ],
+    [
+      "Aastaajad ja planeedid",
+      "„Miks on aastaajad?“"
+    ],
+    [
+      "Kuu faasid",
+      "„Näita mulle Kuu faase“"
+    ],
+    [
+      "Helilained",
+      "„Mis on lainepikkus?“"
+    ],
+    [
+      "Kosmosejaam otse",
+      "„Kus on ISS?“"
+    ],
+    [
+      "Gloobus",
+      "„Kus asub Matterhorn?“"
+    ],
+    [
+      "Dinosaurused",
+      "„Kui suur oli brahhiosaurus?“"
+    ],
+    [
+      "Rakud",
+      "„Kuidas on taimerakk üles ehitatud?“"
+    ],
+    [
+      "DNA ja valgud",
+      "„Näita DNA-d 3D-s“"
+    ],
+    [
+      "Kristallid",
+      "„Näita teemanti 3D-s“"
+    ],
+    [
+      "Kujundid",
+      "„Milline näeb välja ikosaeeder?“"
+    ],
+    [
+      "Matemaatika",
+      "„Kui palju on 12 korda 34?“"
+    ],
+    [
+      "Kõverad",
+      "„Joonista sin(x)“"
+    ],
+    [
+      "Retseptid",
+      "„Kuidas teha pannkooke?“"
+    ],
+    [
+      "Taimerid",
+      "„Taimer 5 minutiks“"
+    ],
+    [
+      "Tehisintellekti pildid",
+      "„Joonista kübaraga draakon“"
+    ],
+    [
+      "Poemäng inglise keeles",
+      "„Mängime poodi“"
+    ],
+    [
+      "Küsi edasi",
+      "„Ja kui kõrge see on?“"
+    ],
+    [
+      "Seaded häälega",
+      "„Helitugevus 150“"
+    ],
+    [
+      "Rahulikud ööd",
+      "„Vanemlik lukk sisse“ (kell 20–6)"
+    ]
+  ],
+  "idea_h": "Ei tea, mida küsida?",
+  "idea_p": "Vajuta avakuval küljenuppu. Menüüs on 16 asja, mida proovida. Need vajavad WiFi-ühendust, aga mitte tehisintellekti võtit, ega maksa midagi.",
+  "check_p": "Tehisintellekt võib eksida. Kontrolli olulised asjad üle.",
+  "foot": "Töötab seadmetel M5StickC PLUS2 ja M5Stack StickS3",
+  "skip_p": "WiFi ja võti juba Install Zitro rakenduses sisestatud? Mine edasi: „Nii kasutad Zitrot“.",
+  "site": {
+    "pdf": "Prindi alustamise juhend (PDF)",
+    "onboarding": "Alusta siit"
+  },
+  "wifi_label": "WiFi: zitro"
+}

@@ -1,0 +1,224 @@
+{
+  "lang": "nb",
+  "title": "Kom i gang med Zitro",
+  "lead": "Sett den opp én gang med mobilen. Etterpå er det bare å trykke og snakke.",
+  "have_h": "Ha klart",
+  "have": [
+    "Mobilen din",
+    "Navn og passord til WiFi-nettet",
+    "En AI-nøkkel. Enklest får du den på <b>platform.openai.com/api-keys</b>. <b>Kopier den nå:</b> Mobilen er uten nett under oppsettet."
+  ],
+  "setup_h": "Sett opp Zitro",
+  "steps": [
+    {
+      "h": "Slå på Zitro",
+      "p": "StickS3: Trykk én gang på av/på-knappen. PLUS2: Hold den inne i 2 sekunder. Zitro viser <b>SETUP</b>. Er den mørk? Lad med USB-C."
+    },
+    {
+      "h": "Velg WiFi «zitro»",
+      "p": "Skann koden med mobilkameraet, eller velg <b>zitro</b> i WiFi-innstillingene. Ikke noe passord. Oppsettsiden åpnes."
+    },
+    {
+      "h": "Velg AI",
+      "p": "Trykk på <b>Let’s start</b>, velg leverandør, lim inn nøkkelen og trykk på <b>Save AI settings</b>."
+    },
+    {
+      "h": "Legg til ditt WiFi",
+      "p": "Skriv inn navn og passord, og trykk på <b>Add network</b>. Zitro starter på nytt og kobler seg på nettet."
+    }
+  ],
+  "tips": [
+    "<b>Åpnes ikke siden?</b> Bli på «zitro» selv om du ikke har internett. Åpne <b>zitro.local</b> eller <b>192.168.4.1</b> i nettleseren.",
+    "<b>Menyene er på tysk.</b> Spør på norsk, så svarer Zitro på norsk. Velger du engelsk under <b>Settings</b>, svarer den på engelsk.",
+    "<b>Får ikke Zitro kontakt?</b> Sjekk passordet. Zitro trenger et WiFi-nett på 2,4 GHz og ser ikke nett på 5 GHz."
+  ],
+  "use_h": "Slik bruker du Zitro",
+  "btn_power": "Av/på-knapp",
+  "btn_front": "Frontknapp",
+  "btn_side": "Sideknapp",
+  "s3_note": "StickS3: blå frontknapp",
+  "plus2_note": "PLUS2: frontknapp merket M5",
+  "use": [
+    {
+      "k": "front",
+      "h": "Spør",
+      "p": "Trykk på frontknappen, og snakk mens rutene fylles. Du har 5 sekunder."
+    },
+    {
+      "k": "front2",
+      "h": "Hør svaret",
+      "p": "Trykk raskt to ganger på frontknappen, og spør. Zitro leser svaret høyt."
+    },
+    {
+      "k": "turn",
+      "h": "Se bildet",
+      "p": "Sett pinnen på høykant, og legg den ned igjen. Gjør det samme for å se teksten."
+    },
+    {
+      "k": "side",
+      "h": "Åpne menyen",
+      "p": "Trykk på sideknappen på startskjermen. Trykk igjen for å gå nedover. Velg med frontknappen."
+    },
+    {
+      "k": "shake",
+      "h": "Bli overrasket",
+      "p": "Rist pinnen."
+    },
+    {
+      "k": "wake",
+      "h": "Vekk Zitro",
+      "p": "Den sover og sparer strøm. Trykk på frontknappen."
+    }
+  ],
+  "first_h": "Prøv dette først",
+  "first_say": "«Hvor langt unna er månen?»",
+  "first_p": "Etter oppsettet viser Zitro deg rundt helt av seg selv. Vil du se det igjen? Si «Hva kan du?»",
+  "later_p": "<b>Nytt WiFi eller ny nøkkel?</b> Velg Settings (tannhjulene) i menyen, eller si «Åpne innstillingssiden». Koble deg så til «zitro» igjen.",
+  "qr_guide": "Veiledning på mobilen: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Snu arket og se hva du kan spørre om",
+  "back_title": "Hva kan jeg spørre om?",
+  "back_lead": "Hva som helst, med dine egne ord. Her er åtte spørsmål å begynne med.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Stjerner",
+      "say": "«Hvor er Orion?»",
+      "p": "Vri på pinnen og se deg rundt på himmelen. Mistet Orion? Følg den gule pilen."
+    },
+    {
+      "img": "heart",
+      "t": "Hjerte",
+      "say": "«Vis meg hjertet i 3D»",
+      "p": "Vri på pinnen, så snur hjertet seg også. Prøv hjernen, øyet eller skjelettet."
+    },
+    {
+      "img": "music",
+      "t": "Musikk",
+      "say": "«Spill Ode til gleden»",
+      "p": "Noten på den gule linjen er den du hører. Sideknappen setter sangen på pause."
+    },
+    {
+      "img": "print",
+      "t": "Skrive ut",
+      "say": "«Vis meg et foto av månen»",
+      "p": "Når du ser fotoet, holder du sideknappen inne i 1 sekund og slipper. Skjermen viser deg veien til WiFi-skriveren."
+    },
+    {
+      "img": "words",
+      "t": "Engelske ord",
+      "say": "«Øv på engelsk, Unit 1»",
+      "p": "For deg som snakker tysk: Se et ord og si det på engelsk. Legge til listen fra skolen? Si «Last opp ordlister»."
+    },
+    {
+      "img": "timeline",
+      "t": "Historie",
+      "say": "«Vis en tidslinje over romfarten»",
+      "p": "Vipp pinnen til høyre for neste hendelse, til venstre for å gå tilbake."
+    },
+    {
+      "img": "molecule",
+      "t": "Kjemi",
+      "say": "«Hvordan er koffein bygget opp?»",
+      "p": "En ekte 3D-modell. Hver farge er én type atom, for eksempel C for karbon."
+    },
+    {
+      "img": "clock",
+      "t": "Verdensklokke",
+      "say": "«Hva er klokka i Tokyo?»",
+      "p": "Se hva klokka er der og hjemme, og hvor på jorda det er natt akkurat nå."
+    }
+  ],
+  "more_h": "Og mye mer",
+  "more": [
+    [
+      "Fysikk",
+      "«Hvordan virker en vektstang?»"
+    ],
+    [
+      "Årstider og planeter",
+      "«Hvorfor har vi årstider?»"
+    ],
+    [
+      "Månefaser",
+      "«Vis meg månefasene»"
+    ],
+    [
+      "Lydbølger",
+      "«Hva er en bølgelengde?»"
+    ],
+    [
+      "Romstasjonen direkte",
+      "«Hvor er ISS?»"
+    ],
+    [
+      "Globus",
+      "«Hvor ligger Matterhorn?»"
+    ],
+    [
+      "Dinosaurer",
+      "«Hvor stor var en brachiosaurus?»"
+    ],
+    [
+      "Celler",
+      "«Hvordan er en plantecelle bygget opp?»"
+    ],
+    [
+      "DNA og proteiner",
+      "«Vis meg DNA i 3D»"
+    ],
+    [
+      "Krystaller",
+      "«Vis meg en diamant i 3D»"
+    ],
+    [
+      "Former",
+      "«Hvordan ser et ikosaeder ut?»"
+    ],
+    [
+      "Matte",
+      "«Hva er 12 ganger 34?»"
+    ],
+    [
+      "Kurver",
+      "«Tegn sin(x)»"
+    ],
+    [
+      "Oppskrifter",
+      "«Hvordan lager jeg pannekaker?»"
+    ],
+    [
+      "Timere",
+      "«Timer på 5 minutter»"
+    ],
+    [
+      "AI-bilder",
+      "«Mal en drage med hatt»"
+    ],
+    [
+      "Leke butikk på engelsk",
+      "«Vi leker butikk»"
+    ],
+    [
+      "Spørre videre",
+      "«Og hvor høyt er det?»"
+    ],
+    [
+      "Stille inn med stemmen",
+      "«Volum til 150»"
+    ],
+    [
+      "Rolige netter",
+      "«Slå på foreldrelås» (kl. 20–6)"
+    ]
+  ],
+  "idea_h": "Ingen idé?",
+  "idea_p": "Trykk på sideknappen på startskjermen. I menyen er det 16 ting å prøve. De trenger WiFi, men ingen AI-nøkkel, og koster ingenting.",
+  "check_p": "AI kan ta feil. Sjekk alt som er viktig.",
+  "foot": "Kjører på M5StickC PLUS2 og M5Stack StickS3",
+  "skip_p": "Har du alt lagt inn WiFi og nøkkel i appen Install Zitro? Gå til «Slik bruker du Zitro».",
+  "site": {
+    "pdf": "Skriv ut startarket (PDF)",
+    "onboarding": "Kom i gang"
+  },
+  "wifi_label": "WiFi: zitro"
+}

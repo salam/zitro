@@ -233,7 +233,6 @@
 - Calculating status (Wolfram)
 - Creating image status
 - Finding image status
-- No camera message
 - Status and error screens follow Settings → language (DE, the default, or EN). Every fixed text goes through `uiText(de, en)`; the vocabulary trainer uses its own `vt()`. German texts, each checked to fit its screen:
   - Transcribing... → "Ich verstehe...", Thinking... → "Ich überlege...", Calculating... → "Ich rechne...", Creating image... → "Ich male...", Finding related image... → "Ich suche ein Bild...", Looking it up... → "Ich schlage nach..."
   - Restarting... (recording) → "Nochmal von vorn...", Restoring image... → "Hole das Bild...", Restoring... (3D model) → "Hole das Modell...", Resetting... → "Setze zurück..."
@@ -440,6 +439,16 @@ Requested by the user on 2026-11-14: start faster after a wake, record right awa
 - Language picker: a globe with the language code in the header (globe only on phones), a native list on top, names in their own language. It offers only languages that have a file; `extract` writes that list into `site.js`
 - `python3 scripts/site_i18n.py extract` sets the keys and writes en.json and the language list. `check` fails when keys are out of date, a translation has an unknown key, its markup (tags, href, class, id, target, rel) differs from the English, it contains script, or a script or mail string loses a placeholder (or a mail string gets a line break); it prints how much of each language is translated. `todo <lang>` prints what a language lacks
 - Translations other than German were made by AI and haven't been reviewed by native speakers yet
+
+# Requirements for the Getting-Started Sheet
+
+- Two-sided A4 PDF, one per website language: `webpage2/guide/zitro-getting-started-<lang>.pdf`. Front: what to have ready, setup with the phone, how to use it. Back: 8 questions with pictures and a list of everything else
+- Built by `python3 docs/getting-started/build.py [lang ...|all]` from `docs/getting-started/strings/<lang>.json`; `check.py` compares every language with the English. Rules for translators: `docs/getting-started/TRANSLATING.md`
+- The phone pictures are the firmware's own setup page, rendered from the sketch on every build. After a change to the setup page, the WiFi name or the buttons, rebuild all languages
+- Text that doesn't fit makes the build shrink that side's type, down to 88 %, and then fail: nothing is ever cut off
+- It names only presses that work the same on the M5StickC PLUS2 and the StickS3
+- Zitro's screen can't show Arabic, Hindi, Bengali or Chinese. In those sheets the questions to say stay English, with their meaning next to them
+- The homepage links to the English file; `site.js` swaps in the chosen language's file. Every footer links to `/onboarding`
 
 # Requirements for Website Cache Busting
 

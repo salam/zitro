@@ -1,0 +1,223 @@
+{
+  "lang": "ro",
+  "title": "Primii pași cu Zitro",
+  "lead": "Îl configurezi o singură dată, cu telefonul. Apoi doar apeși și vorbești.",
+  "have_h": "Pregătește",
+  "have": [
+    "Telefonul tău",
+    "Numele și parola rețelei WiFi",
+    "O cheie AI, cel mai simplu de la <b>platform.openai.com/api-keys</b>. <b>Copiaz-o acum:</b> în timpul configurării, telefonul nu are internet."
+  ],
+  "setup_h": "Configurează cu telefonul",
+  "steps": [
+    {
+      "h": "Pornește-l",
+      "p": "StickS3: apasă o dată butonul de pornire. PLUS2: ține-l apăsat 2 secunde. Apare <b>SETUP</b>. Ecranul rămâne negru? Încarcă-l prin USB-C."
+    },
+    {
+      "h": "Intră pe WiFi-ul „zitro”",
+      "p": "Scanează codul cu camera telefonului sau alege <b>zitro</b> în setările WiFi. Fără parolă. Se deschide pagina de configurare."
+    },
+    {
+      "h": "Alege AI-ul",
+      "p": "Apasă <b>Let’s start</b>, alege furnizorul, lipește cheia și apasă <b>Save AI settings</b>."
+    },
+    {
+      "h": "Adaugă WiFi-ul de acasă",
+      "p": "Scrie numele și parola și apasă <b>Add network</b>. Zitro repornește și intră pe internet."
+    }
+  ],
+  "tips": [
+    "<b>Pagina nu se deschide?</b> Rămâi pe „zitro”, chiar dacă telefonul spune că nu ai internet. Deschide <b>zitro.local</b> sau <b>192.168.4.1</b> în browser.",
+    "<b>Meniurile sunt în germană.</b> Întreabă în română și Zitro răspunde în română. Dacă alegi engleza la <b>Settings</b>, răspunde în engleză.",
+    "<b>Zitro nu se conectează?</b> Verifică parola. Are nevoie de WiFi la 2,4 GHz. Rețelele de 5 GHz nu le vede."
+  ],
+  "use_h": "Folosește-l",
+  "btn_power": "Butonul de pornire",
+  "btn_front": "Butonul din față",
+  "btn_side": "Butonul lateral",
+  "s3_note": "StickS3: butonul albastru",
+  "plus2_note": "PLUS2: butonul „M5” din față",
+  "use": [
+    {
+      "k": "front",
+      "h": "Întreabă",
+      "p": "Apasă butonul din față și vorbește cât se umplu pătrățelele. Ai 5 secunde."
+    },
+    {
+      "k": "front2",
+      "h": "Ascultă răspunsul",
+      "p": "Apasă repede de două ori butonul din față și întreabă. Zitro îți citește răspunsul."
+    },
+    {
+      "k": "turn",
+      "h": "Vezi imaginea",
+      "p": "Ține stick-ul în picioare, apoi din nou culcat. La fel te întorci la text."
+    },
+    {
+      "k": "side",
+      "h": "Deschide meniul",
+      "p": "Pe ecranul de pornire, apasă butonul lateral. Apasă iar ca să cobori. Butonul din față alege."
+    },
+    {
+      "k": "shake",
+      "h": "Primește o surpriză",
+      "p": "Scutură stick-ul."
+    },
+    {
+      "k": "wake",
+      "h": "Trezește-l",
+      "p": "Doarme ca să țină bateria. Apasă butonul din față."
+    }
+  ],
+  "first_h": "Încearcă întâi asta",
+  "first_say": "„Cât de departe este Luna?”",
+  "first_p": "După configurare, Zitro îți face singur un tur. Îl vrei din nou? Întreabă „Ce știi să faci?”",
+  "later_p": "<b>WiFi nou sau cheie nouă?</b> Alege Setări (rotițele) în meniu sau spune „Deschide pagina de setări”. Apoi intră iar pe „zitro”.",
+  "qr_guide": "Ghid pentru telefon: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Întoarce foaia: ce poți întreba",
+  "back_title": "Ce pot să întreb?",
+  "back_lead": "Orice, cu cuvintele tale. Iată opt întrebări pentru început.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Stele",
+      "say": "„Unde este Orion?”",
+      "p": "Rotește stick-ul ca să te uiți pe cer. Ai pierdut Orion? Urmează săgeata galbenă."
+    },
+    {
+      "img": "heart",
+      "t": "Inimă",
+      "say": "„Arată-mi inima în 3D”",
+      "p": "Rotești stick-ul și se rotește și inima. Încearcă și creierul, ochiul sau scheletul."
+    },
+    {
+      "img": "music",
+      "t": "Muzică",
+      "say": "„Cântă Oda bucuriei”",
+      "p": "Nota de pe linia galbenă este cea pe care o auzi. Butonul lateral pune pauză."
+    },
+    {
+      "img": "print",
+      "t": "Printare",
+      "say": "„Arată-mi o fotografie cu Luna”",
+      "p": "Când vezi fotografia, ține apăsat butonul lateral 1 secundă și dă-i drumul. Apoi ecranul te duce la imprimanta WiFi."
+    },
+    {
+      "img": "words",
+      "t": "Cuvinte în engleză",
+      "say": "„Exersăm engleza, Unit 1”",
+      "p": "Pentru vorbitori de germană: vezi un cuvânt și îl spui în engleză. Ca să adaugi lista de la școală, spune „Încarcă liste de cuvinte”."
+    },
+    {
+      "img": "timeline",
+      "t": "Istorie",
+      "say": "„Arată-mi cronologia explorării spațiului”",
+      "p": "Înclină stick-ul la dreapta pentru evenimentul următor, la stânga ca să te întorci."
+    },
+    {
+      "img": "molecule",
+      "t": "Chimie",
+      "say": "„Cum este construită cafeina?”",
+      "p": "Un model 3D real. Fiecare culoare este un fel de atom, de exemplu C pentru carbon."
+    },
+    {
+      "img": "clock",
+      "t": "Ceasul lumii",
+      "say": "„Cât este ceasul la Tokyo?”",
+      "p": "Vezi ora de acolo și de acasă, și unde pe Pământ este noapte chiar acum."
+    }
+  ],
+  "more_h": "Și multe altele",
+  "more": [
+    [
+      "Fizică",
+      "„Cum funcționează o pârghie?”"
+    ],
+    [
+      "Anotimpuri și planete",
+      "„De ce există anotimpuri?”"
+    ],
+    [
+      "Fazele Lunii",
+      "„Arată-mi fazele Lunii”"
+    ],
+    [
+      "Unde sonore",
+      "„Ce este lungimea de undă?”"
+    ],
+    [
+      "Stația spațială, în direct",
+      "„Unde este ISS?”"
+    ],
+    [
+      "Glob",
+      "„Unde este Matterhorn?”"
+    ],
+    [
+      "Dinozauri",
+      "„Cât de mare era un brahiozaur?”"
+    ],
+    [
+      "Celule",
+      "„Cum arată o celulă vegetală?”"
+    ],
+    [
+      "ADN și proteine",
+      "„Arată-mi ADN-ul în 3D”"
+    ],
+    [
+      "Cristale",
+      "„Arată-mi un diamant în 3D”"
+    ],
+    [
+      "Forme",
+      "„Cum arată un icosaedru?”"
+    ],
+    [
+      "Matematică",
+      "„Cât fac 12 ori 34?”"
+    ],
+    [
+      "Curbe",
+      "„Desenează sin(x)”"
+    ],
+    [
+      "Rețete",
+      "„Cum fac clătite?”"
+    ],
+    [
+      "Cronometre",
+      "„Cronometru de 5 minute”"
+    ],
+    [
+      "Imagini AI",
+      "„Desenează un dragon cu pălărie”"
+    ],
+    [
+      "Magazin în engleză",
+      "„Ne jucăm de-a magazinul”"
+    ],
+    [
+      "Întrebări în plus",
+      "„Și cât de înalt este?”"
+    ],
+    [
+      "Setări prin voce",
+      "„Volumul la 150”"
+    ],
+    [
+      "Noaptea",
+      "„Pornește blocarea parentală” (orele 20-6)"
+    ]
+  ],
+  "idea_h": "Nu știi ce să întrebi?",
+  "idea_p": "Apasă butonul lateral pe ecranul de pornire. În meniu te așteaptă 16 lucruri de încercat. Au nevoie de WiFi, dar nu de cheie AI, și nu costă nimic.",
+  "check_p": "AI-ul poate greși. Verifică tot ce e important.",
+  "foot": "Rulează pe M5StickC PLUS2 și M5Stack StickS3",
+  "skip_p": "Ai introdus deja WiFi-ul și cheia în aplicația Install Zitro? Sari la „Folosește-l”.",
+  "site": {
+    "pdf": "Printează foaia cu primii pași (PDF)",
+    "onboarding": "Primii pași"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "lang": "sl",
+  "title": "Prvi koraki z Zitrom",
+  "lead": "Enkrat ga nastaviš s telefonom. Potem samo pritisneš in govoriš.",
+  "have_h": "Pripravi",
+  "have": [
+    "Svoj telefon",
+    "Ime in geslo za svoj WiFi",
+    "UI ključ. Najlažje ga dobiš na <b>platform.openai.com/api-keys</b>. <b>Kopiraj ga zdaj:</b> med nastavljanjem je telefon brez interneta."
+  ],
+  "setup_h": "Nastavi ga s telefonom",
+  "steps": [
+    {
+      "h": "Vklopi ga",
+      "p": "StickS3: enkrat pritisni gumb za vklop. PLUS2: drži ga 2 sekundi. Zitro pokaže <b>SETUP</b>. Zaslon ostane temen? Napolni ga prek USB-C."
+    },
+    {
+      "h": "Poveži se z »zitro«",
+      "p": "S kamero telefona skeniraj kodo ali izberi <b>zitro</b> v nastavitvah WiFi. Brez gesla. Odpre se stran za nastavitev."
+    },
+    {
+      "h": "Izberi svoj UI",
+      "p": "Tapni <b>Let’s start</b>, izberi ponudnika, prilepi ključ in tapni <b>Save AI settings</b>."
+    },
+    {
+      "h": "Dodaj domači WiFi",
+      "p": "Vpiši ime in geslo ter tapni <b>Add network</b>. Zitro se znova zažene in poveže z internetom."
+    }
+  ],
+  "tips": [
+    "<b>Stran se ne odpre?</b> Ostani na »zitro«, tudi če telefon pravi, da ni interneta. V brskalniku odpri <b>zitro.local</b> ali <b>192.168.4.1</b>.",
+    "<b>Meniji so v nemščini.</b> Vprašaj v slovenščini in Zitro odgovori v slovenščini. Če pod <b>Settings</b> izbereš angleščino, odgovori v angleščini.",
+    "<b>Zitro se ne poveže?</b> Preveri geslo. Potrebuje WiFi na 2,4 GHz, omrežij na 5 GHz ne vidi."
+  ],
+  "use_h": "Uporabi ga",
+  "btn_power": "Gumb za vklop",
+  "btn_front": "Sprednji gumb",
+  "btn_side": "Stranski gumb",
+  "s3_note": "StickS3: modri sprednji gumb",
+  "plus2_note": "PLUS2: sprednji gumb »M5«",
+  "use": [
+    {
+      "k": "front",
+      "h": "Vprašaj",
+      "p": "Pritisni sprednji gumb in govori, ko se polnijo kvadratki. Imaš 5 sekund."
+    },
+    {
+      "k": "front2",
+      "h": "Poslušaj odgovor",
+      "p": "Dvakrat hitro pritisni sprednji gumb in vprašaj. Zitro odgovor prebere na glas."
+    },
+    {
+      "k": "turn",
+      "h": "Poglej sliko",
+      "p": "Stick obrni pokonci in nato spet vodoravno. Enako se vrneš k besedilu."
+    },
+    {
+      "k": "side",
+      "h": "Odpri meni",
+      "p": "Na začetnem zaslonu pritisni stranski gumb. Pritisni znova za premik navzdol. Sprednji gumb izbere."
+    },
+    {
+      "k": "shake",
+      "h": "Naj te preseneti",
+      "p": "Stresi stick."
+    },
+    {
+      "k": "wake",
+      "h": "Zbudi ga",
+      "p": "Spi, da varčuje z baterijo. Pritisni sprednji gumb."
+    }
+  ],
+  "first_h": "Najprej poskusi to",
+  "first_say": "»Kako daleč je Luna?«",
+  "first_p": "Po nastavitvi te Zitro sam popelje naokrog. Želiš to videti še enkrat? Vprašaj »Kaj vse znaš?«",
+  "later_p": "<b>Nov WiFi ali nov ključ?</b> V meniju izberi Nastavitve (zobnike) ali reci »Odpri stran z nastavitvami«. Nato se spet poveži z »zitro«.",
+  "qr_guide": "Vodič za telefon: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Obrni list: kaj lahko vprašaš",
+  "back_title": "Kaj lahko vprašam?",
+  "back_lead": "Karkoli, s svojimi besedami. Tukaj je osem vprašanj za začetek.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Zvezde",
+      "say": "»Kje je Orion?«",
+      "p": "Obračaj stick in se razglej po nebu. Ti je Orion ušel? Sledi rumeni puščici."
+    },
+    {
+      "img": "heart",
+      "t": "Srce",
+      "say": "»Pokaži mi srce v 3D«",
+      "p": "Obrni stick in srce se obrne z njim. Poskusi tudi možgane, oko ali okostje."
+    },
+    {
+      "img": "music",
+      "t": "Glasba",
+      "say": "»Zaigraj Odo radosti«",
+      "p": "Nota na rumeni črti je tista, ki jo slišiš. Stranski gumb začasno ustavi pesem."
+    },
+    {
+      "img": "print",
+      "t": "Tiskanje",
+      "say": "»Pokaži mi fotografijo Lune«",
+      "p": "Ko vidiš fotografijo, 1 sekundo drži stranski gumb in ga spusti. Zaslon te nato vodi do tiskalnika WiFi."
+    },
+    {
+      "img": "words",
+      "t": "Angleške besede",
+      "say": "»Vadiva angleščino, Unit 1«",
+      "p": "Za tiste, ki govorijo nemško: vidiš besedo in jo poveš po angleško. Za dodajanje seznama iz šole reci »Naloži sezname besed«."
+    },
+    {
+      "img": "timeline",
+      "t": "Zgodovina",
+      "say": "»Pokaži mi časovnico raziskovanja vesolja«",
+      "p": "Nagni stick v desno za naslednji dogodek, v levo za prejšnjega."
+    },
+    {
+      "img": "molecule",
+      "t": "Kemija",
+      "say": "»Kako je zgrajen kofein?«",
+      "p": "Pravi 3D-model. Vsaka barva je ena vrsta atoma, na primer C za ogljik."
+    },
+    {
+      "img": "clock",
+      "t": "Svetovna ura",
+      "say": "»Koliko je ura v Tokiu?«",
+      "p": "Vidiš, koliko je ura tam in doma ter kje na Zemlji je zdaj noč."
+    }
+  ],
+  "more_h": "In še veliko več",
+  "more": [
+    [
+      "Fizika",
+      "»Kako deluje vzvod?«"
+    ],
+    [
+      "Letni časi in planeti",
+      "»Zakaj imamo letne čase?«"
+    ],
+    [
+      "Lunine mene",
+      "»Pokaži mi Lunine mene«"
+    ],
+    [
+      "Zvočni valovi",
+      "»Kaj je valovna dolžina?«"
+    ],
+    [
+      "Vesoljska postaja v živo",
+      "»Kje je ISS?«"
+    ],
+    [
+      "Globus",
+      "»Kje je Matterhorn?«"
+    ],
+    [
+      "Dinozavri",
+      "»Kako velik je bil brahiozaver?«"
+    ],
+    [
+      "Celice",
+      "»Kako je zgrajena rastlinska celica?«"
+    ],
+    [
+      "DNK in beljakovine",
+      "»Pokaži mi DNK v 3D«"
+    ],
+    [
+      "Kristali",
+      "»Pokaži mi diamant v 3D«"
+    ],
+    [
+      "Oblike",
+      "»Kako je videti ikozaeder?«"
+    ],
+    [
+      "Matematika",
+      "»Koliko je 12 krat 34?«"
+    ],
+    [
+      "Krivulje",
+      "»Nariši sin(x)«"
+    ],
+    [
+      "Recepti",
+      "»Kako naredim palačinke?«"
+    ],
+    [
+      "Časovniki",
+      "»Časovnik za 5 minut«"
+    ],
+    [
+      "Slike z UI",
+      "»Nariši zmaja s klobukom«"
+    ],
+    [
+      "Trgovina v angleščini",
+      "»Igrajva se trgovino«"
+    ],
+    [
+      "Dodatna vprašanja",
+      "»In kako visok je?«"
+    ],
+    [
+      "Nastavitve z glasom",
+      "»Glasnost na 150«"
+    ],
+    [
+      "Mirne noči",
+      "»Vklopi starševski zaklep« (20 do 6 h)"
+    ]
+  ],
+  "idea_h": "Nimaš ideje?",
+  "idea_p": "Na začetnem zaslonu pritisni stranski gumb. V meniju te čaka 16 stvari za preizkus. Potrebujejo WiFi, ne pa UI ključa, in nič ne stanejo.",
+  "check_p": "UI se lahko zmoti. Preveri vse, kar je pomembno.",
+  "foot": "Deluje na M5StickC PLUS2 in M5Stack StickS3",
+  "skip_p": "Sta WiFi in ključ že vnesena v aplikaciji Install Zitro? Skoči na »Uporabi ga«.",
+  "site": {
+    "pdf": "Natisni list s prvimi koraki (PDF)",
+    "onboarding": "Prvi koraki"
+  }
+}

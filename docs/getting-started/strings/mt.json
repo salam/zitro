@@ -1,0 +1,223 @@
+{
+  "lang": "mt",
+  "title": "Ibda b’Zitro",
+  "lead": "Issettjah darba bit-⁠telefon. Imbagħad agħfas u tkellem.",
+  "have_h": "Ħejji",
+  "have": [
+    "It-⁠telefon tiegħek",
+    "L-isem u l-⁠password tal-⁠WiFi",
+    "Ċavetta AI, l-⁠aktar faċli minn <b>platform.openai.com/api-keys</b>. <b>Ikkupjaha issa:</b> fis-⁠setup tkun offline."
+  ],
+  "setup_h": "Is-⁠setup bit-⁠telefon",
+  "steps": [
+    {
+      "h": "Ixgħelu",
+      "p": "StickS3: agħfas il-⁠buttuna tal-⁠power darba. PLUS2: żommha 2 sekondi. Zitro juri <b>SETUP</b>. Skrin mudlam? Iċċarġjah b’USB-C."
+    },
+    {
+      "h": "Qabbad mal-⁠WiFi “zitro”",
+      "p": "Skennja dan il-⁠kodiċi bil-⁠kamera tat-⁠telefon, jew agħżel <b>zitro</b> fis-⁠settings tal-⁠WiFi. Bla password. Tinfetaħ il-⁠paġna tas-⁠setup."
+    },
+    {
+      "h": "Agħżel l-⁠AI",
+      "p": "Agħfas <b>Let’s start</b>, agħżel il-⁠fornitur, ippejstja ċ-⁠ċavetta u agħfas <b>Save AI settings</b>."
+    },
+    {
+      "h": "Żid il-⁠WiFi tad-⁠dar",
+      "p": "Daħħal l-⁠isem u l-⁠password u agħfas <b>Add network</b>. Zitro jerġa’ jixgħel u jmur online."
+    }
+  ],
+  "tips": [
+    "<b>Il-⁠paġna ma tinfetaħx?</b> Ibqa’ fuq “zitro” anke jekk tara “bla internet”. Iftaħ <b>zitro.local</b> jew <b>192.168.4.1</b> fil-⁠browser.",
+    "<b>Il-menus huma bil-Ġermaniż.</b> Staqsi bil-Malti u Zitro jirrispondi bil-Malti. Jekk tagħżel l-Ingliż f’<b>Settings</b>, jirrispondi bl-Ingliż.",
+    "<b>Zitro ma jaqbadx mal-⁠WiFi?</b> Iċċekkja l-⁠password. Jeħtieġ WiFi ta’ 2.4 GHz u ma jarax dawk ta’ 5 GHz."
+  ],
+  "use_h": "Kif tużah",
+  "btn_power": "Tal-⁠power",
+  "btn_front": "Ta’ quddiem",
+  "btn_side": "Tal-⁠ġenb",
+  "s3_note": "StickS3: buttuna blu quddiem",
+  "plus2_note": "PLUS2: buttuna M5 quddiem",
+  "use": [
+    {
+      "k": "front",
+      "h": "Staqsi",
+      "p": "Agħfas il-⁠buttuna ta’ quddiem u tkellem waqt li jimtlew il-⁠kaxxi: 5 sekondi."
+    },
+    {
+      "k": "front2",
+      "h": "Isma’ t-⁠tweġiba",
+      "p": "Agħfas il-⁠buttuna ta’ quddiem darbtejn malajr u staqsi. Zitro jaqralek it-⁠tweġiba."
+    },
+    {
+      "k": "turn",
+      "h": "Ara l-⁠istampa",
+      "p": "Waqqaf l-⁠istick, imbagħad erġa’ middu. Bl-⁠istess mod tmur lura għat-⁠test."
+    },
+    {
+      "k": "side",
+      "h": "Iftaħ il-⁠menu",
+      "p": "Agħfas il-⁠buttuna tal-⁠ġenb fl-⁠iskrin tal-⁠bidu. Erġa’ agħfas biex tinżel. Dik ta’ quddiem tagħżel."
+    },
+    {
+      "k": "shake",
+      "h": "Ħu sorpriża",
+      "p": "Ħawwad l-⁠istick."
+    },
+    {
+      "k": "wake",
+      "h": "Qajmu",
+      "p": "Jorqod biex jiffranka l-⁠batterija. Agħfas il-⁠buttuna ta’ quddiem."
+    }
+  ],
+  "first_h": "L-ewwel ipprova din",
+  "first_say": "“Kemm hu ’l bogħod il-⁠Qamar?”",
+  "first_p": "Wara s-⁠setup, Zitro jurik kollox waħdu. Biex terġa’ tara t-⁠tour, għid “X’taf tagħmel?”",
+  "later_p": "<b>WiFi jew ċavetta ġodda?</b> Agħżel Settings (il-⁠gerijiet) fil-⁠menu, jew għid “Iftaħ il-⁠paġna tas-⁠settings”. Imbagħad erġa’ qabbad ma’ “zitro”.",
+  "qr_guide": "Gwida għat-⁠telefon: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Aqleb il-⁠folja għal x’tistaqsi",
+  "back_title": "X’nista’ nistaqsi?",
+  "back_lead": "Kull ma trid, bi kliemek stess. Hawn tmien mistoqsijiet biex tibda.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Stilel",
+      "say": "“Fejn hu Orion?”",
+      "p": "Dawwar l-⁠istick biex tħares madwar is-⁠sema. Tlift lil Orion? Segwi l-⁠vleġġa s-⁠safra."
+    },
+    {
+      "img": "heart",
+      "t": "Qalb",
+      "say": "“Urini l-⁠qalb fi 3D”",
+      "p": "Dawwar l-⁠istick u l-⁠qalb iddur ukoll. Ipprova l-⁠moħħ, l-⁠għajn jew l-⁠iskeletru."
+    },
+    {
+      "img": "music",
+      "t": "Mużika",
+      "say": "“Doqq l-⁠Innu lill-⁠Ferħ”",
+      "p": "In-⁠nota fuq il-⁠linja s-⁠safra hija dik li qed tisma’. Il-⁠buttuna tal-⁠ġenb twaqqaf il-⁠mużika għal ftit."
+    },
+    {
+      "img": "print",
+      "t": "Stampar",
+      "say": "“Urini ritratt tal-⁠Qamar”",
+      "p": "Bir-⁠ritratt fuq l-⁠iskrin, żomm il-⁠buttuna tal-⁠ġenb għal sekonda u itlaqha. Imbagħad segwi l-⁠iskrin sal-⁠printer WiFi."
+    },
+    {
+      "img": "words",
+      "t": "Kliem bl-⁠Ingliż",
+      "say": "“Ħarriġni fl-⁠Ingliż, Unit 1”",
+      "p": "Għal min jitkellem bil-⁠Ġermaniż: ara kelma, għidha bl-⁠Ingliż. Biex iżżid il-⁠lista tal-⁠iskola, għid “Tella’ l-⁠listi tal-⁠kliem”."
+    },
+    {
+      "img": "timeline",
+      "t": "Storja",
+      "say": "“Urini skala taż-⁠żmien tal-⁠ispazju”",
+      "p": "Mejjel l-⁠istick lejn il-⁠lemin għall-⁠ġrajja li jmiss, lejn ix-⁠xellug biex tmur lura."
+    },
+    {
+      "img": "molecule",
+      "t": "Kimika",
+      "say": "“Kif hi mibnija l-⁠kafeina?”",
+      "p": "Mudell 3D veru. Kull kulur huwa tip wieħed ta’ atomu, bħal C għall-⁠karbonju."
+    },
+    {
+      "img": "clock",
+      "t": "Arloġġ dinji",
+      "say": "“X’ħin hu f’Tokyo?”",
+      "p": "Ara l-⁠ħin hemmhekk u d-⁠dar, u fejn fid-⁠Dinja huwa billejl bħalissa."
+    }
+  ],
+  "more_h": "U ħafna aktar",
+  "more": [
+    [
+      "Fiżika",
+      "“Kif taħdem lieva?”"
+    ],
+    [
+      "Staġuni u pjaneti",
+      "“Għaliex hemm l-⁠istaġuni?”"
+    ],
+    [
+      "Fażijiet tal-⁠Qamar",
+      "“Urini l-⁠fażijiet tal-⁠Qamar”"
+    ],
+    [
+      "Mewġ tal-⁠ħoss",
+      "“X’inhu t-⁠tul tal-⁠mewġa?”"
+    ],
+    [
+      "Stazzjon spazjali, live",
+      "“Fejn hi l-⁠ISS?”"
+    ],
+    [
+      "Globu",
+      "“Fejn hu l-⁠Matterhorn?”"
+    ],
+    [
+      "Dinosawri",
+      "“Kemm kien kbir il-⁠Brachiosaurus?”"
+    ],
+    [
+      "Ċelluli",
+      "“Kif inhi mibnija ċellula ta’ pjanta?”"
+    ],
+    [
+      "DNA u proteini",
+      "“Urini d-⁠DNA fi 3D”"
+    ],
+    [
+      "Kristalli",
+      "“Urini djamant fi 3D”"
+    ],
+    [
+      "Forom",
+      "“Kif jidher ikosaedru?”"
+    ],
+    [
+      "Matematika",
+      "“Immultiplika 12 b’34”"
+    ],
+    [
+      "Kurvi",
+      "“Pinġi sin(x)”"
+    ],
+    [
+      "Riċetti",
+      "“Kif nagħmel il-⁠pancakes?”"
+    ],
+    [
+      "Timers",
+      "“Timer ta’ 5 minuti”"
+    ],
+    [
+      "Stampi bl-⁠AI",
+      "“Pinġi dragun b’kappell”"
+    ],
+    [
+      "Logħba tal-⁠ħanut bl-⁠Ingliż",
+      "“Ejja nilagħbu tal-⁠ħanut”"
+    ],
+    [
+      "Mistoqsijiet oħra fuqha",
+      "“U kemm hu għoli?”"
+    ],
+    [
+      "Settings bil-⁠vuċi",
+      "“Volum għal 150”"
+    ],
+    [
+      "Iljieli kwieti",
+      "“Ixgħel il-⁠lock tal-⁠ġenituri” (8 pm–6 am)"
+    ]
+  ],
+  "idea_h": "Ma tafx x’tistaqsi?",
+  "idea_p": "Agħfas il-⁠buttuna tal-⁠ġenb fuq l-⁠iskrin tal-⁠bidu. Fil-⁠menu hemm 16-il ħaġa x’tipprova. Jeħtieġu l-⁠WiFi iżda mhux ċavetta AI, u ma jiswew xejn.",
+  "check_p": "L-AI tista’ tiżbalja. Iċċekkja dak li hu importanti.",
+  "foot": "Jaħdem fuq l-⁠M5StickC PLUS2 u l-⁠M5Stack StickS3",
+  "skip_p": "Diġà daħħalt il-⁠WiFi u ċ-⁠ċavetta fl-⁠app Install Zitro? Aqbeż għal “Kif tużah”.",
+  "site": {
+    "pdf": "Stampa l-folja tal-bidu (PDF)",
+    "onboarding": "Ibda"
+  }
+}

@@ -1,0 +1,223 @@
+{
+  "lang": "it",
+  "title": "Primi passi con Zitro",
+  "lead": "Configuralo una volta con il telefono. Poi basta premere e parlare.",
+  "have_h": "Tieni pronti",
+  "have": [
+    "Il tuo telefono",
+    "Nome e password del tuo WiFi",
+    "Una chiave IA, la via più semplice è <b>platform.openai.com/api-keys</b>. <b>Copiala adesso:</b> durante la configurazione sarai offline."
+  ],
+  "setup_h": "Configura Zitro",
+  "steps": [
+    {
+      "h": "Accendilo",
+      "p": "StickS3: premi una volta il tasto di accensione. PLUS2: tienilo premuto 2 secondi. Zitro mostra <b>SETUP</b>. Schermo nero? Ricaricalo via USB-C."
+    },
+    {
+      "h": "Scegli il WiFi «zitro»",
+      "p": "Inquadra il codice con la fotocamera del telefono o scegli <b>zitro</b> nelle impostazioni WiFi, senza password. Si apre la pagina di configurazione."
+    },
+    {
+      "h": "Scegli la tua IA",
+      "p": "Tocca <b>Let’s start</b> (inizia), scegli il fornitore, incolla la chiave e tocca <b>Save AI settings</b> (salva)."
+    },
+    {
+      "h": "Aggiungi il tuo WiFi",
+      "p": "Inserisci nome e password e tocca <b>Add network</b> (aggiungi). Zitro si riavvia e va online."
+    }
+  ],
+  "tips": [
+    "<b>La pagina non si apre?</b> Resta su «zitro», anche se il telefono dice «niente internet». Apri <b>zitro.local</b> o <b>192.168.4.1</b> nel browser.",
+    "<b>I menu sono in tedesco.</b> Chiedi in italiano e Zitro risponde in italiano. Se scegli l’inglese in <b>Settings</b>, risponde in inglese.",
+    "<b>Zitro non si collega?</b> Controlla la password. Gli serve un WiFi a 2,4 GHz, quelli a 5 GHz non li vede."
+  ],
+  "use_h": "Usa Zitro",
+  "btn_power": "Tasto di accensione",
+  "btn_front": "Tasto frontale",
+  "btn_side": "Tasto laterale",
+  "s3_note": "StickS3: tasto frontale blu",
+  "plus2_note": "PLUS2: tasto frontale con «M5»",
+  "use": [
+    {
+      "k": "front",
+      "h": "Fai una domanda",
+      "p": "Premi il tasto frontale e parla mentre i quadratini si riempiono. Hai 5 secondi."
+    },
+    {
+      "k": "front2",
+      "h": "Ascolta la risposta",
+      "p": "Premi due volte in fretta il tasto frontale, poi parla. Zitro legge la risposta ad alta voce."
+    },
+    {
+      "k": "turn",
+      "h": "Guarda l’immagine",
+      "p": "Metti lo stick in verticale, poi di nuovo in orizzontale. Allo stesso modo torni al testo."
+    },
+    {
+      "k": "side",
+      "h": "Apri il menu",
+      "p": "Nella schermata iniziale premi il tasto laterale. Premi ancora per scendere, il tasto frontale per scegliere."
+    },
+    {
+      "k": "shake",
+      "h": "Una sorpresa",
+      "p": "Scuoti lo stick."
+    },
+    {
+      "k": "wake",
+      "h": "Sveglialo",
+      "p": "Dorme per risparmiare batteria. Premi il tasto frontale."
+    }
+  ],
+  "first_h": "Prova subito",
+  "first_say": "«Quanto è lontana la Luna?»",
+  "first_p": "Dopo la configurazione, Zitro ti fa da guida. Vuoi rivedere il giro? Di’ «Che cosa sai fare?»",
+  "later_p": "<b>Nuovo WiFi o nuova chiave?</b> Scegli Settings (gli ingranaggi) nel menu o di’ «Apri la pagina delle impostazioni». Poi collegati di nuovo a «zitro».",
+  "qr_guide": "Guida sul telefono: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Gira il foglio: ecco cosa chiedere",
+  "back_title": "Che cosa posso chiedere?",
+  "back_lead": "Tutto, con parole tue. Ecco otto domande per cominciare.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Stelle",
+      "say": "«Dov’è Orione?»",
+      "p": "Gira lo stick per esplorare il cielo. Hai perso Orione? Segui la freccia gialla."
+    },
+    {
+      "img": "heart",
+      "t": "Cuore",
+      "say": "«Mostrami il cuore in 3D»",
+      "p": "Gira lo stick e gira anche il cuore. Prova anche il cervello, l’occhio o lo scheletro."
+    },
+    {
+      "img": "music",
+      "t": "Musica",
+      "say": "«Suona l’Inno alla gioia»",
+      "p": "La nota sulla linea gialla è quella che senti. Il tasto laterale mette in pausa."
+    },
+    {
+      "img": "print",
+      "t": "Stampa",
+      "say": "«Mostrami una foto della Luna»",
+      "p": "Con la foto sullo schermo, tieni premuto il tasto laterale per 1 secondo e lascialo. Lo schermo ti guida fino alla stampante WiFi."
+    },
+    {
+      "img": "words",
+      "t": "Parole inglesi",
+      "say": "«Esercizi d’inglese, Unit 1»",
+      "p": "Per chi parla tedesco: vedi una parola e la dici in inglese. Per aggiungere la lista della scuola, di’ «Carica liste di parole»."
+    },
+    {
+      "img": "timeline",
+      "t": "Storia",
+      "say": "«Mostrami la linea del tempo dei viaggi spaziali»",
+      "p": "Inclina lo stick a destra per l’evento seguente, a sinistra per tornare indietro."
+    },
+    {
+      "img": "molecule",
+      "t": "Chimica",
+      "say": "«Com’è fatta la caffeina?»",
+      "p": "Un vero modello 3D. Ogni colore è un tipo di atomo, per esempio C per il carbonio."
+    },
+    {
+      "img": "clock",
+      "t": "Orologio mondiale",
+      "say": "«Che ore sono a Tokyo?»",
+      "p": "Vedi l’ora di lì e quella di casa, e dove sulla Terra adesso è notte."
+    }
+  ],
+  "more_h": "E molto altro",
+  "more": [
+    [
+      "Fisica",
+      "«Come funziona una leva?»"
+    ],
+    [
+      "Stagioni e pianeti",
+      "«Perché ci sono le stagioni?»"
+    ],
+    [
+      "Fasi lunari",
+      "«Mostrami le fasi della Luna»"
+    ],
+    [
+      "Onde sonore",
+      "«Che cos’è una lunghezza d’onda?»"
+    ],
+    [
+      "Stazione spaziale dal vivo",
+      "«Dov’è la ISS?»"
+    ],
+    [
+      "Globo",
+      "«Dov’è il Cervino?»"
+    ],
+    [
+      "Dinosauri",
+      "«Quanto era grande un brachiosauro?»"
+    ],
+    [
+      "Cellule",
+      "«Com’è fatta una cellula vegetale?»"
+    ],
+    [
+      "DNA e proteine",
+      "«Mostrami il DNA in 3D»"
+    ],
+    [
+      "Cristalli",
+      "«Mostrami un diamante in 3D»"
+    ],
+    [
+      "Forme",
+      "«Com’è fatto un icosaedro?»"
+    ],
+    [
+      "Calcoli",
+      "«Quanto fa 12 per 34?»"
+    ],
+    [
+      "Curve",
+      "«Disegna sin(x)»"
+    ],
+    [
+      "Ricette",
+      "«Come si fanno i pancake?»"
+    ],
+    [
+      "Timer",
+      "«Timer di 5 minuti»"
+    ],
+    [
+      "Immagini IA",
+      "«Disegna un drago col cappello»"
+    ],
+    [
+      "Il negozio in inglese",
+      "«Giochiamo al negozio»"
+    ],
+    [
+      "Altre domande",
+      "«E quanto è alto?»"
+    ],
+    [
+      "Impostazioni a voce",
+      "«Volume a 150»"
+    ],
+    [
+      "Notti tranquille",
+      "«Attiva il blocco parentale» (ore 20–6)"
+    ]
+  ],
+  "idea_h": "Nessuna idea?",
+  "idea_p": "Premi il tasto laterale nella schermata iniziale. Nel menu ti aspettano 16 cose da provare. Serve il WiFi, ma nessuna chiave IA, e non costano nulla.",
+  "check_p": "L’IA può sbagliare. Controlla le cose importanti.",
+  "foot": "Funziona su M5StickC PLUS2 e M5Stack StickS3",
+  "skip_p": "Hai già inserito WiFi e chiave nell’app Install Zitro? Vai a «Usa Zitro».",
+  "site": {
+    "pdf": "Stampa la guida rapida (PDF)",
+    "onboarding": "Primi passi"
+  }
+}

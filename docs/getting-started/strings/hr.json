@@ -1,0 +1,223 @@
+{
+  "lang": "hr",
+  "title": "Prvi koraci sa Zitrom",
+  "lead": "Postaviš ga jednom, mobitelom. Nakon toga samo pritisneš i govoriš.",
+  "have_h": "Pripremi",
+  "have": [
+    "Svoj mobitel",
+    "Naziv i lozinku svoje WiFi mreže",
+    "UI ključ, najlakše s <b>platform.openai.com/api-keys</b>. <b>Kopiraj ga odmah:</b> dok postavljaš, nema interneta."
+  ],
+  "setup_h": "Postavi ga mobitelom",
+  "steps": [
+    {
+      "h": "Uključi ga",
+      "p": "StickS3: jednom pritisni tipku za uključivanje. PLUS2: drži je 2 sekunde. Zitro prikazuje <b>SETUP</b>. Zaslon ostaje taman? Napuni ga preko USB-C-a."
+    },
+    {
+      "h": "Spoji se na „zitro”",
+      "p": "Skeniraj kod kamerom mobitela ili odaberi <b>zitro</b> u WiFi postavkama. Bez lozinke. Otvara se stranica za postavljanje."
+    },
+    {
+      "h": "Odaberi svoj UI",
+      "p": "Dodirni <b>Let’s start</b>, odaberi pružatelja, zalijepi ključ i dodirni <b>Save AI settings</b>."
+    },
+    {
+      "h": "Dodaj kućni WiFi",
+      "p": "Upiši naziv i lozinku pa dodirni <b>Add network</b>. Zitro se ponovno pokreće i spaja na internet."
+    }
+  ],
+  "tips": [
+    "<b>Stranica se ne otvara?</b> Ostani na „zitro”, čak i ako mobitel javlja da nema interneta. Otvori <b>zitro.local</b> ili <b>192.168.4.1</b> u pregledniku.",
+    "<b>Izbornici su na njemačkom.</b> Pitaj na hrvatskom i Zitro odgovara na hrvatskom. Ako pod <b>Settings</b> odabereš engleski, odgovara na engleskom.",
+    "<b>Zitro se ne može spojiti?</b> Provjeri lozinku. Treba mu WiFi na 2,4 GHz, a mreže na 5 GHz ne vidi."
+  ],
+  "use_h": "Koristi ga",
+  "btn_power": "Tipka za uključivanje",
+  "btn_front": "Prednja tipka",
+  "btn_side": "Bočna tipka",
+  "s3_note": "StickS3: plava prednja tipka",
+  "plus2_note": "PLUS2: prednja tipka „M5”",
+  "use": [
+    {
+      "k": "front",
+      "h": "Pitaj",
+      "p": "Pritisni prednju tipku i govori dok se kvadratići pune. Imaš 5 sekundi."
+    },
+    {
+      "k": "front2",
+      "h": "Poslušaj odgovor",
+      "p": "Pritisni prednju tipku dvaput brzo pa pitaj. Zitro čita odgovor naglas."
+    },
+    {
+      "k": "turn",
+      "h": "Pogledaj sliku",
+      "p": "Uspravi stick pa ga opet vrati u vodoravan položaj. Isto tako se vraćaš na tekst."
+    },
+    {
+      "k": "side",
+      "h": "Otvori izbornik",
+      "p": "Na početnom zaslonu pritisni bočnu tipku. Pritisni opet za pomak prema dolje. Prednja tipka odabire."
+    },
+    {
+      "k": "shake",
+      "h": "Iznenadi se",
+      "p": "Protresi stick."
+    },
+    {
+      "k": "wake",
+      "h": "Probudi ga",
+      "p": "Spava da uštedi bateriju. Pritisni prednju tipku."
+    }
+  ],
+  "first_h": "Najprije isprobaj ovo",
+  "first_say": "„Koliko je daleko Mjesec?”",
+  "first_p": "Nakon postavljanja Zitro te sam provede kroz sve. Želiš opet vidjeti obilazak? Pitaj „Što sve znaš?”",
+  "later_p": "<b>Novi WiFi ili novi ključ?</b> Odaberi Postavke (zupčanike) u izborniku ili reci „Otvori stranicu postavki”. Zatim se opet spoji na „zitro”.",
+  "qr_guide": "Vodič za mobitel: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Okreni: što sve možeš pitati",
+  "back_title": "Što mogu pitati?",
+  "back_lead": "Što god želiš, svojim riječima. Evo osam pitanja za početak.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Zvijezde",
+      "say": "„Gdje je Orion?”",
+      "p": "Okreći stick i razgledaj nebo. Orion ti je pobjegao? Slijedi žutu strelicu."
+    },
+    {
+      "img": "heart",
+      "t": "Srce",
+      "say": "„Pokaži mi srce u 3D-u”",
+      "p": "Okreni stick i srce se okreće s njim. Isprobaj i mozak, oko ili kostur."
+    },
+    {
+      "img": "music",
+      "t": "Glazba",
+      "say": "„Sviraj Odu radosti”",
+      "p": "Nota na žutoj crti je ona koju čuješ. Bočna tipka pauzira pjesmu."
+    },
+    {
+      "img": "print",
+      "t": "Ispis",
+      "say": "„Pokaži mi fotografiju Mjeseca”",
+      "p": "Kad vidiš fotografiju, drži bočnu tipku 1 sekundu i pusti je. Zaslon te zatim vodi do WiFi pisača."
+    },
+    {
+      "img": "words",
+      "t": "Engleske riječi",
+      "say": "„Vježbajmo engleski, Unit 1”",
+      "p": "Za one koji govore njemački: vidiš riječ i kažeš je na engleskom. Za dodavanje popisa iz škole reci „Učitaj popise riječi”."
+    },
+    {
+      "img": "timeline",
+      "t": "Povijest",
+      "say": "„Pokaži mi vremensku crtu istraživanja svemira”",
+      "p": "Nagni stick udesno za sljedeći događaj, ulijevo za prethodni."
+    },
+    {
+      "img": "molecule",
+      "t": "Kemija",
+      "say": "„Kako je građen kofein?”",
+      "p": "Pravi 3D model. Svaka boja je jedna vrsta atoma, na primjer C za ugljik."
+    },
+    {
+      "img": "clock",
+      "t": "Svjetski sat",
+      "say": "„Koliko je sati u Tokiju?”",
+      "p": "Vidiš koliko je sati ondje i kod kuće te gdje je na Zemlji upravo noć."
+    }
+  ],
+  "more_h": "I još mnogo toga",
+  "more": [
+    [
+      "Fizika",
+      "„Kako radi poluga?”"
+    ],
+    [
+      "Zemlja i planeti",
+      "„Zašto postoje godišnja doba?”"
+    ],
+    [
+      "Mjesečeve mijene",
+      "„Pokaži mi Mjesečeve mijene”"
+    ],
+    [
+      "Zvučni valovi",
+      "„Što je valna duljina?”"
+    ],
+    [
+      "Svemirska postaja uživo",
+      "„Gdje je ISS?”"
+    ],
+    [
+      "Globus",
+      "„Gdje je Matterhorn?”"
+    ],
+    [
+      "Dinosauri",
+      "„Koliki je bio brahiosaur?”"
+    ],
+    [
+      "Stanice",
+      "„Kako je građena biljna stanica?”"
+    ],
+    [
+      "DNK i proteini",
+      "„Pokaži mi DNK u 3D-u”"
+    ],
+    [
+      "Kristali",
+      "„Pokaži mi dijamant u 3D-u”"
+    ],
+    [
+      "Oblici",
+      "„Kako izgleda ikosaedar?”"
+    ],
+    [
+      "Matematika",
+      "„Koliko je 12 puta 34?”"
+    ],
+    [
+      "Krivulje",
+      "„Nacrtaj sin(x)”"
+    ],
+    [
+      "Recepti",
+      "„Kako se prave palačinke?”"
+    ],
+    [
+      "Mjerači vremena",
+      "„Odbrojavaj 5 minuta”"
+    ],
+    [
+      "UI slike",
+      "„Nacrtaj zmaja sa šeširom”"
+    ],
+    [
+      "Trgovina na engleskom",
+      "„Igrajmo se trgovine”"
+    ],
+    [
+      "Potpitanja",
+      "„A koliko je visok?”"
+    ],
+    [
+      "Postavke glasom",
+      "„Glasnoća na 150”"
+    ],
+    [
+      "Mirne noći",
+      "„Uključi roditeljsku zaštitu” (20 do 6 h)"
+    ]
+  ],
+  "idea_h": "Ne znaš što pitati?",
+  "idea_p": "Pritisni bočnu tipku na početnom zaslonu. U izborniku te čeka 16 stvari za isprobavanje. Trebaju WiFi, ali ne i UI ključ, i ništa ne koštaju.",
+  "check_p": "UI može pogriješiti. Provjeri sve što je važno.",
+  "foot": "Radi na M5StickC PLUS2 i M5Stack StickS3",
+  "skip_p": "WiFi i ključ već su upisani u aplikaciji Install Zitro? Prijeđi na „Koristi ga”.",
+  "site": {
+    "pdf": "Ispiši list s prvim koracima (PDF)",
+    "onboarding": "Prvi koraci"
+  }
+}

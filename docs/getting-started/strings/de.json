@@ -1,0 +1,224 @@
+{
+  "lang": "de",
+  "title": "Los geht’s mit Zitro",
+  "lead": "Einmal mit dem Handy einrichten. Danach einfach drücken und sprechen.",
+  "have_h": "Leg bereit",
+  "have": [
+    "Dein Handy",
+    "Name und Passwort deines WLANs",
+    "Einen KI-Schlüssel, am einfachsten von <b>platform.openai.com/api-keys</b>. <b>Kopiere ihn jetzt:</b> Beim Einrichten ist dein Handy offline."
+  ],
+  "setup_h": "Einrichten",
+  "skip_p": "WLAN und Schlüssel schon in der Installer-App eingegeben? Weiter bei «So benutzt du Zitro».",
+  "steps": [
+    {
+      "h": "Einschalten",
+      "p": "StickS3: einmal auf den Einschaltknopf drücken. PLUS2: 2 Sekunden halten. Zitro zeigt <b>SETUP</b>. Bleibt es dunkel? Über USB-C laden."
+    },
+    {
+      "h": "WLAN «zitro» wählen",
+      "p": "Scanne den Code mit der Handykamera oder wähle <b>zitro</b> in den WLAN-Einstellungen. Kein Passwort. Die Setup-Seite öffnet sich."
+    },
+    {
+      "h": "KI wählen",
+      "p": "Tippe auf <b>Los geht’s</b>, wähle den Anbieter, füge den Schlüssel ein und tippe auf <b>KI-Einstellungen speichern</b>."
+    },
+    {
+      "h": "Dein WLAN hinzufügen",
+      "p": "Gib Name und Passwort ein und tippe auf <b>Hinzufügen</b>. Zitro startet neu und geht online."
+    }
+  ],
+  "tips": [
+    "<b>Die Seite öffnet sich nicht?</b> Bleib bei «zitro», auch wenn das Handy «kein Internet» meldet. Öffne <b>zitro.local</b> oder <b>192.168.4.1</b> im Browser.",
+    "<b>Lieber Claude oder eine andere KI?</b> Geht auch. Zum Zuhören, Vorlesen und Malen braucht Zitro dann meist zusätzlich einen OpenAI-Schlüssel.",
+    "<b>Keine Verbindung?</b> Prüfe das Passwort. Zitro braucht ein WLAN mit 2,4 GHz, 5 GHz sieht es nicht."
+  ],
+  "use_h": "So benutzt du Zitro",
+  "btn_power": "Einschaltknopf",
+  "btn_front": "Vordere Taste",
+  "btn_side": "Seitentaste",
+  "s3_note": "StickS3: vordere Taste blau",
+  "plus2_note": "PLUS2: vordere Taste mit «M5»",
+  "use": [
+    {
+      "k": "front",
+      "h": "Fragen",
+      "p": "Drück die vordere Taste und sprich, während sich die Kästchen füllen. Du hast 5 Sekunden."
+    },
+    {
+      "k": "front2",
+      "h": "Antwort hören",
+      "p": "Drück die vordere Taste zweimal schnell und frag dann. Zitro liest die Antwort vor."
+    },
+    {
+      "k": "turn",
+      "h": "Bild ansehen",
+      "p": "Stell den Stick hochkant und leg ihn wieder quer. Genauso kommst du zurück zum Text."
+    },
+    {
+      "k": "side",
+      "h": "Menü öffnen",
+      "p": "Drück auf dem Startbildschirm die Seitentaste. Nochmal: eine Zeile weiter. Die vordere Taste wählt."
+    },
+    {
+      "k": "shake",
+      "h": "Überraschung",
+      "p": "Schüttle den Stick."
+    },
+    {
+      "k": "wake",
+      "h": "Aufwecken",
+      "p": "Zitro schläft, um Strom zu sparen. Drück die vordere Taste."
+    }
+  ],
+  "first_h": "Frag zuerst",
+  "first_say": "«Wie weit ist der Mond weg?»",
+  "first_p": "Nach dem Einrichten führt dich Zitro selbst herum. Nochmal sehen? Sag «Was kannst du?»",
+  "later_p": "<b>Neues WLAN oder neuer Schlüssel?</b> Im Menü Einstellungen (Zahnräder) wählen oder «Einstellungsseite öffnen» sagen. Dann wieder mit «zitro» verbinden.",
+  "qr_guide": "Anleitung fürs Handy: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Umdrehen: Was du fragen kannst",
+  "back_title": "Was kann ich fragen?",
+  "back_lead": "Alles, in deinen eigenen Worten. Hier sind acht Fragen für den Anfang.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Sterne",
+      "say": "«Wo ist Orion?»",
+      "p": "Dreh den Stick und schau dich am Himmel um. Orion verloren? Folge dem gelben Pfeil."
+    },
+    {
+      "img": "heart",
+      "t": "Herz",
+      "say": "«Zeig mir das Herz in 3D»",
+      "p": "Dreh den Stick, und das Herz dreht sich mit. Es gibt auch Gehirn, Auge und Skelett."
+    },
+    {
+      "img": "music",
+      "t": "Musik",
+      "say": "«Spiel Ode an die Freude»",
+      "p": "Die Note auf der gelben Linie erklingt gerade. Die Seitentaste macht Pause."
+    },
+    {
+      "img": "print",
+      "t": "Drucken",
+      "say": "«Zeig mir ein Foto vom Mond»",
+      "p": "Wenn du das Foto siehst: Seitentaste 1 Sekunde halten und loslassen. Der Bildschirm führt dich zum WLAN-Drucker."
+    },
+    {
+      "img": "words",
+      "t": "Englisch-Wörter",
+      "say": "«Unit 1 Englisch üben»",
+      "p": "Du siehst ein Wort und sagst es auf Englisch. Liste aus der Schule hinzufügen: Sag «Wörterlisten hochladen»."
+    },
+    {
+      "img": "timeline",
+      "t": "Geschichte",
+      "say": "«Zeig mir den Zeitstrahl der Raumfahrt»",
+      "p": "Kipp den Stick nach rechts zum nächsten Ereignis, nach links zurück."
+    },
+    {
+      "img": "molecule",
+      "t": "Chemie",
+      "say": "«Wie ist Koffein aufgebaut?»",
+      "p": "Ein echtes 3D-Modell. Jede Farbe ist eine Atomsorte, zum Beispiel C für Kohlenstoff."
+    },
+    {
+      "img": "clock",
+      "t": "Weltuhr",
+      "say": "«Wie spät ist es in Tokio?»",
+      "p": "Du siehst die Zeit dort und zu Hause, und wo auf der Erde gerade Nacht ist."
+    }
+  ],
+  "more_h": "Und noch viel mehr",
+  "more": [
+    [
+      "Physik",
+      "«Wie funktioniert ein Hebel?»"
+    ],
+    [
+      "Jahreszeiten, Planeten",
+      "«Warum gibt es Jahreszeiten?»"
+    ],
+    [
+      "Mondphasen",
+      "«Zeig mir die Mondphasen»"
+    ],
+    [
+      "Schallwellen",
+      "«Was ist eine Wellenlänge?»"
+    ],
+    [
+      "Raumstation live",
+      "«Wo ist die ISS gerade?»"
+    ],
+    [
+      "Globus",
+      "«Wo liegt das Matterhorn?»"
+    ],
+    [
+      "Dinosaurier",
+      "«Wie gross war ein Brachiosaurus?»"
+    ],
+    [
+      "Zellen",
+      "«Wie ist eine Pflanzenzelle aufgebaut?»"
+    ],
+    [
+      "DNA und Proteine",
+      "«Zeig mir DNA in 3D»"
+    ],
+    [
+      "Kristalle",
+      "«Zeig mir einen Diamanten in 3D»"
+    ],
+    [
+      "Formen",
+      "«Wie sieht ein Ikosaeder aus?»"
+    ],
+    [
+      "Rechnen",
+      "«Was ist 12 mal 34?»"
+    ],
+    [
+      "Kurven",
+      "«Zeichne sin(x)»"
+    ],
+    [
+      "Rezepte",
+      "«Wie mache ich Pfannkuchen?»"
+    ],
+    [
+      "Timer",
+      "«Timer auf 5 Minuten»"
+    ],
+    [
+      "KI-Bilder",
+      "«Male einen Drachen mit Hut»"
+    ],
+    [
+      "Verkäuferlis auf Englisch",
+      "«Lass uns Verkäuferlis spielen»"
+    ],
+    [
+      "Nachfragen",
+      "«Und wie hoch ist er?»"
+    ],
+    [
+      "Einstellen per Stimme",
+      "«Lautstärke auf 150»"
+    ],
+    [
+      "Ruhe in der Nacht",
+      "«Kindersicherung ein» (20 bis 6 Uhr)"
+    ]
+  ],
+  "idea_h": "Keine Idee?",
+  "idea_p": "Drück auf dem Startbildschirm die Seitentaste. Im Menü warten 16 Sachen zum Ausprobieren. Sie brauchen WLAN, aber keinen KI-Schlüssel, und kosten nichts.",
+  "check_p": "KI kann sich irren. Prüfe Wichtiges nach.",
+  "foot": "Läuft auf dem M5StickC PLUS2 und dem M5Stack StickS3",
+  "site": {
+    "pdf": "Anleitung zum Ausdrucken (PDF)",
+    "onboarding": "Los geht’s"
+  },
+  "wifi_label": "WLAN: zitro"
+}

@@ -1,0 +1,223 @@
+{
+  "lang": "lb",
+  "title": "Éischt Schrëtt mat Zitro",
+  "lead": "Eemol mam Handy ariichten. Duerno einfach drécken a schwätzen.",
+  "have_h": "Hal prett",
+  "have": [
+    "Däin Handy",
+    "Numm a Passwuert vun dengem WiFi",
+    "E KI-Schlëssel, am einfachsten vu <b>platform.openai.com/api-keys</b>. <b>Kopéier en elo:</b> Beim Ariichten ass däin Handy offline."
+  ],
+  "setup_h": "Ariichten",
+  "steps": [
+    {
+      "h": "Uschalten",
+      "p": "StickS3: Uschaltknäppchen eemol drécken. PLUS2: 2 Sekonnen halen. Zitro weist <b>SETUP</b>. Däischter? Iwwer USB-C lueden."
+    },
+    {
+      "h": "WiFi „zitro“ wielen",
+      "p": "Scann dëse Code mam Handy oder wiel <b>zitro</b> an de WiFi-Astellungen. Kee Passwuert. D’Setup-Säit geet op."
+    },
+    {
+      "h": "Deng KI wielen",
+      "p": "Dréck op <b>Let’s start</b> (lass geet et), wiel däin Ubidder, kopéier de Schlëssel dran an dréck op <b>Save AI settings</b> (späicheren)."
+    },
+    {
+      "h": "Däi WiFi dobäisetzen",
+      "p": "Tipp den Numm an d’Passwuert an, dann dréck op <b>Add network</b> (dobäisetzen). Zitro start nei a geet online."
+    }
+  ],
+  "tips": [
+    "<b>D’Säit geet net op?</b> Bleif bei „zitro“, och ouni Internet. Maach <b>zitro.local</b> oder <b>192.168.4.1</b> am Browser op.",
+    "<b>D’Menüe sinn op Däitsch.</b> Fro op Lëtzebuergesch, an Zitro äntwert op Lëtzebuergesch. Wiels du Englesch ënner <b>Settings</b>, äntwert en op Englesch.",
+    "<b>Keng Verbindung?</b> Iwwerpréif d’Passwuert. Zitro brauch e WiFi mat 2,4 GHz, 5 GHz gesäit et net."
+  ],
+  "use_h": "Zitro benotzen",
+  "btn_power": "Uschaltknäppchen",
+  "btn_front": "Knäppchen vir",
+  "btn_side": "Knäppchen op der Säit",
+  "s3_note": "StickS3: bloe Knäppchen vir",
+  "plus2_note": "PLUS2: Knäppchen vir mat „M5“",
+  "use": [
+    {
+      "k": "front",
+      "h": "Froen",
+      "p": "Dréck op de Knäppchen vir a schwätz, bis d’Këschtercher voll sinn. Du hues 5 Sekonnen."
+    },
+    {
+      "k": "front2",
+      "h": "D’Äntwert héieren",
+      "p": "Dréck zweemol séier op de Knäppchen vir a fro dann. Zitro liest d’Äntwert haart vir."
+    },
+    {
+      "k": "turn",
+      "h": "D’Bild kucken",
+      "p": "Dréi de Stick op d’Héicht an dann erëm quier. Genee sou kënns du zréck bei den Text."
+    },
+    {
+      "k": "side",
+      "h": "De Menü opmaachen",
+      "p": "Um Startbildschierm: Knäppchen op der Säit. Nach eng Kéier: eng Zeil weider. De Knäppchen vir wielt."
+    },
+    {
+      "k": "shake",
+      "h": "Eng Iwwerraschung",
+      "p": "Rësel de Stick."
+    },
+    {
+      "k": "wake",
+      "h": "Erwächen",
+      "p": "Zitro schléift, fir Stroum ze spueren. Dréck op de Knäppchen vir."
+    }
+  ],
+  "first_h": "Fro fir d’éischt",
+  "first_say": "„Wéi wäit ass de Mound ewech?“",
+  "first_p": "Nom Ariichte weist Zitro dir selwer, wéi et geet. Nach eng Kéier kucken? So „Wat kanns du?“",
+  "later_p": "<b>WiFi oder Schlëssel änneren?</b> Wiel Settings (Zännrieder) am Menü oder so „Maach d’Astellungssäit op“. Verbann dech dann nees mat „zitro“.",
+  "qr_guide": "Handy-Uleedung: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Dréi d’Blat ëm: Dat kanns du froen",
+  "back_title": "Wat kann ech froen?",
+  "back_lead": "Alles, an dengen eegene Wierder. Hei sinn aacht Froe fir den Ufank.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Stären",
+      "say": "„Wou ass den Orion?“",
+      "p": "Dréi de Stick a kuck dech um Himmel ëm. Orion verluer? Folleg dem giele Feil."
+    },
+    {
+      "img": "heart",
+      "t": "Häerz",
+      "say": "„Weis mer d’Häerz an 3D“",
+      "p": "Dréi de Stick, an d’Häerz dréit sech mat. Probéier och d’Gehier, d’A oder d’Skelett."
+    },
+    {
+      "img": "music",
+      "t": "Musek",
+      "say": "„Spill d’Ode un d’Freed“",
+      "p": "D’Nout op der gieler Linn héiers du grad. De Knäppchen op der Säit mécht Paus."
+    },
+    {
+      "img": "print",
+      "t": "Drécken",
+      "say": "„Weis mer eng Foto vum Mound“",
+      "p": "Wann s du d’Foto gesäis: Knäppchen op der Säit 1 Sekonn halen a lassloossen. De Bildschierm féiert dech bei de WiFi-Drécker."
+    },
+    {
+      "img": "words",
+      "t": "Englesch Wierder",
+      "say": "„Englesch üben, Unit 1“",
+      "p": "Fir Leit, déi Däitsch schwätzen: Du gesäis e Wuert a sees et op Englesch. Lëscht aus der Schoul dobäisetzen: So „Wierderlëschten eroplueden“."
+    },
+    {
+      "img": "timeline",
+      "t": "Geschicht",
+      "say": "„Weis mer d’Zäitlinn vun der Raumfaart“",
+      "p": "Kipp de Stick no riets fir dat nächst Evenement, no lénks fir zréck."
+    },
+    {
+      "img": "molecule",
+      "t": "Chimie",
+      "say": "„Wéi ass Koffein opgebaut?“",
+      "p": "Dat richtegt Molekül an 3D. All Faarf ass eng Zort Atom, zum Beispill C fir Kuelestoff."
+    },
+    {
+      "img": "clock",
+      "t": "Weltauer",
+      "say": "„Wéi vill Auer ass et zu Tokio?“",
+      "p": "Du gesäis d’Zäit do an doheem, a wou op der Äerd grad Nuecht ass."
+    }
+  ],
+  "more_h": "An nach vill méi",
+  "more": [
+    [
+      "Physik",
+      "„Wéi funktionéiert en Hiewel?“"
+    ],
+    [
+      "Joreszäiten, Planéiten",
+      "„Firwat gëtt et Joreszäiten?“"
+    ],
+    [
+      "Moundphasen",
+      "„Weis mer d’Moundphasen“"
+    ],
+    [
+      "Schallwellen",
+      "„Wat ass eng Wellelängt?“"
+    ],
+    [
+      "Raumstatioun live",
+      "„Wou ass d’ISS grad?“"
+    ],
+    [
+      "Globus",
+      "„Wou ass d’Matterhorn?“"
+    ],
+    [
+      "Dinosaurier",
+      "„Wéi grouss war e Brachiosaurus?“"
+    ],
+    [
+      "Zellen",
+      "„Wéi ass eng Planzenzell opgebaut?“"
+    ],
+    [
+      "DNA a Proteinen",
+      "„Weis mer DNA an 3D“"
+    ],
+    [
+      "Kristaller",
+      "„Weis mer en Diamant an 3D“"
+    ],
+    [
+      "Formen",
+      "„Wéi gesäit en Ikosaeder aus?“"
+    ],
+    [
+      "Rechnen",
+      "„Wéi vill ass 12 mol 34?“"
+    ],
+    [
+      "Kurven",
+      "„Zeechen sin(x)“"
+    ],
+    [
+      "Rezepter",
+      "„Wéi maachen ech Crêpen?“"
+    ],
+    [
+      "Timer",
+      "„Timer op 5 Minutten“"
+    ],
+    [
+      "KI-Biller",
+      "„Mol en Draach mat engem Hutt“"
+    ],
+    [
+      "Buttek spillen op Englesch",
+      "„Mir spille Buttek“"
+    ],
+    [
+      "Nofroen",
+      "„A wéi héich ass et?“"
+    ],
+    [
+      "Astelle mat der Stëmm",
+      "„Lautstäerkt op 150“"
+    ],
+    [
+      "Roueg Nuechten",
+      "„Elterensperr un“ (20 bis 6 Auer)"
+    ]
+  ],
+  "idea_h": "Keng Iddi?",
+  "idea_p": "Dréck um Startbildschierm op de Knäppchen op der Säit. Am Menü waarde 16 Saachen zum Ausprobéieren. Si brauche WiFi, awer kee KI-Schlëssel, a kaschten näischt.",
+  "check_p": "KI ka sech ieren. Iwwerpréif wichteg Saachen.",
+  "foot": "Leeft um M5StickC PLUS2 an um M5Stack StickS3",
+  "skip_p": "WiFi a Schlëssel schonn an der App Install Zitro aginn? Da weider bei „Zitro benotzen“.",
+  "site": {
+    "pdf": "Uleedung zum Ausdrécken (PDF)",
+    "onboarding": "Éischt Schrëtt"
+  }
+}

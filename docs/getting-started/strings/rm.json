@@ -1,0 +1,223 @@
+{
+  "lang": "rm",
+  "title": "Emprims pass cun Zitro",
+  "lead": "Endrizza Zitro ina giada cun tes telefonin. Lura simplamain smatgar e discurrer.",
+  "have_h": "Prepara",
+  "have": [
+    "Tes telefonin",
+    "Il num ed il pled-clav da tes WiFi",
+    "Ina clav AI, il pli simpel survegns ti ella sin <b>platform.openai.com/api-keys</b>. <b>Copiescha ella ussa:</b> lura è tes telefonin offline."
+  ],
+  "setup_h": "Endrizzar",
+  "steps": [
+    {
+      "h": "Envidar il stick",
+      "p": "StickS3: smatga ina giada la tasta d’envidar. PLUS2: tegna 2 secundas. Zitro mussa <b>SETUP</b>. La visur resta stgira? Chargia el via USB-C."
+    },
+    {
+      "h": "Tscherner il WiFi «zitro»",
+      "p": "Scannescha il code cun tes telefonin u tscherna <b>zitro</b> en ses parameters WiFi. Nagin pled-clav. La pagina per endrizzar s’avra."
+    },
+    {
+      "h": "Tscherner l’AI",
+      "p": "Smatga <b>Let’s start</b> (cumenzar), tscherna tes purschider, inserescha la clav e smatga <b>Save AI settings</b> (memorisar)."
+    },
+    {
+      "h": "Agiuntar tes WiFi",
+      "p": "Endatescha num e pled-clav e smatga <b>Add network</b> (agiuntar). Zitro cumenza da nov e va online."
+    }
+  ],
+  "tips": [
+    "<b>La pagina na s’avra betg?</b> Resta tar «zitro», er sch’il telefonin di «nagin internet». Avra <b>zitro.local</b> u <b>192.168.4.1</b> en il navigatur.",
+    "<b>Ils menus èn per tudestg.</b> Dumonda per rumantsch. Sche Zitro na chapescha betg, emprova per tudestg.",
+    "<b>Zitro na chatta nagina colliaziun?</b> Controllescha il pled-clav. Zitro dovra in WiFi da 2,4 GHz, 5 GHz na vesa el betg."
+  ],
+  "use_h": "Duvrar Zitro",
+  "btn_power": "Tasta d’envidar",
+  "btn_front": "Tasta davant",
+  "btn_side": "Tasta laterala",
+  "s3_note": "StickS3: tasta davant blaua",
+  "plus2_note": "PLUS2: tasta davant cun «M5»",
+  "use": [
+    {
+      "k": "front",
+      "h": "Dumandar",
+      "p": "Smatga la tasta davant e discurra, fin che las chaschettas èn plainas. Ti has 5 secundas."
+    },
+    {
+      "k": "front2",
+      "h": "Tadlar la resposta",
+      "p": "Smatga spert duas giadas la tasta davant e dumonda lura. Zitro prelegia la resposta."
+    },
+    {
+      "k": "turn",
+      "h": "Guardar il maletg",
+      "p": "Metta il stick en pe e lura puspè a la traversa. Uschia turnas ti er enavos al text."
+    },
+    {
+      "k": "side",
+      "h": "Avrir il menu",
+      "p": "Sin la visur da partenza smatga la tasta laterala. Anc ina giada: ina lingia engiu. La tasta davant tscherna."
+    },
+    {
+      "k": "shake",
+      "h": "Ina surpraisa",
+      "p": "Squassa il stick."
+    },
+    {
+      "k": "wake",
+      "h": "Dasdar",
+      "p": "El dorma per spargnar. Smatga la tasta davant."
+    }
+  ],
+  "first_h": "Emprova l’emprim quai",
+  "first_say": "«Quant lontsch è la Glina?»",
+  "first_p": "Suenter endrizzar ta mussa Zitro sez co ch’i va. Vesair anc ina giada? Di «Tge sas ti far?»",
+  "later_p": "<b>Nov WiFi u nova clav?</b> Tscherna Settings (las rodas dentadas) en il menu u di «Avra la pagina dals parameters». Lura collia cun «zitro».",
+  "qr_guide": "Instrucziun per il telefonin: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Sin la vart davos: dumondas per Zitro",
+  "back_title": "Tge poss jau dumandar?",
+  "back_lead": "Tut, en tes agens pleds. Qua èn otg dumondas per cumenzar.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Stailas",
+      "say": "«Nua è Orion?»",
+      "p": "Gira il stick e guarda enturn en il tschiel. Has pers Orion? Suonda la frizza melna."
+    },
+    {
+      "img": "heart",
+      "t": "Cor",
+      "say": "«Mussa a mi il cor en 3D»",
+      "p": "Gira il stick, ed er il cor sa gira. Emprova er il tscharvè, l’egl u il skelet."
+    },
+    {
+      "img": "music",
+      "t": "Musica",
+      "say": "«Suna l’Ode a l’allegria»",
+      "p": "La nota sin la lingia melna è quella che ti audas. La tasta laterala fa pausa."
+    },
+    {
+      "img": "print",
+      "t": "Stampar",
+      "say": "«Mussa a mi ina foto da la Glina»",
+      "p": "Cun la foto sin la visur: tegna la tasta laterala 1 secunda e lascha ir. La visur ta maina al stampader WiFi."
+    },
+    {
+      "img": "words",
+      "t": "Pleds englais",
+      "say": "«Exercitar englais, Unit 1»",
+      "p": "Per persunas da lingua tudestga: ti vesas in pled e dis el per englais. Per agiuntar la glista da scola, di «Chargiar si glistas da pleds»."
+    },
+    {
+      "img": "timeline",
+      "t": "Istorgia",
+      "say": "«Mussa a mi la lingia dal temp da l’astronautica»",
+      "p": "Inclinescha il stick a dretga per il proxim eveniment, a sanestra per ir enavos."
+    },
+    {
+      "img": "molecule",
+      "t": "Chemia",
+      "say": "«Co è la caffeina construida?»",
+      "p": "In vair model 3D. Mintga colur è ina sort d’atom, per exempel C per carbon."
+    },
+    {
+      "img": "clock",
+      "t": "Ura mundiala",
+      "say": "«Tge ura èsi a Tokio?»",
+      "p": "Ti vesas l’ura là ed a chasa, e nua ch’igl è gist notg sin la Terra."
+    }
+  ],
+  "more_h": "E bler dapli",
+  "more": [
+    [
+      "Fisica",
+      "«Co funcziuna ina lieva?»"
+    ],
+    [
+      "Stagiuns e planets",
+      "«Pertge datti stagiuns?»"
+    ],
+    [
+      "Fasas da la Glina",
+      "«Mussa a mi las fasas da la Glina»"
+    ],
+    [
+      "Undas sonoras",
+      "«Tge è ina lunghezza d’unda?»"
+    ],
+    [
+      "Staziun spaziala live",
+      "«Nua è la ISS?»"
+    ],
+    [
+      "Globa",
+      "«Nua è il Matterhorn?»"
+    ],
+    [
+      "Dinosaurs",
+      "«Quant grond era in brachiosaurus?»"
+    ],
+    [
+      "Cellas",
+      "«Co è ina cella da planta construida?»"
+    ],
+    [
+      "DNA e proteins",
+      "«Mussa a mi la DNA en 3D»"
+    ],
+    [
+      "Cristals",
+      "«Mussa a mi in diamant en 3D»"
+    ],
+    [
+      "Furmas",
+      "«Co vesa in icosaeder ora?»"
+    ],
+    [
+      "Quintar",
+      "«Quant è 12 giadas 34?»"
+    ],
+    [
+      "Curvas",
+      "«Dissegna sin(x)»"
+    ],
+    [
+      "Recepts",
+      "«Co fatsch jau omelettas?»"
+    ],
+    [
+      "Timers",
+      "«Timer sin 5 minutas»"
+    ],
+    [
+      "Maletgs AI",
+      "«Dissegna in dragun cun in chapè»"
+    ],
+    [
+      "Giugar butia per englais",
+      "«Nus giugain butia»"
+    ],
+    [
+      "Dumandar vinavant",
+      "«E quant aut è el?»"
+    ],
+    [
+      "Parameters per vusch",
+      "«Volumen sin 150»"
+    ],
+    [
+      "Notg",
+      "«Activescha la bloccada per geniturs» (20–6 h)"
+    ]
+  ],
+  "idea_h": "Nagina idea?",
+  "idea_p": "Smatga la tasta laterala sin la visur da partenza. En il menu spetgan 16 chaussas per empruvar. Ellas dovran WiFi, ma nagina clav AI, e na custan nagut.",
+  "check_p": "L’AI po sa sbagliar. Controllescha chaussas impurtantas.",
+  "foot": "Funcziuna sin il M5StickC PLUS2 ed il M5Stack StickS3",
+  "skip_p": "Gia endatà WiFi e clav en l’app Install Zitro? Va vinavant tar «Duvrar Zitro».",
+  "site": {
+    "pdf": "Stampar las instrucziuns (PDF)",
+    "onboarding": "Emprims pass"
+  }
+}

@@ -30,7 +30,6 @@ const TILES = [
   ['Vorlesen', 'Speak', 'M5 zweimal schnell, dann sprechen', 'Press M5 twice quickly, then speak'],
   ['Schütteln', 'Shake', 'Zitro überrascht dich', 'Zitro surprises you'],
   ['KI-Bilder', 'AI art', '«Male einen Drachen mit Hut»', '“Paint a dragon with a hat”'],
-  ['Kamera', 'Camera', 'M5 dreimal, mit Kamera-Modul', 'M5 three times, with camera module'],
 ];
 
 // shot: a real capture from the stick. keys: which buttons light up. move: how the picture of the stick moves.
@@ -77,7 +76,7 @@ const STEPS = [
     en: { h: 'A song', do: 'Listen: the note on the yellow line is the one playing.', expect: 'Every note has its own colour. Press ▶ to go on.', help: 'Can\'t hear anything? Later, say “Set volume to 200”.' },
   },
   {
-    id: 'more', shot: 'grid1', shots: ['grid2', 'grid3', 'grid4'], keys: ['c'], move: 'tilt',
+    id: 'more', shot: 'grid1', shots: ['grid2', 'grid3'], keys: ['c'], move: 'tilt',
     de: { h: 'Was sonst noch geht', do: 'Drück ▶ oder kipp den Stick, um durch die vier Seiten zu blättern.', expect: 'Das kannst du später einfach fragen:', tiles: true },
     en: { h: 'What else it can do', do: 'Press ▶ or tip the stick to slide through the four pages.', expect: 'You can just ask for these later:', tiles: true },
   },

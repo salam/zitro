@@ -1,0 +1,224 @@
+{
+  "lang": "nl",
+  "title": "Aan de slag met Zitro",
+  "lead": "Eén keer instellen met je telefoon. Daarna gewoon drukken en praten.",
+  "have_h": "Leg klaar",
+  "have": [
+    "Je telefoon",
+    "Wifinaam en wachtwoord",
+    "Een AI-sleutel, het makkelijkst via <b>platform.openai.com/api-keys</b>. <b>Kopieer hem nu:</b> tijdens het instellen is je telefoon offline."
+  ],
+  "setup_h": "Instellen",
+  "steps": [
+    {
+      "h": "Zet Zitro aan",
+      "p": "StickS3: druk één keer op de aan-uitknop. PLUS2: houd hem 2 seconden ingedrukt. Je ziet <b>SETUP</b>. Blijft het donker? Laad op via USB-C."
+    },
+    {
+      "h": "Kies wifi “zitro”",
+      "p": "Scan de code met je telefoon of kies <b>zitro</b> bij de wifi-instellingen. Geen wachtwoord. De instelpagina gaat open."
+    },
+    {
+      "h": "Kies je AI",
+      "p": "Tik op <b>Let’s start</b>, kies je aanbieder, plak de sleutel en tik op <b>Save AI settings</b>."
+    },
+    {
+      "h": "Voeg je eigen wifi toe",
+      "p": "Vul de naam en het wachtwoord in en tik op <b>Add network</b>. Zitro start opnieuw en gaat online."
+    }
+  ],
+  "tips": [
+    "<b>Gaat de pagina niet open?</b> Blijf op “zitro”, ook zonder internet. Open <b>zitro.local</b> of <b>192.168.4.1</b> in de browser.",
+    "<b>De menu’s zijn in het Duits.</b> Vraag in het Nederlands en Zitro antwoordt in het Nederlands. Kies je Engels bij <b>Settings</b>, dan antwoordt hij in het Engels.",
+    "<b>Geen verbinding?</b> Controleer het wachtwoord. Zitro heeft wifi op 2,4 GHz nodig en ziet geen 5 GHz-netwerken."
+  ],
+  "use_h": "Zo gebruik je Zitro",
+  "btn_power": "Aan-uitknop",
+  "btn_front": "Voorste knop",
+  "btn_side": "Zijknop",
+  "s3_note": "StickS3: voorste knop is blauw",
+  "plus2_note": "PLUS2: voorste knop met M5",
+  "use": [
+    {
+      "k": "front",
+      "h": "Vraag iets",
+      "p": "Druk op de voorste knop en praat terwijl de vakjes vollopen. Je hebt 5 seconden."
+    },
+    {
+      "k": "front2",
+      "h": "Hoor het antwoord",
+      "p": "Druk twee keer snel op de voorste knop en stel je vraag. Zitro leest het antwoord voor."
+    },
+    {
+      "k": "turn",
+      "h": "Bekijk het plaatje",
+      "p": "Zet de stick rechtop en leg hem weer dwars. Zo ga je ook terug naar de tekst."
+    },
+    {
+      "k": "side",
+      "h": "Open het menu",
+      "p": "Druk op het startscherm op de zijknop. Nog een keer: één regel omlaag. Met de voorste knop kies je."
+    },
+    {
+      "k": "shake",
+      "h": "Laat je verrassen",
+      "p": "Schud de stick."
+    },
+    {
+      "k": "wake",
+      "h": "Maak Zitro wakker",
+      "p": "Zitro slaapt om stroom te sparen. Druk op de voorste knop."
+    }
+  ],
+  "first_h": "Probeer dit eerst",
+  "first_say": "“Hoe ver weg is de maan?”",
+  "first_p": "Na het instellen geeft Zitro je zelf een rondleiding. Nog een keer zien? Vraag “Wat kun je allemaal?”",
+  "later_p": "<b>Nieuwe wifi of sleutel?</b> Kies Settings (de tandwielen) in het menu of zeg “Open de instellingenpagina”. Maak dan weer verbinding met “zitro”.",
+  "qr_guide": "Uitleg voor op je telefoon: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Draai om: dit kun je vragen",
+  "back_title": "Wat kan ik vragen?",
+  "back_lead": "Alles, in je eigen woorden. Hier zijn acht vragen om mee te beginnen.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Sterren",
+      "say": "“Waar is Orion?”",
+      "p": "Draai de stick en kijk rond aan de hemel. Orion kwijt? Volg de gele pijl."
+    },
+    {
+      "img": "heart",
+      "t": "Hart",
+      "say": "“Toon het hart in 3D”",
+      "p": "Draai de stick en het hart draait mee. Probeer ook de hersenen, het oog of het skelet."
+    },
+    {
+      "img": "music",
+      "t": "Muziek",
+      "say": "“Speel Ode aan de vreugde”",
+      "p": "De noot op de gele lijn is de noot die je hoort. Met de zijknop pauzeer je het liedje."
+    },
+    {
+      "img": "print",
+      "t": "Printen",
+      "say": "“Laat een foto van de maan zien”",
+      "p": "Zie je de foto? Houd de zijknop 1 seconde ingedrukt en laat los. Het scherm wijst je de weg naar je wifi-printer."
+    },
+    {
+      "img": "words",
+      "t": "Engelse woordjes",
+      "say": "“Oefen Engels, Unit 1”",
+      "p": "Voor wie Duits spreekt: je ziet een woord en zegt het in het Engels. Lijst van school toevoegen? Zeg “Woordenlijsten uploaden”."
+    },
+    {
+      "img": "timeline",
+      "t": "Geschiedenis",
+      "say": "“Laat een tijdlijn van de ruimtevaart zien”",
+      "p": "Kantel de stick naar rechts voor de volgende gebeurtenis, naar links om terug te gaan."
+    },
+    {
+      "img": "molecule",
+      "t": "Scheikunde",
+      "say": "“Hoe is cafeïne opgebouwd?”",
+      "p": "Een echt 3D-model. Elke kleur is één soort atoom, zoals C voor koolstof."
+    },
+    {
+      "img": "clock",
+      "t": "Wereldklok",
+      "say": "“Hoe laat is het in Tokio?”",
+      "p": "Zie hoe laat het daar en thuis is, en waar op aarde het nu nacht is."
+    }
+  ],
+  "more_h": "En nog veel meer",
+  "more": [
+    [
+      "Natuurkunde",
+      "“Hoe werkt een hefboom?”"
+    ],
+    [
+      "Seizoenen en planeten",
+      "“Waarom zijn er seizoenen?”"
+    ],
+    [
+      "Maanfasen",
+      "“Laat de maanfasen zien”"
+    ],
+    [
+      "Geluidsgolven",
+      "“Wat is een golflengte?”"
+    ],
+    [
+      "Ruimtestation, live",
+      "“Waar is het ISS?”"
+    ],
+    [
+      "Wereldbol",
+      "“Waar ligt de Matterhorn?”"
+    ],
+    [
+      "Dinosaurussen",
+      "“Hoe groot was een brachiosaurus?”"
+    ],
+    [
+      "Cellen",
+      "“Hoe is een plantencel opgebouwd?”"
+    ],
+    [
+      "DNA en eiwitten",
+      "“Laat DNA in 3D zien”"
+    ],
+    [
+      "Kristallen",
+      "“Laat een diamant in 3D zien”"
+    ],
+    [
+      "Vormen",
+      "“Hoe ziet een icosaëder eruit?”"
+    ],
+    [
+      "Rekenen",
+      "“Hoeveel is 12 keer 34?”"
+    ],
+    [
+      "Grafieken",
+      "“Teken sin(x)”"
+    ],
+    [
+      "Recepten",
+      "“Hoe bak ik pannenkoeken?”"
+    ],
+    [
+      "Timers",
+      "“Timer op 5 minuten”"
+    ],
+    [
+      "AI-plaatjes",
+      "“Teken een draak met een hoed”"
+    ],
+    [
+      "Winkeltje in het Engels",
+      "“Laten we winkeltje spelen”"
+    ],
+    [
+      "Doorvragen",
+      "“En hoe hoog is hij?”"
+    ],
+    [
+      "Instellen met je stem",
+      "“Volume op 150”"
+    ],
+    [
+      "Rust in de nacht",
+      "“Ouderlijk slot aan” (20 tot 6 uur)"
+    ]
+  ],
+  "idea_h": "Geen idee?",
+  "idea_p": "Druk op het startscherm op de zijknop. In het menu staan 16 dingen om te proberen. Je hebt er wifi voor nodig, maar geen AI-sleutel, en ze kosten niets.",
+  "check_p": "AI kan zich vergissen. Controleer belangrijke dingen.",
+  "foot": "Draait op de M5StickC PLUS2 en de M5Stack StickS3",
+  "skip_p": "Wifi en sleutel al ingevuld in de app Install Zitro? Ga door naar “Zo gebruik je Zitro”.",
+  "site": {
+    "pdf": "Startblad printen (PDF)",
+    "onboarding": "Aan de slag"
+  },
+  "wifi_label": "Wifi: zitro"
+}

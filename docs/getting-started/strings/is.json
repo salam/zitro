@@ -1,0 +1,224 @@
+{
+  "lang": "is",
+  "title": "Komdu Zitro í gang",
+  "lead": "Settu Zitro upp einu sinni með símanum. Svo ýtirðu bara á hnapp og talar.",
+  "have_h": "Hafðu til taks",
+  "have": [
+    "Símann þinn",
+    "Nafn og lykilorð WiFi-netsins",
+    "Gervigreindarlykil, einfaldast frá <b>platform.openai.com/api-keys</b>. <b>Afritaðu hann núna:</b> síminn er án nets við uppsetningu."
+  ],
+  "setup_h": "Uppsetning",
+  "steps": [
+    {
+      "h": "Kveiktu á Zitro",
+      "p": "StickS3: ýttu einu sinni á aflhnappinn. PLUS2: haltu honum inni í 2 sekúndur. Zitro sýnir <b>SETUP</b>. Svartur skjár? Hladdu með USB-C."
+    },
+    {
+      "h": "Veldu WiFi „zitro“",
+      "p": "Skannaðu kóðann með símanum eða veldu <b>zitro</b> í WiFi-stillingunum. Ekkert lykilorð. Uppsetningarsíðan opnast."
+    },
+    {
+      "h": "Veldu gervigreind",
+      "p": "Ýttu á <b>Let’s start</b>, veldu þjónustu, límdu lykilinn inn og ýttu á <b>Save AI settings</b>."
+    },
+    {
+      "h": "Bættu við þínu WiFi",
+      "p": "Sláðu inn nafn og lykilorð og ýttu á <b>Add network</b>. Zitro endurræsist og tengist netinu."
+    }
+  ],
+  "tips": [
+    "<b>Opnast síðan ekki?</b> Vertu áfram á „zitro“ þótt síminn segi að netið vanti. Opnaðu <b>zitro.local</b> eða <b>192.168.4.1</b> í vafranum.",
+    "<b>Valmyndirnar eru á þýsku.</b> Spurðu á íslensku og Zitro svarar á íslensku. Ef þú velur ensku í <b>Settings</b> svarar hann á ensku.",
+    "<b>Nær Zitro ekki sambandi?</b> Athugaðu lykilorðið. Zitro þarf 2,4 GHz WiFi og sér ekki 5 GHz net."
+  ],
+  "use_h": "Svona notarðu Zitro",
+  "btn_power": "Aflhnappur",
+  "btn_front": "Framhnappur",
+  "btn_side": "Hliðarhnappur",
+  "s3_note": "StickS3: blár framhnappur",
+  "plus2_note": "PLUS2: framhnappur merktur M5",
+  "use": [
+    {
+      "k": "front",
+      "h": "Spyrðu",
+      "p": "Ýttu á framhnappinn og talaðu á meðan reitirnir fyllast. Þú hefur 5 sekúndur."
+    },
+    {
+      "k": "front2",
+      "h": "Hlustaðu á svarið",
+      "p": "Ýttu tvisvar hratt á framhnappinn og spyrðu svo. Zitro les svarið upphátt."
+    },
+    {
+      "k": "turn",
+      "h": "Skoðaðu myndina",
+      "p": "Reistu stautinn upp á endann og leggðu hann svo aftur niður. Eins ferðu til baka í textann."
+    },
+    {
+      "k": "side",
+      "h": "Opnaðu valmyndina",
+      "p": "Ýttu á hliðarhnappinn á upphafsskjánum og aftur til að fara niður. Framhnappur velur."
+    },
+    {
+      "k": "shake",
+      "h": "Eitthvað óvænt",
+      "p": "Hristu stautinn."
+    },
+    {
+      "k": "wake",
+      "h": "Vektu Zitro",
+      "p": "Zitro sefur til að spara rafmagn. Ýttu á framhnappinn."
+    }
+  ],
+  "first_h": "Prófaðu þetta fyrst",
+  "first_say": "„Hvað er langt til tunglsins?“",
+  "first_p": "Eftir uppsetningu fer Zitro með þig í stutta kynnisferð. Viltu sjá hana aftur? Segðu „Hvað geturðu gert?“",
+  "later_p": "<b>Nýtt WiFi eða nýr lykill?</b> Veldu Settings (tannhjólin) í valmyndinni eða segðu „Opnaðu stillingasíðuna“. Tengstu svo „zitro“ aftur.",
+  "qr_guide": "Leiðbeiningar í símann: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Snúðu við og sjáðu hvað þú getur spurt um",
+  "back_title": "Hvað get ég spurt um?",
+  "back_lead": "Um hvað sem er, með þínum eigin orðum. Hér eru átta spurningar til að byrja á.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Stjörnur",
+      "say": "„Hvar er Orion?“",
+      "p": "Snúðu stautnum til að skoða himininn. Týndirðu Orion? Fylgdu gulu örinni."
+    },
+    {
+      "img": "heart",
+      "t": "Hjarta",
+      "say": "„Sýndu mér hjartað í 3D“",
+      "p": "Snúðu stautnum og hjartað snýst með. Prófaðu líka heilann, augað eða beinagrindina."
+    },
+    {
+      "img": "music",
+      "t": "Tónlist",
+      "say": "„Spilaðu Óðinn til gleðinnar“",
+      "p": "Nótan á gulu línunni er sú sem þú heyrir. Hliðarhnappurinn setur lagið á pásu."
+    },
+    {
+      "img": "print",
+      "t": "Prentun",
+      "say": "„Sýndu mér ljósmynd af tunglinu“",
+      "p": "Þegar myndin er á skjánum heldurðu hliðarhnappinum inni í 1 sekúndu og sleppir. Skjárinn vísar þér svo á WiFi-prentarann."
+    },
+    {
+      "img": "words",
+      "t": "Ensk orð",
+      "say": "„Æfum ensku, Unit 1“",
+      "p": "Fyrir þau sem tala þýsku: sjáðu orð og segðu það á ensku. Viltu bæta við lista úr skólanum? Segðu „Hlaða upp orðalistum“."
+    },
+    {
+      "img": "timeline",
+      "t": "Saga",
+      "say": "„Sýndu mér tímalínu geimferða“",
+      "p": "Hallaðu stautnum til hægri til að sjá næsta atburð, til vinstri til að fara til baka."
+    },
+    {
+      "img": "molecule",
+      "t": "Efnafræði",
+      "say": "„Hvernig er koffín byggt upp?“",
+      "p": "Alvöru 3D-líkan. Hver litur er ein tegund atóma, til dæmis C fyrir kolefni."
+    },
+    {
+      "img": "clock",
+      "t": "Heimsklukka",
+      "say": "„Hvað er klukkan í Tókýó?“",
+      "p": "Sjáðu hvað klukkan er þar og heima, og hvar á jörðinni er nótt núna."
+    }
+  ],
+  "more_h": "Og margt fleira",
+  "more": [
+    [
+      "Eðlisfræði",
+      "„Hvernig virkar vogarstöng?“"
+    ],
+    [
+      "Árstíðir og reikistjörnur",
+      "„Af hverju eru árstíðir?“"
+    ],
+    [
+      "Tunglið",
+      "„Sýndu mér kvartilaskipti tunglsins“"
+    ],
+    [
+      "Hljóðbylgjur",
+      "„Hvað er bylgjulengd?“"
+    ],
+    [
+      "Geimstöðin í beinni",
+      "„Hvar er ISS?“"
+    ],
+    [
+      "Hnattlíkan",
+      "„Hvar er Matterhorn?“"
+    ],
+    [
+      "Risaeðlur",
+      "„Hvað var Brachiosaurus stór?“"
+    ],
+    [
+      "Frumur",
+      "„Hvernig er plöntufruma byggð upp?“"
+    ],
+    [
+      "DNA og prótein",
+      "„Sýndu mér DNA í 3D“"
+    ],
+    [
+      "Kristallar",
+      "„Sýndu mér demant í 3D“"
+    ],
+    [
+      "Form",
+      "„Hvernig lítur áttflötungur út?“"
+    ],
+    [
+      "Stærðfræði",
+      "„Hvað er 12 sinnum 34?“"
+    ],
+    [
+      "Ferlar",
+      "„Teiknaðu sin(x)“"
+    ],
+    [
+      "Uppskriftir",
+      "„Hvernig baka ég pönnukökur?“"
+    ],
+    [
+      "Tímamælar",
+      "„Tímamælir á 5 mínútur“"
+    ],
+    [
+      "Gervigreindarmyndir",
+      "„Málaðu dreka með hatt“"
+    ],
+    [
+      "Búðarleikur á ensku",
+      "„Förum í búðarleik“"
+    ],
+    [
+      "Spurðu áfram",
+      "„Og hvað er það hátt?“"
+    ],
+    [
+      "Stilltu með röddinni",
+      "„Hljóðstyrkur í 150“"
+    ],
+    [
+      "Rólegar nætur",
+      "„Kveiktu á foreldralás“ (kl. 20–6)"
+    ]
+  ],
+  "idea_h": "Engin hugmynd?",
+  "idea_p": "Ýttu á hliðarhnappinn á upphafsskjánum. Í valmyndinni eru 16 hlutir til að prófa. Þeir þurfa WiFi en engan gervigreindarlykil og kosta ekkert.",
+  "check_p": "Gervigreind getur skjátlast. Athugaðu allt sem skiptir máli.",
+  "foot": "Keyrir á M5StickC PLUS2 og M5Stack StickS3",
+  "skip_p": "WiFi og lykill þegar komin inn í Install Zitro? Farðu beint í „Svona notarðu Zitro“.",
+  "site": {
+    "pdf": "Prenta leiðbeiningablað (PDF)",
+    "onboarding": "Komast af stað"
+  },
+  "wifi_label": "WiFi: zitro"
+}

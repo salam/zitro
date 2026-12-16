@@ -1,0 +1,224 @@
+{
+  "lang": "fi",
+  "title": "Ota Zitro käyttöön",
+  "lead": "Tee asetukset kerran puhelimella. Sen jälkeen vain painat ja puhut.",
+  "have_h": "Ota esiin",
+  "have": [
+    "Puhelimesi",
+    "WiFi-verkon nimi ja salasana",
+    "Tekoälyavain, helpoiten osoitteesta <b>platform.openai.com/api-keys</b>. <b>Kopioi se nyt:</b> käyttöönoton aikana puhelin on ilman nettiä."
+  ],
+  "setup_h": "Käyttöönotto",
+  "steps": [
+    {
+      "h": "Käynnistä Zitro",
+      "p": "Paina virtapainiketta kerran (StickS3) tai 2 sekuntia (PLUS2). Näet tekstin <b>SETUP</b>. Pysyykö pimeänä? Lataa USB-C:llä."
+    },
+    {
+      "h": "Valitse WiFi ”zitro”",
+      "p": "Skannaa koodi puhelimen kameralla tai valitse <b>zitro</b> WiFi-asetuksista. Salasanaa ei ole. Asetussivu aukeaa."
+    },
+    {
+      "h": "Valitse tekoäly",
+      "p": "Napauta <b>Let’s start</b>, valitse palvelu, liitä avain ja napauta <b>Save AI settings</b>."
+    },
+    {
+      "h": "Lisää kotisi WiFi",
+      "p": "Kirjoita nimi ja salasana ja napauta <b>Add network</b>. Zitro käynnistyy uudelleen ja menee nettiin."
+    }
+  ],
+  "tips": [
+    "<b>Eikö sivu aukea?</b> Pysy ”zitro”-verkossa, vaikka puhelin sanoisi, ettei nettiä ole. Avaa selaimessa <b>zitro.local</b> tai <b>192.168.4.1</b>.",
+    "<b>Valikot ovat saksaksi.</b> Kysy suomeksi, niin Zitro vastaa suomeksi. Jos valitset englannin kohdassa <b>Settings</b>, se vastaa englanniksi.",
+    "<b>Eikö yhteys toimi?</b> Tarkista salasana. Zitro tarvitsee 2,4 GHz:n WiFin eikä näe 5 GHz:n verkkoja."
+  ],
+  "use_h": "Näin käytät Zitroa",
+  "btn_power": "Virtapainike",
+  "btn_front": "Etupainike",
+  "btn_side": "Sivupainike",
+  "s3_note": "StickS3: sininen etupainike",
+  "plus2_note": "PLUS2: etupainike, jossa M5",
+  "use": [
+    {
+      "k": "front",
+      "h": "Kysy",
+      "p": "Paina etupainiketta ja puhu, kun ruudut täyttyvät. Aikaa on 5 sekuntia."
+    },
+    {
+      "k": "front2",
+      "h": "Kuuntele vastaus",
+      "p": "Paina etupainiketta kaksi kertaa nopeasti ja kysy. Zitro lukee vastauksen ääneen."
+    },
+    {
+      "k": "turn",
+      "h": "Katso kuva",
+      "p": "Nosta tikku pystyyn ja käännä se takaisin vaakaan. Samalla tavalla pääset takaisin tekstiin."
+    },
+    {
+      "k": "side",
+      "h": "Avaa valikko",
+      "p": "Paina aloitusnäytöllä sivupainiketta. Uusi painallus siirtää alas. Etupainike valitsee."
+    },
+    {
+      "k": "shake",
+      "h": "Yllätys",
+      "p": "Ravista tikkua."
+    },
+    {
+      "k": "wake",
+      "h": "Herätä Zitro",
+      "p": "Zitro nukkuu säästääkseen akkua. Paina etupainiketta."
+    }
+  ],
+  "first_h": "Kokeile ensin tätä",
+  "first_say": "”Kuinka kaukana Kuu on?”",
+  "first_p": "Käyttöönoton jälkeen Zitro esittelee itsensä. Haluatko nähdä esittelyn uudelleen? Kysy ”Mitä sinä osaat?”",
+  "later_p": "<b>Uusi WiFi tai avain?</b> Valitse valikosta Settings (hammasrattaat) tai sano ”Avaa asetussivu”. Yhdistä sitten taas verkkoon ”zitro”.",
+  "qr_guide": "Opas puhelimelle: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Käännä ja katso, mitä voit kysyä",
+  "back_title": "Mitä voin kysyä?",
+  "back_lead": "Mitä vain, omin sanoin. Tässä on kahdeksan kysymystä alkuun.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Tähdet",
+      "say": "”Missä Orion on?”",
+      "p": "Kääntele tikkua ja katsele ympäri taivasta. Katosiko Orion? Seuraa nuolta."
+    },
+    {
+      "img": "heart",
+      "t": "Sydän",
+      "say": "”Näytä sydän 3D:nä”",
+      "p": "Käännä tikkua, niin sydänkin kääntyy. Kokeile myös aivoja, silmää tai luurankoa."
+    },
+    {
+      "img": "music",
+      "t": "Musiikki",
+      "say": "”Soita Oodi ilolle”",
+      "p": "Keltaisella viivalla oleva nuotti soi juuri nyt. Sivupainike pysäyttää kappaleen tauolle."
+    },
+    {
+      "img": "print",
+      "t": "Tulostus",
+      "say": "”Näytä valokuva Kuusta”",
+      "p": "Kun valokuva näkyy, pidä sivupainiketta painettuna 1 sekunti ja päästä irti. Näyttö opastaa WiFi-tulostimelle."
+    },
+    {
+      "img": "words",
+      "t": "Englannin sanat",
+      "say": "”Harjoitellaan englantia, Unit 1”",
+      "p": "Saksankielisille: näet sanan ja sanot sen englanniksi. Haluatko lisätä koulun sanalistan? Sano ”Lisää sanalistoja”."
+    },
+    {
+      "img": "timeline",
+      "t": "Historia",
+      "say": "”Näytä avaruuslentojen aikajana”",
+      "p": "Kallista tikkua oikealle, niin näet seuraavan tapahtuman. Vasemmalle pääset takaisin."
+    },
+    {
+      "img": "molecule",
+      "t": "Kemia",
+      "say": "”Millainen on kofeiinin rakenne?”",
+      "p": "Aito 3D-malli. Jokainen väri on yksi atomilaji, esimerkiksi C on hiili."
+    },
+    {
+      "img": "clock",
+      "t": "Maailmankello",
+      "say": "”Paljonko kello on Tokiossa?”",
+      "p": "Näet kellonajan siellä ja kotona sekä sen, missä päin maapalloa on nyt yö."
+    }
+  ],
+  "more_h": "Ja paljon muuta",
+  "more": [
+    [
+      "Fysiikka",
+      "”Miten vipu toimii?”"
+    ],
+    [
+      "Vuodenajat, planeetat",
+      "”Miksi on vuodenaikoja?”"
+    ],
+    [
+      "Kuun vaiheet",
+      "”Näytä Kuun vaiheet”"
+    ],
+    [
+      "Ääniaallot",
+      "”Mikä on aallonpituus?”"
+    ],
+    [
+      "Avaruusasema nyt",
+      "”Missä ISS on?”"
+    ],
+    [
+      "Maapallo",
+      "”Missä Matterhorn on?”"
+    ],
+    [
+      "Dinosaurukset",
+      "”Kuinka iso brachiosaurus oli?”"
+    ],
+    [
+      "Solut",
+      "”Millainen on kasvisolun rakenne?”"
+    ],
+    [
+      "DNA ja proteiinit",
+      "”Näytä DNA 3D:nä”"
+    ],
+    [
+      "Kiteet",
+      "”Näytä timantti 3D:nä”"
+    ],
+    [
+      "Muodot",
+      "”Miltä ikosaedri näyttää?”"
+    ],
+    [
+      "Matikka",
+      "”Paljonko on 12 kertaa 34?”"
+    ],
+    [
+      "Käyrät",
+      "”Piirrä sin(x)”"
+    ],
+    [
+      "Reseptit",
+      "”Miten teen lettuja?”"
+    ],
+    [
+      "Ajastimet",
+      "”Ajastin 5 minuuttiin”"
+    ],
+    [
+      "Tekoälykuvat",
+      "”Maalaa lohikäärme, jolla on hattu”"
+    ],
+    [
+      "Kauppaleikki englanniksi",
+      "”Leikitään kauppaa”"
+    ],
+    [
+      "Jatkokysymykset",
+      "”Entä kuinka korkea se on?”"
+    ],
+    [
+      "Asetukset puhumalla",
+      "”Äänenvoimakkuus 150”"
+    ],
+    [
+      "Rauhalliset yöt",
+      "”Lapsilukko päälle” (klo 20–6)"
+    ]
+  ],
+  "idea_h": "Ei ideoita?",
+  "idea_p": "Paina aloitusnäytöllä sivupainiketta. Valikossa on 16 kokeiltavaa asiaa. Ne vaativat WiFin mutta eivät tekoälyavainta, ja ne ovat ilmaisia.",
+  "check_p": "Tekoäly voi erehtyä. Tarkista tärkeät asiat.",
+  "foot": "Toimii laitteilla M5StickC PLUS2 ja M5Stack StickS3",
+  "skip_p": "WiFi ja avain jo syötetty Install Zitro -sovelluksessa? Siirry kohtaan ”Näin käytät Zitroa”.",
+  "site": {
+    "pdf": "Tulosta aloitusohje (PDF)",
+    "onboarding": "Aloita tästä"
+  },
+  "wifi_label": "WiFi: zitro"
+}

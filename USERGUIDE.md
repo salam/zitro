@@ -43,6 +43,8 @@ Zitro can answer with different AI providers. Pick one on the setup page under *
 - The shop, with Zitro pre-flashed on the gray StickS3. The yellow PLUS2 is not available right now: the order form shows it greyed out
   - Pay right away by card on Stripe's secure payment page, in US dollars. Back in the shop you see your order number and that it's paid. If you cancel the payment, nothing is charged and you can order again
 - Pages for young minds, screen detox and creativity
+- A printable getting-started sheet (PDF, A4, two sides), below "Get Zitro": setup with your phone on the front, things to ask on the back. It comes in the language the page is in
+- "Get started" at the bottom of every page: the [step-by-step guide](https://zitro.spot/onboarding), in German and English
 - Direct access to the GitHub repository
 
 The site is available in 40 languages: pick one with the globe at the top, or link to a page with `?lang=de` (or `fr`, `it`, …). It opens in your browser's language when that one is available. German was translated by hand; the others by AI, not yet checked by native speakers.
@@ -143,7 +145,6 @@ Development builds show two small grey lines under the logo at power-on: the new
 - Button A (front "BUTTON")
   - Single click: ask a question, text answer only.
   - Double click: ask a question, text answer plus spoken audio.
-  - Triple click: capture photo with camera and analyze image (if camera attached).
   - Sleep wake: first press shows previous result; press again after 2 seconds to start recording.
   - While recording: tap once to start the recording over; tap twice quickly to cancel and show the last answer again.
   - AP mode: retry WiFi connection. A big WiFi symbol and a progress bar show the search, then "Verbunden!" with your network's name.
@@ -184,12 +185,6 @@ The StickS3 has a front button (A) and a side button (B). Its power button only 
 - Rotate: rotate to the opposite orientation and back to toggle text vs image.
 - Roll: toggles image zoom mode (contain vs cover) while image is shown.
 - To save battery, the gyroscope (needed for roll and for turning 3D models) only runs while an image or 3D model is on screen. Shake and turning the stick still work everywhere.
-
-### Camera (M5 Unit V / M12 Camera - optional)
-- If attached, device auto-detects camera on startup.
-- Triple-click Button A to capture photo and analyze.
-- Camera analyzes objects, plants, and provides kid-friendly facts.
-- Camera sleeps during light sleep (stage 2) and deep sleep (stage 3).
 
 ### Home menu
 Press Button B once on the home screen, or on a written answer, and a menu opens. Each press of Button B moves to the next row right away, Button A chooses. To close it, hold Button B or choose "Menü schliessen". Pressing B twice quickly just moves two rows, and Button C does nothing here. Each row has a small picture: a timer, a flag for the tour, a parcel for the surprise, gears for the settings, and one for each of the 16 things to try. Holding B to close it never resets the WiFi, however long you hold. At the top:
@@ -621,11 +616,6 @@ The numbers come straight from Wolfram|Alpha, unchanged, and a long number carri
 
 ### Hear answers out loud
 - Double click Button A to ask a question and hear the spoken response.
-
-### Take a photo (with optional camera)
-- Triple click Button A to capture and analyze a photo.
-- Device will identify objects, plants, and share interesting facts.
-- If no camera is attached, shows: "Kamera anschliessen, um Kamerafunktion zu nutzen".
 
 ### Surprise
 - Shake the device for a surprise: a random fact, or a scene, shape, star map or world time to look at. No voice.

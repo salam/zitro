@@ -1,0 +1,223 @@
+{
+  "lang": "en",
+  "title": "Get started with Zitro",
+  "lead": "Set it up once with your phone. Then just press and speak.",
+  "have_h": "Have ready",
+  "have": [
+    "Your phone",
+    "Your WiFi name and password",
+    "An AI key, most simply from <b>platform.openai.com/api-keys</b>. <b>Copy it now:</b> during setup your phone is offline."
+  ],
+  "setup_h": "Set up with your phone",
+  "steps": [
+    {
+      "h": "Switch it on",
+      "p": "StickS3: press the power button once. PLUS2: hold it for 2 seconds. Zitro shows <b>SETUP</b>. Screen stays dark? Charge it over USB-C."
+    },
+    {
+      "h": "Join the WiFi “zitro”",
+      "p": "Scan this code with your phone’s camera, or pick <b>zitro</b> in its WiFi settings. No password. The setup page opens."
+    },
+    {
+      "h": "Choose your AI",
+      "p": "Tap <b>Let’s start</b>, pick your provider, paste the key and tap <b>Save AI settings</b>."
+    },
+    {
+      "h": "Add your home WiFi",
+      "p": "Enter its name and password and tap <b>Add network</b>. Zitro restarts and goes online."
+    }
+  ],
+  "tips": [
+    "<b>Page doesn’t open?</b> Stay on “zitro” even if your phone says there’s no internet. Open <b>zitro.local</b> or <b>192.168.4.1</b> in the browser.",
+    "<b>Zitro starts in German.</b> For English, set it under <b>Settings</b> before step 4 and save. Or say “Switch to English” later.",
+    "<b>Zitro can’t connect?</b> Check the password. It needs a 2.4 GHz WiFi and can’t see 5 GHz ones."
+  ],
+  "use_h": "Use it",
+  "btn_power": "Power button",
+  "btn_front": "Front button",
+  "btn_side": "Side button",
+  "s3_note": "StickS3: blue front button",
+  "plus2_note": "PLUS2: front button marked M5",
+  "use": [
+    {
+      "k": "front",
+      "h": "Ask",
+      "p": "Press the front button, then speak while the boxes fill. You have 5 seconds."
+    },
+    {
+      "k": "front2",
+      "h": "Hear the answer",
+      "p": "Press the front button twice quickly, then ask. Zitro reads the answer aloud."
+    },
+    {
+      "k": "turn",
+      "h": "See the picture",
+      "p": "Stand the stick upright, then lay it flat again. The same takes you back to the text."
+    },
+    {
+      "k": "side",
+      "h": "Open the menu",
+      "p": "On the start screen, press the side button. Press again to move down. The front button picks."
+    },
+    {
+      "k": "shake",
+      "h": "Get a surprise",
+      "p": "Shake the stick."
+    },
+    {
+      "k": "wake",
+      "h": "Wake it up",
+      "p": "It sleeps to save battery. Press the front button."
+    }
+  ],
+  "first_h": "Try this first",
+  "first_say": "“How far away is the Moon?”",
+  "first_p": "After setup, Zitro shows you around by itself. See the tour again with “What can you do?”",
+  "later_p": "<b>New WiFi or key?</b> Pick Settings (the gears) in the menu, or say “Open settings page”. Then join “zitro” again.",
+  "qr_guide": "Guide for your phone: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Turn over for things to ask",
+  "back_title": "What can I ask?",
+  "back_lead": "Anything, in your own words. Here are eight questions to start with.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Stars",
+      "say": "“Where is Orion?”",
+      "p": "Turn the stick to look around the sky. Lost Orion? Follow the yellow arrow."
+    },
+    {
+      "img": "heart",
+      "t": "Heart",
+      "say": "“Show me the heart in 3D”",
+      "p": "Turn the stick and the heart turns too. Try the brain, the eye or the skeleton."
+    },
+    {
+      "img": "music",
+      "t": "Music",
+      "say": "“Play Ode to Joy”",
+      "p": "The note on the yellow line is the one you hear. The side button pauses the song."
+    },
+    {
+      "img": "print",
+      "t": "Printing",
+      "say": "“Show me a photo of the Moon”",
+      "p": "With the photo on screen, hold the side button for 1 second and let go. Then follow the screen to your WiFi printer."
+    },
+    {
+      "img": "words",
+      "t": "English words",
+      "say": "“Practise English, Unit 1”",
+      "p": "For German speakers: see a word, say it in English. To add the list from school, say “Upload word lists”."
+    },
+    {
+      "img": "timeline",
+      "t": "History",
+      "say": "“Show me a timeline of space exploration”",
+      "p": "Tip the stick right for the next event, left to go back."
+    },
+    {
+      "img": "molecule",
+      "t": "Chemistry",
+      "say": "“How is caffeine built?”",
+      "p": "A real 3D model. Each colour is one kind of atom, such as C for carbon."
+    },
+    {
+      "img": "clock",
+      "t": "World clock",
+      "say": "“What time is it in Tokyo?”",
+      "p": "See the time there and at home, and where on Earth it’s night right now."
+    }
+  ],
+  "more_h": "And much more",
+  "more": [
+    [
+      "Physics",
+      "“How does a lever work?”"
+    ],
+    [
+      "Seasons and planets",
+      "“Why are there seasons?”"
+    ],
+    [
+      "Moon phases",
+      "“Show me the phases of the Moon”"
+    ],
+    [
+      "Sound waves",
+      "“What is a wavelength?”"
+    ],
+    [
+      "Space station, live",
+      "“Where is the ISS?”"
+    ],
+    [
+      "Globe",
+      "“Where is the Matterhorn?”"
+    ],
+    [
+      "Dinosaurs",
+      "“How big was a Brachiosaurus?”"
+    ],
+    [
+      "Cells",
+      "“How is a plant cell built?”"
+    ],
+    [
+      "DNA and proteins",
+      "“Show me DNA in 3D”"
+    ],
+    [
+      "Crystals",
+      "“Show me a diamond in 3D”"
+    ],
+    [
+      "Shapes",
+      "“What does an icosahedron look like?”"
+    ],
+    [
+      "Maths",
+      "“What is 12 times 34?”"
+    ],
+    [
+      "Curves",
+      "“Draw sin(x)”"
+    ],
+    [
+      "Recipes",
+      "“How do I make pancakes?”"
+    ],
+    [
+      "Timers",
+      "“Timer for 5 minutes”"
+    ],
+    [
+      "AI pictures",
+      "“Paint a dragon with a hat”"
+    ],
+    [
+      "Playing shop in English",
+      "“Let’s play shop”"
+    ],
+    [
+      "Follow-up questions",
+      "“And how tall is it?”"
+    ],
+    [
+      "Settings by voice",
+      "“Set volume to 150”"
+    ],
+    [
+      "Quiet nights",
+      "“Parental lock on” (8 pm to 6 am)"
+    ]
+  ],
+  "idea_h": "No idea what to ask?",
+  "idea_p": "Press the side button on the start screen. The menu has 16 things to try. They need WiFi but no AI key, and cost nothing.",
+  "check_p": "AI can be wrong. Check anything important.",
+  "foot": "Runs on the M5StickC PLUS2 and the M5Stack StickS3",
+  "skip_p": "Already entered WiFi and key in the Install Zitro app? Skip to “Use it”.",
+  "site": {
+    "pdf": "Print the getting-started sheet (PDF)",
+    "onboarding": "Get started"
+  }
+}

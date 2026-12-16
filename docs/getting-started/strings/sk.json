@@ -1,0 +1,224 @@
+{
+  "lang": "sk",
+  "title": "Prvé kroky so Zitro",
+  "lead": "Raz ho nastav telefónom. Potom už len stlač a hovor.",
+  "have_h": "Priprav si",
+  "have": [
+    "Svoj telefón",
+    "Názov a heslo svojej WiFi",
+    "AI kľúč, najľahšie z <b>platform.openai.com/api-keys</b>. <b>Skopíruj si ho hneď:</b> pri nastavovaní je mobil offline."
+  ],
+  "setup_h": "Nastavenie telefónom",
+  "steps": [
+    {
+      "h": "Zapni ho",
+      "p": "StickS3: raz stlač zapínacie tlačidlo. PLUS2: podrž ho 2 sekundy. Zitro ukáže <b>SETUP</b>. Displej ostal tmavý? Nabi ho cez USB-C."
+    },
+    {
+      "h": "Pripoj sa k WiFi „zitro“",
+      "p": "Naskenuj kód telefónom alebo vyber <b>zitro</b> v nastaveniach WiFi. Bez hesla. Otvorí sa stránka s nastaveniami."
+    },
+    {
+      "h": "Vyber si AI",
+      "p": "Ťukni na <b>Let’s start</b>, vyber poskytovateľa, vlož kľúč a ťukni na <b>Save AI settings</b>."
+    },
+    {
+      "h": "Pridaj domácu WiFi",
+      "p": "Zadaj názov a heslo a ťukni na <b>Add network</b>. Zitro sa reštartuje a pripojí na internet."
+    }
+  ],
+  "tips": [
+    "<b>Stránka sa neotvorí?</b> Zostaň na „zitro“, aj keď telefón hlási, že nie je internet. V prehliadači otvor <b>zitro.local</b> alebo <b>192.168.4.1</b>.",
+    "<b>Ponuky sú v nemčine.</b> Pýtaj sa po slovensky a Zitro odpovie po slovensky. Ak v <b>Settings</b> zvolíš angličtinu, odpovie po anglicky.",
+    "<b>Zitro sa nevie pripojiť?</b> Skontroluj heslo. Potrebuje WiFi 2,4 GHz, siete 5 GHz nevidí."
+  ],
+  "use_h": "Ako Zitro používať",
+  "btn_power": "Zapínacie tlačidlo",
+  "btn_front": "Predné tlačidlo",
+  "btn_side": "Bočné tlačidlo",
+  "s3_note": "StickS3: modré predné tlačidlo",
+  "plus2_note": "PLUS2: predné tlačidlo s „M5“",
+  "use": [
+    {
+      "k": "front",
+      "h": "Opýtaj sa",
+      "p": "Stlač predné tlačidlo a hovor, kým sa plnia políčka. Máš 5 sekúnd."
+    },
+    {
+      "k": "front2",
+      "h": "Vypočuj si odpoveď",
+      "p": "Stlač predné tlačidlo dvakrát rýchlo za sebou a opýtaj sa. Zitro odpoveď prečíta nahlas."
+    },
+    {
+      "k": "turn",
+      "h": "Pozri si obrázok",
+      "p": "Otoč stick na výšku a potom zase na šírku. Rovnako sa vrátiš k textu."
+    },
+    {
+      "k": "side",
+      "h": "Otvor ponuku",
+      "p": "Na úvodnej obrazovke stlač bočné tlačidlo. Ďalším stlačením ideš nižšie. Vyberáš predným tlačidlom."
+    },
+    {
+      "k": "shake",
+      "h": "Nechaj sa prekvapiť",
+      "p": "Zatras stickom."
+    },
+    {
+      "k": "wake",
+      "h": "Zobuď ho",
+      "p": "Zitro spí, aby šetril batériu. Stlač predné tlačidlo."
+    }
+  ],
+  "first_h": "Najprv skús toto",
+  "first_say": "„Ako ďaleko je Mesiac?“",
+  "first_p": "Po nastavení ťa Zitro sám prevedie. Chceš prehliadku znova? Povedz „Čo vieš robiť?“",
+  "later_p": "<b>Nová WiFi alebo kľúč?</b> V ponuke vyber ozubené kolesá (Settings) alebo povedz „Otvor stránku nastavení“. Potom sa znova pripoj k „zitro“.",
+  "qr_guide": "Sprievodca do telefónu: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Otoč: na čo sa môžeš pýtať",
+  "back_title": "Na čo sa môžem opýtať?",
+  "back_lead": "Na čokoľvek, vlastnými slovami. Tu je osem otázok na začiatok.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Hviezdy",
+      "say": "„Kde je Orión?“",
+      "p": "Otáčaj stickom a rozhliadaj sa po oblohe. Stratil sa ti Orión? Choď za žltou šípkou."
+    },
+    {
+      "img": "heart",
+      "t": "Srdce",
+      "say": "„Ukáž mi srdce v 3D“",
+      "p": "Otoč stickom a srdce sa otočí tiež. Skús aj mozog, oko alebo kostru."
+    },
+    {
+      "img": "music",
+      "t": "Hudba",
+      "say": "„Zahraj Ódu na radosť“",
+      "p": "Nota na žltej čiare je tá, ktorú práve počuješ. Bočné tlačidlo skladbu pozastaví."
+    },
+    {
+      "img": "print",
+      "t": "Tlač",
+      "say": "„Ukáž mi fotku Mesiaca“",
+      "p": "Keď vidíš fotku, podrž bočné tlačidlo 1 sekundu a pusti. Displej ťa potom dovedie k WiFi tlačiarni."
+    },
+    {
+      "img": "words",
+      "t": "Anglické slovíčka",
+      "say": "„Precvičme si angličtinu, Unit 1“",
+      "p": "Pre nemecky hovoriacich: uvidíš slovo a povieš ho po anglicky. Na pridanie zoznamu zo školy povedz „Nahraj zoznamy slovíčok“."
+    },
+    {
+      "img": "timeline",
+      "t": "Dejiny",
+      "say": "„Ukáž mi časovú os dobývania vesmíru“",
+      "p": "Nakloň stick doprava na ďalšiu udalosť, doľava späť."
+    },
+    {
+      "img": "molecule",
+      "t": "Chémia",
+      "say": "„Ako je postavený kofeín?“",
+      "p": "Skutočný 3D model. Každá farba je jeden druh atómu, napríklad C je uhlík."
+    },
+    {
+      "img": "clock",
+      "t": "Svetové hodiny",
+      "say": "„Koľko je hodín v Tokiu?“",
+      "p": "Uvidíš čas tam aj doma a kde na Zemi je práve noc."
+    }
+  ],
+  "more_h": "A ešte oveľa viac",
+  "more": [
+    [
+      "Fyzika",
+      "„Ako funguje páka?“"
+    ],
+    [
+      "Ročné obdobia a planéty",
+      "„Prečo je leto a zima?“"
+    ],
+    [
+      "Fázy Mesiaca",
+      "„Ukáž mi fázy Mesiaca“"
+    ],
+    [
+      "Zvukové vlny",
+      "„Čo je vlnová dĺžka?“"
+    ],
+    [
+      "Vesmírna stanica naživo",
+      "„Kde je ISS?“"
+    ],
+    [
+      "Glóbus",
+      "„Kde leží Matterhorn?“"
+    ],
+    [
+      "Dinosaury",
+      "„Aký veľký bol brachiosaurus?“"
+    ],
+    [
+      "Bunky",
+      "„Z čoho sa skladá rastlinná bunka?“"
+    ],
+    [
+      "DNA a bielkoviny",
+      "„Ukáž mi DNA v 3D“"
+    ],
+    [
+      "Kryštály",
+      "„Ukáž mi diamant v 3D“"
+    ],
+    [
+      "Telesá",
+      "„Ako vyzerá dvadsaťsten?“"
+    ],
+    [
+      "Matematika",
+      "„Koľko je 12 krát 34?“"
+    ],
+    [
+      "Krivky",
+      "„Nakresli sin(x)“"
+    ],
+    [
+      "Recepty",
+      "„Ako sa robia palacinky?“"
+    ],
+    [
+      "Časovače",
+      "„Časovač na 5 minút“"
+    ],
+    [
+      "Obrázky od AI",
+      "„Namaľuj draka s klobúkom“"
+    ],
+    [
+      "Obchod po anglicky",
+      "„Poď sa hrať na obchod“"
+    ],
+    [
+      "Doplňujúce otázky",
+      "„A aký je vysoký?“"
+    ],
+    [
+      "Nastavenia hlasom",
+      "„Hlasitosť na 150“"
+    ],
+    [
+      "Pokojné noci",
+      "„Zapni rodičovský zámok“ (20–6 h)"
+    ]
+  ],
+  "idea_h": "Nevieš, na čo sa opýtať?",
+  "idea_p": "Na úvodnej obrazovke stlač bočné tlačidlo. V ponuke čaká 16 vecí na vyskúšanie. Potrebujú WiFi, ale žiadny AI kľúč, a nič nestoja.",
+  "check_p": "AI sa môže mýliť. Dôležité veci si over.",
+  "foot": "Beží na M5StickC PLUS2 a M5Stack StickS3",
+  "skip_p": "Máš WiFi aj kľúč zadané už v aplikácii Install Zitro? Prejdi na „Ako Zitro používať“.",
+  "site": {
+    "pdf": "Vytlač si list pre prvé kroky (PDF)",
+    "onboarding": "Začať"
+  },
+  "wifi_label": "WiFi: zitro"
+}

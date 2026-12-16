@@ -1,0 +1,223 @@
+{
+  "lang": "tr",
+  "title": "Zitro ile ilk adımlar",
+  "lead": "Telefonunuzla bir kez kurun. Sonra sadece basın ve konuşun.",
+  "have_h": "Hazırlayın",
+  "have": [
+    "Telefonunuz",
+    "WiFi ağınızın adı ve şifresi",
+    "Bir yapay zekâ anahtarı. En kolay adres: <b>platform.openai.com/api-keys</b>. <b>Şimdi kopyalayın:</b> kurulumda telefon çevrimdışıdır."
+  ],
+  "setup_h": "Telefonla kurulum",
+  "steps": [
+    {
+      "h": "Açın",
+      "p": "StickS3: güç düğmesine bir kez basın. PLUS2: 2 saniye basılı tutun. Ekranda <b>SETUP</b> yazar. Karanlık mı? USB-C ile şarj edin."
+    },
+    {
+      "h": "“zitro” ağına bağlanın",
+      "p": "Bu kodu telefonun kamerasıyla tarayın ya da WiFi ayarlarından <b>zitro</b> ağını seçin. Şifre yok. Kurulum sayfası açılır."
+    },
+    {
+      "h": "Yapay zekânızı seçin",
+      "p": "<b>Let’s start</b> düğmesine dokunun, sağlayıcınızı seçin, anahtarı yapıştırın ve <b>Save AI settings</b> düğmesine dokunun."
+    },
+    {
+      "h": "Evdeki WiFi ağını ekleyin",
+      "p": "Adını ve şifresini girip <b>Add network</b> düğmesine dokunun. Zitro yeniden başlar ve internete bağlanır."
+    }
+  ],
+  "tips": [
+    "<b>Sayfa açılmıyor mu?</b> Telefon “internet yok” dese de “zitro” ağında kalın. Tarayıcıda <b>zitro.local</b> veya <b>192.168.4.1</b> adresini açın.",
+    "<b>Menüler Almancadır.</b> Türkçe sorun, Zitro Türkçe yanıtlar. <b>Settings</b> altında İngilizceyi seçerseniz İngilizce yanıtlar.",
+    "<b>Zitro bağlanamıyor mu?</b> Şifreyi kontrol edin. 2,4 GHz WiFi gerekir, 5 GHz ağları göremez."
+  ],
+  "use_h": "Kullanım",
+  "btn_power": "Güç düğmesi",
+  "btn_front": "Ön düğme",
+  "btn_side": "Yan düğme",
+  "s3_note": "StickS3: mavi ön düğme",
+  "plus2_note": "PLUS2: M5 yazılı ön düğme",
+  "use": [
+    {
+      "k": "front",
+      "h": "Soru sorun",
+      "p": "Ön düğmeye basın, kutucuklar dolarken konuşun. 5 saniyeniz var."
+    },
+    {
+      "k": "front2",
+      "h": "Cevabı dinleyin",
+      "p": "Ön düğmeye hızlıca iki kez basın, sonra sorun. Zitro cevabı sesli okur."
+    },
+    {
+      "k": "turn",
+      "h": "Resme bakın",
+      "p": "Cihazı dik çevirin, sonra yeniden yatay tutun. Metne de aynı şekilde dönersiniz."
+    },
+    {
+      "k": "side",
+      "h": "Menüyü açın",
+      "p": "Başlangıç ekranında yan düğmeye basın. Tekrar: bir satır aşağı. Ön düğme seçer."
+    },
+    {
+      "k": "shake",
+      "h": "Sürpriz isteyin",
+      "p": "Cihazı sallayın."
+    },
+    {
+      "k": "wake",
+      "h": "Uyandırın",
+      "p": "Zitro pil tasarrufu için uyur. Ön düğmeye basın."
+    }
+  ],
+  "first_h": "Önce bunu deneyin",
+  "first_say": "“Ay ne kadar uzakta?”",
+  "first_p": "Kurulumdan sonra Zitro size her şeyi kendisi gösterir. Turu yeniden görmek için “Neler yapabilirsin?” deyin.",
+  "later_p": "<b>Yeni WiFi veya anahtar mı?</b> Menüde ayarları (dişliler) seçin ya da “Ayarlar sayfasını aç” deyin. Sonra yeniden “zitro” ağına bağlanın.",
+  "qr_guide": "Telefon için kılavuz: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Soru fikirleri için sayfayı çevirin",
+  "back_title": "Neler sorabilirim?",
+  "back_lead": "Her şeyi, kendi sözlerinizle. İşte başlangıç için sekiz soru.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Yıldızlar",
+      "say": "“Orion nerede?”",
+      "p": "Gökyüzüne bakmak için cihazı çevirin. Orion’u kaybettiniz mi? Sarı oku izleyin."
+    },
+    {
+      "img": "heart",
+      "t": "Kalp",
+      "say": "“Kalbi 3D göster”",
+      "p": "Cihazı çevirin, kalp de onunla döner. Beyni, gözü veya iskeleti de deneyin."
+    },
+    {
+      "img": "music",
+      "t": "Müzik",
+      "say": "“Neşeye Övgü’yü çal”",
+      "p": "Sarı çizgideki nota, o an duyduğunuz notadır. Yan düğme şarkıyı duraklatır."
+    },
+    {
+      "img": "print",
+      "t": "Yazdırma",
+      "say": "“Ay’ın fotoğrafını göster”",
+      "p": "Fotoğraf ekrandayken yan düğmeyi 1 saniye basılı tutup bırakın. Ekran sizi WiFi yazıcınıza yönlendirir."
+    },
+    {
+      "img": "words",
+      "t": "İngilizce kelimeler",
+      "say": "“İngilizce çalışalım, Unit 1”",
+      "p": "Almanca konuşanlar için: kelimeyi görün, İngilizcesini söyleyin. Okul listesi için “Kelime listesi yükle” deyin."
+    },
+    {
+      "img": "timeline",
+      "t": "Tarih",
+      "say": "“Uzay yolculuğunun zaman çizelgesini göster”",
+      "p": "Sonraki olay için cihazı sağa, geri dönmek için sola eğin."
+    },
+    {
+      "img": "molecule",
+      "t": "Kimya",
+      "say": "“Kafeinin yapısı nasıl?”",
+      "p": "Gerçek bir 3D model. Her renk bir atom türüdür, örneğin C karbon demektir."
+    },
+    {
+      "img": "clock",
+      "t": "Dünya saati",
+      "say": "“Tokyo’da saat kaç?”",
+      "p": "Oradaki ve evdeki saati görün, bir de şu an Dünya’nın neresinde gece olduğunu."
+    }
+  ],
+  "more_h": "Ve çok daha fazlası",
+  "more": [
+    [
+      "Fizik",
+      "“Kaldıraç nasıl çalışır?”"
+    ],
+    [
+      "Mevsimler ve gezegenler",
+      "“Mevsimler nasıl oluşur?”"
+    ],
+    [
+      "Ay’ın evreleri",
+      "“Ay’ın evrelerini göster”"
+    ],
+    [
+      "Ses dalgaları",
+      "“Dalga boyu nedir?”"
+    ],
+    [
+      "Uzay istasyonu, canlı",
+      "“ISS şu an nerede?”"
+    ],
+    [
+      "Küre",
+      "“Matterhorn nerede?”"
+    ],
+    [
+      "Dinozorlar",
+      "“Brachiosaurus ne kadar büyüktü?”"
+    ],
+    [
+      "Hücreler",
+      "“Bitki hücresinin yapısı nasıl?”"
+    ],
+    [
+      "DNA ve proteinler",
+      "“DNA’yı 3D göster”"
+    ],
+    [
+      "Kristaller",
+      "“Elması 3D göster”"
+    ],
+    [
+      "Şekiller",
+      "“İkosahedron neye benzer?”"
+    ],
+    [
+      "Matematik",
+      "“12 kere 34 kaç eder?”"
+    ],
+    [
+      "Eğriler",
+      "“sin(x) grafiğini çiz”"
+    ],
+    [
+      "Tarifler",
+      "“Pankek nasıl yapılır?”"
+    ],
+    [
+      "Zamanlayıcı",
+      "“5 dakikalık zamanlayıcı kur”"
+    ],
+    [
+      "Yapay zekâ resimleri",
+      "“Şapkalı bir ejderha çiz”"
+    ],
+    [
+      "İngilizce dükkân oyunu",
+      "“Dükkân oyunu oynayalım”"
+    ],
+    [
+      "Devam soruları",
+      "“Peki yüksekliği ne kadar?”"
+    ],
+    [
+      "Sesle ayar",
+      "“Ses seviyesini 150 yap”"
+    ],
+    [
+      "Gece",
+      "“Ebeveyn kilidini etkinleştir” (20.00–06.00)"
+    ]
+  ],
+  "idea_h": "Aklınıza soru gelmiyor mu?",
+  "idea_p": "Başlangıç ekranında yan düğmeye basın. Menüde deneyebileceğiniz 16 şey var. WiFi gerekir, yapay zekâ anahtarı gerekmez. Hepsi ücretsiz.",
+  "check_p": "Yapay zekâ yanılabilir. Önemli şeyleri kontrol edin.",
+  "foot": "M5StickC PLUS2 ve M5Stack StickS3 ile çalışır",
+  "skip_p": "WiFi ve anahtarı Install Zitro uygulamasında girdiniz mi? “Kullanım” bölümüne geçin.",
+  "site": {
+    "pdf": "İlk adımlar sayfasını yazdırın (PDF)",
+    "onboarding": "İlk adımlar"
+  }
+}

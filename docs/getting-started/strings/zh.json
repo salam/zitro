@@ -1,0 +1,232 @@
+{
+  "lang": "zh",
+  "title": "开始使用 Zitro",
+  "lead": "用手机设置一次，以后按一下就能说话。",
+  "have_h": "准备好",
+  "have": [
+    "你的手机",
+    "WiFi 名称和密码",
+    "一个 AI 密钥（AI key），最简单的是从 <b>platform.openai.com/api-keys</b> 获取。<b>现在就复制好：</b>设置时手机上不了网。"
+  ],
+  "setup_h": "用手机设置",
+  "steps": [
+    {
+      "h": "开机",
+      "p": "StickS3：按一下电源按钮。PLUS2：长按 2 秒。屏幕显示 <b>SETUP</b>。屏幕不亮？用 USB-C 充电。"
+    },
+    {
+      "h": "连接 WiFi “zitro”",
+      "p": "用手机相机扫描这个二维码，或在 WiFi 设置里选择 <b>zitro</b>。不需要密码。设置页面会自动打开。"
+    },
+    {
+      "h": "选择你的 AI",
+      "p": "点 <b>Let's start</b>（开始），选择服务商，粘贴密钥，再点 <b>Save AI settings</b>（保存 AI 设置）。"
+    },
+    {
+      "h": "添加家里的 WiFi",
+      "p": "输入名称和密码，点 <b>Add network</b>（添加网络）。Zitro 会重启并联网。"
+    }
+  ],
+  "tips": [
+    "<b>页面打不开？</b>就算手机提示没有网络，也请继续连着“zitro”。在浏览器中打开 <b>zitro.local</b> 或 <b>192.168.4.1</b>。",
+    "<b>请用英语或德语提问。</b>Zitro 的屏幕还不能显示汉字。菜单一开始是德语；想用英语，请在第 4 步之前到 <b>Settings</b>（设置）里更改并保存。",
+    "<b>Zitro 连不上网？</b>检查一下密码。它需要 2.4 GHz 的 WiFi，看不到 5 GHz 的网络。"
+  ],
+  "use_h": "怎么用",
+  "btn_power": "电源按钮",
+  "btn_front": "正面按钮",
+  "btn_side": "侧面按钮",
+  "s3_note": "StickS3：蓝色的正面按钮",
+  "plus2_note": "PLUS2：标有 M5 的正面按钮",
+  "use": [
+    {
+      "k": "front",
+      "h": "提问",
+      "p": "按一下正面按钮，在方格填满之前提问。你有 5 秒。"
+    },
+    {
+      "k": "front2",
+      "h": "听答案",
+      "p": "快速按两下正面按钮，再提问。Zitro 会读出答案。"
+    },
+    {
+      "k": "turn",
+      "h": "看图片",
+      "p": "把小棒竖起来，再横过来。再做一次就回到文字。"
+    },
+    {
+      "k": "side",
+      "h": "打开菜单",
+      "p": "在主屏幕按侧面按钮，再按就下移。正面按钮选择。"
+    },
+    {
+      "k": "shake",
+      "h": "来个惊喜",
+      "p": "摇一摇小棒。"
+    },
+    {
+      "k": "wake",
+      "h": "唤醒它",
+      "p": "它会休眠来省电。按一下正面按钮。"
+    }
+  ],
+  "first_h": "先试试这个",
+  "first_say": "“How far away is the Moon?”（⁠月⁠亮⁠离⁠我⁠们⁠有⁠多⁠远⁠？⁠）",
+  "first_p": "设置好后，Zitro 会自己带你逛一圈。想再看一遍，就说“What can you do?”（你会做什么？）。",
+  "later_p": "<b>换了 WiFi 或密钥？</b>在菜单里选 Settings（齿轮），或者说“Open settings page”（打开设置页面）。然后重新连接“zitro”。",
+  "qr_guide": "手机版指南：<b>zitro.spot/onboarding</b>",
+  "turn_over": "翻到背面，看看可以问什么",
+  "back_title": "我可以问什么？",
+  "back_lead": "什么都可以，用你自己的话问。先用英语试试这八个问题吧。",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "星星",
+      "say": "“Where is Orion?”",
+      "say_tr": "猎户座在哪里？",
+      "p": "转动小棒，看看四周的星空。找不到 Orion？跟着黄色箭头走。"
+    },
+    {
+      "img": "heart",
+      "t": "心脏",
+      "say": "“Show me the heart in 3D”",
+      "say_tr": "给我看 3D 心脏",
+      "p": "转动小棒，心脏也跟着转。还有大脑（brain）、眼睛（eye）和骨骼（skeleton）。"
+    },
+    {
+      "img": "music",
+      "t": "音乐",
+      "say": "“Play Ode to Joy”",
+      "say_tr": "播放《欢乐颂》",
+      "p": "黄线上的音符就是你正在听到的音。按侧面按钮可以暂停。"
+    },
+    {
+      "img": "print",
+      "t": "打印",
+      "say": "“Show me a photo of the Moon”",
+      "say_tr": "给我看一张月亮的照片",
+      "p": "照片显示时，按住侧面按钮 1 秒再松开。然后按屏幕提示找到你的 WiFi 打印机。"
+    },
+    {
+      "img": "words",
+      "t": "英语单词",
+      "say": "“Practise English, Unit 1”",
+      "say_tr": "练习英语，第 1 单元",
+      "p": "适合说德语的人：看到单词，用英语说出来。添加学校单词表：说“Upload word lists”（上传单词表）。"
+    },
+    {
+      "img": "timeline",
+      "t": "历史",
+      "say": "“Show me a timeline of space exploration”",
+      "say_tr": "给我看太空探索的时间线",
+      "p": "把小棒向右倾斜，看下一个事件；向左倾斜，回到上一个。"
+    },
+    {
+      "img": "molecule",
+      "t": "化学",
+      "say": "“How is caffeine built?”",
+      "say_tr": "咖啡因是怎样构成的？",
+      "p": "真实的 3D 模型。每种颜色代表一种原子，比如 C 是碳。"
+    },
+    {
+      "img": "clock",
+      "t": "世界时钟",
+      "say": "“What time is it in Tokyo?”",
+      "say_tr": "东京现在几点？",
+      "p": "看看那里和家里的时间，还有地球上哪里正是夜晚。"
+    }
+  ],
+  "more_h": "还有更多",
+  "more": [
+    [
+      "物理：杠杆原理",
+      "“How does a lever work?”"
+    ],
+    [
+      "为什么有四季？",
+      "“Why are there seasons?”"
+    ],
+    [
+      "月相变化",
+      "“Show me the phases of the Moon”"
+    ],
+    [
+      "声波：什么是波长？",
+      "“What is a wavelength?”"
+    ],
+    [
+      "国际空间站，实时",
+      "“Where is the ISS?”"
+    ],
+    [
+      "地球仪：马特洪峰",
+      "“Where is the Matterhorn?”"
+    ],
+    [
+      "恐龙：腕龙有多大？",
+      "“How big was a Brachiosaurus?”"
+    ],
+    [
+      "植物细胞的结构",
+      "“How is a plant cell built?”"
+    ],
+    [
+      "DNA 和蛋白质",
+      "“Show me DNA in 3D”"
+    ],
+    [
+      "晶体：钻石",
+      "“Show me a diamond in 3D”"
+    ],
+    [
+      "二十面体",
+      "“What does an icosahedron look like?”"
+    ],
+    [
+      "数学：12 乘 34",
+      "“What is 12 times 34?”"
+    ],
+    [
+      "画函数曲线",
+      "“Draw sin(x)”"
+    ],
+    [
+      "食谱：煎饼",
+      "“How do I make pancakes?”"
+    ],
+    [
+      "5 分钟计时器",
+      "“Timer for 5 minutes”"
+    ],
+    [
+      "AI 画图：戴帽子的龙",
+      "“Paint a dragon with a hat”"
+    ],
+    [
+      "用英语玩开店游戏",
+      "“Let's play shop”"
+    ],
+    [
+      "接着问：它有多高？",
+      "“And how tall is it?”"
+    ],
+    [
+      "语音设置：音量 150",
+      "“Set volume to 150”"
+    ],
+    [
+      "夜间家长锁",
+      "“Parental lock on”（晚 8 点到早 6 点）"
+    ]
+  ],
+  "idea_h": "不知道问什么？",
+  "idea_p": "在主屏幕按侧面按钮，菜单里有 16 个点子可以试。它们需要 WiFi，但不需要 AI 密钥，也不花钱。",
+  "check_p": "AI 也会出错。重要的事情请核实。",
+  "foot": "适用于 M5StickC PLUS2 和 M5Stack StickS3",
+  "skip_p": "已经在 Install Zitro 应用里填好 WiFi 和密钥？直接看“怎么用”。",
+  "site": {
+    "pdf": "打印入门指南（PDF）",
+    "onboarding": "开始使用"
+  },
+  "wifi_label": "WiFi：zitro"
+}

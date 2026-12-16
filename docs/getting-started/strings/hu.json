@@ -1,0 +1,224 @@
+{
+  "lang": "hu",
+  "title": "Első lépések a Zitróval",
+  "lead": "Állítsd be egyszer a telefonoddal. Utána csak nyomd meg a gombot, és beszélj.",
+  "have_h": "Készítsd elő",
+  "have": [
+    "A telefonodat",
+    "A WiFi nevét és jelszavát",
+    "Egy MI-kulcsot, legegyszerűbben innen: <b>platform.openai.com/api-keys</b>. <b>Másold ki most:</b> beállítás közben a telefonodon nincs internet."
+  ],
+  "setup_h": "Beállítás telefonnal",
+  "steps": [
+    {
+      "h": "Kapcsold be",
+      "p": "StickS3: nyomd meg egyszer a bekapcsológombot. PLUS2: tartsd nyomva (2 mp). Megjelenik: <b>SETUP</b>. Sötét? Töltsd fel USB-C-vel."
+    },
+    {
+      "h": "Csatlakozz a „zitro” WiFihez",
+      "p": "Olvasd be a kódot a telefonoddal, vagy válaszd ki a WiFik közül: <b>zitro</b>. Nincs jelszó. Megnyílik a beállítási oldal."
+    },
+    {
+      "h": "Válassz MI-t",
+      "p": "Koppints a <b>Let’s start</b> gombra, válassz szolgáltatót, illeszd be a kulcsot, majd koppints a <b>Save AI settings</b> gombra."
+    },
+    {
+      "h": "Add hozzá az otthoni WiFit",
+      "p": "Írd be a nevét és a jelszavát, majd koppints az <b>Add network</b> gombra. A Zitro újraindul, és csatlakozik az internethez."
+    }
+  ],
+  "tips": [
+    "<b>Nem nyílik meg az oldal?</b> Maradj a „zitro” WiFin internet nélkül is. Böngészőben nyisd meg: <b>zitro.local</b> vagy <b>192.168.4.1</b>.",
+    "<b>A menü német.</b> Kérdezz magyarul, és a Zitro magyarul válaszol. Ha a <b>Settings</b> fülön az angolt választod, angolul felel.",
+    "<b>Nem tud csatlakozni?</b> Ellenőrizd a jelszót. 2,4 GHz-es WiFi kell neki, az 5 GHz-es hálózatot nem látja."
+  ],
+  "use_h": "Így használd",
+  "btn_power": "Bekapcsológomb",
+  "btn_front": "Elülső gomb",
+  "btn_side": "Oldalsó gomb",
+  "s3_note": "StickS3: kék elülső gomb",
+  "plus2_note": "PLUS2: elülső gomb: „M5”",
+  "use": [
+    {
+      "k": "front",
+      "h": "Kérdezz",
+      "p": "Nyomd meg az elülső gombot, és beszélj, amíg telnek a kockák (5 mp)."
+    },
+    {
+      "k": "front2",
+      "h": "Hallgasd meg a választ",
+      "p": "Nyomd meg kétszer gyorsan az elülső gombot, és kérdezz. Felolvassa a választ."
+    },
+    {
+      "k": "turn",
+      "h": "Nézd meg a képet",
+      "p": "Fordítsd a sticket állóra, majd újra fekvőre. Így jutsz vissza a szöveghez is."
+    },
+    {
+      "k": "side",
+      "h": "Nyisd meg a menüt",
+      "p": "A kezdőképernyőn nyomd meg az oldalsó gombot. Újabb nyomással lejjebb lépsz. Az elülsővel választasz."
+    },
+    {
+      "k": "shake",
+      "h": "Kérj meglepetést",
+      "p": "Rázd meg a sticket."
+    },
+    {
+      "k": "wake",
+      "h": "Ébreszd fel",
+      "p": "Alszik, hogy kímélje az akkut. Ébresztő: elülső gomb."
+    }
+  ],
+  "first_h": "Ezt próbáld ki először",
+  "first_say": "„Milyen messze van a Hold?”",
+  "first_p": "Beállítás után a Zitro magától körbevezet. Megnéznéd újra? Mondd: „Mit tudsz?”",
+  "later_p": "<b>Új WiFi vagy kulcs?</b> A menüben válaszd a fogaskereket (Settings), vagy mondd: „Nyisd meg a beállítási oldalt”. Aztán vissza a „zitro” WiFire.",
+  "qr_guide": "Útmutató a telefonodra: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Fordíts: ezeket kérdezheted",
+  "back_title": "Mit kérdezhetek?",
+  "back_lead": "Bármit, a saját szavaiddal. Íme nyolc kérdés kezdésnek.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Csillagok",
+      "say": "„Hol van az Orion?”",
+      "p": "Forgasd a sticket, és nézz körül az égen. Eltűnt az Orion? Kövesd a sárga nyilat."
+    },
+    {
+      "img": "heart",
+      "t": "Szív",
+      "say": "„Mutasd 3D-ben a szívet”",
+      "p": "Fordítsd el a sticket, és a szív is fordul. Próbáld ki az agyat, a szemet vagy a csontvázat."
+    },
+    {
+      "img": "music",
+      "t": "Zene",
+      "say": "„Játszd le az Örömódát”",
+      "p": "A sárga vonalon lévő hangot hallod éppen. Az oldalsó gombbal szünetet tarthatsz."
+    },
+    {
+      "img": "print",
+      "t": "Nyomtatás",
+      "say": "„Mutass egy fotót a Holdról”",
+      "p": "Ha látod a fotót, tartsd nyomva az oldalsó gombot 1 másodpercig, majd engedd el. A kijelző elvezet a WiFi-nyomtatóhoz."
+    },
+    {
+      "img": "words",
+      "t": "Angol szavak",
+      "say": "„Gyakoroljunk angolul, Unit 1”",
+      "p": "Németül beszélőknek: látsz egy szót, és kimondod angolul. Iskolai lista hozzáadásához mondd: „Szójegyzék feltöltése”."
+    },
+    {
+      "img": "timeline",
+      "t": "Történelem",
+      "say": "„Mutasd az űrkutatás idővonalát”",
+      "p": "Döntsd a sticket jobbra a következő eseményhez, balra az előzőhöz."
+    },
+    {
+      "img": "molecule",
+      "t": "Kémia",
+      "say": "„Hogyan épül fel a koffein?”",
+      "p": "Igazi 3D modell. Minden szín egy atomfajta, pl. C a szén."
+    },
+    {
+      "img": "clock",
+      "t": "Világóra",
+      "say": "„Hány óra van Tokióban?”",
+      "p": "Látod az ottani és az otthoni időt, és hogy hol van most éjszaka a Földön."
+    }
+  ],
+  "more_h": "És még sok minden",
+  "more": [
+    [
+      "Fizika",
+      "„Hogyan működik az emelő?”"
+    ],
+    [
+      "Évszakok és bolygók",
+      "„Miért vannak évszakok?”"
+    ],
+    [
+      "Holdfázisok",
+      "„Mutasd a Hold fázisait”"
+    ],
+    [
+      "Hanghullámok",
+      "„Mi az a hullámhossz?”"
+    ],
+    [
+      "Űrállomás élőben",
+      "„Hol van az ISS?”"
+    ],
+    [
+      "Földgömb",
+      "„Hol van a Matterhorn?”"
+    ],
+    [
+      "Dinoszauruszok",
+      "„Mekkora volt a brachiosaurus?”"
+    ],
+    [
+      "Sejtek",
+      "„Hogyan épül fel a növényi sejt?”"
+    ],
+    [
+      "DNS és fehérjék",
+      "„Mutasd a DNS-t 3D-ben”"
+    ],
+    [
+      "Kristályok",
+      "„Mutass egy gyémántot 3D-ben”"
+    ],
+    [
+      "Testek",
+      "„Hogy néz ki az ikozaéder?”"
+    ],
+    [
+      "Matek",
+      "„Mennyi 12-szer 34?”"
+    ],
+    [
+      "Görbék",
+      "„Rajzold le: sin(x)”"
+    ],
+    [
+      "Receptek",
+      "„Hogyan készül a palacsinta?”"
+    ],
+    [
+      "Időzítők",
+      "„Időzítő 5 percre”"
+    ],
+    [
+      "MI-képek",
+      "„Fess egy kalapos sárkányt”"
+    ],
+    [
+      "Boltosdi angolul",
+      "„Játsszunk boltosat”"
+    ],
+    [
+      "További kérdések",
+      "„És milyen magas?”"
+    ],
+    [
+      "Beállítás hanggal",
+      "„Hangerő 150-re”"
+    ],
+    [
+      "Nyugodt éjszakák",
+      "„Szülői zár be” (20–6 óra)"
+    ]
+  ],
+  "idea_h": "Nincs ötleted?",
+  "idea_p": "Nyomd meg az oldalsó gombot a kezdőképernyőn. A menüben 16 kipróbálható dolog vár. WiFi kell hozzájuk, MI-kulcs nem, és ingyen vannak.",
+  "check_p": "Az MI tévedhet. A fontos dolgokat ellenőrizd.",
+  "foot": "M5StickC PLUS2 és M5Stack StickS3 eszközökön fut",
+  "skip_p": "Már megadtad a WiFit és a kulcsot az Install Zitro appban? Ugorj ide: „Így használd”.",
+  "site": {
+    "pdf": "Nyomtasd ki az első lépések lapját (PDF)",
+    "onboarding": "Kezdés"
+  },
+  "wifi_label": "WiFi: zitro"
+}

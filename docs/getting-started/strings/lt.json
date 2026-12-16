@@ -1,0 +1,224 @@
+{
+  "lang": "lt",
+  "title": "Pirmieji žingsniai su Zitro",
+  "lead": "Vieną kartą nustatyk telefonu. Paskui tiesiog spausk ir kalbėk.",
+  "have_h": "Pasiruošk",
+  "have": [
+    "Savo telefoną",
+    "Savo WiFi pavadinimą ir slaptažodį",
+    "Dirbtinio intelekto (DI) raktą, paprasčiausia iš <b>platform.openai.com/api-keys</b>. <b>Nukopijuok jį dabar:</b> nustatant telefonas neturės interneto."
+  ],
+  "setup_h": "Nustatymas telefonu",
+  "steps": [
+    {
+      "h": "Įjunk",
+      "p": "StickS3: kartą paspausk įjungimo mygtuką. PLUS2: laikyk jį 2 sekundes. Zitro rodo <b>SETUP</b>. Ekranas tamsus? Įkrauk per USB-C."
+    },
+    {
+      "h": "Prisijunk prie WiFi „zitro“",
+      "p": "Nuskaityk kodą telefonu arba WiFi nustatymuose pasirink <b>zitro</b>. Slaptažodžio nėra. Atsidarys nustatymo puslapis."
+    },
+    {
+      "h": "Pasirink savo DI",
+      "p": "Paliesk <b>Let’s start</b>, pasirink paslaugą, įklijuok raktą ir paliesk <b>Save AI settings</b>."
+    },
+    {
+      "h": "Pridėk namų WiFi",
+      "p": "Įvesk pavadinimą bei slaptažodį ir paliesk <b>Add network</b>. Zitro įsijungs iš naujo ir prisijungs prie interneto."
+    }
+  ],
+  "tips": [
+    "<b>Puslapis neatsidaro?</b> Lik „zitro“ tinkle, net jei telefonas neranda interneto. Naršyklėje atverk <b>zitro.local</b> arba <b>192.168.4.1</b>.",
+    "<b>Meniu yra vokiškas.</b> Klausk lietuviškai, ir Zitro atsakys lietuviškai. Jei skiltyje <b>Settings</b> pasirinksi anglų kalbą, atsakys angliškai.",
+    "<b>Zitro neprisijungia?</b> Patikrink slaptažodį. Reikia 2,4 GHz WiFi, 5 GHz tinklų Zitro nemato."
+  ],
+  "use_h": "Kaip naudotis Zitro",
+  "btn_power": "Įjungimo mygtukas",
+  "btn_front": "Priekinis",
+  "btn_side": "Šoninis mygtukas",
+  "s3_note": "StickS3: priekinis yra mėlynas",
+  "plus2_note": "PLUS2: priekinis su užrašu „M5“",
+  "use": [
+    {
+      "k": "front",
+      "h": "Klausk",
+      "p": "Paspausk priekinį mygtuką ir kalbėk, kol pildosi langeliai. Turi 5 sekundes."
+    },
+    {
+      "k": "front2",
+      "h": "Išgirsk atsakymą",
+      "p": "Greitai paspausk priekinį mygtuką dukart ir klausk. Zitro atsakys balsu."
+    },
+    {
+      "k": "turn",
+      "h": "Pamatyk paveikslėlį",
+      "p": "Pasuk įrenginį vertikaliai, tada vėl horizontaliai. Taip pat grįši prie teksto."
+    },
+    {
+      "k": "side",
+      "h": "Atidaryk meniu",
+      "p": "Pradžios ekrane paspausk šoninį mygtuką. Spausk dar kartą ir eisi žemyn. Pasirink priekiniu mygtuku."
+    },
+    {
+      "k": "shake",
+      "h": "Sulauk staigmenos",
+      "p": "Papurtyk įrenginį."
+    },
+    {
+      "k": "wake",
+      "h": "Pažadink",
+      "p": "Miega ir taupo bateriją. Spausk priekinį mygtuką."
+    }
+  ],
+  "first_h": "Pirmiausia pabandyk",
+  "first_say": "„Kaip toli yra Mėnulis?“",
+  "first_p": "Po nustatymo Zitro pats tau viską parodys. Nori dar kartą? Sakyk „Ką tu moki?“",
+  "later_p": "<b>Naujas WiFi ar raktas?</b> Meniu pasirink krumpliaračius (Settings) arba sakyk „Atidaryk nustatymų puslapį“. Tada vėl prisijunk prie „zitro“.",
+  "qr_guide": "Instrukcija telefonui: <b>zitro.spot/onboarding</b>",
+  "turn_over": "Apversk: ko gali klausti",
+  "back_title": "Ko galiu klausti?",
+  "back_lead": "Visko, savais žodžiais. Štai aštuoni klausimai pradžiai.",
+  "cards": [
+    {
+      "img": "stars",
+      "t": "Žvaigždės",
+      "say": "„Kur yra Orionas?“",
+      "p": "Sukiok įrenginį ir dairykis po dangų. Pametei Orioną? Sek geltoną rodyklę."
+    },
+    {
+      "img": "heart",
+      "t": "Širdis",
+      "say": "„Parodyk širdį 3D“",
+      "p": "Pasuk įrenginį, ir širdis suksis kartu. Išbandyk ir smegenis, akį ar skeletą."
+    },
+    {
+      "img": "music",
+      "t": "Muzika",
+      "say": "„Pagrok Odę džiaugsmui“",
+      "p": "Nata ant geltonos linijos yra ta, kurią girdi. Šoninis mygtukas pristabdo dainą."
+    },
+    {
+      "img": "print",
+      "t": "Spausdinimas",
+      "say": "„Parodyk Mėnulio nuotrauką“",
+      "p": "Kai matai nuotrauką, 1 sekundę palaikyk šoninį mygtuką ir atleisk. Ekranas nuves iki WiFi spausdintuvo."
+    },
+    {
+      "img": "words",
+      "t": "Anglų kalbos žodžiai",
+      "say": "„Pasimokykime anglų kalbos, Unit 1“",
+      "p": "Kalbantiems vokiškai: pamatyk žodį ir pasakyk jį angliškai. Mokyklos sąrašui pridėti sakyk „Įkelk žodžių sąrašus“."
+    },
+    {
+      "img": "timeline",
+      "t": "Istorija",
+      "say": "„Parodyk kosmoso tyrimų laiko juostą“",
+      "p": "Pakreipk įrenginį į dešinę, kad matytum kitą įvykį, į kairę, kad grįžtum."
+    },
+    {
+      "img": "molecule",
+      "t": "Chemija",
+      "say": "„Kaip sudarytas kofeinas?“",
+      "p": "Tikras 3D modelis. Kiekviena spalva yra viena atomų rūšis, pvz., C yra anglis."
+    },
+    {
+      "img": "clock",
+      "t": "Pasaulio laikrodis",
+      "say": "„Kiek dabar valandų Tokijuje?“",
+      "p": "Matysi, kiek valandų ten ir namuose ir kur Žemėje dabar naktis."
+    }
+  ],
+  "more_h": "Ir dar daug visko",
+  "more": [
+    [
+      "Fizika",
+      "„Kaip veikia svertas?“"
+    ],
+    [
+      "Metų laikai ir planetos",
+      "„Kodėl yra metų laikai?“"
+    ],
+    [
+      "Mėnulio fazės",
+      "„Parodyk Mėnulio fazes“"
+    ],
+    [
+      "Garso bangos",
+      "„Kas yra bangos ilgis?“"
+    ],
+    [
+      "Kosminė stotis gyvai",
+      "„Kur yra ISS?“"
+    ],
+    [
+      "Gaublys",
+      "„Kur yra Materhornas?“"
+    ],
+    [
+      "Dinozaurai",
+      "„Kokio dydžio buvo brachiozauras?“"
+    ],
+    [
+      "Ląstelės",
+      "„Kaip sudaryta augalo ląstelė?“"
+    ],
+    [
+      "DNR ir baltymai",
+      "„Parodyk DNR 3D“"
+    ],
+    [
+      "Kristalai",
+      "„Parodyk deimantą 3D“"
+    ],
+    [
+      "Formos",
+      "„Kaip atrodo ikosaedras?“"
+    ],
+    [
+      "Matematika",
+      "„Kiek yra 12 kart 34?“"
+    ],
+    [
+      "Kreivės",
+      "„Nubrėžk sin(x)“"
+    ],
+    [
+      "Receptai",
+      "„Kaip iškepti blynų?“"
+    ],
+    [
+      "Laikmačiai",
+      "„Laikmatis 5 minutėms“"
+    ],
+    [
+      "DI paveikslėliai",
+      "„Nupiešk drakoną su skrybėle“"
+    ],
+    [
+      "Parduotuvė angliškai",
+      "„Pažaiskime parduotuvę“"
+    ],
+    [
+      "Tolesni klausimai",
+      "„O koks jis aukštas?“"
+    ],
+    [
+      "Nustatymai balsu",
+      "„Garsumas 150“"
+    ],
+    [
+      "Ramios naktys",
+      "„Įjunk tėvų užraktą“ (20–6 val.)"
+    ]
+  ],
+  "idea_h": "Nežinai, ko klausti?",
+  "idea_p": "Pradžios ekrane paspausk šoninį mygtuką. Meniu rasi 16 dalykų, kuriuos verta išbandyti. Jiems reikia WiFi, bet nereikia DI rakto, ir jie nieko nekainuoja.",
+  "check_p": "DI gali klysti. Svarbius dalykus pasitikrink.",
+  "foot": "Veikia su M5StickC PLUS2 ir M5Stack StickS3",
+  "skip_p": "WiFi ir raktą jau įvedei programoje Install Zitro? Eik prie „Kaip naudotis Zitro“.",
+  "site": {
+    "pdf": "Atsispausdink pirmųjų žingsnių lapą (PDF)",
+    "onboarding": "Pradėti"
+  },
+  "wifi_label": "WiFi: zitro"
+}

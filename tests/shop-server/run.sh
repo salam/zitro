@@ -1,6 +1,6 @@
 #!/bin/bash
 # Tests the shop's server half (webpage2/submit-order.php, stripe-webhook.php, order-status.php, stripe_lib.php):
-# and its admin page (admin.php): first the helpers alone, then the endpoints against php -S with a temporary database, a stand-in for Stripe's
+# its admin page (admin.php) and the delivery question (delivery-choice.php): first the helpers alone, then the endpoints against php -S with a temporary database, a stand-in for Stripe's
 # API (fake_stripe.php) and a stand-in for sendmail, so no payment and no e-mail leaves this machine.
 # Needs php (curl, pdo_sqlite).
 set -e
@@ -45,4 +45,10 @@ php -r '$s = require $argv[1]; exit($s["EMAIL_PW"] === "it\x27s kept" && passwor
 [ "$(ls -l "$TEMP/admin-secrets.php" | cut -c1-10)" = "-rw-------" ] || { echo "FAIL: secrets readable by others"; exit 1; }
 start_site "" admin
 php test_admin.php "$SITE" "$TEMP" "$PASSWORD"
+kill $SITE_PID; wait $SITE_PID 2>/dev/null || true
+
+# The delivery question: its links carry a token made with a secret of the server
+rm -f "$TEMP/mail.txt"
+start_site sk_test_fake delivery
+php test_delivery.php "$SITE" "$TEMP"
 echo "shop server: all tests passed"

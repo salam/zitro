@@ -2,6 +2,7 @@
 
 ## Sat 19 Dec, 2026
 
+- **Tell us when you need your Zitro**: if your order can't ship right away, our mail now has two buttons. Tap one to say whether it should arrive by 24 December or whether after Christmas is fine too.
 - **Meet Zitro on GitHub**: the project page now explains in plain words what Zitro is, what it's made of and how your question becomes an answer. Order yours at zitro.spot.
 
 ## Wed 16 Dec, 2026

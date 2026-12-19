@@ -1,5 +1,9 @@
 # Release Notes
 
+## Sat 19 Dec, 2026
+
+- **Meet Zitro on GitHub**: the project page now explains in plain words what Zitro is, what it's made of and how your question becomes an answer. Order yours at zitro.spot.
+
 ## Wed 16 Dec, 2026
 
 - **zitro.spot fits your phone**: pages no longer slide sideways, whichever of the 40 languages you read them in. Hold your phone sideways and the menu now fits too.

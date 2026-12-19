@@ -48,8 +48,9 @@ The app offers only USB serial ports with a known USB vendor ID: WCH (`0x1A86`) 
 3. On an ESP32-S3 it does what esptool does over USB-Serial/JTAG: switches off the RTC watchdog and lets the super watchdog feed itself, or else nothing feeds them during the write and they reset the chip.
 4. It uploads the chip's esptool stub (v4.7.0, the tests pin both hashes) and reads the flash size. Under 8 MB stops here.
 5. It writes each region, compressed. On the Plus2 at 460800 baud with one retry at 115200; 921600 loses data on this board. The chip then computes an MD5 from its flash and it must match.
-6. It restarts the stick.
-7. With settings: it waits for the firmware to answer, then sends them, and waits for its answer. The StickS3's firmware reads them on its USB CDC serial (`USBMode=hwcdc`), the same commands as on the Plus2.
+6. It restarts the stick with a pulse on the reset line. A StickS3 that was put into download mode by hand would only come back in its ROM loader: the pulse doesn't read the boot pins again (bit 3 of `GPIO_STRAP`, `0x60004038`, stays clear). There the RTC watchdog resets the whole system, like esptool's watchdog reset. Installer 1.3 didn't do this and said "Zitro is installed!" over a stick that wasn't running.
+7. On a StickS3 without settings to send: it asks `zitro-ping` for up to 20 s. Without an answer it prints `@@NOT-STARTED`: the firmware is written and verified, so the app still says "installed", but adds to press the power button once.
+8. With settings: it waits for the firmware to answer, then sends them, and waits for its answer. The StickS3's firmware reads them on its USB CDC serial (`USBMode=hwcdc`), the same commands as on the Plus2.
 
 The StickS3's port belongs to the chip, so a reset can take it away for a moment, and it can come back under another name. `esp32flash` waits up to 15 s for it, while connecting and before sending settings, and prints a line every few seconds so the app's watchdog stays quiet. It only takes the same device back: same USB serial number (the chip's MAC), or the same USB location if it has none. Settings never go to another device that shows up meanwhile. If it doesn't come back: `@@ERROR port-gone`, or `settings-failed` once the firmware is written.
 
@@ -80,7 +81,7 @@ python3 native_flasher/tests/run_tests.py    # no hardware needed
 ../test/host/run_tests.sh                    # firmware's settings rules
 ```
 
-The simulated stick can't show real USB timing. Not checked on hardware yet (StickS3, installer 1.3): whether its port re-enumerates across the resets, the watchdog writes on real silicon, the stub on real silicon, provisioning over its USB CDC serial, the way back out of manual download mode, and a StickS3 with M5Stack's factory firmware or UiFlow2.
+The simulated stick can't show real USB timing. Checked on a real StickS3 on 2026-12-15 with installer 1.3: writing from manual download mode, the watchdog writes, the stub, `zitro-ping` over its USB, and the watchdog reset out of manual download mode (sent by hand with esptool's library). With UiFlow2 on it, the first try ends in `stalled` and the stick needs manual download mode. Not checked yet: 1.4's own restart on a real stick, real settings sent to a StickS3, and 1.3 or later on a Plus2.
 
 Testing on a real stick overwrites its firmware. Back up its settings first if they matter:
 

@@ -11,6 +11,7 @@
 - **Print your getting-started sheet**: one A4 page, two sides. The front sets up Zitro with your phone, the back has eight questions to try and a list of everything else. Find it on zitro.spot under the "Get Zitro" button, in the language you're reading.
 - **The step-by-step guide is easier to find**: tap "Get started" at the bottom of every page on zitro.spot. The website and the guides no longer offer a camera, because Zitro doesn't support one anymore.
 - **Install Zitro on Linux**: open the new installer page on zitro.spot, plug in your stick and click. No download, straight from Chrome, Chromium or Edge. Works for both sticks, and your WiFi and settings stay. The page speaks all 40 languages of the site.
+- **Your StickS3 starts right after installing**: Install Zitro 1.4 now wakes your stick by itself, even after you held the power button to get it ready. It also checks that Zitro is really running, and tells you if one press on the power button is needed.
 - **Pay in the shop**: order your Zitro and pay right away on Stripe's secure payment page. Back in the shop, you see your order number and that it's paid.
 - **Mail from the shop**: e-mails from Zitro now come from shop@zitro.spot.
 - **Proper order numbers**: your order confirmation now shows a five-digit number, starting at #47381.

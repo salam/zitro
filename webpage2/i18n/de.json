@@ -649,9 +649,12 @@
   "Writing Zitro…": "Zitro wird geschrieben …",
   "Starting Zitro…": "Zitro startet …",
   "Copied": "Kopiert",
-  "Your personal AI key from the e-mail is ready: it goes onto the stick right after the install.": "Dein persönlicher KI-Schlüssel aus der E-Mail ist bereit: Er kommt gleich nach der Installation auf den Stick.",
   "Your AI key is on the stick too. Now connect Zitro to your WiFi: join the WiFi called \"zitro\" with your phone or computer and open zitro.local.": "Auch dein KI-Schlüssel ist auf dem Stick. Verbinde Zitro jetzt noch mit deinem WLAN: Wähle mit Handy oder Computer das WLAN «zitro» und öffne zitro.local.",
-  "Zitro is on your stick, but your AI key didn't arrive. Press the power button once, wait for the Zitro logo and click \"Install on another stick\", then install once more.": "Zitro ist auf deinem Stick, aber dein KI-Schlüssel ist nicht angekommen. Drück einmal den Einschaltknopf, warte auf das Zitro-Logo, klick auf «Auf einem weiteren Stick installieren» und installiere nochmals."
+  "This link also puts an AI key on your stick, ending in …{end}. Tick this only if the link is from your own Zitro order.": "Dieser Link legt auch einen KI-Schlüssel auf deinen Stick, er endet auf …{end}. Setz den Haken nur, wenn der Link zu deiner eigenen Zitro-Bestellung gehört.",
+  "Zitro is on your stick, but your AI key hasn't arrived yet. Wait until the Zitro logo shows (screen still dark? press the power button once), then click \"Send my key\".": "Zitro ist auf deinem Stick, aber dein KI-Schlüssel ist noch nicht angekommen. Warte, bis das Zitro-Logo erscheint (Bildschirm noch dunkel? Drück einmal den Einschaltknopf), und klick dann auf «Schlüssel senden».",
+  "Zitro is on your stick, but your AI key couldn't be sent to this stick. Join the WiFi called \"zitro\" and open zitro.local to set it up, or reply to our e-mail.": "Zitro ist auf deinem Stick, aber dein KI-Schlüssel liess sich nicht auf diesen Stick senden. Wähle das WLAN «zitro» und öffne zitro.local, um ihn einzurichten, oder antworte auf unsere E-Mail.",
+  "Sending your key…": "Dein Schlüssel wird gesendet …",
+  "Send my key": "Schlüssel senden"
  },
  "mail": {
   "Hello,": "Hallo",

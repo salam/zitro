@@ -377,6 +377,61 @@ async function sendSettings(port, transport, settings, isGone, limit = 10000) {
     return 'no-answer';
 }
 
+/**
+ * Settings only, to a stick that already runs Zitro (no install): for when the install's own hand-over didn't get
+ * through, e.g. a StickS3 that left USB on its restart from download mode and came back as a new port. Opens the
+ * port itself, asks with `zitro-ping` until Zitro answers (bootLimit), then sends `provision`.
+ * Returns 'ok', 'fail <kind>', 'no-answer' (to the settings) or 'not-running' (Zitro didn't answer). No value is logged.
+ */
+export async function sendSettingsOnly({ port, settings, bootLimit = 20000, answerLimit = 10000 }) {
+    try {
+        await port.open({ baudRate: ROM_BAUD });
+    } catch (e) {
+        throw new InstallError('port-open', e.message);
+    }
+    const reader = port.readable.getReader();
+    let seen = '';
+    const pump = (async () => {
+        try {
+            for (;;) {
+                const { value, done } = await reader.read();
+                if (done) break;
+                seen = (seen + new TextDecoder().decode(value)).slice(-4096);
+            }
+        } catch (e) { /* Gone: what arrived is in seen */ }
+    })();
+    const send = async (text) => {
+        const writer = port.writable.getWriter();
+        const sent = writer.write(new TextEncoder().encode(text));
+        sent.catch(() => {});
+        await Promise.race([sent, sleep(1000)]);
+        writer.releaseLock();
+    };
+    try {
+        const ready = Date.now() + bootLimit;
+        while (!seen.includes('@@ZITRO READY')) {
+            if (Date.now() > ready) return 'not-running';
+            await send('zitro-ping\n').catch(() => {});
+            await sleep(500);
+        }
+        seen = '';
+        await send(`provision ${JSON.stringify(settings)}\n`);
+        const until = Date.now() + answerLimit;
+        while (Date.now() < until) {
+            await sleep(250);
+            if (seen.includes('@@PROVISION OK')) return 'ok';
+            const fail = seen.match(/@@PROVISION FAIL (\w+)/);
+            if (fail) return `fail ${fail[1]}`;
+        }
+        return 'no-answer';
+    } finally {
+        await reader.cancel().catch(() => {});
+        await pump;
+        reader.releaseLock();
+        await port.close().catch(() => {});
+    }
+}
+
 /** The reset pulse on the port's lines (esptool's HardReset). */
 async function pulseReset(transport) {
     await transport.setDTR(false);

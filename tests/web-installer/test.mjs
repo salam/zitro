@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
-import { InstallError, install, loadPackage, md5, stickFor } from '../../webpage2/flasher.js';
+import { InstallError, install, loadPackage, md5, sendSettingsOnly, stickFor } from '../../webpage2/flasher.js';
 import { FakeStick } from './fake_stick.mjs';
 
 const nodeMd5 = (data) => createHash('md5').update(data).digest('hex');
@@ -154,6 +154,19 @@ const tests = {
         const s = await setUp('sticks3', { mute: true });
         assert.deepEqual(await s.run({ bootLimit: 1500, settings: { provider: 'openai', apiKey: 'sk-test-' + 'z'.repeat(40) } }),
             { running: false, settings: 'not-sent' });
+    },
+    'StickS3: the key alone reaches a stick that already runs Zitro': async () => {
+        const port = new FakeStick({ chip: 'sticks3', vanishOnProvision: true });
+        const settings = { provider: 'openai', apiKey: 'sk-test-' + 'w'.repeat(40) };
+        assert.equal(await sendSettingsOnly({ port, settings }), 'ok');
+        assert.deepEqual(port.provisioned, settings);
+        assert.equal(port.readable, null, 'the port is closed');
+    },
+    'StickS3: the key alone waits for Zitro and gives up when it stays silent': async () => {
+        const port = new FakeStick({ chip: 'sticks3', mute: true });
+        assert.equal(await sendSettingsOnly({ port, settings: { apiKey: 'sk-test-' + 'w'.repeat(40) }, bootLimit: 1500 }), 'not-running');
+        assert.equal(port.provisioned, undefined);
+        assert.equal(port.readable, null, 'the port is closed');
     },
     'PLUS2: settings are not sent': async () => {
         const s = await setUp('plus2');

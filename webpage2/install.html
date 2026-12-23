@@ -91,7 +91,7 @@
                         </ol>
                         <p class="install-hint" data-i18n="b2344ee6">New StickS3, straight from M5Stack? Before you click, hold its power button for about 2 seconds, until the green light blinks, and let go.</p>
                         <p id="notChosen" class="install-hint hidden" data-i18n="6f3e74f1">Stick not in the list? Some USB-C cables only charge: try another one. A StickS3 may be asleep: press its power button once.</p>
-                        <p id="keyReady" class="install-hint hidden"></p>
+                        <p id="keyChoice" class="install-hint hidden"><label><input type="checkbox" id="useKey"> <span id="keyLabel"></span></label></p>
                         <button id="installBtn" type="button" class="btn btn-primary" data-i18n="48e3dae4">Install Zitro</button>
                         <p class="panel-note" data-i18n="3cc777c4">It takes about a minute. Already using Zitro? Your keys, WiFi and settings stay.</p>
                     </div>
@@ -104,7 +104,8 @@
 
                     <div id="stateDone" class="hidden">
                         <h2 data-i18n="00db37d1">Zitro is on your stick</h2>
-                        <p id="keyResult" class="hidden"></p>
+                        <p id="keyResult" class="hidden" role="status"></p>
+                        <button id="keyBtn" type="button" class="btn btn-primary hidden"></button>
                         <p id="doneNew" data-i18n="2e0caf3b">New to Zitro? Join the WiFi called "zitro" with your phone or computer and open zitro.local. There you enter your own WiFi and your AI key.</p>
                         <p data-i18n="a3abf940">Updated your Zitro? It's ready to use.</p>
                         <p id="notStarted" data-i18n="9522d714">Screen still dark? Press the power button once.</p>

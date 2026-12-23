@@ -130,14 +130,19 @@ export async function loadPackage(stick, base, fetchFile = (url) => fetch(url)) 
  * onStep('connecting' | 'writing' | 'restarting'), onProgress(0..1), log(line): what happens, for the page.
  * Returns { running }: whether Zitro answered after the restart. Asked of the StickS3 only, which can get stuck in
  * its loader; true for the PLUS2, which can't.
+ * `settings` (optional, e.g. { provider, apiKey } from the buyer's link): sent to a StickS3 that answered, with the
+ * firmware's `provision` command (docs/CONFIG_HANDOVER.md). Then the result also has `settings`: 'ok', 'fail <kind>',
+ * 'no-answer' or 'not-sent' (PLUS2, or Zitro didn't answer). No value is ever logged.
  */
 export async function install({ port, stick, images, onStep = () => {}, onProgress = () => {}, log = () => {},
-                                idleLimit = 45000, connectLimit = 15000, bootLimit = 20000 }) {
+                                idleLimit = 45000, connectLimit = 15000, bootLimit = 20000, settings = null }) {
     // The StickS3's own USB has no baud rate: a slower second try would be the same try
     const bauds = stick.board === 'sticks3' ? [ROM_BAUD] : [FAST_BAUD, ROM_BAUD];
     for (let i = 0; i < bauds.length; i++) {
         try {
-            return await attempt({ port, stick, images, baud: bauds[i], onStep, onProgress, log, idleLimit, connectLimit, bootLimit });
+            const result = await attempt({ port, stick, images, baud: bauds[i], onStep, onProgress, log, idleLimit, connectLimit, bootLimit, settings });
+            if (settings && !result.settings) result.settings = 'not-sent';
+            return result;
         } catch (error) {
             log(`${error.message}`);
             const again = ['no-answer', 'verify-failed', 'transfer-failed'].includes(error.code);
@@ -147,11 +152,12 @@ export async function install({ port, stick, images, onStep = () => {}, onProgre
     }
 }
 
-async function attempt({ port, stick, images, baud, onStep, onProgress, log, idleLimit, connectLimit, bootLimit }) {
+async function attempt({ port, stick, images, baud, onStep, onProgress, log, idleLimit, connectLimit, bootLimit, settings }) {
     let phase = 'connecting';
     let unplugged = false;
     let abandoned = false;
     let running = false;
+    let sent;
     let lastSign = Date.now();
     const sign = () => { lastSign = Date.now(); };
 
@@ -190,7 +196,8 @@ async function attempt({ port, stick, images, baud, onStep, onProgress, log, idl
     let watch;
     const silence = new Promise((resolve, reject) => {
         watch = setInterval(() => {
-            if (unplugged) reject(new InstallError('unplugged'));
+            // Handing over settings, the StickS3 restarts and may take its port along: sendSettings sees to that
+            if (unplugged && phase !== 'settings') reject(new InstallError('unplugged'));
             else if (Date.now() - lastSign > (phase === 'connecting' ? connectLimit : idleLimit)) reject(new InstallError('stalled'));
         }, 250);
     });
@@ -223,17 +230,24 @@ async function attempt({ port, stick, images, baud, onStep, onProgress, log, idl
         await restart(loader, stick).catch(e => log(`Restart: ${e.message}`));
         running = stick.board !== 'sticks3' || await isRunning(port, transport, bootLimit, () => unplugged || abandoned);
         log(running ? 'Zitro is running' : 'No answer from Zitro after the restart');
+        if (settings && running && stick.board === 'sticks3') {
+            phase = 'settings';
+            sign();
+            sent = await sendSettings(port, transport, settings, () => unplugged || abandoned);
+            log(`Settings: ${sent}`);
+        }
     };
 
     try {
         await Promise.race([work(), silence]);
-        return { running };
+        return sent ? { running, settings: sent } : { running };
     } catch (error) {
         // Not our stick: let it go on with what it was doing
         if (error.code === 'wrong-board' || /Unexpected chip/i.test(error.message)) await pulseReset(transport).catch(() => {});
         abandoned = true;
         // All regions are written and verified: a StickS3 that takes its port along into the restart is fine
         if (phase === 'restarting') return { running };
+        if (phase === 'settings') return { running, settings: 'no-answer' };
         // A new StickS3's own firmware (UiFlow2) takes no data: the way out is download mode, as for a silent one
         if (error.code === 'stalled' && phase === 'connecting' && stick.board === 'sticks3') {
             throw new InstallError('no-answer', 'takes no data');
@@ -331,6 +345,91 @@ async function isRunning(port, transport, limit, isGone) {
         if (seen.includes('@@ZITRO READY')) return true;
     }
     return false;
+}
+
+/**
+ * Hands settings to the running firmware: one `provision <JSON>` line, answered with `@@PROVISION OK` (then it
+ * restarts with them) or `@@PROVISION FAIL <kind>` (nothing stored). Returns 'ok', 'fail <kind>' or 'no-answer'.
+ */
+async function sendSettings(port, transport, settings, isGone, limit = 10000) {
+    transport.flushInput();
+    try {
+        const writer = port.writable.getWriter();
+        const sent = writer.write(new TextEncoder().encode(`provision ${JSON.stringify(settings)}\n`));
+        sent.catch(() => {});
+        await Promise.race([sent, sleep(2000)]);
+        writer.releaseLock();
+    } catch (e) {
+        return 'no-answer';
+    }
+    const deadline = Date.now() + limit;
+    let seen = '';
+    // The answer may come just before the restart takes the port away: read what arrived once more after that
+    for (let last = false; !last;) {
+        last = Date.now() >= deadline || isGone();
+        await sleep(250);
+        seen = (seen + new TextDecoder().decode(transport.peek())).slice(-4096);
+        transport.flushInput();
+        if (seen.includes('@@PROVISION OK')) return 'ok';
+        const fail = seen.match(/@@PROVISION FAIL (\w+)/);
+        if (fail) return `fail ${fail[1]}`;
+    }
+    return 'no-answer';
+}
+
+/**
+ * Settings only, to a stick that already runs Zitro (no install): for when the install's own hand-over didn't get
+ * through, e.g. a StickS3 that left USB on its restart from download mode and came back as a new port. Opens the
+ * port itself, asks with `zitro-ping` until Zitro answers (bootLimit), then sends `provision`.
+ * Returns 'ok', 'fail <kind>', 'no-answer' (to the settings) or 'not-running' (Zitro didn't answer). No value is logged.
+ */
+export async function sendSettingsOnly({ port, settings, bootLimit = 20000, answerLimit = 10000 }) {
+    try {
+        await port.open({ baudRate: ROM_BAUD });
+    } catch (e) {
+        throw new InstallError('port-open', e.message);
+    }
+    const reader = port.readable.getReader();
+    let seen = '';
+    const pump = (async () => {
+        try {
+            for (;;) {
+                const { value, done } = await reader.read();
+                if (done) break;
+                seen = (seen + new TextDecoder().decode(value)).slice(-4096);
+            }
+        } catch (e) { /* Gone: what arrived is in seen */ }
+    })();
+    const send = async (text) => {
+        const writer = port.writable.getWriter();
+        const sent = writer.write(new TextEncoder().encode(text));
+        sent.catch(() => {});
+        await Promise.race([sent, sleep(1000)]);
+        writer.releaseLock();
+    };
+    try {
+        const ready = Date.now() + bootLimit;
+        while (!seen.includes('@@ZITRO READY')) {
+            if (Date.now() > ready) return 'not-running';
+            await send('zitro-ping\n').catch(() => {});
+            await sleep(500);
+        }
+        seen = '';
+        await send(`provision ${JSON.stringify(settings)}\n`);
+        const until = Date.now() + answerLimit;
+        while (Date.now() < until) {
+            await sleep(250);
+            if (seen.includes('@@PROVISION OK')) return 'ok';
+            const fail = seen.match(/@@PROVISION FAIL (\w+)/);
+            if (fail) return `fail ${fail[1]}`;
+        }
+        return 'no-answer';
+    } finally {
+        await reader.cancel().catch(() => {});
+        await pump;
+        reader.releaseLock();
+        await port.close().catch(() => {});
+    }
 }
 
 /** The reset pulse on the port's lines (esptool's HardReset). */

@@ -1,5 +1,5 @@
 // The installer page (install.html): what the visitor sees. The work on the stick is in flasher.js.
-import { InstallError, PLUS2_VENDOR, S3_VENDOR, install, loadPackage, stickFor } from './flasher.js?v=1.0.1';
+import { InstallError, PLUS2_VENDOR, S3_VENDOR, install, loadPackage, sendSettingsOnly, stickFor } from './flasher.js?v=1.1.0';
 
 // The firmware to install: a folder that installer/publish_web.sh has put online. Each release has its own, so a
 // page that's still open never mixes two versions.
@@ -16,6 +16,35 @@ function show(state) {
 
 const onLinux = /Linux|X11/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
 let working = false;
+
+// An AI key from a buyer's personal link (install.html#k=<key>): after the install it goes to the stick over USB,
+// as the Mac app's does. In the fragment, so it never reaches a server or its logs. Taken out of the address bar
+// at once; kept in this tab only (sessionStorage), so "reload and try again" still has it. Never shown or logged.
+const KEY_STORE = 'zitroLinkKey';
+function linkKey() {
+    try {
+        const fromLink = new URLSearchParams(location.hash.slice(1)).get('k');
+        if (fromLink !== null) {
+            history.replaceState(null, '', location.pathname + location.search);
+            if (/^\S{8,300}$/.test(fromLink)) sessionStorage.setItem(KEY_STORE, fromLink);
+        }
+        return sessionStorage.getItem(KEY_STORE);
+    } catch (e) {
+        return null;
+    }
+}
+let key = linkKey();
+// Only with the visitor's say-so: anyone can send a link, and a key from a stranger would put the stick on the
+// stranger's account. The box is unticked until the visitor ticks it, and shows the key's last 4 characters
+const useKey = () => !!key && $('useKey').checked;
+
+/** Once the key is on the stick, or the visitor drops it: gone from the tab, later installs send nothing. */
+function forgetKey() {
+    key = null;
+    try { sessionStorage.removeItem(KEY_STORE); } catch (e) { /* private mode */ }
+    $('useKey').checked = false;
+    $('keyChoice').classList.add('hidden');
+}
 
 function errorText(code) {
     switch (code) {
@@ -41,6 +70,48 @@ function progress(text, share) {
         const percent = Math.round(share * 100);
         bar.setAttribute('aria-valuenow', percent);
         bar.firstElementChild.style.width = percent + '%';
+    }
+}
+
+/** What the Done state says about the key from the link; a StickS3 can get it again without a new install. */
+function keyOutcome(settings, canResend) {
+    const sent = settings === 'ok';
+    if (sent) forgetKey();
+    $('keyResult').textContent = sent
+        ? T('Your AI key is on the stick too. Now connect Zitro to your WiFi: join the WiFi called "zitro" with your phone or computer and open zitro.local.')
+        : canResend
+            ? T('Zitro is on your stick, but your AI key hasn\'t arrived yet. Wait until the Zitro logo shows (screen still dark? press the power button once), then click "Send my key".')
+            : T('Zitro is on your stick, but your AI key couldn\'t be sent to this stick. Join the WiFi called "zitro" and open zitro.local to set it up, or reply to our e-mail.');
+    $('keyResult').classList.toggle('install-hint', !sent);
+    $('keyResult').classList.remove('hidden');
+    $('keyBtn').textContent = T('Send my key');
+    $('keyBtn').classList.toggle('hidden', sent || !canResend);
+    $('doneNew').classList.add('hidden');
+}
+
+async function resendKey() {
+    if (working || !key) return;
+    let port = (await navigator.serial.getPorts()).find(p => p.getInfo().usbVendorId === S3_VENDOR);
+    if (!port) {
+        try {
+            port = await navigator.serial.requestPort({ filters: [{ usbVendorId: S3_VENDOR }] });
+        } catch (e) {
+            return;
+        }
+    }
+    working = true;
+    $('keyBtn').disabled = true;
+    $('keyResult').textContent = T('Sending your key…');
+    try {
+        const result = await sendSettingsOnly({ port, settings: { provider: 'openai', apiKey: key } });
+        log(`Settings: ${result}`);
+        keyOutcome(result, true);
+    } catch (error) {
+        log(String(error && error.message || error));
+        keyOutcome('no-answer', true);
+    } finally {
+        working = false;
+        $('keyBtn').disabled = false;
     }
 }
 
@@ -71,8 +142,9 @@ async function start() {
         progress(T('Getting Zitro…'), null);
         const { firmware, images } = await loadPackage(stick, new URL(FIRMWARE, location.href));
         log(`${stick.name}, Zitro ${firmware}`);
-        const { running } = await install({
+        const { running, settings } = await install({
             port, stick, images, log,
+            settings: useKey() ? { provider: 'openai', apiKey: key } : null,
             onStep: (step) => {
                 if (step === 'connecting') progress(T('Connecting to the stick…'), null);
                 if (step === 'writing') progress(T('Writing Zitro…'), 0);
@@ -82,6 +154,7 @@ async function start() {
         });
         // Not heard from Zitro after the restart: point to the power button
         $('notStarted').classList.toggle('install-hint', !running);
+        if (settings) keyOutcome(settings, stick.board === 'sticks3');
         show('Done');
     } catch (error) {
         console.error(error);
@@ -97,10 +170,22 @@ async function start() {
     }
 }
 
+if (key) {
+    // site.js loads the translation after this runs: write the line again once the page's language is set
+    const keyText = () => {
+        $('keyLabel').textContent = T('This link also puts an AI key on your stick, ending in …{end}. Tick this only if the link is from your own Zitro order.')
+            .replace('{end}', key ? key.slice(-4) : '');
+    };
+    keyText();
+    new MutationObserver(keyText).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    $('keyChoice').classList.remove('hidden');
+}
+
 if (!('serial' in navigator)) {
     show('Unsupported');
 } else {
     $('installBtn').addEventListener('click', start);
+    $('keyBtn').addEventListener('click', resendKey);
     $('retryBtn').addEventListener('click', start);
     $('againBtn').addEventListener('click', () => {
         $('installDetails').classList.add('hidden');

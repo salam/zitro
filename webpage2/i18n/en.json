@@ -644,10 +644,16 @@
   "Zitro couldn't be downloaded completely. Nothing was changed on your stick. Check your internet connection and try again.": "Zitro couldn't be downloaded completely. Nothing was changed on your stick. Check your internet connection and try again.",
   "The stick didn't answer. Unplug it, plug it in again and try once more.": "The stick didn't answer. Unplug it, plug it in again and try once more.",
   "The transfer to the stick was interrupted. Try again: your stick can always be installed anew.": "The transfer to the stick was interrupted. Try again: your stick can always be installed anew.",
+  "Your AI key is on the stick too. Now connect Zitro to your WiFi: join the WiFi called \"zitro\" with your phone or computer and open zitro.local.": "Your AI key is on the stick too. Now connect Zitro to your WiFi: join the WiFi called \"zitro\" with your phone or computer and open zitro.local.",
+  "Zitro is on your stick, but your AI key hasn't arrived yet. Wait until the Zitro logo shows (screen still dark? press the power button once), then click \"Send my key\".": "Zitro is on your stick, but your AI key hasn't arrived yet. Wait until the Zitro logo shows (screen still dark? press the power button once), then click \"Send my key\".",
+  "Zitro is on your stick, but your AI key couldn't be sent to this stick. Join the WiFi called \"zitro\" and open zitro.local to set it up, or reply to our e-mail.": "Zitro is on your stick, but your AI key couldn't be sent to this stick. Join the WiFi called \"zitro\" and open zitro.local to set it up, or reply to our e-mail.",
+  "Send my key": "Send my key",
+  "Sending your key…": "Sending your key…",
   "Getting Zitro…": "Getting Zitro…",
   "Connecting to the stick…": "Connecting to the stick…",
   "Writing Zitro…": "Writing Zitro…",
   "Starting Zitro…": "Starting Zitro…",
+  "This link also puts an AI key on your stick, ending in …{end}. Tick this only if the link is from your own Zitro order.": "This link also puts an AI key on your stick, ending in …{end}. Tick this only if the link is from your own Zitro order.",
   "Copied": "Copied"
  },
  "mail": {

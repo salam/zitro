@@ -17,7 +17,8 @@ export class FakeStick extends EventTarget {
      * actual (another chip than the USB vendor suggests), flashBits (log2 of the flash size), openFails, neverInLoader (sleeps or its firmware
      * holds the USB port), deaf (takes no data), slowOnly (loses data above 115200 baud), badWrites (number of
      * writes that flip a byte), unplugAfter (blocks), vanishOnRestart, manualLoader (put into download mode by hand: a
-     * StickS3 then comes back there after every reset but the watchdog's), mute (its firmware never answers).
+     * StickS3 then comes back there after every reset but the watchdog's), mute (its firmware never answers),
+     * silentProvision (takes settings without an answer), vanishOnProvision (leaves USB on the restart after settings).
      */
     constructor(options) {
         super();
@@ -89,6 +90,20 @@ export class FakeStick extends EventTarget {
         }
     }
 
+    /** The firmware's provision command (provisioning.ino), for the fields the page sends. */
+    provision(json) {
+        let fields, kind = '';
+        try { fields = JSON.parse(json); } catch (e) { kind = 'json'; }
+        if (!kind && fields.provider !== undefined && !['zitro', 'openai', 'anthropic', 'infomaniak', 'custom'].includes(fields.provider)) kind = 'provider';
+        if (!kind && fields.apiKey !== undefined && !/^\S{8,300}$/.test(fields.apiKey)) kind = 'key';
+        if (kind) return this.out.enqueue(new TextEncoder().encode(`@@PROVISION FAIL ${kind}\r\n`));
+        if (this.o.silentProvision) return;
+        this.provisioned = fields;
+        this.out.enqueue(new TextEncoder().encode('@@PROVISION OK\r\n'));
+        // Restarts 200 ms later, like the firmware; the StickS3 may take its port along
+        setTimeout(() => { if (this.o.vanishOnProvision) this.unplug(); }, 200);
+    }
+
     unplug() {
         try { this.out.error(new DOMException('The device has been lost.', 'NetworkError')); } catch (e) { /* closed */ }
         this.o.deaf = true;
@@ -98,8 +113,14 @@ export class FakeStick extends EventTarget {
     receive(chunk) {
         if (this.hostBaud !== this.baud) return;  // Noise to the chip
         if (this.state === 'firmware') {
-            if (!this.o.mute && new TextDecoder().decode(chunk).includes('zitro-ping\n')) {
-                this.out.enqueue(new TextEncoder().encode('some boot log\r\n@@ZITRO READY\r\n'));
+            this.text = (this.text || '') + new TextDecoder().decode(chunk);
+            let end;
+            while ((end = this.text.indexOf('\n')) >= 0) {
+                const line = this.text.slice(0, end).trim();
+                this.text = this.text.slice(end + 1);
+                if (this.o.mute) continue;
+                if (line === 'zitro-ping') this.out.enqueue(new TextEncoder().encode('some boot log\r\n@@ZITRO READY\r\n'));
+                if (line.startsWith('provision ')) this.provision(line.slice(10));
             }
             return;
         }

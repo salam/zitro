@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash, randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
-import { InstallError, install, loadPackage, md5, stickFor } from '../../webpage2/flasher.js';
+import { InstallError, install, loadPackage, md5, sendSettingsOnly, stickFor } from '../../webpage2/flasher.js';
 import { FakeStick } from './fake_stick.mjs';
 
 const nodeMd5 = (data) => createHash('md5').update(data).digest('hex');
@@ -124,6 +124,53 @@ const tests = {
     'StickS3: says so when Zitro does not answer after the restart': async () => {
         const s = await setUp('sticks3', { mute: true });
         assert.deepEqual(await s.run({ bootLimit: 1500 }), { running: false });
+        assertInstalled(s);
+    },
+    'StickS3: the key from the link reaches the running firmware': async () => {
+        const s = await setUp('sticks3');
+        const settings = { provider: 'openai', apiKey: 'sk-test-' + 'x'.repeat(40) };
+        assert.deepEqual(await s.run({ settings }), { running: true, settings: 'ok' });
+        assertInstalled(s);
+        assert.deepEqual(s.port.provisioned, settings);
+        assert.ok(!s.lines.some(l => l.includes(settings.apiKey)), 'the key is never logged');
+    },
+    'StickS3: the key arrives even when the restart takes the port along': async () => {
+        const s = await setUp('sticks3', { vanishOnProvision: true });
+        const settings = { provider: 'openai', apiKey: 'sk-test-' + 'y'.repeat(40) };
+        assert.deepEqual(await s.run({ settings }), { running: true, settings: 'ok' });
+        assert.deepEqual(s.port.provisioned, settings);
+    },
+    'StickS3: a key the firmware refuses is reported, nothing stored': async () => {
+        const s = await setUp('sticks3');
+        assert.deepEqual(await s.run({ settings: { provider: 'openai', apiKey: 'short' } }), { running: true, settings: 'fail key' });
+        assert.equal(s.port.provisioned, undefined);
+    },
+    'StickS3: no answer to the settings is not a failed install': async () => {
+        const s = await setUp('sticks3', { silentProvision: true });
+        assert.deepEqual(await s.run({ settings: { provider: 'openai', apiKey: 'sk-test-' + 'z'.repeat(40) } }), { running: true, settings: 'no-answer' });
+        assertInstalled(s);
+    },
+    'StickS3: Zitro silent after the restart, so the key is not sent': async () => {
+        const s = await setUp('sticks3', { mute: true });
+        assert.deepEqual(await s.run({ bootLimit: 1500, settings: { provider: 'openai', apiKey: 'sk-test-' + 'z'.repeat(40) } }),
+            { running: false, settings: 'not-sent' });
+    },
+    'StickS3: the key alone reaches a stick that already runs Zitro': async () => {
+        const port = new FakeStick({ chip: 'sticks3', vanishOnProvision: true });
+        const settings = { provider: 'openai', apiKey: 'sk-test-' + 'w'.repeat(40) };
+        assert.equal(await sendSettingsOnly({ port, settings }), 'ok');
+        assert.deepEqual(port.provisioned, settings);
+        assert.equal(port.readable, null, 'the port is closed');
+    },
+    'StickS3: the key alone waits for Zitro and gives up when it stays silent': async () => {
+        const port = new FakeStick({ chip: 'sticks3', mute: true });
+        assert.equal(await sendSettingsOnly({ port, settings: { apiKey: 'sk-test-' + 'w'.repeat(40) }, bootLimit: 1500 }), 'not-running');
+        assert.equal(port.provisioned, undefined);
+        assert.equal(port.readable, null, 'the port is closed');
+    },
+    'PLUS2: settings are not sent': async () => {
+        const s = await setUp('plus2');
+        assert.deepEqual(await s.run({ settings: { provider: 'openai', apiKey: 'sk-test-' + 'z'.repeat(40) } }), { running: true, settings: 'not-sent' });
         assertInstalled(s);
     },
     'PLUS2: falls back to the slow speed': async () => {

@@ -1,5 +1,9 @@
 # Release Notes
 
+## Wed 23 Dec, 2026
+
+- **Your AI key comes with the installer**: open the personal link from your shipping mail, click "Install Zitro", and your StickS3 gets Zitro and your AI key in one go. Then just connect it to your WiFi.
+
 ## Sat 19 Dec, 2026
 
 - **Tell us when you need your Zitro**: if your order can't ship right away, our mail now has two buttons. Tap one to say whether it should arrive by 24 December or whether after Christmas is fine too.

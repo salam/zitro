@@ -126,6 +126,40 @@ const tests = {
         assert.deepEqual(await s.run({ bootLimit: 1500 }), { running: false });
         assertInstalled(s);
     },
+    'StickS3: the key from the link reaches the running firmware': async () => {
+        const s = await setUp('sticks3');
+        const settings = { provider: 'openai', apiKey: 'sk-test-' + 'x'.repeat(40) };
+        assert.deepEqual(await s.run({ settings }), { running: true, settings: 'ok' });
+        assertInstalled(s);
+        assert.deepEqual(s.port.provisioned, settings);
+        assert.ok(!s.lines.some(l => l.includes(settings.apiKey)), 'the key is never logged');
+    },
+    'StickS3: the key arrives even when the restart takes the port along': async () => {
+        const s = await setUp('sticks3', { vanishOnProvision: true });
+        const settings = { provider: 'openai', apiKey: 'sk-test-' + 'y'.repeat(40) };
+        assert.deepEqual(await s.run({ settings }), { running: true, settings: 'ok' });
+        assert.deepEqual(s.port.provisioned, settings);
+    },
+    'StickS3: a key the firmware refuses is reported, nothing stored': async () => {
+        const s = await setUp('sticks3');
+        assert.deepEqual(await s.run({ settings: { provider: 'openai', apiKey: 'short' } }), { running: true, settings: 'fail key' });
+        assert.equal(s.port.provisioned, undefined);
+    },
+    'StickS3: no answer to the settings is not a failed install': async () => {
+        const s = await setUp('sticks3', { silentProvision: true });
+        assert.deepEqual(await s.run({ settings: { provider: 'openai', apiKey: 'sk-test-' + 'z'.repeat(40) } }), { running: true, settings: 'no-answer' });
+        assertInstalled(s);
+    },
+    'StickS3: Zitro silent after the restart, so the key is not sent': async () => {
+        const s = await setUp('sticks3', { mute: true });
+        assert.deepEqual(await s.run({ bootLimit: 1500, settings: { provider: 'openai', apiKey: 'sk-test-' + 'z'.repeat(40) } }),
+            { running: false, settings: 'not-sent' });
+    },
+    'PLUS2: settings are not sent': async () => {
+        const s = await setUp('plus2');
+        assert.deepEqual(await s.run({ settings: { provider: 'openai', apiKey: 'sk-test-' + 'z'.repeat(40) } }), { running: true, settings: 'not-sent' });
+        assertInstalled(s);
+    },
     'PLUS2: falls back to the slow speed': async () => {
         const s = await setUp('plus2', { slowOnly: true });
         await s.run();

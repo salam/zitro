@@ -1,5 +1,5 @@
 // The installer page (install.html): what the visitor sees. The work on the stick is in flasher.js.
-import { InstallError, PLUS2_VENDOR, S3_VENDOR, install, loadPackage, stickFor } from './flasher.js?v=1.0.1';
+import { InstallError, PLUS2_VENDOR, S3_VENDOR, install, loadPackage, stickFor } from './flasher.js?v=1.1.0';
 
 // The firmware to install: a folder that installer/publish_web.sh has put online. Each release has its own, so a
 // page that's still open never mixes two versions.
@@ -16,6 +16,24 @@ function show(state) {
 
 const onLinux = /Linux|X11/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
 let working = false;
+
+// An AI key from a buyer's personal link (install.html#k=<key>): after the install it goes to the stick over USB,
+// as the Mac app's does. In the fragment, so it never reaches a server or its logs. Taken out of the address bar
+// at once; kept in this tab only (sessionStorage), so "reload and try again" still has it. Never shown or logged.
+const KEY_STORE = 'zitroLinkKey';
+function linkKey() {
+    try {
+        const fromLink = new URLSearchParams(location.hash.slice(1)).get('k');
+        if (fromLink !== null) {
+            history.replaceState(null, '', location.pathname + location.search);
+            if (/^\S{8,300}$/.test(fromLink)) sessionStorage.setItem(KEY_STORE, fromLink);
+        }
+        return sessionStorage.getItem(KEY_STORE);
+    } catch (e) {
+        return null;
+    }
+}
+const key = linkKey();
 
 function errorText(code) {
     switch (code) {
@@ -71,8 +89,9 @@ async function start() {
         progress(T('Getting Zitro…'), null);
         const { firmware, images } = await loadPackage(stick, new URL(FIRMWARE, location.href));
         log(`${stick.name}, Zitro ${firmware}`);
-        const { running } = await install({
+        const { running, settings } = await install({
             port, stick, images, log,
+            settings: key ? { provider: 'openai', apiKey: key } : null,
             onStep: (step) => {
                 if (step === 'connecting') progress(T('Connecting to the stick…'), null);
                 if (step === 'writing') progress(T('Writing Zitro…'), 0);
@@ -82,6 +101,16 @@ async function start() {
         });
         // Not heard from Zitro after the restart: point to the power button
         $('notStarted').classList.toggle('install-hint', !running);
+        if (key) {
+            const sent = settings === 'ok';
+            if (sent) sessionStorage.removeItem(KEY_STORE);
+            $('keyResult').textContent = sent
+                ? T('Your AI key is on the stick too. Now connect Zitro to your WiFi: join the WiFi called "zitro" with your phone or computer and open zitro.local.')
+                : T('Zitro is on your stick, but your AI key didn\'t arrive. Press the power button once, wait for the Zitro logo and click "Install on another stick", then install once more.');
+            $('keyResult').classList.toggle('install-hint', !sent);
+            $('keyResult').classList.remove('hidden');
+            $('doneNew').classList.add('hidden');
+        }
         show('Done');
     } catch (error) {
         console.error(error);
@@ -95,6 +124,14 @@ async function start() {
     } finally {
         working = false;
     }
+}
+
+if (key) {
+    // site.js loads the translation after this runs: write the line again once the page's language is set
+    const keyReady = () => { $('keyReady').textContent = T('Your personal AI key from the e-mail is ready: it goes onto the stick right after the install.'); };
+    keyReady();
+    new MutationObserver(keyReady).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    $('keyReady').classList.remove('hidden');
 }
 
 if (!('serial' in navigator)) {

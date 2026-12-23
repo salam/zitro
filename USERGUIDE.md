@@ -82,6 +82,8 @@ New StickS3, straight from M5Stack? Hold its power button for about 2 seconds, u
 
 It takes about a minute. Your keys, WiFi networks and settings stay. New to Zitro? Join the WiFi called "zitro" afterwards and open zitro.local to enter your WiFi and AI key.
 
+Got a personal installer link from the shop by e-mail? Open it on your computer in Chrome or Edge. Your AI key is already in the link: it goes onto a StickS3 right after the install, and the page says when it has arrived. Then you only connect Zitro to your WiFi. Keep the link to yourself: it holds your key.
+
 - **The browser can't open the stick?** Many Linux systems lock it at first. The page has a command to paste into a terminal once; then unplug the stick and plug it in again. Chromium from the Snap store needs `sudo snap connect chromium:raw-usb` too.
 - **Stick not in the list, or no answer?** Same as on the Mac: try another cable, wake a StickS3 with its power button, or hold that button for about 2 seconds until the green light blinks and try again.
 

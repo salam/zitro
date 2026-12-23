@@ -648,7 +648,10 @@
   "Connecting to the stick…": "Verbindung zum Stick …",
   "Writing Zitro…": "Zitro wird geschrieben …",
   "Starting Zitro…": "Zitro startet …",
-  "Copied": "Kopiert"
+  "Copied": "Kopiert",
+  "Your personal AI key from the e-mail is ready: it goes onto the stick right after the install.": "Dein persönlicher KI-Schlüssel aus der E-Mail ist bereit: Er kommt gleich nach der Installation auf den Stick.",
+  "Your AI key is on the stick too. Now connect Zitro to your WiFi: join the WiFi called \"zitro\" with your phone or computer and open zitro.local.": "Auch dein KI-Schlüssel ist auf dem Stick. Verbinde Zitro jetzt noch mit deinem WLAN: Wähle mit Handy oder Computer das WLAN «zitro» und öffne zitro.local.",
+  "Zitro is on your stick, but your AI key didn't arrive. Press the power button once, wait for the Zitro logo and click \"Install on another stick\", then install once more.": "Zitro ist auf deinem Stick, aber dein KI-Schlüssel ist nicht angekommen. Drück einmal den Einschaltknopf, warte auf das Zitro-Logo, klick auf «Auf einem weiteren Stick installieren» und installiere nochmals."
  },
  "mail": {
   "Hello,": "Hallo",

@@ -25,7 +25,6 @@
   "1f97232a": "डाउनलोड लिंक आपको भेज दिया जाएगा। प्रोडक्ट में कुछ नया आने पर आपको अपडेट मिलेंगे। हम आपकी निजता का सम्मान करते हैं। आप जब चाहें सदस्यता छोड़ सकते हैं।",
   "4af28d5e": "धन्यवाद! डाउनलोड लिंक आपके इनबॉक्स की ओर रवाना हो चुका है।",
   "491b44fd": "धन्यवाद! हमने आपको एक ईमेल भेजा है। StickS3 का इंस्टॉलर तैयार हो रहा है, और तैयार होते ही हम आपको फिर लिखेंगे।",
-  "4f02f7e0": "फ़िलहाल Zitro को Mac से इंस्टॉल किया जाता है। ज़्यादा जानकारी ईमेल में है।",
   "8ee3507d": "zitro · 17 g · जेब, ज़िप या लैनयार्ड में समा जाता है",
   "b2c94434": "<span>0 फ़ीड</span><span class=\"proof-dot\">·</span><span>0 नोटिफ़िकेशन</span><span class=\"proof-dot\">·</span><span>0 विज्ञापन</span>",
   "8aac746a": "यह जवाब देता है, फिर अँधेरा हो जाता है",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "क्या आप अभी अपने Linux कंप्यूटर पर हैं? <a href=\"install.html\">Zitro अभी इंस्टॉल कीजिए</a>।",
   "161731bf": "Zitro को अपने ब्राउज़र से इंस्टॉल कीजिए",
-  "6b332c6d": "Linux के लिए बनाया गया",
   "1d16990a": "Zitro को अपनी स्टिक पर डालिए",
   "ba166b41": "सीधे इसी पेज से, कुछ भी डाउनलोड किए बिना। अपनी स्टिक लगाइए और शुरू कीजिए।",
   "b1500ae6": "यह ब्राउज़र आपकी स्टिक तक नहीं पहुँच पाता",
@@ -615,7 +613,9 @@
   "40d04970": "यह पेज पहले जाँचता है कि स्टिक सही क़िस्म की है या नहीं, और किसी भी दूसरे डिवाइस को जैसा है वैसा ही छोड़ देता है। फिर वह Zitro लिखता है और स्टिक से हर हिस्से की पुष्टि करवाता है। अगर बीच में कोई रुकावट आए, तो बस फिर से शुरू कीजिए: आपकी स्टिक पर हमेशा नए सिरे से इंस्टॉल किया जा सकता है।",
   "d60ea0c9": "Mac इस्तेमाल करते हैं?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">“Install Zitro” ऐप पाइए</a>। वह आपका WiFi और आपकी AI कुंजी भी स्टिक पर डाल देता है।",
-  "cef96d57": "Zitro को सीधे अपने ब्राउज़र से अपने M5StickC PLUS2 या M5Stack StickS3 पर डालिए। Linux के लिए बनाया गया, कुछ भी डाउनलोड नहीं करना पड़ता।"
+  "6f58bc0b": "क्या आप अभी अपने Windows कंप्यूटर पर हैं? Chrome या Edge में <a href=\"install.html\">Zitro अभी इंस्टॉल कीजिए</a>।",
+  "ae13957d": "Linux और Windows के लिए बनाया गया",
+  "36db3187": "Zitro को सीधे अपने ब्राउज़र से अपने M5StickC PLUS2 या M5Stack StickS3 पर डालिए। Linux और Windows के लिए बनाया गया, कुछ भी डाउनलोड नहीं करना पड़ता।"
  },
  "js": {
   "+ Full list": "+ पूरी सूची",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "डाउनलोड की गई फ़ाइल खोलिए और “Install Zitro” शुरू कीजिए। अपने डिवाइस को USB-C डेटा केबल से जोड़िए और ऐप के निर्देश मानिए। इसमें लगभग एक मिनट लगता है।",
   "Zitro for your {stick} is on its way": "आपके {stick} के लिए Zitro जल्द आ रहा है",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Zitro में रुचि के लिए धन्यवाद! {stick} का इंस्टॉलर अभी तैयार नहीं है, लेकिन जल्द आ रहा है। तैयार होते ही हम आपको ईमेल भेजेंगे।",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "आपने Windows चुना: फ़िलहाल Zitro को Mac से इंस्टॉल किया जाता है (macOS 11 या नया)।",
   "All the best,": "शुभकामनाओं सहित,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "इस पेज को अपने Linux कंप्यूटर पर Chrome, Chromium या Edge में खोलिए। अपने डिवाइस को USB-C डेटा केबल से जोड़िए और “Zitro इंस्टॉल करें” पर क्लिक कीजिए। इसमें लगभग एक मिनट लगता है।"
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "इस पेज को अपने Linux कंप्यूटर पर Chrome, Chromium या Edge में खोलिए। अपने डिवाइस को USB-C डेटा केबल से जोड़िए और “Zitro इंस्टॉल करें” पर क्लिक कीजिए। इसमें लगभग एक मिनट लगता है।",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "इस पेज को अपने Windows कंप्यूटर पर Chrome या Edge में खोलिए। अपने डिवाइस को USB-C डेटा केबल से जोड़िए और “Zitro इंस्टॉल करें” पर क्लिक कीजिए। इसमें लगभग एक मिनट लगता है।"
  }
 }

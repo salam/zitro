@@ -25,7 +25,6 @@
   "1f97232a": "আপনাকে একটি ডাউনলোড লিংক পাঠানো হবে। পণ্যে নতুন কিছু এলে আপনি আপডেট পাবেন। আমরা আপনার গোপনীয়তাকে সম্মান করি। আপনি যেকোনো সময় সদস্যতা বাতিল করতে পারেন।",
   "4af28d5e": "ধন্যবাদ! ডাউনলোড লিংকটি আপনার ইনবক্সে পৌঁছানোর পথে।",
   "491b44fd": "ধন্যবাদ! আমরা আপনাকে একটি ইমেইল পাঠিয়েছি। StickS3-এর ইনস্টলার তৈরি হচ্ছে, তৈরি হলেই আমরা আবার লিখব।",
-  "4f02f7e0": "আপাতত Zitro একটি Mac থেকে ইনস্টল করা হয়। বিস্তারিত ইমেইলে আছে।",
   "8ee3507d": "zitro · 17 g · পকেটে, জিপারে বা ল্যানইয়ার্ডে ধরে যায়",
   "b2c94434": "<span>0টি ফিড</span><span class=\"proof-dot\">·</span><span>0টি নোটিফিকেশন</span><span class=\"proof-dot\">·</span><span>0টি বিজ্ঞাপন</span>",
   "8aac746a": "উত্তর দেয়, তারপর অন্ধকার হয়ে যায়",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "আপনি কি এখনই আপনার Linux কম্পিউটারে আছেন? <a href=\"install.html\">এখনই Zitro ইনস্টল করুন</a>।",
   "161731bf": "আপনার ব্রাউজার থেকেই Zitro ইনস্টল করুন",
-  "6b332c6d": "Linux-এর জন্য তৈরি",
   "1d16990a": "আপনার স্টিকে Zitro নিন",
   "ba166b41": "সরাসরি এই পেজ থেকেই, কিছু ডাউনলোড করতে হবে না। আপনার স্টিকটি লাগিয়ে শুরু করুন।",
   "b1500ae6": "এই ব্রাউজার আপনার স্টিকের নাগাল পাচ্ছে না",
@@ -615,7 +613,9 @@
   "40d04970": "পেজটি প্রথমে দেখে নেয় স্টিকটি সঠিক ধরনের কি না, আর অন্য যেকোনো ডিভাইস যেমন আছে তেমনই রেখে দেয়। তারপর এটি Zitro লেখে এবং প্রতিটি অংশ স্টিককে দিয়ে নিশ্চিত করিয়ে নেয়। মাঝপথে কোনো বাধা এলে শুধু আবার শুরু করুন: আপনার স্টিকে সবসময়ই নতুন করে ইনস্টল করা যায়।",
   "d60ea0c9": "Mac ব্যবহার করছেন?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">“Install Zitro” অ্যাপটি নিন</a>। এটি আপনার ওয়াইফাই ও এআই কী-ও স্টিকে রেখে দেয়।",
-  "cef96d57": "সরাসরি আপনার ব্রাউজার থেকে আপনার M5StickC PLUS2 বা M5Stack StickS3-এ Zitro নিন। Linux-এর জন্য তৈরি, কিছু ডাউনলোড করতে হবে না।"
+  "6f58bc0b": "আপনি কি এখনই আপনার Windows কম্পিউটারে আছেন? Chrome বা Edge-এ <a href=\"install.html\">এখনই Zitro ইনস্টল করুন</a>।",
+  "ae13957d": "Linux ও Windows-এর জন্য তৈরি",
+  "36db3187": "সরাসরি আপনার ব্রাউজার থেকে আপনার M5StickC PLUS2 বা M5Stack StickS3-এ Zitro নিন। Linux ও Windows-এর জন্য তৈরি, কিছু ডাউনলোড করতে হবে না।"
  },
  "js": {
   "+ Full list": "+ পূর্ণ তালিকা",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "ডাউনলোড করা ফাইলটি খুলুন এবং “Install Zitro” চালু করুন। একটি USB-C ডেটা কেবল দিয়ে আপনার ডিভাইসটি যুক্ত করুন এবং অ্যাপের নির্দেশ মেনে চলুন। প্রায় এক মিনিট লাগে।",
   "Zitro for your {stick} is on its way": "আপনার {stick}-এর জন্য Zitro আসছে",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Zitro-তে আগ্রহের জন্য ধন্যবাদ! {stick}-এর ইনস্টলার এখনও তৈরি হয়নি, তবে আসছে। তৈরি হলেই আমরা আপনাকে ইমেইল পাঠাব।",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "আপনি Windows বেছে নিয়েছেন: আপাতত Zitro একটি Mac থেকে ইনস্টল করা হয় (macOS 11 বা নতুন)।",
   "All the best,": "শুভেচ্ছা সহ,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "আপনার Linux কম্পিউটারে Chrome, Chromium বা Edge-এ এই পেজটি খুলুন। একটি USB-C ডেটা কেবল দিয়ে আপনার ডিভাইসটি যুক্ত করুন এবং “Zitro ইনস্টল করুন”-তে ক্লিক করুন। প্রায় এক মিনিট লাগে।"
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "আপনার Linux কম্পিউটারে Chrome, Chromium বা Edge-এ এই পেজটি খুলুন। একটি USB-C ডেটা কেবল দিয়ে আপনার ডিভাইসটি যুক্ত করুন এবং “Zitro ইনস্টল করুন”-তে ক্লিক করুন। প্রায় এক মিনিট লাগে।",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "আপনার Windows কম্পিউটারে Chrome বা Edge-এ এই পেজটি খুলুন। একটি USB-C ডেটা কেবল দিয়ে আপনার ডিভাইসটি যুক্ত করুন এবং “Zitro ইনস্টল করুন”-তে ক্লিক করুন। প্রায় এক মিনিট লাগে।"
  }
 }

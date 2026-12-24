@@ -25,7 +25,6 @@
   "1f97232a": "Ще получиш линк за изтегляне. Ще те информираме, когато продуктът се развива. Уважаваме личните ти данни. Можеш да се отпишеш по всяко време.",
   "4af28d5e": "Благодарим! Линкът за изтегляне пътува към пощата ти.",
   "491b44fd": "Благодарим! Изпратихме ти имейл. Инсталаторът за StickS3 е на път и ще ти пишем отново веднага щом е готов.",
-  "4f02f7e0": "Засега Zitro се инсталира от Mac. Повече ще намериш в имейла.",
   "8ee3507d": "zitro · 17 г · събира се в джоб, в цип, на връзка за врата",
   "b2c94434": "<span>0 ленти</span><span class=\"proof-dot\">·</span><span>0 известия</span><span class=\"proof-dot\">·</span><span>0 реклами</span>",
   "8aac746a": "отговаря и угасва",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Вече си пред компютъра си с Linux? <a href=\"install.html\">Инсталирай Zitro веднага</a>.",
   "161731bf": "Инсталирай Zitro от браузъра си",
-  "6b332c6d": "Създадено за Linux",
   "1d16990a": "Сложи Zitro на своя стик",
   "ba166b41": "Направо от тази страница, без изтегляне. Свържи стика и започвай.",
   "b1500ae6": "Този браузър няма достъп до стика ти",
@@ -615,7 +613,9 @@
   "40d04970": "Страницата първо проверява дали това е правилният стик и оставя всяко друго устройство такова, каквото е. После записва Zitro и иска от стика да потвърди всяка част. Ако нещо прекъсне процеса, просто започни отначало: Zitro винаги може да се инсталира наново на стика.",
   "d60ea0c9": "Имаш ли Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Изтегли приложението Install Zitro</a>. То записва на стика и твоята WiFi мрежа, и твоя ИИ ключ.",
-  "cef96d57": "Сложи Zitro на своя M5StickC PLUS2 или M5Stack StickS3 направо от браузъра. Създадено за Linux, без изтегляне."
+  "6f58bc0b": "Вече си пред компютъра си с Windows? <a href=\"install.html\">Инсталирай Zitro веднага</a> в Chrome или Edge.",
+  "ae13957d": "Създадено за Linux и Windows",
+  "36db3187": "Сложи Zitro на своя M5StickC PLUS2 или M5Stack StickS3 направо от браузъра. Създадено за Linux и Windows, без изтегляне."
  },
  "js": {
   "+ Full list": "+ Целият списък",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Отвори изтегления файл и стартирай „Install Zitro“. Свържи стика с USB-C кабел за данни и следвай приложението. Отнема около минута.",
   "Zitro for your {stick} is on its way": "Zitro за твоя {stick} е на път",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Благодарим за интереса към Zitro! Инсталаторът за {stick} още не е готов, но е на път. Ще ти изпратим имейл веднага щом е готов.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Избра Windows: засега Zitro се инсталира от Mac (macOS 11 или по-нова версия).",
   "All the best,": "Всичко хубаво,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Отвори тази страница на компютъра си с Linux в Chrome, Chromium или Edge. Свържи стика с USB-C кабел за данни и щракни върху „Инсталирай Zitro“. Отнема около минута."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Отвори тази страница на компютъра си с Linux в Chrome, Chromium или Edge. Свържи стика с USB-C кабел за данни и щракни върху „Инсталирай Zitro“. Отнема около минута.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Отвори тази страница на компютъра си с Windows в Chrome или Edge. Свържи стика с USB-C кабел за данни и щракни върху „Инсталирай Zitro“. Отнема около минута."
  }
 }

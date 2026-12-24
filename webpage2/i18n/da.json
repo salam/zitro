@@ -25,7 +25,6 @@
   "1f97232a": "Du får tilsendt et downloadlink. Du modtager opdateringer, når produktet udvikler sig. Vi respekterer dit privatliv. Du kan altid framelde dig.",
   "4af28d5e": "Tak! Downloadlinket er på vej til din indbakke.",
   "491b44fd": "Tak! Vi har sendt dig en e-mail. Installationsprogrammet til StickS3 er på vej, og vi skriver igen, så snart det er klar.",
-  "4f02f7e0": "Indtil videre installeres Zitro fra en Mac. Du kan læse mere i e-mailen.",
   "8ee3507d": "zitro · 17 g · kan være i en lomme, en lynlås, en nøglesnor",
   "b2c94434": "<span>0 feeds</span><span class=\"proof-dot\">·</span><span>0 notifikationer</span><span class=\"proof-dot\">·</span><span>0 reklamer</span>",
   "8aac746a": "den svarer og går så i sort",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Sidder du allerede ved din Linux-computer? <a href=\"install.html\">Installer Zitro med det samme</a>.",
   "161731bf": "Installer Zitro fra din browser",
-  "6b332c6d": "Lavet til Linux",
   "1d16990a": "Få Zitro på din stick",
   "ba166b41": "Direkte fra denne side, uden at du skal downloade noget. Sæt din stick i, og gå i gang.",
   "b1500ae6": "Denne browser kan ikke få forbindelse til din stick",
@@ -615,7 +613,9 @@
   "40d04970": "Siden tjekker først, at det er den rigtige slags stick, og lader alle andre enheder være, som de er. Derefter skriver den Zitro og får sticken til at bekræfte hver del. Hvis noget afbryder det, så start bare forfra: Din stick kan altid installeres på ny.",
   "d60ea0c9": "Har du en Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Hent appen »Install Zitro«</a>. Den lægger også dit wifi og din AI-nøgle på sticken.",
-  "cef96d57": "Få Zitro på din M5StickC PLUS2 eller M5Stack StickS3 direkte fra din browser. Lavet til Linux, uden at du skal downloade noget."
+  "6f58bc0b": "Sidder du allerede ved din Windows-computer? <a href=\"install.html\">Installer Zitro med det samme</a> i Chrome eller Edge.",
+  "ae13957d": "Lavet til Linux og Windows",
+  "36db3187": "Få Zitro på din M5StickC PLUS2 eller M5Stack StickS3 direkte fra din browser. Lavet til Linux og Windows, uden at du skal downloade noget."
  },
  "js": {
   "+ Full list": "+ Fuld liste",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Åbn den downloadede fil, og start “Install Zitro”. Sæt din stick i med et USB-C-datakabel, og følg appen. Det tager cirka et minut.",
   "Zitro for your {stick} is on its way": "Zitro til din {stick} er på vej",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Tak for din interesse i Zitro! Installationsprogrammet til {stick} er ikke klar endnu, men det er på vej. Vi sender dig en e-mail, så snart det er klar.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Du valgte Windows: indtil videre installeres Zitro fra en Mac (macOS 11 eller nyere).",
   "All the best,": "Venlig hilsen",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Åbn denne side på din Linux-computer i Chrome, Chromium eller Edge. Sæt din stick i med et USB-C-datakabel, og klik på “Installer Zitro”. Det tager cirka et minut."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Åbn denne side på din Linux-computer i Chrome, Chromium eller Edge. Sæt din stick i med et USB-C-datakabel, og klik på “Installer Zitro”. Det tager cirka et minut.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Åbn denne side på din Windows-computer i Chrome eller Edge. Sæt din stick i med et USB-C-datakabel, og klik på “Installer Zitro”. Det tager cirka et minut."
  }
 }

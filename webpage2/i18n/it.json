@@ -25,7 +25,6 @@
   "1f97232a": "Riceverai un link per il download. Ti terremo aggiornato quando il prodotto andrà avanti. Rispettiamo la tua privacy. Puoi annullare l'iscrizione in qualsiasi momento.",
   "4af28d5e": "Grazie! Il link per il download sta arrivando nella tua casella di posta.",
   "491b44fd": "Grazie! Ti abbiamo inviato un'e-mail. L'installer per lo StickS3 è in arrivo, e ti scriveremo di nuovo appena sarà pronto.",
-  "4f02f7e0": "Per ora Zitro si installa da un Mac. Trovi tutti i dettagli nell'e-mail.",
   "8ee3507d": "zitro · 17 g · sta in una tasca, in un taschino con zip, su un cordino",
   "b2c94434": "<span>0 feed</span><span class=\"proof-dot\">·</span><span>0 notifiche</span><span class=\"proof-dot\">·</span><span>0 pubblicità</span>",
   "8aac746a": "risponde, poi si spegne",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Sei già al tuo computer Linux? <a href=\"install.html\">Installa Zitro subito</a>.",
   "161731bf": "Installa Zitro dal tuo browser",
-  "6b332c6d": "Fatto per Linux",
   "1d16990a": "Metti Zitro sul tuo stick",
   "ba166b41": "Direttamente da questa pagina, senza scaricare nulla. Collega lo stick e comincia.",
   "b1500ae6": "Questo browser non riesce ad accedere al tuo stick",
@@ -615,7 +613,9 @@
   "40d04970": "La pagina controlla prima che sia il tipo di stick giusto e lascia com'è qualsiasi altro dispositivo. Poi scrive Zitro e fa confermare ogni parte allo stick. Se qualcosa interrompe l'operazione, ricomincia da capo: il tuo stick si può sempre reinstallare.",
   "d60ea0c9": "Hai un Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Scarica l'app «Install Zitro»</a>. Mette sullo stick anche il tuo WiFi e la tua chiave IA.",
-  "cef96d57": "Metti Zitro sul tuo M5StickC PLUS2 o M5Stack StickS3 direttamente dal browser. Fatto per Linux, niente da scaricare."
+  "6f58bc0b": "Sei già al tuo computer Windows? <a href=\"install.html\">Installa Zitro subito</a> in Chrome o Edge.",
+  "ae13957d": "Fatto per Linux e Windows",
+  "36db3187": "Metti Zitro sul tuo M5StickC PLUS2 o M5Stack StickS3 direttamente dal browser. Fatto per Linux e Windows, niente da scaricare."
  },
  "js": {
   "+ Full list": "+ Elenco completo",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Apri il file scaricato e avvia “Install Zitro”. Collega lo stick con un cavo dati USB-C e segui l'app. Ci vuole circa un minuto.",
   "Zitro for your {stick} is on its way": "Zitro per il tuo {stick} è in arrivo",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Grazie per il tuo interesse per Zitro! L'installer per lo {stick} non è ancora pronto, ma è in arrivo. Ti manderemo un'e-mail appena lo sarà.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Hai scelto Windows: per ora Zitro si installa da un Mac (macOS 11 o successivo).",
   "All the best,": "Un caro saluto,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Apri questa pagina sul tuo computer Linux in Chrome, Chromium o Edge. Collega lo stick con un cavo dati USB-C e fai clic su “Installa Zitro”. Ci vuole circa un minuto."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Apri questa pagina sul tuo computer Linux in Chrome, Chromium o Edge. Collega lo stick con un cavo dati USB-C e fai clic su “Installa Zitro”. Ci vuole circa un minuto.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Apri questa pagina sul tuo computer Windows in Chrome o Edge. Collega lo stick con un cavo dati USB-C e fai clic su “Installa Zitro”. Ci vuole circa un minuto."
  }
 }

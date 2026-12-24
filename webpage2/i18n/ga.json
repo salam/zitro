@@ -25,7 +25,6 @@
   "1f97232a": "Seolfar nasc íoslódála chugat. Gheobhaidh tú nuashonruithe nuair a théann an táirge chun cinn. Tugaimid aird ar do phríobháideachas. Féadfaidh tú díliostáil am ar bith.",
   "4af28d5e": "Go raibh maith agat! Tá an nasc íoslódála ar a bhealach chuig do bhosca isteach.",
   "491b44fd": "Go raibh maith agat! Sheolamar ríomhphost chugat. Tá an suiteálaí don StickS3 ar a bhealach, agus scríobhfaimid chugat arís chomh luath agus a bheidh sé réidh.",
-  "4f02f7e0": "Faoi láthair, suiteáiltear Zitro ó Mac. Tá tuilleadh sa ríomhphost.",
   "8ee3507d": "zitro · 17 g · luíonn sé i bpóca, ar zip, ar lanyard",
   "b2c94434": "<span>0 fotha</span><span class=\"proof-dot\">·</span><span>0 fógra</span><span class=\"proof-dot\">·</span><span>0 fógraíocht</span>",
   "8aac746a": "freagraíonn sé, ansin téann sé dorcha",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "An bhfuil tú ag do ríomhaire Linux cheana féin? <a href=\"install.html\">Suiteáil Zitro láithreach</a>.",
   "161731bf": "Suiteáil Zitro ó do bhrabhsálaí",
-  "6b332c6d": "Déanta do Linux",
   "1d16990a": "Cuir Zitro ar do mhaide",
   "ba166b41": "Díreach ón leathanach seo, gan aon rud le híoslódáil. Plugáil isteach do mhaide agus tosaigh.",
   "b1500ae6": "Ní féidir leis an mbrabhsálaí seo teacht ar do mhaide",
@@ -615,7 +613,9 @@
   "40d04970": "Seiceálann an leathanach ar dtús gur maide den chineál ceart atá ann, agus fágann sé aon ghléas eile mar atá. Ansin scríobhann sé Zitro agus iarrann sé ar an maide gach cuid a dheimhniú. Má chuireann rud ar bith isteach air, níl le déanamh ach tosú arís: is féidir Zitro a shuiteáil ar do mhaide as an nua i gcónaí.",
   "d60ea0c9": "An bhfuil Mac agat?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Faigh an aip “Install Zitro”</a>. Cuireann sí do WiFi agus d’eochair AI ar an maide freisin.",
-  "cef96d57": "Cuir Zitro ar do M5StickC PLUS2 nó M5Stack StickS3 díreach ó do bhrabhsálaí. Déanta do Linux, gan aon rud le híoslódáil."
+  "6f58bc0b": "An bhfuil tú ag do ríomhaire Windows cheana féin? <a href=\"install.html\">Suiteáil Zitro láithreach</a> in Chrome nó Edge.",
+  "ae13957d": "Déanta do Linux agus Windows",
+  "36db3187": "Cuir Zitro ar do M5StickC PLUS2 nó M5Stack StickS3 díreach ó do bhrabhsálaí. Déanta do Linux agus Windows, gan aon rud le híoslódáil."
  },
  "js": {
   "+ Full list": "+ Liosta iomlán",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Oscail an comhad a d'íoslódáil tú agus tosaigh “Install Zitro”. Ceangail do mhaide le cábla sonraí USB-C agus lean an aip. Tógann sé thart ar nóiméad.",
   "Zitro for your {stick} is on its way": "Tá Zitro do do {stick} ar a bhealach",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Go raibh maith agat as do spéis in Zitro! Níl an suiteálaí don {stick} réidh fós, ach tá sé ar a bhealach. Seolfaimid ríomhphost chugat chomh luath agus a bheidh.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Roghnaigh tú Windows: faoi láthair, suiteáiltear Zitro ó Mac (macOS 11 nó níos nuaí).",
   "All the best,": "Gach dea-ghuí,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Oscail an leathanach seo ar do ríomhaire Linux in Chrome, Chromium nó Edge. Ceangail do mhaide le cábla sonraí USB-C agus cliceáil ar “Suiteáil Zitro”. Tógann sé thart ar nóiméad."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Oscail an leathanach seo ar do ríomhaire Linux in Chrome, Chromium nó Edge. Ceangail do mhaide le cábla sonraí USB-C agus cliceáil ar “Suiteáil Zitro”. Tógann sé thart ar nóiméad.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Oscail an leathanach seo ar do ríomhaire Windows in Chrome nó Edge. Ceangail do mhaide le cábla sonraí USB-C agus cliceáil ar “Suiteáil Zitro”. Tógann sé thart ar nóiméad."
  }
 }

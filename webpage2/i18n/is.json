@@ -25,7 +25,6 @@
   "1f97232a": "Niðurhalstengill verður sendur til þín. Þú færð uppfærslur þegar varan þróast. Við virðum friðhelgi þína. Þú getur alltaf afskráð þig.",
   "4af28d5e": "Takk! Niðurhalstengillinn er á leiðinni í pósthólfið þitt.",
   "491b44fd": "Takk! Við sendum þér tölvupóst. Uppsetningarforritið fyrir StickS3 er á leiðinni og við skrifum þér aftur um leið og það er tilbúið.",
-  "4f02f7e0": "Í bili er Zitro sett upp úr Mac-tölvu. Tölvupósturinn segir þér meira.",
   "8ee3507d": "zitro · 17 g · passar í vasann, í rennilás, í hálsband",
   "b2c94434": "<span>0 streymi</span><span class=\"proof-dot\">·</span><span>0 tilkynningar</span><span class=\"proof-dot\">·</span><span>0 auglýsingar</span>",
   "8aac746a": "hún svarar og slokknar svo",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Ertu nú þegar við Linux-tölvuna þína? <a href=\"install.html\">Settu Zitro upp strax</a>.",
   "161731bf": "Settu Zitro upp úr vafranum",
-  "6b332c6d": "Gert fyrir Linux",
   "1d16990a": "Settu Zitro á stikuna þína",
   "ba166b41": "Beint af þessari síðu, það þarf ekkert að sækja. Tengdu stikuna og byrjaðu.",
   "b1500ae6": "Þessi vafri nær ekki sambandi við stikuna þína",
@@ -615,7 +613,9 @@
   "40d04970": "Síðan athugar fyrst hvort þetta sé rétt gerð af stiku og lætur öll önnur tæki vera eins og þau eru. Svo skrifar hún Zitro og lætur stikuna staðfesta hvern hluta. Ef eitthvað truflar uppsetninguna skaltu bara byrja aftur: það er alltaf hægt að setja stikuna upp á nýtt.",
   "d60ea0c9": "Ertu með Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Sæktu forritið „Install Zitro“</a>. Það setur líka WiFi-netið þitt og gervigreindarlykilinn þinn á stikuna.",
-  "cef96d57": "Settu Zitro á M5StickC PLUS2 eða M5Stack StickS3 beint úr vafranum. Gert fyrir Linux, það þarf ekkert að sækja."
+  "6f58bc0b": "Ertu nú þegar við Windows-tölvuna þína? <a href=\"install.html\">Settu Zitro upp strax</a> í Chrome eða Edge.",
+  "ae13957d": "Gert fyrir Linux og Windows",
+  "36db3187": "Settu Zitro á M5StickC PLUS2 eða M5Stack StickS3 beint úr vafranum. Gert fyrir Linux og Windows, það þarf ekkert að sækja."
  },
  "js": {
   "+ Full list": "+ Allur listinn",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Opnaðu skrána sem þú sóttir og ræstu „Install Zitro“. Tengdu stikuna með USB-C-gagnasnúru og fylgdu forritinu. Það tekur um eina mínútu.",
   "Zitro for your {stick} is on its way": "Zitro fyrir {stick} er á leiðinni",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Takk fyrir áhugann á Zitro! Uppsetningarforritið fyrir {stick} er ekki alveg tilbúið, en það er á leiðinni. Við sendum þér tölvupóst um leið og það er tilbúið.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Þú valdir Windows: í bili er Zitro sett upp úr Mac-tölvu (macOS 11 eða nýrra).",
   "All the best,": "Bestu kveðjur,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Opnaðu þessa síðu á Linux-tölvunni þinni í Chrome, Chromium eða Edge. Tengdu stikuna með USB-C-gagnasnúru og smelltu á „Setja upp Zitro“. Það tekur um eina mínútu."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Opnaðu þessa síðu á Linux-tölvunni þinni í Chrome, Chromium eða Edge. Tengdu stikuna með USB-C-gagnasnúru og smelltu á „Setja upp Zitro“. Það tekur um eina mínútu.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Opnaðu þessa síðu á Windows-tölvunni þinni í Chrome eða Edge. Tengdu stikuna með USB-C-gagnasnúru og smelltu á „Setja upp Zitro“. Það tekur um eina mínútu."
  }
 }

@@ -25,7 +25,6 @@
   "1f97232a": "Atsisiuntimo nuoroda bus atsiųsta jums. Gausite naujienų, kai produktas tobulės. Gerbiame jūsų privatumą. Bet kada galite atsisakyti.",
   "4af28d5e": "Ačiū! Atsisiuntimo nuoroda jau keliauja į jūsų pašto dėžutę.",
   "491b44fd": "Ačiū! Išsiuntėme jums el. laišką. StickS3 diegimo programa jau ruošiama, ir parašysime jums vėl, kai tik ji bus paruošta.",
-  "4f02f7e0": "Kol kas Zitro diegiamas iš „Mac“ kompiuterio. Daugiau rasite el. laiške.",
   "8ee3507d": "zitro · 17 g · telpa kišenėje, užtrauktuko kišenėje, ant kaklo juostelės",
   "b2c94434": "<span>0 srautų</span><span class=\"proof-dot\">·</span><span>0 pranešimų</span><span class=\"proof-dot\">·</span><span>0 reklamų</span>",
   "8aac746a": "jis atsako ir tada užgęsta",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Jau esate prie savo „Linux“ kompiuterio? <a href=\"install.html\">Įdiekite Zitro iš karto</a>.",
   "161731bf": "Įdiekite Zitro tiesiai iš naršyklės",
-  "6b332c6d": "Sukurta „Linux“ sistemai",
   "1d16990a": "Įdiekite Zitro savo įrenginyje",
   "ba166b41": "Tiesiai iš šio puslapio, nieko nereikia atsisiųsti. Prijunkite įrenginį ir pradėkite.",
   "b1500ae6": "Ši naršyklė negali pasiekti jūsų įrenginio",
@@ -615,7 +613,9 @@
   "40d04970": "Puslapis pirmiausia patikrina, ar tai tinkamas įrenginys, o visus kitus palieka tokius, kokie yra. Tada jis įrašo Zitro, o įrenginys patvirtina kiekvieną dalį. Jei kas nors sutrukdytų, tiesiog pradėkite iš naujo: Zitro įrenginyje visada galima įdiegti dar kartą.",
   "d60ea0c9": "Turite „Mac“?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Gaukite programą „Install Zitro“</a>. Ji į įrenginį įrašo ir jūsų WiFi duomenis bei dirbtinio intelekto raktą.",
-  "cef96d57": "Įdiekite Zitro savo M5StickC PLUS2 arba M5Stack StickS3 tiesiai iš naršyklės. Sukurta „Linux“ sistemai, nieko nereikia atsisiųsti."
+  "6f58bc0b": "Jau esate prie savo „Windows“ kompiuterio? <a href=\"install.html\">Įdiekite Zitro iš karto</a> per „Chrome“ arba „Edge“.",
+  "ae13957d": "Sukurta „Linux“ ir „Windows“ sistemoms",
+  "36db3187": "Įdiekite Zitro savo M5StickC PLUS2 arba M5Stack StickS3 tiesiai iš naršyklės. Sukurta „Linux“ ir „Windows“ sistemoms, nieko nereikia atsisiųsti."
  },
  "js": {
   "+ Full list": "+ Pilnas sąrašas",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Atidarykite atsisiųstą failą ir paleiskite „Install Zitro“. Prijunkite įrenginį USB-C duomenų kabeliu ir sekite programos nurodymus. Tai užtrunka maždaug minutę.",
   "Zitro for your {stick} is on its way": "Zitro jūsų įrenginiui {stick} jau ruošiamas",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Ačiū, kad domitės Zitro! Diegimo programa įrenginiui {stick} dar neparuošta, bet jau ruošiama. Atsiųsime jums el. laišką, kai tik ji bus paruošta.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Pasirinkote „Windows“: kol kas Zitro diegiamas iš „Mac“ kompiuterio (macOS 11 ar naujesnės).",
   "All the best,": "Geriausi linkėjimai",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Atidarykite šį puslapį savo „Linux“ kompiuteryje per „Chrome“, „Chromium“ arba „Edge“. Prijunkite įrenginį USB-C duomenų kabeliu ir spustelėkite „Įdiegti Zitro“. Tai užtrunka maždaug minutę."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Atidarykite šį puslapį savo „Linux“ kompiuteryje per „Chrome“, „Chromium“ arba „Edge“. Prijunkite įrenginį USB-C duomenų kabeliu ir spustelėkite „Įdiegti Zitro“. Tai užtrunka maždaug minutę.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Atidarykite šį puslapį savo „Windows“ kompiuteryje per „Chrome“ arba „Edge“. Prijunkite įrenginį USB-C duomenų kabeliu ir spustelėkite „Įdiegti Zitro“. Tai užtrunka maždaug minutę."
  }
 }

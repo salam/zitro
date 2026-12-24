@@ -39,7 +39,7 @@ Zitro can answer with different AI providers. Pick one on the setup page under *
 [zitro.spot](https://zitro.spot) (folder `webpage2/`) has:
 - Product overview and feature showcase
 - Product comparison table vs other AI gadgets (Meta glasses, Bee, Rabbit R1, and more)
-- Get Zitro: say which stick you have, the M5Stack StickS3 or the M5StickC PLUS2, enter your e-mail, and the installer link arrives right away, in the language the page is in. Both sticks get the same installer (1.3), which sees which stick is plugged in. Zitro installs from a Mac, or from the browser on Linux; if you pick Windows, the mail says it needs a Mac for now
+- Get Zitro: say which stick you have, the M5Stack StickS3 or the M5StickC PLUS2, enter your e-mail, and the installer link arrives right away, in the language the page is in. Both sticks get the same installer (1.3), which sees which stick is plugged in. Zitro installs from a Mac, or from the browser on Linux and Windows: if you pick Linux or Windows, the mail links to the installer page (zitro.spot/install.html) instead
 - The shop, with Zitro pre-flashed on the gray StickS3. The yellow PLUS2 is not available right now: the order form shows it greyed out
   - Pay right away by card on Stripe's secure payment page, in US dollars. Back in the shop you see your order number and that it's paid. If you cancel the payment, nothing is charged and you can order again
 - Pages for young minds, screen detox and creativity
@@ -70,7 +70,7 @@ It takes about a minute. Your stick restarts on its own when it's done. The inst
 - **StickS3 not found?** A sleeping StickS3 disappears from USB: press its power button once to wake it.
 - **StickS3 doesn't answer?** Hold its power button for about 2 seconds, until the green light blinks, let go and click "Try again". This puts it into download mode by hand, for example when it still runs M5Stack's own firmware. From installer 1.4 on, it then starts Zitro by itself and checks that it runs. Screen still dark? Press the power button once.
 
-There's no Windows installer yet.
+There's no Windows app. On Windows, open zitro.spot/install.html in Chrome or Edge and install from the browser.
 
 ### Install Zitro on Linux
 

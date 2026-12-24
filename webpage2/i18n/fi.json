@@ -25,7 +25,6 @@
   "1f97232a": "Saat latauslinkin. Saat päivityksiä, kun tuote kehittyy. Kunnioitamme yksityisyyttäsi. Voit perua tilauksen milloin tahansa.",
   "4af28d5e": "Kiitos! Latauslinkki on matkalla sähköpostiisi.",
   "491b44fd": "Kiitos! Lähetimme sinulle sähköpostin. StickS3:n asennusohjelma on tulossa, ja kirjoitamme uudelleen heti, kun se on valmis.",
-  "4f02f7e0": "Toistaiseksi Zitro asennetaan Macilta. Sähköpostissa kerrotaan lisää.",
   "8ee3507d": "zitro · 17 g · mahtuu taskuun, vetoketjuun, kaulanauhaan",
   "b2c94434": "<span>0 syötettä</span><span class=\"proof-dot\">·</span><span>0 ilmoitusta</span><span class=\"proof-dot\">·</span><span>0 mainosta</span>",
   "8aac746a": "se vastaa ja pimenee",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Oletko jo Linux-tietokoneesi ääressä? <a href=\"install.html\">Asenna Zitro heti</a>.",
   "161731bf": "Asenna Zitro suoraan selaimesta",
-  "6b332c6d": "Tehty Linuxille",
   "1d16990a": "Asenna Zitro tikkuusi",
   "ba166b41": "Suoraan tältä sivulta, mitään ei tarvitse ladata. Kytke tikku ja aloita.",
   "b1500ae6": "Tämä selain ei saa yhteyttä tikkuusi",
@@ -615,7 +613,9 @@
   "40d04970": "Sivu tarkistaa ensin, että tikku on oikeanlainen, ja jättää kaikki muut laitteet ennalleen. Sitten se kirjoittaa Zitron ja pyytää tikkua vahvistamaan jokaisen osan. Jos jokin keskeyttää asennuksen, aloita vain uudelleen: tikkusi voi aina asentaa uudestaan.",
   "d60ea0c9": "Onko sinulla Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Hanki Install Zitro -sovellus</a>. Se vie tikkuun myös WiFi-verkkosi tiedot ja tekoälyavaimesi.",
-  "cef96d57": "Asenna Zitro M5StickC PLUS2- tai M5Stack StickS3 -tikkuusi suoraan selaimesta. Tehty Linuxille, mitään ei tarvitse ladata."
+  "6f58bc0b": "Oletko jo Windows-tietokoneesi ääressä? <a href=\"install.html\">Asenna Zitro heti</a> Chromessa tai Edgessä.",
+  "ae13957d": "Tehty Linuxille ja Windowsille",
+  "36db3187": "Asenna Zitro M5StickC PLUS2- tai M5Stack StickS3 -tikkuusi suoraan selaimesta. Tehty Linuxille ja Windowsille, mitään ei tarvitse ladata."
  },
  "js": {
   "+ Full list": "+ Koko lista",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Avaa ladattu tiedosto ja käynnistä ”Install Zitro”. Kytke tikku USB-C-datakaapelilla ja seuraa sovelluksen ohjeita. Se kestää noin minuutin.",
   "Zitro for your {stick} is on its way": "Zitro laitteellesi {stick} on tulossa",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Kiitos kiinnostuksestasi Zitroa kohtaan! Asennusohjelma laitteelle {stick} ei ole vielä valmis, mutta se on tulossa. Lähetämme sinulle sähköpostin heti, kun se on valmis.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Valitsit Windowsin: toistaiseksi Zitro asennetaan Macilta (macOS 11 tai uudempi).",
   "All the best,": "Lämpimin terveisin",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Avaa tämä sivu Linux-tietokoneellasi Chromessa, Chromiumissa tai Edgessä. Kytke tikku USB-C-datakaapelilla ja napsauta ”Asenna Zitro”. Se kestää noin minuutin."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Avaa tämä sivu Linux-tietokoneellasi Chromessa, Chromiumissa tai Edgessä. Kytke tikku USB-C-datakaapelilla ja napsauta ”Asenna Zitro”. Se kestää noin minuutin.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Avaa tämä sivu Windows-tietokoneellasi Chromessa tai Edgessä. Kytke tikku USB-C-datakaapelilla ja napsauta ”Asenna Zitro”. Se kestää noin minuutin."
  }
 }

@@ -25,7 +25,6 @@
   "1f97232a": "Посилання для завантаження прийде вам на пошту. Ми повідомлятимемо вас про розвиток продукту. Ми поважаємо вашу приватність. Ви можете будь-коли відписатися.",
   "4af28d5e": "Дякуємо! Посилання для завантаження вже прямує до вашої скриньки.",
   "491b44fd": "Дякуємо! Ми надіслали вам лист. Інсталятор для StickS3 уже в дорозі, і ми напишемо знову, щойно він буде готовий.",
-  "4f02f7e0": "Поки що Zitro встановлюється з Mac. Більше — у листі.",
   "8ee3507d": "zitro · 17 г · поміщається в кишені, на блискавці, на шнурку",
   "b2c94434": "<span>0 стрічок</span><span class=\"proof-dot\">·</span><span>0 сповіщень</span><span class=\"proof-dot\">·</span><span>0 реклами</span>",
   "8aac746a": "відповідає — і гасне",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Ви вже за своїм комп'ютером з Linux? <a href=\"install.html\">Установіть Zitro просто зараз</a>.",
   "161731bf": "Установіть Zitro прямо з браузера",
-  "6b332c6d": "Створено для Linux",
   "1d16990a": "Установіть Zitro на свій пристрій",
   "ba166b41": "Прямо з цієї сторінки, завантажувати нічого не потрібно. Під'єднайте пристрій і починайте.",
   "b1500ae6": "Цей браузер не може під'єднатися до вашого пристрою",
@@ -615,7 +613,9 @@
   "40d04970": "Спочатку сторінка перевіряє, чи підходить пристрій, а інші не чіпає. Потім вона записує Zitro, а пристрій підтверджує кожну частину. Якщо щось перерве процес, просто почніть знову: Zitro завжди можна встановити на пристрій ще раз.",
   "d60ea0c9": "У вас Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Завантажте застосунок «Install Zitro»</a>. Він також запише на пристрій дані вашого WiFi і ваш ключ ШІ.",
-  "cef96d57": "Установіть Zitro на M5StickC PLUS2 або M5Stack StickS3 прямо з браузера. Створено для Linux, завантажувати нічого не потрібно."
+  "6f58bc0b": "Ви вже за своїм комп'ютером з Windows? <a href=\"install.html\">Установіть Zitro просто зараз</a> у Chrome або Edge.",
+  "ae13957d": "Створено для Linux і Windows",
+  "36db3187": "Установіть Zitro на M5StickC PLUS2 або M5Stack StickS3 прямо з браузера. Створено для Linux і Windows, завантажувати нічого не потрібно."
  },
  "js": {
   "+ Full list": "+ Повний список",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Відкрийте завантажений файл і запустіть «Install Zitro». Під'єднайте пристрій кабелем USB-C для передавання даних і дотримуйтеся вказівок застосунку. Це займає близько хвилини.",
   "Zitro for your {stick} is on its way": "Zitro для вашого {stick} уже в дорозі",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Дякуємо за інтерес до Zitro! Інсталятор для {stick} ще не готовий, але вже в дорозі. Ми надішлемо вам лист, щойно він буде готовий.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Ви обрали Windows: поки що Zitro встановлюється з Mac (macOS 11 або новіша).",
   "All the best,": "З найкращими побажаннями,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Відкрийте цю сторінку на своєму комп'ютері з Linux у Chrome, Chromium або Edge. Під'єднайте пристрій кабелем USB-C для передавання даних і натисніть «Установити Zitro». Це займає близько хвилини."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Відкрийте цю сторінку на своєму комп'ютері з Linux у Chrome, Chromium або Edge. Під'єднайте пристрій кабелем USB-C для передавання даних і натисніть «Установити Zitro». Це займає близько хвилини.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Відкрийте цю сторінку на своєму комп'ютері з Windows у Chrome або Edge. Під'єднайте пристрій кабелем USB-C для передавання даних і натисніть «Установити Zitro». Це займає близько хвилини."
  }
 }

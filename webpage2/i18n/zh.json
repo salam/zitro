@@ -25,7 +25,6 @@
   "1f97232a": "下载链接会发送给你。产品有新进展时，你会收到更新。我们尊重你的隐私，你随时可以退订。",
   "4af28d5e": "谢谢！下载链接正在发往你的邮箱。",
   "491b44fd": "谢谢！我们已给你发了一封邮件。StickS3 的安装程序正在准备中，准备好后我们会再写信告诉你。",
-  "4f02f7e0": "目前需要用 Mac 安装 Zitro。详情请看邮件。",
   "8ee3507d": "zitro · 17 克 · 口袋、拉链、挂绳都放得下",
   "b2c94434": "<span>0 个信息流</span><span class=\"proof-dot\">·</span><span>0 条通知</span><span class=\"proof-dot\">·</span><span>0 条广告</span>",
   "8aac746a": "回答完，屏幕就暗下来",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "已经在用你的 Linux 电脑了？<a href=\"install.html\">现在就安装 Zitro</a>。",
   "161731bf": "在浏览器里安装 Zitro",
-  "6b332c6d": "为 Linux 打造",
   "1d16990a": "把 Zitro 装到你的小棒上",
   "ba166b41": "直接在本页面安装，无需下载。插上你的小棒就能开始。",
   "b1500ae6": "这个浏览器无法连接你的小棒",
@@ -615,7 +613,9 @@
   "40d04970": "页面会先检查小棒的型号是否正确，其他任何设备都会保持原样。然后它会写入 Zitro，并让小棒确认每一个部分。如果中途被打断，重新开始就好：你的小棒随时都可以重新安装。",
   "d60ea0c9": "用的是 Mac？",
   "e4ef6e5f": "<a href=\"index.html?download=true\">获取「Install Zitro」应用</a>。它还会把你的 WiFi 和 AI 密钥一并存到小棒上。",
-  "cef96d57": "直接在浏览器里把 Zitro 装到你的 M5StickC PLUS2 或 M5Stack StickS3 上。为 Linux 打造，无需下载。"
+  "6f58bc0b": "已经在用你的 Windows 电脑了？在 Chrome 或 Edge 中<a href=\"install.html\">现在就安装 Zitro</a>。",
+  "ae13957d": "为 Linux 和 Windows 打造",
+  "36db3187": "直接在浏览器里把 Zitro 装到你的 M5StickC PLUS2 或 M5Stack StickS3 上。为 Linux 和 Windows 打造，无需下载。"
  },
  "js": {
   "+ Full list": "+ 完整列表",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "打开下载的文件，启动“Install Zitro”。用 USB-C 数据线连接你的设备，然后按应用的提示操作。大约需要一分钟。",
   "Zitro for your {stick} is on its way": "适用于你的 {stick} 的 Zitro 即将到来",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "感谢你对 Zitro 的关注！{stick} 的安装程序还没有准备好，但已在路上。一旦准备好，我们会给你发邮件。",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "你选择了 Windows：目前需要用 Mac 安装 Zitro（macOS 11 或更新版本）。",
   "All the best,": "祝好，",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "请在你的 Linux 电脑上用 Chrome、Chromium 或 Edge 打开此页面。用 USB-C 数据线连接你的设备，然后点击“安装 Zitro”。大约需要一分钟。"
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "请在你的 Linux 电脑上用 Chrome、Chromium 或 Edge 打开此页面。用 USB-C 数据线连接你的设备，然后点击“安装 Zitro”。大约需要一分钟。",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "请在你的 Windows 电脑上用 Chrome 或 Edge 打开此页面。用 USB-C 数据线连接你的设备，然后点击“安装 Zitro”。大约需要一分钟。"
  }
 }

@@ -25,7 +25,6 @@
   "1f97232a": "Ti survegnas ina colliaziun da download. Ti vegns infurmà davart novitads dal product. Nus respectain tia sfera privata. Ti pos revocar l’abunament da tut temp.",
   "4af28d5e": "Grazia! La colliaziun da download è sin via en tia chascha da posta.",
   "491b44fd": "Grazia! Nus t'avain tramess in e-mail. L'installader per il StickS3 è sin via, e nus ta scrivain puspè uschespert ch'el è pront.",
-  "4f02f7e0": "Per il mument vegn Zitro installà dad in Mac. L'e-mail ta di dapli.",
   "8ee3507d": "zitro · 17 g · sa lascha metter en sacca, sin la zip u enturn il culiez",
   "b2c94434": "<span>0 feeds</span><span class=\"proof-dot\">·</span><span>0 notificaziuns</span><span class=\"proof-dot\">·</span><span>0 reclamas</span>",
   "8aac746a": "el respunda e lura daventa stgir",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Es ti gia vi da tes computer da Linux? <a href=\"install.html\">Installescha Zitro directamain</a>.",
   "161731bf": "Installar Zitro directamain en tes navigatur",
-  "6b332c6d": "Fatg per Linux",
   "1d16990a": "Metta Zitro sin tes stick",
   "ba166b41": "Directamain da questa pagina, senza chargiar giu insatge. Collia tes stick e cumenza.",
   "b1500ae6": "Quest navigatur na po betg acceder a tes stick",
@@ -615,7 +613,9 @@
   "40d04970": "La pagina controllescha l’emprim sch’i sa tracta dal dretg tip da stick e lascha mintga auter apparat sco ch’el è. Lura scriva ella Zitro, ed il stick sto confermar mintga part. Sche insatge interrumpa il process, cumenza simplamain da nov: tes stick po adina vegnir installà da nov.",
   "d60ea0c9": "Has ti in Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Prenda l’app «Install Zitro»</a>. Ella metta era tes WiFi e tia clav AI sin il stick.",
-  "cef96d57": "Metta Zitro sin tes M5StickC PLUS2 u M5Stack StickS3 directamain ord tes navigatur. Fatg per Linux, senza chargiar giu insatge."
+  "6f58bc0b": "Es ti gia vi da tes computer da Windows? <a href=\"install.html\">Installescha Zitro directamain</a> en Chrome u Edge.",
+  "ae13957d": "Fatg per Linux e Windows",
+  "36db3187": "Metta Zitro sin tes M5StickC PLUS2 u M5Stack StickS3 directamain ord tes navigatur. Fatg per Linux e Windows, senza chargiar giu insatge."
  },
  "js": {
   "+ Full list": "+ Glista cumpletta",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Avra la datoteca chargiada giu e lantscha “Install Zitro”. Collia tes stick cun in cabel da datas USB-C e suonda l'app. Quai dura circa ina minuta.",
   "Zitro for your {stick} is on its way": "Zitro per tes {stick} è sin via",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Grazia per tes interess per Zitro! L'installader per il {stick} n'è anc betg pront, ma el è sin via. Nus ta tramettain in e-mail uschespert ch'el è pront.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Ti has tschernì Windows: per il mument vegn Zitro installà dad in Mac (macOS 11 u pli nov).",
   "All the best,": "Cordials salids,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Avra questa pagina sin tes computer da Linux en Chrome, Chromium u Edge. Collia tes stick cun in cabel da datas USB-C e clicca sin “Installar Zitro”. Quai dura circa ina minuta."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Avra questa pagina sin tes computer da Linux en Chrome, Chromium u Edge. Collia tes stick cun in cabel da datas USB-C e clicca sin “Installar Zitro”. Quai dura circa ina minuta.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Avra questa pagina sin tes computer da Windows en Chrome u Edge. Collia tes stick cun in cabel da datas USB-C e clicca sin “Installar Zitro”. Quai dura circa ina minuta."
  }
 }

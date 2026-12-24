@@ -25,7 +25,6 @@
   "1f97232a": "A letöltési linket elküldjük neked. Ha a termék fejlődik, értesítünk. Tiszteletben tartjuk a magánszférádat. Bármikor leiratkozhatsz.",
   "4af28d5e": "Köszönjük! A letöltési link már úton van a postafiókodba.",
   "491b44fd": "Köszönjük! Küldtünk neked egy e-mailt. A StickS3 telepítője úton van, és amint elkészül, újra írunk.",
-  "4f02f7e0": "A Zitrót egyelőre Macről lehet telepíteni. A részleteket az e-mailben találod.",
   "8ee3507d": "zitro · 17 g · elfér a zsebben, a cipzáron és a nyakbavalón",
   "b2c94434": "<span>0 hírfolyam</span><span class=\"proof-dot\">·</span><span>0 értesítés</span><span class=\"proof-dot\">·</span><span>0 reklám</span>",
   "8aac746a": "válaszol, aztán elsötétül",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Már a linuxos gépednél ülsz? <a href=\"install.html\">Telepítsd a Zitrót most rögtön</a>.",
   "161731bf": "Telepítsd a Zitrót a böngésződből",
-  "6b332c6d": "Linuxra készült",
   "1d16990a": "Tedd a Zitrót a stickedre",
   "ba166b41": "Közvetlenül erről az oldalról, letöltés nélkül. Csatlakoztasd a sticket, és kezdheted is.",
   "b1500ae6": "Ez a böngésző nem éri el a stickedet",
@@ -615,7 +613,9 @@
   "40d04970": "Az oldal először ellenőrzi, hogy megfelelő stickről van-e szó, és minden más eszközt úgy hagy, ahogy van. Ezután ráírja a Zitrót a stickre, és minden egyes részt visszaigazoltat vele. Ha valami megszakítja a folyamatot, egyszerűen kezdd újra: a stickedet mindig újra lehet telepíteni.",
   "d60ea0c9": "Mac géped van?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Töltsd le az „Install Zitro” alkalmazást</a>. Ez a WiFi-hálózatod adatait és az MI-kulcsodat is ráteszi a stickre.",
-  "cef96d57": "Tedd a Zitrót M5StickC PLUS2 vagy M5Stack StickS3 eszközödre közvetlenül a böngésződből. Linuxra készült, letöltés nélkül."
+  "6f58bc0b": "Már a windowsos gépednél ülsz? <a href=\"install.html\">Telepítsd a Zitrót most rögtön</a> Chrome-ban vagy Edge-ben.",
+  "ae13957d": "Linuxra és Windowsra készült",
+  "36db3187": "Tedd a Zitrót M5StickC PLUS2 vagy M5Stack StickS3 eszközödre közvetlenül a böngésződből. Linuxra és Windowsra készült, letöltés nélkül."
  },
  "js": {
   "+ Full list": "+ Teljes lista",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Nyisd meg a letöltött fájlt, és indítsd el az „Install Zitro” alkalmazást. Csatlakoztasd az eszközt USB-C adatkábellel, és kövesd az alkalmazást. Nagyjából egy percig tart.",
   "Zitro for your {stick} is on its way": "Úton van a Zitro a(z) {stick} eszközödhöz",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Köszönjük, hogy érdeklődsz a Zitro iránt! A(z) {stick} telepítője még nincs kész, de már úton van. Küldünk egy e-mailt, amint elkészül.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "A Windowst választottad: a Zitrót egyelőre Macről lehet telepíteni (macOS 11 vagy újabb).",
   "All the best,": "Üdvözlettel",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Nyisd meg ezt az oldalt a linuxos gépeden Chrome, Chromium vagy Edge böngészőben. Csatlakoztasd az eszközt USB-C adatkábellel, és kattints az „Zitro telepítése” gombra. Nagyjából egy percig tart."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Nyisd meg ezt az oldalt a linuxos gépeden Chrome, Chromium vagy Edge böngészőben. Csatlakoztasd az eszközt USB-C adatkábellel, és kattints az „Zitro telepítése” gombra. Nagyjából egy percig tart.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Nyisd meg ezt az oldalt a windowsos gépeden Chrome vagy Edge böngészőben. Csatlakoztasd az eszközt USB-C adatkábellel, és kattints az „Zitro telepítése” gombra. Nagyjából egy percig tart."
  }
 }

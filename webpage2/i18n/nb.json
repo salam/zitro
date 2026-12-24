@@ -25,7 +25,6 @@
   "1f97232a": "En nedlastingslenke sendes til deg. Du får oppdateringer når produktet utvikler seg. Vi respekterer personvernet ditt. Du kan når som helst melde deg av.",
   "4af28d5e": "Takk! Nedlastingslenken er på vei til innboksen din.",
   "491b44fd": "Takk! Vi har sendt deg en e-post. Installasjonsprogrammet for StickS3 er på vei, og vi skriver igjen så snart det er klart.",
-  "4f02f7e0": "Foreløpig installeres Zitro fra en Mac. E-posten forteller deg mer.",
   "8ee3507d": "zitro · 17 g · får plass i lomma, i en glidelås, i et nøkkelbånd",
   "b2c94434": "<span>0 strømmer</span><span class=\"proof-dot\">·</span><span>0 varsler</span><span class=\"proof-dot\">·</span><span>0 reklame</span>",
   "8aac746a": "den svarer, og så blir den mørk",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Sitter du allerede ved Linux-maskinen din? <a href=\"install.html\">Installer Zitro med en gang</a>.",
   "161731bf": "Installer Zitro fra nettleseren",
-  "6b332c6d": "Laget for Linux",
   "1d16990a": "Få Zitro på stikken din",
   "ba166b41": "Rett fra denne siden, uten å laste ned noe. Koble til stikken og sett i gang.",
   "b1500ae6": "Denne nettleseren får ikke kontakt med stikken din",
@@ -615,7 +613,9 @@
   "40d04970": "Siden sjekker først at det er riktig type stikke, og lar alle andre enheter være som de er. Så skriver den Zitro og får stikken til å bekrefte hver del. Hvis noe kommer i veien, er det bare å starte på nytt: Stikken din kan alltid installeres på nytt.",
   "d60ea0c9": "Har du en Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Hent appen «Install Zitro»</a>. Den legger også WiFi-nettet og AI-nøkkelen din på stikken.",
-  "cef96d57": "Få Zitro på M5StickC PLUS2 eller M5Stack StickS3 rett fra nettleseren. Laget for Linux, uten å laste ned noe."
+  "6f58bc0b": "Sitter du allerede ved Windows-maskinen din? <a href=\"install.html\">Installer Zitro med en gang</a> i Chrome eller Edge.",
+  "ae13957d": "Laget for Linux og Windows",
+  "36db3187": "Få Zitro på M5StickC PLUS2 eller M5Stack StickS3 rett fra nettleseren. Laget for Linux og Windows, uten å laste ned noe."
  },
  "js": {
   "+ Full list": "+ Hele listen",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Åpne den nedlastede filen og start «Install Zitro». Koble til stikken med en USB-C-datakabel og følg appen. Det tar omtrent ett minutt.",
   "Zitro for your {stick} is on its way": "Zitro for din {stick} er på vei",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Takk for at du er interessert i Zitro! Installasjonsprogrammet for {stick} er ikke klart ennå, men det er på vei. Vi sender deg en e-post så snart det er klart.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Du valgte Windows: foreløpig installeres Zitro fra en Mac (macOS 11 eller nyere).",
   "All the best,": "Vennlig hilsen",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Åpne denne siden på Linux-maskinen din i Chrome, Chromium eller Edge. Koble til stikken med en USB-C-datakabel og klikk på «Installer Zitro». Det tar omtrent ett minutt."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Åpne denne siden på Linux-maskinen din i Chrome, Chromium eller Edge. Koble til stikken med en USB-C-datakabel og klikk på «Installer Zitro». Det tar omtrent ett minutt.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Åpne denne siden på Windows-maskinen din i Chrome eller Edge. Koble til stikken med en USB-C-datakabel og klikk på «Installer Zitro». Det tar omtrent ett minutt."
  }
 }

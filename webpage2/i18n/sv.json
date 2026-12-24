@@ -25,7 +25,6 @@
   "1f97232a": "En nedladdningslänk skickas till dig. Du får uppdateringar när produkten utvecklas. Vi respekterar din integritet. Du kan alltid avsluta prenumerationen.",
   "4af28d5e": "Tack! Nedladdningslänken är på väg till din inkorg.",
   "491b44fd": "Tack! Vi har skickat ett mejl till dig. Installationsprogrammet för StickS3 är på väg, och vi hör av oss igen så snart det är klart.",
-  "4f02f7e0": "Tills vidare installeras Zitro från en Mac. Mejlet berättar mer.",
   "8ee3507d": "zitro · 17 g · ryms i fickan, i en dragkedja, i ett nyckelband",
   "b2c94434": "<span>0 flöden</span><span class=\"proof-dot\">·</span><span>0 notiser</span><span class=\"proof-dot\">·</span><span>0 reklam</span>",
   "8aac746a": "den svarar och slocknar sedan",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Sitter du redan vid din Linux-dator? <a href=\"install.html\">Installera Zitro direkt</a>.",
   "161731bf": "Installera Zitro från webbläsaren",
-  "6b332c6d": "Gjord för Linux",
   "1d16990a": "Få Zitro på din sticka",
   "ba166b41": "Direkt från den här sidan, utan att ladda ner något. Anslut stickan och sätt i gång.",
   "b1500ae6": "Den här webbläsaren når inte din sticka",
@@ -615,7 +613,9 @@
   "40d04970": "Sidan kontrollerar först att det är rätt sorts sticka och lämnar alla andra enheter som de är. Sedan skriver den Zitro och låter stickan bekräfta varje del. Om något avbryter är det bara att börja om: din sticka kan alltid installeras på nytt.",
   "d60ea0c9": "Har du en Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Hämta appen ”Install Zitro”</a>. Den lägger också in ditt WiFi och din AI-nyckel på stickan.",
-  "cef96d57": "Få Zitro på din M5StickC PLUS2 eller M5Stack StickS3 direkt från webbläsaren. Gjord för Linux, utan att ladda ner något."
+  "6f58bc0b": "Sitter du redan vid din Windows-dator? <a href=\"install.html\">Installera Zitro direkt</a> i Chrome eller Edge.",
+  "ae13957d": "Gjord för Linux och Windows",
+  "36db3187": "Få Zitro på din M5StickC PLUS2 eller M5Stack StickS3 direkt från webbläsaren. Gjord för Linux och Windows, utan att ladda ner något."
  },
  "js": {
   "+ Full list": "+ Hela listan",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Öppna den nedladdade filen och starta ”Install Zitro”. Anslut din stick med en USB-C-datakabel och följ appen. Det tar ungefär en minut.",
   "Zitro for your {stick} is on its way": "Zitro för din {stick} är på väg",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Tack för ditt intresse för Zitro! Installationsprogrammet för {stick} är inte klart än, men det är på väg. Vi skickar ett mejl så snart det är klart.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Du valde Windows: tills vidare installeras Zitro från en Mac (macOS 11 eller senare).",
   "All the best,": "Varma hälsningar",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Öppna den här sidan på din Linux-dator i Chrome, Chromium eller Edge. Anslut din stick med en USB-C-datakabel och klicka på ”Installera Zitro”. Det tar ungefär en minut."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Öppna den här sidan på din Linux-dator i Chrome, Chromium eller Edge. Anslut din stick med en USB-C-datakabel och klicka på ”Installera Zitro”. Det tar ungefär en minut.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Öppna den här sidan på din Windows-dator i Chrome eller Edge. Anslut din stick med en USB-C-datakabel och klicka på ”Installera Zitro”. Det tar ungefär en minut."
  }
 }

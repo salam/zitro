@@ -25,7 +25,6 @@
   "1f97232a": "Allalaadimise link saadetakse sulle. Saad uudiseid, kui toode edeneb. Austame sinu privaatsust. Saad alati loobuda.",
   "4af28d5e": "Aitäh! Allalaadimise link on teel sinu postkasti.",
   "491b44fd": "Aitäh! Saatsime sulle e-kirja. StickS3 paigaldaja on teel ja kirjutame sulle uuesti, kui see valmis on.",
-  "4f02f7e0": "Praegu paigaldatakse Zitro Maci arvutist. E-kirjas on rohkem infot.",
   "8ee3507d": "zitro · 17 g · mahub taskusse, tõmbluku taha või kaelapaela otsa",
   "b2c94434": "<span>0 voogu</span><span class=\"proof-dot\">·</span><span>0 teavitust</span><span class=\"proof-dot\">·</span><span>0 reklaami</span>",
   "8aac746a": "vastab ja läheb siis tumedaks",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Oled juba oma Linuxi arvuti taga? <a href=\"install.html\">Paigalda Zitro kohe</a>.",
   "161731bf": "Paigalda Zitro otse brauserist",
-  "6b332c6d": "Loodud Linuxi jaoks",
   "1d16990a": "Pane Zitro oma pulgale",
   "ba166b41": "Otse siit lehelt, midagi pole vaja alla laadida. Ühenda pulk ja alusta.",
   "b1500ae6": "See brauser ei saa sinu pulgaga ühendust",
@@ -615,7 +613,9 @@
   "40d04970": "Leht kontrollib kõigepealt, kas see on õiget tüüpi pulk, ja jätab kõik muud seadmed puutumata. Seejärel kirjutab leht Zitro pulgale ja laseb pulgal iga osa kinnitada. Kui miski selle katkestab, alusta lihtsalt uuesti: sinu pulgale saab Zitro alati uuesti paigaldada.",
   "d60ea0c9": "Kas sul on Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Hangi rakendus „Install Zitro“</a>. See paneb pulgale ka sinu WiFi-võrgu ja tehisintellekti võtme.",
-  "cef96d57": "Pane Zitro oma M5StickC PLUS2 või M5Stack StickS3 pulgale otse brauserist. Loodud Linuxi jaoks, midagi pole vaja alla laadida."
+  "6f58bc0b": "Oled juba oma Windowsi arvuti taga? <a href=\"install.html\">Paigalda Zitro kohe</a> Chrome'is või Edge'is.",
+  "ae13957d": "Loodud Linuxi ja Windowsi jaoks",
+  "36db3187": "Pane Zitro oma M5StickC PLUS2 või M5Stack StickS3 pulgale otse brauserist. Loodud Linuxi ja Windowsi jaoks, midagi pole vaja alla laadida."
  },
  "js": {
   "+ Full list": "+ Täielik loend",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Ava allalaaditud fail ja käivita „Install Zitro“. Ühenda pulk USB-C-andmekaabliga ja järgi rakenduse juhiseid. See võtab umbes minuti.",
   "Zitro for your {stick} is on its way": "Zitro sinu seadmele {stick} on teel",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Aitäh, et tunned Zitro vastu huvi! Paigaldaja seadmele {stick} pole veel valmis, kuid see on teel. Saadame sulle e-kirja kohe, kui see valmis on.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Valisid Windowsi: praegu paigaldatakse Zitro Maci arvutist (macOS 11 või uuem).",
   "All the best,": "Parimate soovidega",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Ava see leht oma Linuxi arvutis Chrome'is, Chromiumis või Edge'is. Ühenda pulk USB-C-andmekaabliga ja klõpsa „Paigalda Zitro“. See võtab umbes minuti."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Ava see leht oma Linuxi arvutis Chrome'is, Chromiumis või Edge'is. Ühenda pulk USB-C-andmekaabliga ja klõpsa „Paigalda Zitro“. See võtab umbes minuti.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Ava see leht oma Windowsi arvutis Chrome'is või Edge'is. Ühenda pulk USB-C-andmekaabliga ja klõpsa „Paigalda Zitro“. See võtab umbes minuti."
  }
 }

@@ -25,7 +25,6 @@
   "1f97232a": "Линкот за преземање ќе ти пристигне на е-пошта. Ќе добиваш новости кога производот ќе напредува. Ја почитуваме твојата приватност. Можеш да се отпишеш во секое време.",
   "4af28d5e": "Благодариме! Линкот за преземање е на пат до твоето сандаче.",
   "491b44fd": "Благодариме! Ти испративме е-порака. Инсталерот за StickS3 е на пат, а ќе ти пишеме повторно штом биде готов.",
-  "4f02f7e0": "Засега Zitro се инсталира од Mac. Повеќе пишува во е-пораката.",
   "8ee3507d": "zitro · 17 g · собира во џеб, на цип, на врвца околу вратот",
   "b2c94434": "<span>0 фидови</span><span class=\"proof-dot\">·</span><span>0 известувања</span><span class=\"proof-dot\">·</span><span>0 реклами</span>",
   "8aac746a": "одговара, па се затемнува",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Веќе си пред својот компјутер со Linux? <a href=\"install.html\">Инсталирај го Zitro веднаш</a>.",
   "161731bf": "Инсталирај го Zitro од прелистувачот",
-  "6b332c6d": "Направено за Linux",
   "1d16990a": "Стави го Zitro на својот стик",
   "ba166b41": "Директно од оваа страница, без преземање. Приклучи го стикот и почни.",
   "b1500ae6": "Овој прелистувач не може да пристапи до твојот стик",
@@ -615,7 +613,9 @@
   "40d04970": "Страницата прво проверува дали тоа е вистинскиот стик, а секој друг уред го остава како што е. Потоа го запишува Zitro и бара од стикот да го потврди секој дел. Ако нешто го прекине тоа, само почни одново: Zitro секогаш може повторно да се инсталира на стикот.",
   "d60ea0c9": "Имаш Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Преземи ја апликацијата Install Zitro</a>. Таа ги става на стикот и твојот WiFi и твојот АИ клуч.",
-  "cef96d57": "Стави го Zitro на својот M5StickC PLUS2 или M5Stack StickS3 директно од прелистувачот. Направено за Linux, без преземање."
+  "6f58bc0b": "Веќе си пред својот компјутер со Windows? <a href=\"install.html\">Инсталирај го Zitro веднаш</a> во Chrome или Edge.",
+  "ae13957d": "Направено за Linux и Windows",
+  "36db3187": "Стави го Zitro на својот M5StickC PLUS2 или M5Stack StickS3 директно од прелистувачот. Направено за Linux и Windows, без преземање."
  },
  "js": {
   "+ Full list": "+ Целосен список",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Отвори ја преземената датотека и стартувај „Install Zitro“. Поврзи го стикот со USB-C кабел за податоци и следи ја апликацијата. Трае околу една минута.",
   "Zitro for your {stick} is on its way": "Zitro за твојот {stick} е на пат",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Благодариме за интересот за Zitro! Инсталерот за {stick} сè уште не е готов, но е на пат. Ќе ти испратиме е-порака штом биде готов.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Избра Windows: засега Zitro се инсталира од Mac (macOS 11 или поново).",
   "All the best,": "Сè најдобро,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Отвори ја оваа страница на својот компјутер со Linux во Chrome, Chromium или Edge. Поврзи го стикот со USB-C кабел за податоци и кликни на „Инсталирај го Zitro“. Трае околу една минута."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Отвори ја оваа страница на својот компјутер со Linux во Chrome, Chromium или Edge. Поврзи го стикот со USB-C кабел за податоци и кликни на „Инсталирај го Zitro“. Трае околу една минута.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Отвори ја оваа страница на својот компјутер со Windows во Chrome или Edge. Поврзи го стикот со USB-C кабел за податоци и кликни на „Инсталирај го Zitro“. Трае околу една минута."
  }
 }

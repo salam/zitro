@@ -4,7 +4,7 @@ require_once 'db.php';
 // Installer per stick, a file in https://zitro.spot/downloads/. Since 1.3 one app installs on both sticks.
 // null would mean not published yet: the visitor's mail then says it's on its way and that we'll write when it's ready.
 // To go back to the old installer for the PLUS2: 'plus2' => 'Install-Zitro-1.1.dmg', 's3' => null.
-$INSTALLERS = ['plus2' => 'Install-Zitro-1.3.dmg', 's3' => 'Install-Zitro-1.3.dmg'];
+$INSTALLERS = ['plus2' => 'Install-Zitro-1.4.dmg', 's3' => 'Install-Zitro-1.4.dmg'];
 const DOWNLOAD_BASE = 'https://zitro.spot/downloads/';
 // Linux has no installer file: this page installs on both sticks from the browser
 const LINUX_PAGE = 'https://zitro.spot/install.html';

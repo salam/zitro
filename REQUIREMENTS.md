@@ -688,7 +688,7 @@ Voice-controlled timer and reminder system. Users set timers via natural languag
 - ✓ tab next to Button A (same edge tabs as the print screens); no instruction text
 - Alert sound: embedded WAV (16-bit PCM mono 16kHz, ~0.93 seconds), repeated with a 0.3 s pause until dismissed. Non-blocking, so the blink and Button A keep working; Button A cuts the sound off at once
 - The sound keeps going while the display sleeps and ends when the stick enters light sleep (default 90 s without a button press), because light sleep switches the speaker off. Waking the stick with the alert still open starts it again
-- Alert stays on screen until Button A is pressed to dismiss
+- Alert stays open until Button A is pressed to dismiss, but the sleep timers keep running (decided 2026-11-15: no longer ring or stay-awake time): the display sleeps after the display timeout, light sleep ends the sound, and with no other timers pending the deep sleep deadline ends the alert unseen
 - During alert, all other button actions are blocked
 
 ## Timer List View

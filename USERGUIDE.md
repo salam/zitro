@@ -39,7 +39,7 @@ Zitro can answer with different AI providers. Pick one on the setup page under *
 [zitro.spot](https://zitro.spot) (folder `webpage2/`) has:
 - Product overview and feature showcase
 - Product comparison table vs other AI gadgets (Meta glasses, Bee, Rabbit R1, and more)
-- Get Zitro: say which stick you have, the M5Stack StickS3 or the M5StickC PLUS2, enter your e-mail, and the installer link arrives right away, in the language the page is in. Both sticks get the same installer (1.3), which sees which stick is plugged in. Zitro installs from a Mac, or from the browser on Linux and Windows: if you pick Linux or Windows, the mail links to the installer page (zitro.spot/install.html) instead
+- Get Zitro: say which stick you have, the M5Stack StickS3 or the M5StickC PLUS2, enter your e-mail, and the installer link arrives right away, in the language the page is in. Both sticks get the same installer (1.4), which sees which stick is plugged in. Zitro installs from a Mac, or from the browser on Linux and Windows: if you pick Linux or Windows, the mail links to the installer page (zitro.spot/install.html) instead
 - The shop, with Zitro pre-flashed on the gray StickS3. The yellow PLUS2 is not available right now: the order form shows it greyed out
   - Pay right away by card on Stripe's secure payment page, in US dollars. Back in the shop you see your order number and that it's paid. If you cancel the payment, nothing is charged and you can order again
 - Pages for young minds, screen detox and creativity
@@ -53,7 +53,7 @@ The site is available in 40 languages: pick one with the globe at the top, or li
 
 ### Install Zitro (End Users)
 
-1. Download [Install-Zitro-1.3.dmg](https://zitro.spot/downloads/Install-Zitro-1.3.dmg) (macOS 11 or newer). It installs on the M5StickC PLUS2 and on the M5Stack StickS3
+1. Download [Install-Zitro-1.4.dmg](https://zitro.spot/downloads/Install-Zitro-1.4.dmg) (macOS 11 or newer). It installs on the M5StickC PLUS2 and on the M5Stack StickS3
 2. Double-click to open it, then double-click "Install Zitro"
 3. Choose your AI service and enter its key, or click "Set up later"
 4. Enter your WiFi, or click "Set up later"

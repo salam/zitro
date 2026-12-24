@@ -76,68 +76,17 @@ inline void speakerOffWhenQuiet() {
 #endif
 }
 
-// The StickS3 has no Button C, so Button B also does its job there: one click is B, a double click
-// is C, holding it is holding C in a view where holding B does nothing, and three quick clicks open
-// the setup page (three presses of C on the Plus2). A single click on B then counts once the
-// double-click window has passed.
-inline bool buttonBClicked() {
-#if ZITRO_STICKS3
-  return M5.BtnB.wasSingleClicked();
-#else
-  return M5.BtnB.wasClicked();
-#endif
-}
+// Both sticks press the same way (Matthias, 2026-12-15, button_scheme.h): a click of B goes forward at once, holding
+// B opens the menu, and there's no double press. The StickS3 has only B at its side; the Plus2's small Button C
+// (M5.BtnPWR) only switches the stick on and off. The router in loop() (button_router.ino) reads B once per pass and
+// hands each screen's handlers the job it chose as a one-time press, as wasClicked() does for a real one:
+// B's job, C's job (the old Button C), coloured notes (the old double click) or printing (the old hold of B).
+inline bool routedB = false;
+inline bool routedC = false;
+inline bool routedColours = false;
+inline bool routedPrint = false;
 
-inline bool buttonCClicked() {
-#if ZITRO_STICKS3
-  return M5.BtnB.wasDoubleClicked();
-#else
-  return M5.BtnPWR.wasClicked();
-#endif
-}
-
-inline bool buttonCHeld() {
-#if ZITRO_STICKS3
-  return M5.BtnB.wasHold();
-#else
-  return M5.BtnPWR.wasHold();
-#endif
-}
-
-// A double click of Button B has its own job in some views (coloured notes in music). On the
-// StickS3 a double click is Button C, so that job isn't there.
-inline bool buttonBDoubleClicked() {
-#if ZITRO_STICKS3
-  return false;
-#else
-  return M5.BtnB.wasDoubleClicked();
-#endif
-}
-
-inline int btnCClickCount = 0;
-inline unsigned long btnCLastClickTime = 0;
-const unsigned long TRIPLE_CLICK_TIMEOUT = 500;  // 500ms window for triple-click
-
-// True once the three presses that open the setup page are done. Call it every loop.
-// `counting` is false where Button C has another job, so presses there don't add up.
-inline bool setupPressesDone(bool counting) {
-#if ZITRO_STICKS3
-  return counting && M5.BtnB.wasDecideClickCount() && M5.BtnB.getClickCount() >= 3;
-#else
-  // Presses, not clicks, so this doesn't get in the way of Button C's other handlers
-  static bool wasPressed = false;
-  bool isPressed = M5.BtnPWR.isPressed();
-  bool pressedNow = isPressed && !wasPressed;
-  wasPressed = isPressed;
-  if (!pressedNow || !counting) return false;
-
-  unsigned long now = millis();
-  if (now - btnCLastClickTime > TRIPLE_CLICK_TIMEOUT) btnCClickCount = 0;
-  btnCClickCount++;
-  btnCLastClickTime = now;
-  Serial.printf("Button C press detected (count: %d)\n", btnCClickCount);
-  if (btnCClickCount < 3) return false;
-  btnCClickCount = 0;
-  return true;
-#endif
-}
+inline bool buttonBClicked() { return routedB; }
+inline bool buttonCClicked() { return routedC; }
+inline bool buttonBDoubleClicked() { return routedColours; }
+inline bool buttonPrintRequested() { return routedPrint; }

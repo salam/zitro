@@ -304,12 +304,6 @@ static void testButtonRules() {
   CHECK(imageScrollDirection(1, true) == 1);
   CHECK(imageScrollDirection(1, false) == -1);
 
-  // Settings only where Button C has no other job
-  CHECK(buttonCCountsForSettings(false, false, false));
-  CHECK(!buttonCCountsForSettings(true, false, false));   // Lists and alerts: next
-  CHECK(!buttonCCountsForSettings(false, true, false));   // Picture: scroll or switch view
-  CHECK(!buttonCCountsForSettings(false, false, true));   // 3D model: switch view
-
   // Tabs: 3 seconds from the open or the last press, also across the millis() wrap
   CHECK(modelHintsShowing(1000, 1000));
   CHECK(modelHintsShowing(3999, 1000));

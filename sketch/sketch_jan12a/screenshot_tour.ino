@@ -297,9 +297,9 @@ static void runScreenshotTour() {
 
   tourScreen("11-answer", wordWrap("Der Mond ist im Schnitt 384'400 km von der Erde entfernt. Licht braucht gut eine Sekunde.", 25));
   tourScreen("12-couldnt-hear", uiText("Nicht verstanden.\nVersuch es nochmal.", "Couldn't hear.\nTry again."));
-  tourScreen("13-error-key-rejected", "API key rejected.\nTriple-press the\nside button for\nsettings.");
-  tourScreen("14-hint-no-key", "No AI key set.\nTriple-press the\nside button for\nsettings.");
-  tourScreen("15-hint-voice-key", "Voice needs an\nOpenAI or Zitro\nkey. Triple-press\nside button.");
+  tourScreen("13-error-key-rejected", "API key rejected.\nHold B, then\nchoose Settings.");
+  tourScreen("14-hint-no-key", "No AI key set.\nHold B, then\nchoose Settings.");
+  tourScreen("15-hint-voice-key", "Voice needs an\nOpenAI or Zitro\nkey. Hold B.");
   armCapture("16-setting-changed", 0);
   drawIconTextScreen("Lautstaerke auf 80 gesetzt.", volumeIcon);
   delay(300);
@@ -358,7 +358,7 @@ void handleSerialCommands() {
       Serial.println("modelhost " + modelPubChemHost);
     } else if (line.startsWith("model ")) {
       runModelCommand(line.substring(6));
-    } else if (line == "pressb" || line == "pressbb" || line == "pressc" || line == "holdc") {
+    } else if (line == "pressb" || line == "pressbb" || line == "pressc") {
       // The view's button actions, for testing with no hand on the stick
       if (currentDisplayMode != SHOW_MODEL) {
         Serial.println("Not in the model view");
@@ -366,10 +366,8 @@ void handleSerialCommands() {
         modelButtonB();
       } else if (line == "pressbb") {
         modelButtonBDouble();  // Only the double click's own action, without its two single clicks
-      } else if (line == "pressc") {
-        Serial.printf("Button C used by the view: %d\n", modelButtonC());
       } else {
-        Serial.printf("Hold C left the view: %d\n", modelButtonCHold());
+        Serial.printf("Button C used by the view: %d\n", modelButtonC());
       }
       Serial.printf("Mode %d, speaker %d\n", currentDisplayMode, M5.Speaker.getVolume());
     } else if (line == "speaker") {
@@ -385,6 +383,8 @@ void handleSerialCommands() {
       Serial.println("Memory cleared");
     } else if (line.startsWith("vocab")) {
       vocabSerial(line);  // vocab <value>, vocabkey a|b|c, vocabtype <text>, vocabcode, vocabnewcode
+    } else if (line.startsWith("bpress ")) {
+      buttonRouterSerial(line);  // bpress click|hold: Button B on the next pass, through the router
     } else if (line == "home" || line.startsWith("home ") || line.startsWith("homekey ")) {
       homeMenuSerial(line);  // home, home <row>, homekey a|b|c
     } else if (line.startsWith("shop")) {

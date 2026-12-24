@@ -35,6 +35,7 @@ enum ImageFetchResult { IMAGE_FETCH_OK, IMAGE_FETCH_TOO_LARGE, IMAGE_FETCH_NEEDS
 #include "model_core.h"
 #include "edu_feature.h"
 #include "button_rules.h"
+#include "button_scheme.h"  // Button B on both sticks: click forward, hold for the menu (button_router.ino)
 #include "clock_core.h"  // World clock: cities, time zones, the Sun (feature_worldclock.ino)
 #include "clock_place.h"  // Places from zitro.spot, and a home anywhere
 #include "dino_core.h"   // Dinosaur fact sheets (feature_dino.ino); the main flow needs dinoMissLine
@@ -227,7 +228,6 @@ Mat3 modelRotation;
 uint8_t modelZoomStep = 0;
 bool modelForceNoMemory = false;  // Serial "modelnomem 1": tests the out-of-memory path
 String serialTestQuestion;  // Serial "ask <question>": stands in for the recording
-bool buttonBHeldForMenu = false;  // Holding B closed the home menu: the same press isn't a WiFi reset too
 String modelPubChemHost = "pubchem.ncbi.nlm.nih.gov";  // Serial "modelhost": tests a dead server
 bool isWolframImage = false;  // Flag to track if current image is from Wolfram Alpha
 int wolframScrollOffset = 0;  // Vertical scroll offset for Wolfram images
@@ -716,6 +716,8 @@ void showAnswer(GPTResponse& gptResponse, const String& question, bool playAudio
 void showTimerList(bool playAudio);
 String noTimersText();
 bool noTimersShown();
+void drawTimerListEntry(int displayIndex);
+bool confirmWifiReset();
 void drawNoTimersTab(M5Canvas &canvas);
 void goHomeScreen();
 bool showSurprise();
@@ -724,14 +726,20 @@ void showNightLockAndSleep();
 bool homeMenuActive();
 void homeMenuOpen();
 void homeMenuStop();
-bool viewMenuActive();
-bool viewMenuOpen();
-void viewMenuStop();
-void viewMenuTick();
-void viewMenuDraw(M5Canvas& c);
 void homeMenuRedraw();
 void homeMenuTick();
 void homeMenuSerial(const String& line);
+void homeMenuOpenWith(const ButtonJobs& j);
+bool buttonRouterPass();
+void buttonRouterSerial(const String& line);
+void buttonContextChoose(const ButtonJobs& j, const ContextItem& item);
+void drawJobTabs(M5Canvas& c, int rotation, int kindA, const ButtonJobs& j, bool invert);
+void drawOwnScreenTabs(M5Canvas& c, int rotation, int kindA, int kindB, int kindC, bool invert);
+ButtonJobs mainButtonJobs();
+ButtonJobs timerListJobs();
+void modelJobKinds(int& kindB, int& kindC);
+int modelFeatureRowCount();
+bool shopMenuActive();
 bool transcribeSamples(const int16_t* samples, int count, int sampleRate, const char* language, const char* prompt,
                        String& text, String& error);
 bool speakTextStyled(const String &text, const char* instructions, TtsStyle style = TTS_STYLE_ANSWER);
@@ -770,7 +778,6 @@ bool shakeSurpriseEnabled() {
 }
 void eduUnloadActive();
 bool modelViewShow();
-bool modelButtonCHold();
 String musicMissAnswerForDevice(bool lookupRan);
 void modelButtonB();
 void modelButtonBDouble();
@@ -2472,7 +2479,7 @@ void startAPMode() {
 }
 
 // Setup-mode screen: join instructions on the left, WiFi QR code on the right.
-// openingSettings: shown right after a triple-press or voice request, while the hotspot starts.
+// openingSettings: shown right after "Einstellungen" in the menu or a voice request, while the hotspot starts.
 void drawSetupScreen(bool openingSettings) {
   static const String AP_NAME = "zitro";
   M5.Display.setRotation(getLandscapeRotation());
@@ -2533,6 +2540,29 @@ void drawSetupScreen(bool openingSettings) {
 }
 
 // connectToWiFi() and reconnectWiFiNow() are in wifi_link.ino
+
+// "WLAN-Daten löschen und neu starten?": A is yes; a click of B, or 10 s without an answer, is no
+bool confirmWifiReset() {
+  drawScreen(uiText("WLAN-Daten löschen\nund neu starten?\n\nA: ja   B: nein", "Erase WiFi and\nrestart?\n\nA: yes   B: no"));
+  const unsigned long start = millis();
+  while (M5.BtnB.isPressed() && millis() - start < 10000) {  // the hold that asked
+    M5.update();
+    delay(10);
+  }
+  forgetButtonBClicks();
+  while (millis() - start < 10000) {
+    M5.update();
+    if (M5.BtnA.wasClicked()) {
+      discardButtonA(0);
+      return true;
+    }
+    if (M5.BtnB.wasClicked()) break;
+    delay(10);
+  }
+  forgetButtonBClicks();
+  Serial.println("WiFi reset: not erased");
+  return false;
+}
 
 void resetCredentials() {
   Serial.println("\n========== RESETTING CREDENTIALS ==========");
@@ -3123,14 +3153,13 @@ void forgetButtonBClicks() {
 }
 
 // After Button B has cancelled a recording (Matthias, 2026-11-16): waits for its release (at most 5 s) and forgets the
-// press, so it doesn't open the home menu once the recording has stopped, and a long hold doesn't reset the WiFi
+// press, so it doesn't open the menu once the recording has stopped
 void releaseButtonBAfterCancel() {
   const unsigned long start = millis();
   while (M5.BtnB.isPressed() && millis() - start < 5000) {
     M5.update();
     delay(10);
   }
-  if (M5.BtnB.isPressed()) buttonBHeldForMenu = true;
   forgetButtonBClicks();
 }
 
@@ -3155,6 +3184,10 @@ void redrawPreviousResult() {
   }
   if (homeMenuActive()) {
     homeMenuRedraw();
+    return;
+  }
+  if (inTimerListMode && timerCount > 0) {
+    drawTimerListEntry(timerListIndex);
     return;
   }
   if (response.length() > 0 && !response.startsWith("Press BUTTON")) {
@@ -3935,7 +3968,8 @@ void drawButtonHints(M5Canvas &canvas, int rotation, int kindA, int kindB, int k
       edgeA = EDGE_TOP;    posA = cw / 2;  edgeC = EDGE_RIGHT;  posC = 24;      edgeB = EDGE_LEFT;   posB = ch / 2;
       break;
   }
-  int lenB = 34;
+  // A tab that shows a click and a hold needs room for both
+  int lenB = kindBHold == HINT_NONE ? 34 : 64;
 #if ZITRO_STICKS3
   // The StickS3's B sits low on its side, not in the middle, and its tab is as long as the key. It
   // has no Button C: its power button can't be read, so C's tab would point at nothing (its job is
@@ -3947,16 +3981,19 @@ void drawButtonHints(M5Canvas &canvas, int rotation, int kindA, int kindB, int k
     default: posB = ch - BUTTON_B_FROM_TOP; break;
   }
   lenB = BUTTON_B_LENGTH;
-  kindC = HINT_NONE;
 #endif
+  // Neither stick reads a Button C (Matthias, 2026-12-15): the StickS3 has none at its side, and the Plus2's switches
+  // it on and off only. Its job is a click of B or a row in the menu, so it never gets a tab.
+  kindC = HINT_NONE;
+  (void)edgeC;
+  (void)posC;
   if (kindA != HINT_NONE) drawPrintHint(canvas, edgeA, posA, kindA, true, invert);
   if (kindB != HINT_NONE) drawPrintHint(canvas, edgeB, posB, kindB, false, invert, lenB, kindBHold);
-  if (kindC != HINT_NONE) drawPrintHint(canvas, edgeC, posC, kindC, false, invert);
 }
 
-// Print screens: A prints, B cancels, C goes to the next printer
+// Print screens: A prints, a click of B goes to the next printer, holding B cancels
 void drawPrintButtonHints(M5Canvas &canvas, int rotation, bool showNext) {
-  drawButtonHints(canvas, rotation, HINT_OK, HINT_CANCEL, showNext ? HINT_NEXT : HINT_NONE);
+  drawOwnScreenTabs(canvas, rotation, HINT_OK, HINT_CANCEL, showNext ? HINT_NEXT : HINT_NONE, false);
 }
 
 // Printer names come from Bonjour, sometimes a hostname like "Canon_TS5100_series.local"
@@ -5364,7 +5401,8 @@ GPTResponse askGPT(const String &question) {
       gptResult.answer = "Dazu kann ich nichts sagen. Frag mich etwas anderes!";
     } else if (chat.error == "API key rejected") {
       // Point to the fix: the key is changed on the settings page
-      gptResult.answer = "API key rejected.\nTriple-press the\nside button for\nsettings.";
+      gptResult.answer = uiText("KI-Schlüssel\nabgelehnt. B halten,\ndann Einstellungen.",
+                                "API key rejected.\nHold B, then\nchoose Settings.");
     } else {
       gptResult.answer = chat.error;
     }
@@ -8625,16 +8663,14 @@ void setup() {
   startWifiAfterJingle();
 
   // Configure button timing for better detection
-  // M5Unified buttons: BtnA (GPIO37), BtnB (GPIO39), BtnPWR/BtnC (GPIO35)
+  // M5Unified buttons: BtnA (GPIO37), BtnB (GPIO39). The Plus2's BtnPWR (Button C) isn't read: it only switches the
+  // stick on and off (Matthias, 2026-12-15)
   M5.BtnA.setDebounceThresh(10);   // 10ms debounce
   M5.BtnB.setDebounceThresh(10);
-  M5.BtnPWR.setDebounceThresh(10);
 
-  // Set hold threshold high to avoid interfering with double-click
-  // If hold threshold is too low, it might prevent double-click detection
-  M5.BtnA.setHoldThresh(1000);     // 1000ms for hold detection
-  M5.BtnB.setHoldThresh(1000);     // Increased from default to allow double-click
-  M5.BtnPWR.setHoldThresh(1000);
+  // Holding for a second: A's hold isn't used; holding B opens the menu (button_router.ino)
+  M5.BtnA.setHoldThresh(1000);
+  M5.BtnB.setHoldThresh(1000);
 
   // Note: M5Unified doesn't have setDoubleClickThresh()
   // Double-click detection uses internal fixed threshold (~200-350ms)
@@ -9197,7 +9233,7 @@ void drawTimerListEntry(int displayIndex) {
     }
   }
 
-  drawButtonHints(canvas, rotation, HINT_OK, HINT_DELETE, timerCount > 1 ? HINT_NEXT : HINT_NONE);
+  drawJobTabs(canvas, rotation, HINT_OK, timerListJobs(), false);  // a click: next timer; holding: the menu
   if (!portrait) drawBatteryIndicator(canvas);  // drawn for 240 px width
   captureCanvas(canvas);
   canvas.pushSprite(0, 0);
@@ -9333,8 +9369,8 @@ void handleVoiceQuery(bool playAudio) {
     lastVoiceOutcome = GUIDE_VOICE_BLOCKED;
     Serial.println("AI not fully configured (chat or speech key missing)");
     drawScreen(!aiChatConfigured()
-      ? "No AI key set.\nTriple-press the\nside button for\nsettings."
-      : "Voice needs an\nOpenAI or Zitro\nkey. Triple-press\nside button.");
+      ? uiText("Kein KI-Schlüssel.\nB halten, dann\nEinstellungen.", "No AI key set.\nHold B, then\nchoose Settings.")
+      : uiText("Stimme braucht\nOpenAI- oder\nZitro-Schlüssel.", "Voice needs an\nOpenAI or Zitro\nkey. Hold B."));
     delay(3000);
     drawScreen(MAIN_QUESTION);
     return;
@@ -9771,17 +9807,6 @@ void loop() {
   handleSerialCommands();
   gifAnimTick();
 
-  // Three quick presses of Button C (B on the StickS3) open the settings/capture landing page.
-  // Not in the timer and printer lists (Button C is "next" there, so three quick presses must not
-  // open the settings), while a timer alert is up, or where Button C has another job.
-  bool btnCIsListButton = timerAlertActive || inTimerListMode || inPrinterSelectionMode || guideActive() || vocabActive() ||
-                          shopActive() || homeMenuActive();
-  if (setupPressesDone(buttonCCountsForSettings(btnCIsListButton, hasImage, hasModel))) {
-    Serial.println("\n*** TRIPLE-CLICK DETECTED - ENTERING SETTINGS ***\n");
-    openSettings();
-    return;
-  }
-
   // Handle AP mode web server
   if (apMode) {
     server.handleClient();
@@ -9812,9 +9837,10 @@ void loop() {
       return;
     }
 
-    // Still check for reset in AP mode
+    // Holding B for 5 s on the setup page erases the WiFi, after a question (Matthias, 2026-12-15)
     if (M5.BtnB.pressedFor(5000)) {
-      resetCredentials();
+      if (confirmWifiReset()) resetCredentials();
+      drawSetupScreen();
     }
     return;
   }
@@ -9880,7 +9906,21 @@ void loop() {
     return;  // Don't process other buttons during alert
   }
 
-  // Handle timer list mode - navigate/clear timers (C: next, B: delete, like the printer list)
+  // Button B: a click goes forward, holding opens the menu (button_router.ino). It hands this pass's job to the
+  // handlers below as a one-time press, or opens the menu and ends the pass.
+  if (buttonRouterPass()) {
+    delay(20);
+    return;
+  }
+
+  // The menu takes every button while it's open, over any screen (the timer list included)
+  if (homeMenuActive()) {
+    homeMenuTick();
+    delay(20);
+    return;
+  }
+
+  // Handle timer list mode: a click is the next timer; "Timer löschen" is in the menu (router: C next, B delete)
   if (inTimerListMode) {
     if (buttonCClicked()) {
       // Next timer
@@ -9950,26 +9990,6 @@ void loop() {
   if (shopActive()) {
     shopTick();
     delay(20);
-    return;
-  }
-
-  // And the home menu
-  if (homeMenuActive()) {
-    homeMenuTick();
-    delay(20);
-    return;
-  }
-
-  // A view's own menu (the wave lab's "Ton an"): it takes the buttons, and the view keeps running under it
-  if (viewMenuActive()) {
-    viewMenuTick();
-    if (viewMenuActive() && currentDisplayMode == SHOW_MODEL && hasModel && !displaySleeping &&
-        currentPowerState == POWER_ACTIVE) {
-      modelViewTick();
-    } else if (currentDisplayMode == SHOW_MODEL && hasModel && !displaySleeping) {
-      modelViewRender(0.0f);  // Closed: the view again, without the menu
-    }
-    delay(20);  // As the other menus: no need to spin; the view still gets its 25 frames a second
     return;
   }
 
@@ -10109,7 +10129,7 @@ void loop() {
   if (inPrinterSelectionMode) {
     // Wake guard: a press on a dark screen (or right after waking) only brings the list back
     if (displaySleeping || currentPowerState != POWER_ACTIVE || wakeFromLightSleep || inWakeCooldown()) {
-      if (M5.BtnA.wasClicked() || M5.BtnB.wasClicked() || buttonCClicked()) {
+      if (M5.BtnA.wasClicked() || M5.BtnB.wasClicked()) {
         resetToActiveState();
         displayPrinterSelection();
       }
@@ -10125,7 +10145,7 @@ void loop() {
       }
     }
 
-    // Button C: next printer, page size or zoom value
+    // A click of B: next printer, page size or zoom value (the old Button C)
     if (buttonCClicked()) {
       printMenuNext();
       Serial.printf("Print menu step %d: next (printer %d)\n", printMenuStep, selectedPrinterIndex);
@@ -10166,7 +10186,7 @@ void loop() {
       resetToActiveState();
     }
 
-    // Button B: one step back, or leave printing from the printer list
+    // Holding B: one step back, or leave printing from the printer list (the old Button B)
     if (buttonBClicked() && printMenuBack()) {
       displayPrinterSelection();
       resetToActiveState();
@@ -10189,23 +10209,16 @@ void loop() {
     return;  // Don't process other button actions in printer selection mode
   }
 
-  // Button B long press (hold): Initiate printer discovery and selection when showing image
-  // Hold Button B for 1 second to open print menu (much easier than double-click!)
-  // In a view with its own menu rows (the wave lab), holding B opens that menu instead
-  if (M5.BtnB.wasHold() && !displaySleeping && viewMenuOpen()) {
-    resetToActiveState();
-  } else if (M5.BtnB.wasHold()) {
-    Serial.println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
-    Serial.println("✓ BUTTON B LONG PRESS DETECTED!");
-    Serial.printf("  displaySleeping=%d, mode=%d, hasImage=%d\n",
-                  displaySleeping, currentDisplayMode, hasImage);
-    Serial.println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━");
+  // "Drucken" in the menu: find the printers and show the list (a Wolfram answer first loads its picture)
+  if (buttonPrintRequested()) {
+    Serial.printf("Print requested: displaySleeping=%d, mode=%d, hasImage=%d\n", displaySleeping, currentDisplayMode,
+                  hasImage);
 
     // A Wolfram text result has nothing to print yet: this loads its picture
     if (!displaySleeping) wolframSwitchToPicture();
 
     if (!displaySleeping && currentDisplayMode == SHOW_IMAGE && hasImage) {
-      Serial.println("Button B long press: Starting printer discovery...");
+      Serial.println("Print: starting printer discovery...");
       resetToActiveState();
 
       drawPrintStatus(uiText("Ich suche...", "Searching..."), PRINT_BADGE_NONE);
@@ -10227,13 +10240,12 @@ void loop() {
 
       resetToActiveState();
     } else {
-      Serial.println("⚠ Long press conditions not met - not in image view mode");
+      Serial.println("Print: no picture to print");
     }
   }
-  // Button B short press: scroll up when showing an image, open the home menu on the home screen or a text
+  // B's job (the router's choice for a click, or a row in the menu): the view's own action, or scroll up a picture
   else if (buttonBClicked()) {
-    Serial.printf("Button B single-click detected! displaySleeping=%d, mode=%d, hasImage=%d\n",
-                  displaySleeping, currentDisplayMode, hasImage);
+    Serial.printf("B's job: mode=%d, hasImage=%d\n", currentDisplayMode, hasImage);
     if (!displaySleeping && currentDisplayMode == SHOW_MODEL && hasModel) {
       modelButtonB();
       resetToActiveState();
@@ -10244,21 +10256,15 @@ void loop() {
       Serial.printf("Button B: scroll offset now: %d\n", wolframScrollOffset);
       displayImage(currentImageUrl.length() == 0);
       resetToActiveState();
-    } else if (!displaySleeping && !inWakeCooldown() && currentDisplayMode == SHOW_TEXT) {
-      // The home screen or a written answer, where B had no job: B opens the home menu (home_menu.ino). Not only
-      // on the home screen, because after an answer `response` keeps it, so the home screen can't be told apart.
-      // "Keine Timer aktiv." is only a passing note: there B goes back to the home screen.
-      if (noTimersShown()) goHomeScreen();
-      else homeMenuOpen();
     }
   }
-  // Button B double click: comes a second after the two clicks, which each did their own job above
+  // "Farbige Noten" in the menu (was a double click of B)
   if (buttonBDoubleClicked() && !displaySleeping && currentDisplayMode == SHOW_MODEL && hasModel) {
     modelButtonBDouble();
     resetToActiveState();
   }
 
-  // Button C (PWR button) short press: scroll down when showing an image
+  // C's job (the router's choice for a click, or a row in the menu): the view, the picture, or scroll down
   if (buttonCClicked()) {
     if (!displaySleeping && hasModel && response.length() > 0 &&
         (currentDisplayMode == SHOW_MODEL || currentDisplayMode == SHOW_TEXT)) {
@@ -10293,17 +10299,6 @@ void loop() {
       }
       resetToActiveState();
     }
-  }
-
-  if (buttonCHeld() && !displaySleeping && currentDisplayMode == SHOW_MODEL && hasModel &&
-      response.length() > 0 && modelButtonCHold()) {
-    resetToActiveState();
-  }
-
-  // Long press B to reset WiFi credentials. A hold that closed the home menu isn't one: B counts again once let go.
-  if (buttonBHeldForMenu && M5.BtnB.isReleased()) buttonBHeldForMenu = false;
-  if (M5.BtnB.pressedFor(3000) && !buttonBHeldForMenu) {
-    resetCredentials();
   }
 
   // Button A: double-click asks with spoken answer, single click text only

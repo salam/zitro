@@ -45,7 +45,7 @@ static const char* const GUIDE_SKY_REF = "sky:Orion";
 static const char* const GUIDE_MUSIC_REF = "music:twinkle-twinkle";
 
 static const GuideTile GUIDE_TILES[GUIDE_PAGES * GUIDE_TILES_PER_PAGE] = {
-    {"print", "Drucken", "Bild zeigen, B 1 Sek. halten", "Print", "Show picture, hold B 1 s"},
+    {"print", "Drucken", "Bild zeigen, B halten > Drucken", "Print", "Show picture, hold B > Print"},
     {"time", "Zeitstrahl", "Zeitstrahl der Raumfahrt", "Timeline", "Timeline of spaceflight"},
     {"mol", "Moleküle", "Wie ist Koffein aufgebaut?", "Molecule", "How is caffeine built?"},
     {"body", "Körper", "Was ist im Herz?", "Body", "What's inside the heart?"},
@@ -60,7 +60,7 @@ static const GuideTile GUIDE_TILES[GUIDE_PAGES * GUIDE_TILES_PER_PAGE] = {
     {"speak", "Vorlesen", "M5 zweimal schnell", "Speak", "Press M5 twice"},
     {"shake", "Schütteln", "Bringt etwas Neues", "Shake", "For a surprise"},
     {"paint", "KI-Bilder", "Male einen Drachen mit Hut", "AI art", "Paint a dragon with a hat"},
-    {"camera", "Kamera", "M5 dreimal, mit Kamera-Modul", "Camera", "M5 3x, with camera module"},
+    {"music", "Musik", "Spiel Twinkle Twinkle", "Music", "Play Twinkle Twinkle"},
 };
 
 inline void guideStart(GuideState& s) {

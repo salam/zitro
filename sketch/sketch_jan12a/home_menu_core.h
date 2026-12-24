@@ -77,11 +77,12 @@ static const int HOME_ICON_X = 26;
 enum HomePress : uint8_t { HOME_PRESS_A, HOME_PRESS_NEXT, HOME_PRESS_BACK };
 enum HomeAction : uint8_t { HOME_ACT_REDRAW, HOME_ACT_CLOSE, HOME_ACT_CHOOSE };
 
-// A chooses the selected row, next moves on (and wraps), back closes the menu
-inline HomeAction homeMenuPress(uint8_t& sel, HomePress press) {
+// A chooses the selected row, next moves on (and wraps), back closes the menu. `count`: the rows, with the ones a
+// screen puts on top (button_scheme.h)
+inline HomeAction homeMenuPress(uint8_t& sel, HomePress press, int count = HOME_ROW_COUNT) {
   if (press == HOME_PRESS_A) return HOME_ACT_CHOOSE;
   if (press == HOME_PRESS_BACK) return HOME_ACT_CLOSE;
-  sel = (uint8_t)((sel + 1) % HOME_ROW_COUNT);
+  sel = (uint8_t)((sel + 1) % (count > 0 ? count : 1));
   return HOME_ACT_REDRAW;
 }
 

@@ -76,9 +76,17 @@ static void shopPush(M5Canvas& c) {
   c.deleteSprite();
 }
 
+// A click of B does C's job where there is one, else B's; holding B is B's job (button_router.ino). The menu is a
+// list: a click is the next row, holding goes back.
 static void shopTabs(M5Canvas& c, int kindA, int kindB, int kindC) {
-  drawButtonHints(c, M5.Display.getRotation(), kindA, kindB, kindC);
+  if (shopScreen == SHOP_SCR_MENU) {
+    drawButtonHints(c, M5.Display.getRotation(), kindA, HINT_NEXT, HINT_NONE, false, HINT_CANCEL);
+    return;
+  }
+  drawOwnScreenTabs(c, M5.Display.getRotation(), kindA, kindB, kindC, false);
 }
+
+bool shopMenuActive() { return shopActive() && shopScreen == SHOP_SCR_MENU; }
 
 static const char* shopPlaceName(ShopPlace place) {
   return shopGerman ? shopPlaceInfo(place).german : shopPlaceInfo(place).english;
@@ -604,7 +612,6 @@ void shopTick() {
     const bool heldB = M5.BtnB.wasHold();
     const MenuPress p = menuPressRead(M5.BtnA.wasClicked(), rawB, heldB);
     if (rawB || heldB) forgetButtonBClicks();
-    if (heldB) buttonBHeldForMenu = true;  // the game may end on it: no WiFi reset while B is still held
     clickedA = p == MENU_PRESS_A;
     clickedB = p == MENU_PRESS_BACK;
     clickedC = p == MENU_PRESS_NEXT;

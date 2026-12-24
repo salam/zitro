@@ -368,8 +368,14 @@ static void vocabPush(M5Canvas& c) {
   c.deleteSprite();
 }
 
+// A click of B does C's job where there is one, else B's; holding B is B's job (button_router.ino). The two lists
+// press as every list: a click is the next row, holding goes back.
 static void vocabTabs(M5Canvas& c, int kindA, int kindB, int kindC) {
-  drawButtonHints(c, M5.Display.getRotation(), kindA, kindB, kindC);
+  if (vocabScreen == VOCAB_SCR_MENU || vocabScreen == VOCAB_SCR_CHOOSE) {
+    drawButtonHints(c, M5.Display.getRotation(), kindA, HINT_NEXT, HINT_NONE, false, HINT_CANCEL);
+    return;
+  }
+  drawOwnScreenTabs(c, M5.Display.getRotation(), kindA, kindB, kindC, false);
 }
 
 static void vocabCentered(M5Canvas& c, const String& text, int y, uint16_t color) {
@@ -1378,7 +1384,6 @@ void vocabTick() {
     const bool heldB = M5.BtnB.wasHold();
     const MenuPress p = menuPressRead(M5.BtnA.wasClicked(), rawB, heldB);
     if (rawB || heldB) forgetButtonBClicks();
-    if (heldB) buttonBHeldForMenu = true;  // the trainer may end on it: no WiFi reset while B is still held
     clickedA = p == MENU_PRESS_A;
     clickedB = p == MENU_PRESS_BACK;
     clickedC = p == MENU_PRESS_NEXT;

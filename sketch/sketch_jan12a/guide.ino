@@ -17,7 +17,6 @@ static GuideRotate guideRotate = {false};
 static float guideGridPos = 0;
 static TimelineTilt guideTilt = {0, 0, 0};
 static String guideAnswerRef;  // The child's own result, to bring back on "one step back"
-static const bool GUIDE_TWO_BUTTONS = ZITRO_STICKS3;  // The StickS3 has no Button C: see guide_core.h
 
 static const uint32_t GUIDE_FRAME_MS = 40;  // As in the result views
 
@@ -49,14 +48,12 @@ static void guidePush(M5Canvas& c) {
   c.deleteSprite();
 }
 
+// Both sticks press the tour with B alone (Matthias, 2026-12-15): B's tab shows what a click does, and holding where
+// that's something else; C is never read
 static void guideTabs(M5Canvas& c, int kindA, int kindB, int kindC) {
-  int kindBHold = HINT_NONE;
-  if (GUIDE_TWO_BUTTONS) {  // B's tab shows what a click does there, and holding where they differ; no C
-    kindBHold = guideS3TabBHold(guideState, kindB, kindC, HINT_NONE);
-    kindB = guideS3TabB(guideState, kindB, kindC);
-    kindC = HINT_NONE;
-  }
-  drawButtonHints(c, M5.Display.getRotation(), kindA, kindB, kindC, false, kindBHold);
+  const int kindBHold = guideS3TabBHold(guideState, kindB, kindC, HINT_NONE);
+  kindB = guideS3TabB(guideState, kindB, kindC);
+  drawButtonHints(c, M5.Display.getRotation(), kindA, kindB, HINT_NONE, false, kindBHold);
 }
 
 static uint16_t guideCitrus(M5Canvas& c) {
@@ -486,17 +483,14 @@ void guideTick() {
   if (!awake && !guideWasAsleep) updateGyroPower();  // Off while the screen is dark
   guideWasAsleep = !awake;
 
-  // The StickS3 reads B as every menu does (menuPressRead() below): a click acts at once, a hold after 1 s. Its
-  // clicks are forgotten as they come, so they never add up to a single, double or triple press for loop() after the
-  // tour. The Plus2 reads B and C.
+  // Both sticks read B as every menu does (menuPressRead() below): a click acts at once, a hold after 1 s. Its
+  // clicks are forgotten as they come, so they never add up for loop() after the tour. C isn't read.
   const bool clickedA = M5.BtnA.wasClicked();
-  const bool clickedB = GUIDE_TWO_BUTTONS ? M5.BtnB.wasClicked() : buttonBClicked();
-  const bool clickedC = GUIDE_TWO_BUTTONS ? false : buttonCClicked();
-  const bool heldB = GUIDE_TWO_BUTTONS && M5.BtnB.wasHold();
-  if (GUIDE_TWO_BUTTONS && (clickedB || heldB)) forgetButtonBClicks();
-  if (heldB) buttonBHeldForMenu = true;  // the tour may end on it: no WiFi reset while B is still held
+  const bool clickedB = M5.BtnB.wasClicked();
+  const bool heldB = M5.BtnB.wasHold();
+  if (clickedB || heldB) forgetButtonBClicks();
   if (!guideAcceptsPress(awake, inWakeCooldown())) {
-    if (clickedA || clickedB || clickedC || heldB) {
+    if (clickedA || clickedB || heldB) {
       guideLastPress = now;
       timeWokeFromSleep = now;  // The cooldown, so a second tap doesn't act on a screen that has just come back
       resetToActiveState();
@@ -506,14 +500,9 @@ void guideTick() {
   }
   if (guideKeepAwake(now, guideLastPress)) lastActivityTime = now;
 
-  bool pressed = clickedA || clickedB || clickedC;
-  GuideButton button = clickedA ? GUIDE_BTN_A : clickedB ? GUIDE_BTN_B : GUIDE_BTN_C;
-  if (GUIDE_TWO_BUTTONS) {
-    const MenuPress press = menuPressRead(clickedA, clickedB, heldB);
-    pressed = press != MENU_PRESS_NONE;
-    if (pressed) button = guideS3Button(guideState, press);
-  }
-  if (pressed) {
+  const MenuPress press = menuPressRead(clickedA, clickedB, heldB);
+  if (press != MENU_PRESS_NONE) {
+    const GuideButton button = guideS3Button(guideState, press);
     guideLastPress = now;
     resetToActiveState();
     const bool menuWasOpen = guideState.menuOpen;

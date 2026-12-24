@@ -147,7 +147,7 @@ static void musicButtonBDouble() {
   Serial.printf("Music: coloured note heads %s\n", musicColored ? "on" : "off");
 }
 
-// Button C: the next volume level. Holding it goes back to the text (modelButtonCHold).
+// The next volume level ("Lautstärke" in the menu, Button C before 2026-12-15)
 static bool musicButtonC() {
   musicVolumeLevel = musicNextVolumeLevel(musicVolumeLevel);
   M5.Speaker.setVolume(speakerVolume(musicVolumeAt(musicStoredVolume, musicVolumeLevel)));

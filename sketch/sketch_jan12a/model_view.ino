@@ -73,7 +73,6 @@ void drawModelHint(M5Canvas& c) {
 }
 
 void modelViewEnd() {
-  viewMenuStop();  // Its rows belong to the view
   if (modelCanvas) {
     if (activeFeature && activeFeature->end) activeFeature->end();
     modelCanvas->deleteSprite();
@@ -121,18 +120,31 @@ static void modelShowHints() {
   modelHintsFrom = millis();
 }
 
-// A tab next to every button: A always asks something new; B and C as the feature says
+// The view's two jobs, as B and C had them: the feature's own, else zoom and the written answer
+void modelJobKinds(int& kindB, int& kindC) {
+  kindB = activeFeature && activeFeature->buttonB ? HINT_NONE : HINT_ZOOM;
+  kindC = activeFeature && activeFeature->buttonC ? HINT_NONE : HINT_TEXT;
+  if (activeFeature && activeFeature->hints) activeFeature->hints(kindB, kindC);
+}
+
+// The view's own menu rows (the wave lab's "Ton an"), on top of the menu that holding B opens
+int modelFeatureRowCount() {
+  if (!activeFeature || !activeFeature->menuRowCount || !activeFeature->menuRowLabel || !activeFeature->menuRowChoose) {
+    return 0;
+  }
+  const int n = activeFeature->menuRowCount();
+  return n > 0 ? n : 0;
+}
+
+// A tab next to A (ask something new) and B (what a click does, and holding: the menu)
 static void modelDrawHints(M5Canvas& c) {
   if (guideActive()) {
     guideDrawViewHints(c);
     return;
   }
-  int kindB = activeFeature->buttonB ? HINT_NONE : HINT_ZOOM;
-  int kindC = activeFeature->buttonC ? HINT_NONE : HINT_TEXT;
-  if (activeFeature->hints) activeFeature->hints(kindB, kindC);
   // Views that level: the tabs in the reading frame, still next to the buttons
   c.setRotation(modelReadingTurn);
-  drawButtonHints(c, (M5.Display.getRotation() + modelReadingTurn) & 3, HINT_MIC, kindB, kindC);
+  drawJobTabs(c, (M5.Display.getRotation() + modelReadingTurn) & 3, HINT_MIC, mainButtonJobs(), false);
   c.setRotation(0);
 }
 
@@ -148,11 +160,7 @@ void modelViewRender(float dt) {
   activeFeature->frame(*modelCanvas, dt);
   modelCanvas->setRotation(0);  // Raw buffer access and screenshots expect the buffer's own axes
   modelViewRedraw = false;
-  if (viewMenuActive()) {
-    viewMenuDraw(*modelCanvas);  // Over the running view, with its own tabs
-  } else if (hints) {
-    modelDrawHints(*modelCanvas);
-  }
+  if (hints) modelDrawHints(*modelCanvas);
   modelCanvas->pushSprite(0, 0);
   captureCanvas(*modelCanvas);
 }
@@ -201,29 +209,19 @@ void modelButtonB() {
   }
 }
 
-// Button B double click in the view: the feature's second action, if it has one
+// "Farbige Noten" in the menu (was a double click of B): the feature's second action, if it has one
 void modelButtonBDouble() {
   modelWindowStart = millis();
   modelShowHints();
   if (activeFeature && activeFeature->buttonBDouble) activeFeature->buttonBDouble();
 }
 
-// Button C in the view. True if the feature used the press; otherwise it means back to the text.
+// C's job in the view (a click of B where the view has it). True if the feature used the press; otherwise it
+// means back to the text.
 bool modelButtonC() {
   modelWindowStart = millis();
   modelShowHints();
-  // A view with its own menu rows (the wave lab): C opens that menu, until the button module takes C away
-  if (viewMenuOpen()) return true;
   return activeFeature && activeFeature->buttonC && activeFeature->buttonC();
-}
-
-// Holding Button C: back to the text. Music only: its click sets the volume, so it needs another
-// way back. The other features keep theirs.
-bool modelButtonCHold() {
-  if (activeFeature != &FEATURE_MUSIC) return false;
-  leaveModelView();
-  drawScreen(response);
-  return true;
 }
 
 // One frame of the view, at most 25 per second. Runs from loop() and never blocks.

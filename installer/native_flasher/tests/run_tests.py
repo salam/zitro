@@ -44,7 +44,12 @@ CHIPS = {
 ESP32C3_MAGIC = 0x1B31506F
 S3_UART_REG = 0x3FCEF14C
 S3_WDT_CONFIG0 = 0x60008098
+S3_WDT_CONFIG1 = 0x6000809C
+S3_WDT_PROTECT = 0x600080B0
+S3_WDT_KEY = 0x50D83AA1
 S3_SWD_CONF = 0x600080B4
+S3_STRAP = 0x60004038
+S3_OPTION1 = 0x6000812C
 FLASH_SIZE = 8 * 1024 * 1024
 SECRET_KEY = "sk-test-DO-NOT-LEAK-0123456789"
 SECRET_PASS = "wifi-pass-DO-NOT-LEAK"
@@ -59,7 +64,8 @@ class FakeESP32(threading.Thread):
 
     def __init__(self, master, link, chip="esp32", magic=None, capacity=0x17, flip_byte_times=0, silent=False,
                  provision_reply=b"@@PROVISION OK", firmware_answers=True, deaf=False, uart_no=4,
-                 vanish_on_sync=0, vanish_after_flash=False, vanish_for=1.0, usb_serial=None, return_as=None):
+                 vanish_on_sync=0, vanish_after_flash=False, vanish_for=1.0, usb_serial=None, return_as=None,
+                 by_hand=False, force_download=False):
         super().__init__(daemon=True)
         self.master = master
         # The port's path is a symlink to the pseudo-terminal, so the port can go away and come back
@@ -93,7 +99,11 @@ class FakeESP32(threading.Thread):
         self.firmware_answers = firmware_answers
         self.flash = bytearray(b"\xff" * FLASH_SIZE)
         self.flash[0x9000:0xE000] = b"NVS!" * (0x5000 // 4)
-        self.regs = {}
+        # Put into download mode with the power button. The boot pins stay as they were read then, so the reset
+        # line only brings the ROM loader back; a reset of the whole system reads them anew. Seen on a real StickS3.
+        self.by_hand = by_hand
+        self.regs = {S3_STRAP: 0x3 if by_hand else 0xB, S3_OPTION1: 1 if force_download else 0}
+        self.system_resets = 0
         self.stub = False
         self.writes = 0
         self.provisioned = None
@@ -168,7 +178,7 @@ class FakeESP32(threading.Thread):
                 self.frame.append(byte)
 
     def line(self, line):
-        if not self.firmware_answers:
+        if not self.firmware_answers or self.by_hand or self.regs[S3_OPTION1] & 1:
             return
         if line == b"zitro-ping":
             os.write(self.master, b"some boot log\r\n@@ZITRO READY\r\n")
@@ -204,13 +214,24 @@ class FakeESP32(threading.Thread):
                 value = self.regs.get(address, 0)
             self.reply(op, value)
         elif op == 0x09:
-            address, value = struct.unpack("<II", data[:8])
+            address, value, mask = struct.unpack("<III", data[:12])
+            value = (self.regs.get(address, 0) & ~mask) | (value & mask)
             self.reg_writes.append((address, value))
             if address == self.chip["spi_base"]:
                 self.regs[self.chip["spi_base"] + self.chip["spi_w0"]] = (self.capacity << 16) | 0x4020
                 value = 0
+            if address in (S3_WDT_CONFIG0, S3_WDT_CONFIG1) and self.regs.get(S3_WDT_PROTECT) != S3_WDT_KEY:
+                self.reply(op)  # Locked: the chip ignores it
+                return
             self.regs[address] = value
             self.reply(op)
+            # The RTC watchdog, enabled with a time limit and "reset system and RTC" as its first stage
+            if address == S3_WDT_CONFIG0 and value >> 31 and value >> 28 & 7 == 5 and self.regs.get(S3_WDT_CONFIG1):
+                self.system_resets += 1
+                self.stub = self.by_hand = False
+                self.regs = {S3_STRAP: 0xB, S3_OPTION1: 0}
+                if self.vanish_after_flash:
+                    self.vanish()
         elif op == 0x05:
             size, _, _, address = struct.unpack("<IIII", data[:16])
             self.segment = address
@@ -249,7 +270,7 @@ class FakeESP32(threading.Thread):
             self.reply(op, 0, bytes(digest))
         elif op == 0x12:
             self.reply(op)
-            if self.vanish_after_flash:
+            if self.vanish_after_flash and not self.by_hand:
                 # The restart into the firmware takes the port along
                 time.sleep(0.2)
                 self.vanish()
@@ -463,7 +484,7 @@ def main():
         with open(path, "wb") as handle:
             handle.write(original[:-1] + bytes([original[-1] ^ 1]))
         done, fake = run_flasher({}, install)
-        check("one flipped bit", error_code(done) == "firmware-corrupt" and fake.writes == 0 and not fake.regs, done.stdout[-200:])
+        check("one flipped bit", error_code(done) == "firmware-corrupt" and fake.writes == 0 and not fake.reg_writes, done.stdout[-200:])
         with open(path, "wb") as handle:
             handle.write(original[:-16])
         done, fake = run_flasher({}, install)
@@ -501,6 +522,35 @@ def main():
               done.stdout[-300:])
         done, fake = run_flasher({"chip": "esp32s3", "uart_no": 3}, install)
         check("over USB-OTG: small blocks, as the ROM needs", done.returncode == 0 and fake.writes > 100, fake.writes)
+
+        check("restarted with the reset line, no watchdog", fake.system_resets == 0)
+        check("heard from Zitro before saying it's done", b"Zitro is running" in done.stdout, done.stdout[-300:])
+
+        print("StickS3 put into download mode by hand")
+        done, fake = run_flasher({"chip": "esp32s3", "by_hand": True}, install)
+        check("starts Zitro: the watchdog resets the whole chip", done.returncode == 0 and fake.system_resets == 1
+              and not fake.by_hand, done.stdout[-300:])
+        check("  and heard from it", b"Zitro is running" in done.stdout and b"@@NOT-STARTED" not in done.stdout, done.stdout[-300:])
+        done, fake = run_flasher({"chip": "esp32s3", "by_hand": True}, install + ["--provision"], settings)
+        check("the settings arrive", done.returncode == 0 and fake.provisioned is not None
+              and json.loads(fake.provisioned) == json.loads(settings), done.stdout[-300:])
+        done, fake = run_flasher({"chip": "esp32s3", "by_hand": True, "vanish_after_flash": True}, install)
+        check("its port goes away with the reset: waits for it and hears from Zitro", done.returncode == 0
+              and fake.vanished == 1 and b"Zitro is running" in done.stdout, done.stdout[-300:])
+        done, fake = run_flasher({"chip": "esp32s3", "by_hand": True}, ["--info"])
+        check("--info starts the firmware again too", done.returncode == 0 and fake.system_resets == 1, done.stdout[-300:])
+        done, fake = run_flasher({"chip": "esp32s3", "force_download": True}, install)
+        check("sent there by its old firmware: that request is cleared", done.returncode == 0 and fake.regs[S3_OPTION1] == 0
+              and fake.system_resets == 0 and b"Zitro is running" in done.stdout, done.stdout[-300:])
+
+        print("StickS3 that doesn't start after the install")
+        done, fake = run_flasher({"chip": "esp32s3", "firmware_answers": False}, install, timeout=60)
+        check("says so, though the firmware is written", done.returncode == 0 and b"@@NOT-STARTED" in done.stdout
+              and b"Zitro is running" not in done.stdout and b"@@PROGRESS 100" in done.stdout, done.stdout[-300:])
+        check("  without waiting long", done.seconds < 40, f"{done.seconds:.0f} s")
+        done, fake = run_flasher({"chip": "esp32s3", "vanish_after_flash": True, "vanish_for": None}, install, timeout=60)
+        check("its port never comes back: the same", done.returncode == 0 and b"@@NOT-STARTED" in done.stdout
+              and done.seconds < 40, f"{done.returncode} after {done.seconds:.0f} s: {done.stdout[-200:]}")
 
         print("StickS3 port going away")
         done, fake = run_flasher({"chip": "esp32s3", "vanish_on_sync": 1}, install)

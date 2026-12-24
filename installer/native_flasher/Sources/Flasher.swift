@@ -287,42 +287,45 @@ final class Flasher {
     func restartStick() throws {
         do {
             try port.setBaud(Flasher.romBaud)
-            try esp32.hardReset()
+            try esp32.startFirmware()
         } catch let error as SerialPortError where isNativeUSB && Flasher.isDisconnect(error) {
-            // The StickS3 took its port along into the reset. provision() waits for it to come back.
+            // The StickS3 took its port along into the reset. waitUntilRunning() waits for it to come back.
         }
+    }
+
+    /// Asks the firmware until it answers. False when it doesn't in time.
+    /// A StickS3's port may go away while it restarts: it's waited for, within the same time.
+    func waitUntilRunning(timeout: TimeInterval) throws -> Bool {
+        port.flush()
+        let ready = Data("@@ZITRO READY".utf8)
+        var seen = Data()
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            do {
+                try port.write(Data("zitro-ping\n".utf8))
+                let waitUntil = Date().addingTimeInterval(1)
+                while Date() < waitUntil {
+                    seen.append(try port.readAvailable(timeout: 0.1))
+                    if seen.range(of: ready) != nil { return true }
+                    if seen.count > 8192 { seen = Data(seen.suffix(64)) }
+                }
+            } catch let error as SerialPortError where isNativeUSB && Flasher.isDisconnect(error) {
+                // The port is the chip's own: it's back as soon as the chip runs, long before Zitro is ready
+                try reconnect(until: min(deadline, Date().addingTimeInterval(Flasher.reconnectSeconds)))
+            }
+        }
+        return false
     }
 
     // MARK: Provisioning
 
     /// Hands settings to the running firmware. It validates them, stores them and restarts.
     /// The device's serial output is never printed: its log can name the WiFi network.
-    /// A StickS3's port may go away while it restarts: it's waited for, within the boot time.
     func provision(settings: Data, bootTimeout: TimeInterval = 120) throws {
         guard !settings.contains(0x0a), !settings.contains(0x0d) else {
             throw FlashFailure(code: "settings-failed", message: "The settings could not be prepared.")
         }
-        port.flush()
-
-        let ready = Data("@@ZITRO READY".utf8)
-        var seen = Data()
-        var isReady = false
-        let bootDeadline = Date().addingTimeInterval(bootTimeout)
-        while Date() < bootDeadline && !isReady {
-            do {
-                try port.write(Data("zitro-ping\n".utf8))
-                let waitUntil = Date().addingTimeInterval(1)
-                while Date() < waitUntil && !isReady {
-                    seen.append(try port.readAvailable(timeout: 0.1))
-                    isReady = seen.range(of: ready) != nil
-                    if seen.count > 8192 { seen = Data(seen.suffix(64)) }
-                }
-            } catch let error as SerialPortError where isNativeUSB && Flasher.isDisconnect(error) {
-                // The port is the chip's own: it's back as soon as the chip runs, long before Zitro is ready
-                try reconnect(until: min(bootDeadline, Date().addingTimeInterval(Flasher.reconnectSeconds)))
-            }
-        }
-        guard isReady else {
+        guard try waitUntilRunning(timeout: bootTimeout) else {
             throw FlashFailure(code: "settings-failed", message: "The stick did not answer after restarting.")
         }
 

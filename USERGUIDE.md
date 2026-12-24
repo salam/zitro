@@ -143,43 +143,40 @@ Development builds show two small grey lines under the logo at power-on: the new
 
 ## Available interactions
 
-### Buttons (M5StickC Plus 2)
-- Button A (front "BUTTON")
+### Buttons (M5StickC Plus2 and M5Stack StickS3)
+Both sticks press the same way. You use two buttons: Button A on the front (the "M5" key on the Plus2, the blue key on the StickS3) and Button B on the side.
+
+- Button A (front)
   - Single click: ask a question, text answer only.
   - Double click: ask a question, text answer plus spoken audio.
   - Sleep wake: first press shows previous result; press again after 2 seconds to start recording.
   - While recording: tap once to start the recording over; tap twice quickly to cancel and show the last answer again.
   - AP mode: retry WiFi connection. A big WiFi symbol and a progress bar show the search, then "Verbunden!" with your network's name.
-  - Print menu: confirm the printer, then the page size. The last confirmation prints.
+  - Lists and menus: choose. In the print lists: confirm the printer, then the page size. The last confirmation prints.
+  - Timer list: leave the list.
 - Button B (side)
-  - Short click on the home screen or on a written answer: open the home menu (see "Home menu" below). On "Keine Timer aktiv.": back to the home screen.
+  - **Click: go forward.** It acts at once: no waiting, no double press. What "forward" means depends on the screen: the next page, the next timer, the next printer, the picture or the 3D view of an answer, the written answer, scrolling down a tall picture. Where a screen has nothing to go forward to (the home screen, a plain written answer), a click opens the menu.
+  - **Hold for about a second: the menu.** One menu everywhere: on top come the things this screen can also do, below them the usual menu (see "The menu" below). In menus and lists, holding goes back or closes them instead, and in the word trainer and the shop game it opens their own menu.
   - While recording: cancel, back to where you were.
-  - Short click (image view): scroll. The upper of the two side buttons scrolls up, the lower one down, however you hold the stick.
-  - Hold about 1 second (image view): open printer discovery and selection.
-  - Hold about 3 seconds (normal mode): reset WiFi credentials and restart.
-  - Hold about 5 seconds (AP mode): reset WiFi credentials and restart.
-  - Print menu: one step back; in the printer list, cancel.
-  - Timer list: delete the shown timer.
-- Button C / PWR (bottom)
-  - Triple click: open settings/setup page (enters AP mode). Only where Button C has no other job: not in the printer list, timer list or a timer alert, and not while the answer has a picture or 3D model, so scrolling can't open the settings by accident. There, say "Open settings page" instead.
-  - Short click (image view): scroll (see Button B).
-  - Short click (text view with image available): toggle text vs image view.
-  - Print menu: next printer, page size or zoom value.
-  - Timer list: show the next timer.
+  - On "Keine Timer aktiv.": any press goes back to the home screen.
+  - Setup page (AP mode): hold for about 5 seconds to erase the WiFi networks. Zitro asks first: "WLAN-Daten löschen und neu starten?" Button A means yes; a click of Button B, or waiting 10 seconds, means no.
+- The small button on the Plus2 (the power button, sometimes called Button C) only switches the stick on and off. Zitro doesn't use it for anything else. The StickS3's power button does the same.
 
-### Buttons on the M5Stack StickS3
+**Each screen.** A screen can do two things with Button B: a click does the forward one, and the other one waits at the top of the menu. Examples:
+- A globe, the stars, a molecule or a shape: click for the written answer; "Zoom" in the menu.
+- A timeline, a recipe, a fact sheet or a Wolfram result: click for the next page; "Zurück" (back) in the menu.
+- Music: click to pause and play; "Lautstärke" (volume) and "Farbige Noten" (coloured notes) in the menu.
+- A picture: click to scroll down when it's taller than the screen; "Drucken" (print) and "Nach oben" (scroll up) in the menu.
+- Deleting a timer never happens on a click: it's "Timer löschen" in the menu.
+
+**Tabs.** The small tab next to Button B shows what a click does. Where holding does something else, the tab is longer and shows both: the click's symbol, then a small bar ▬ and what holding does (usually ⋯ for the menu). The power button never gets a tab. The home screen, a written answer and a picture show no tabs.
+
+### More about the M5Stack StickS3
 Zitro's firmware also runs on the StickS3, and the installer puts it there (from 1.3), keeping its WiFi and settings. For developers: `./verify.sh` builds it into `sketch/sketch_jan12a/build/esp32s3/`. A StickS3 that already runs Zitro takes an update of the app alone, which keeps its WiFi and settings: `esptool --chip esp32s3 -p /dev/cu.usbmodem<…> write-flash 0x10000 sketch_jan12a.ino.bin`. A new StickS3 comes with M5Stack's own firmware and needs the whole image instead, which also clears its settings: `write-flash 0x0 sketch_jan12a.ino.merged.bin` (not tried yet).
 
-The StickS3 has a front button (A) and a side button (B). Its power button only switches the stick on and off, so Button B also takes over Button C's job:
-- Button A: the same as on the Plus2.
+- The StickS3 presses exactly like the Plus2 (see "Buttons" above).
 - Where the Plus2 shows its "M5" key on screen, the StickS3 shows its own front button: a thin, upright blue key with no label.
-- Button B, one click: what Button B does on the Plus2, so on the home screen or a written answer it opens the home menu. It counts once the stick has made sure no second click follows, so it reacts a moment later.
-- Button B, double click: what one click on Button C does on the Plus2: scroll down, next page of a fact sheet or timeline, text or picture, next timer, next printer.
-- The small tabs at the screen edge sit next to the StickS3's own buttons: Button B's tab is next to the side button, low on that side, not in the middle, and as long as the button itself. The Plus2 has a tab for Button C as well; the StickS3 shows none, since it has no Button C. Its job is the double click on Button B.
-- Button B, three quick clicks: open the setup page, in the same places as three clicks on Button C.
-- Holding Button B works as on the Plus2. Where holding B has no job, it does what holding C does: in music, back to the text.
-- Coloured note heads in music (a double click of Button B on the Plus2) can't be switched on the StickS3, because a double click there is Button C.
-- In the guided tour, the side button goes on with one press and opens the menu with two.
+- Button B's tab sits next to the side button, low on that side, not in the middle, and as long as the button itself.
 - The speaker volume stops at 75 %: louder can restart the StickS3 when it runs on battery.
 - The Grove and Hat ports get no power from the StickS3: the converter that feeds them hummed quietly the whole time, and Zitro uses neither.
 
@@ -189,8 +186,21 @@ The StickS3 has a front button (A) and a side button (B). Its power button only 
 - Roll: toggles image zoom mode (contain vs cover) while image is shown.
 - To save battery, the gyroscope (needed for roll and for turning 3D models) only runs while an image or 3D model is on screen. Shake and turning the stick still work everywhere.
 
-### Home menu
-Press Button B once on the home screen, or on a written answer, and a menu opens. Each press of Button B moves to the next row right away, Button A chooses. To close it, hold Button B or choose "Menü schliessen". Pressing B twice quickly just moves two rows, and Button C does nothing here. Each row has a small picture: a timer, a flag for the tour, a parcel for the surprise, gears for the settings, and one for each of the 16 things to try. Holding B to close it never resets the WiFi, however long you hold. At the top:
+### The menu
+There is one menu, on every screen. Hold Button B for about a second and it opens. On the home screen, or on a written answer without a picture, a single click of Button B opens it too.
+
+In the menu, each click of Button B moves to the next row right away, and Button A chooses. To close it, hold Button B or choose "Menü schliessen": you're back on the screen you came from. Pressing B twice quickly just moves two rows. The tab next to Button B shows ▼ for a click and ▬ ✕ for holding.
+
+**On top: what this screen can do.** When you open the menu over an answer, a list or a view, its own rows come first, and the first of them is already selected. Then comes a line. Which rows you see depends on the screen:
+- **Drucken** (Print): on a picture and on a Wolfram result. See "Print an image".
+- **The job a click doesn't do**: for example **Zoom** (globe, stars, 3D models, graphs), **Zurück** (one page back), **Nach oben** (scroll a tall picture up), **Lautstärke** (music volume), **Anders einstellen** (another setting in a physics scene) or **Timer löschen** (delete the timer you see).
+- **Farbige Noten** (Coloured notes): in music.
+- **Text zeigen** (Show text): the written answer, where a click doesn't already lead there.
+- A view's own switches, such as **Ton an** / **Ton aus** in the wave lab. These switch right away and the menu stays open.
+
+A 3D view or a song waits while the menu is open and goes on when you close it. If you choose a function or one of the 16 things to try, you leave the screen underneath.
+
+**Below the line: the usual menu.** Each row has a small picture: a timer, a flag for the tour, a parcel for the surprise, gears for the settings, and one for each of the 16 things to try.
 - **Timer anzeigen** (Show timers): your running timers, or "Keine Timer aktiv." (press B there to go back to the start screen; the tab with ◀ next to B shows it).
 - **Tour starten** (Start the tour): the guided tour.
 - **Überraschung** (Surprise): a surprise, as when you shake Zitro.
@@ -198,7 +208,7 @@ Press Button B once on the home screen, or on a written answer, and a menu opens
 - **Einstellungen** (Settings): the setup page.
 - **Menü schliessen** (Close menu).
 
-Below a line come 16 things to try: Wo ist Orion?, Wo ist die ISS?, Mondlandungen, Mondphasen, Foto: Marie Curie, T-Rex, Das Herz, DNA in 3D, Salzkristall, Wassermolekül, Ikosaeder, Kurve von x², Matterhorn, Uhrzeit in Tokio, Pfannkuchen and Twinkle Twinkle (in English when the stick speaks English). Each opens its star map, live map, timeline, fact sheet, 3D model, recipe or song straight away (Marie Curie: her photo comes when you turn the stick or press Button C), without asking the AI: it costs nothing and needs no AI key, only WiFi. Zitro doesn't read these answers aloud. Afterwards you can ask about it by voice, for example "Wie gross war er?" after the T-Rex.
+Below a line come 16 things to try: Wo ist Orion?, Wo ist die ISS?, Mondlandungen, Mondphasen, Foto: Marie Curie, T-Rex, Das Herz, DNA in 3D, Salzkristall, Wassermolekül, Ikosaeder, Kurve von x², Matterhorn, Uhrzeit in Tokio, Pfannkuchen and Twinkle Twinkle (in English when the stick speaks English). Each opens its star map, live map, timeline, fact sheet, 3D model, recipe or song straight away (Marie Curie: her photo comes when you turn the stick or click Button B), without asking the AI: it costs nothing and needs no AI key, only WiFi. Zitro doesn't read these answers aloud. Afterwards you can ask about it by voice, for example "Wie gross war er?" after the T-Rex.
 
 With the parental lock on, between 8 pm and 6 am only the timers, the settings and closing work; everything else shows "Ich schlafe z z z".
 
@@ -229,15 +239,15 @@ After setup, Zitro shows you around once by itself, also after an update. It tak
 2. **A photo.** Stand the stick upright and back again to switch between the picture and its text.
 3. **The stars.** Turn the stick to look around.
 4. **A song.** Notes move across the screen and the one on the line plays.
-5. **Everything else.** Four pages with four tiles each, printing on paper first. Press ▶ or tip the stick to slide. Tiles only show what's possible, they don't open.
+5. **Everything else.** Four pages with four tiles each, printing on paper first ("Bild zeigen, B halten > Drucken"). Click Button B or tip the stick to slide. Tiles only show what's possible, they don't open. One tile is music: "Spiel Twinkle Twinkle". On the StickS3, the read-aloud tile says "Blaue Taste zweimal schnell" instead of "M5".
 
-The ▶ tab at the upper side button goes on. Nothing ends the tour by accident: M5 or the lower button (⋯) first asks what you want: **Continue**, **One step back** or **End tour**. On the first screen and on "Your turn!" M5 is the thing to do, so there only the lower button opens this menu.
+The side button does it all, as in every menu: click it to go on (▶), hold it for a second for the tour's menu. Each click counts at once, so tapping fast just goes faster. Nothing ends the tour by accident: holding Button B, or pressing M5, first asks what you want: **Continue**, **One step back** or **End tour**. In this menu, a click moves to the next row, holding closes it, and M5 picks a row. On the first screen and on "Your turn!" M5 is the thing to do, and there's nothing to go on to, so there a click of Button B opens the menu.
 
-**On the StickS3** the side button does it all, as in every menu: press it to go on (▶), hold it for a second for the menu. Each press counts at once, so tapping fast just goes faster. In the menu, a press moves to the next row, holding closes it, and the front button picks a row. The tab next to the side button shows both: "1× ▶" for a press and a small bar ▬ with ⋯ for holding (in the menu, "1× ▼" for the next row and ▬ ✕ to close it).
+The tab next to the side button shows both: "1× ▶" for a click and a small bar ▬ with ⋯ for holding (in the menu, "1× ▼" for the next row and ▬ ✕ to close it).
 
 Want to see it again? Ask "Was kannst du?" or "Show me the tour". "Start onboarding mode" still opens the WiFi setup.
 
-During the tour, the tabs stay on the screen, three presses on the upper side button don't open the settings, and holding the lower button doesn't reset WiFi. It keeps the stick awake for 5 minutes after your last press. If the stick goes into deep sleep in the middle, the tour comes back the next time you switch it on.
+During the tour, the tabs stay on the screen. It keeps the stick awake for 5 minutes after your last press. If the stick goes into deep sleep in the middle, the tour comes back the next time you switch it on.
 
 ### Practising English words
 
@@ -253,16 +263,17 @@ no account: the code in the QR code is the key, so don't share it. Lists that no
 **Practise (children).** Press M5 and say "Unit 1 Englisch üben" (or "Young World 4 Unit 2 üben"). Zitro shows a
 German word. Press M5 and say it in English. A green check means right, and Zitro says the word for you. Otherwise
 Zitro shows what it heard and the right word. "Fast!" means it sounded right but Zitro can't be sure, so it doesn't
-count. Don't know? Press the upper side button (?). After 10 words you see how many you knew; the ones you didn't come
+count. Don't know? Click the side button (?). After 10 words you see how many you knew; the ones you didn't come
 back first next time.
 
 **Spell.** Say "Unit 1 buchstabieren" or choose "Buchstabieren" in the menu. Spell the English word with English letter
 names, one by one: "tee, eye, em, ee". Say every letter, also when two are the same ("pee, pee", not "double p").
 The boxes fill with what Zitro heard: green is right, red is different, orange is missing.
 
-**Menu.** The lower side button opens it: go on, answer in German instead, spell or say the words, print a word sheet,
-or stop. In the menu, and in the list of books and word lists, each press of the lower side button moves down a row,
-M5 picks, and holding the lower side button goes back, as in the home menu.
+**Menu.** Hold the side button to open it (on screens where the side button has nothing else to do, a click opens it
+too): go on, answer in German instead, spell or say the words, print a word sheet, or stop. In the menu, and in the
+list of books and word lists, each click of the side button moves down a row, M5 picks, and holding the side button
+goes back, as in every menu.
 
 **On paper.** "Voci-Blatt drucken" in the menu (or say "Druck mir die Voci von Unit 1") prints the unit as pages to fill
 in, then the same pages with the answers.
@@ -270,23 +281,23 @@ in, then the same pages with the answers.
 ### Playing shop in English
 
 **Start.** Say "Lass uns Verkäuferlis spielen", "Ich will Bäckerei spielen" or "Ich kaufe ein". The start screen shows
-the place and your side. The upper side button picks the place (lemonade bar, bakery, shop), the lower one opens the
+the place and your side. A click of the side button picks the place (lemonade bar, bakery, shop); holding it opens the
 menu, where you swap sides (you sell or you shop) or stop. Press M5 to start. Five guests or shopping lists make a round; a heart for each one you got
 right the first time.
 
 **You sell.** A guest comes in and orders in English: "Can I have two lemonades and a cookie, please?" Press M5 and
 say what you hand over: "Two lemonades and a cookie". It lands on the counter. If it's not what the guest wanted, they
-tell you ("Just two lemonades, please.") and show the order in pictures. Didn't understand? Press the upper side button
-(?): the guest says it again slowly; press it again to see the order in pictures.
+tell you ("Just two lemonades, please.") and show the order in pictures. Didn't understand? Click the side button
+(?): the guest says it again slowly; click it again to see the order in pictures.
 
 **You shop.** The seller greets you. Your shopping list shows pictures ("3x" and an apple). Press M5 and order in
 English: "Three apples and a bottle of milk, please". If the seller understood something else, they ask back
 ("Three apples and a piece of cheese?") and the list shows what was right. Said only part of it? The seller asks
 "Anything else?" and you add the rest: "and two carrots". Answer the question: to "How many
-apples?" just say "Three". The upper side button (?) says the words for you, the second time the whole order.
+apples?" just say "Three". A click of the side button (?) says the words for you, the second time the whole order.
 
-**Menu.** The lower side button: go on, swap sides, go to the next place, or stop. In the menu each press of it moves
-down a row, M5 picks, and holding it goes back, as in the home menu.
+**Menu.** Hold the side button (where it has nothing else to do, a click works too): go on, swap sides, go to the next
+place, or stop. In the menu each click of it moves down a row, M5 picks, and holding it goes back, as in every menu.
 
 ### Timers and reminders
 
@@ -298,11 +309,10 @@ down a row, M5 picks, and holding it goes back, as in the home menu.
 - List active timers: "Liste mir die Timer" or "List pending timers"
 - Clear all timers: "Loesche alle Timer" or "Cancel all timers"
 - When you set a timer, a white card confirms it: a stopwatch with a check mark, the timer's name and when it rings (for example "in 10 Min"). Once that timer is deleted or has rung, the card is gone and Zitro shows the home screen instead.
-- Timer list: one timer at a time on a white card with a stopwatch, its name and the time left (counting down live). Dots show which timer of how many. Works like the printer list: the ▼ button (Button C) scrolls, the trash button (Button B) deletes.
-  Small tabs at the screen edge sit next to their buttons:
-  - ✓ (next to Button A): exit timer list
-  - ▼ (next to Button C): show next timer (only with two or more timers)
-  - Trash can (next to Button B): delete the currently shown timer
+- Timer list: one timer at a time on a white card with a stopwatch, its name and the time left (counting down live). Dots show which timer of how many.
+  - Button A (✓): leave the timer list.
+  - Click Button B: the next timer (with two or more timers).
+  - Hold Button B: the menu, with **Timer löschen** (delete the timer you see) on top. With just one timer, a click opens this menu too. A click never deletes a timer.
 - When a timer fires, the device plays an alert sound and shows a swinging bell with the reminder text, even if the display is asleep or in light sleep. The screen blinks white and black and the sound keeps repeating until you press Button A (✓ tab). If nobody reacts, the screen goes dark after the display sleep time (default 30 seconds) and the sound stops at the light sleep time (default 90 seconds).
 - Hold the stick upright and the timer card, the timer list and the alert turn to portrait with it.
 - Maximum 5 concurrent timers. Active timers prevent deep sleep so they can fire on time.
@@ -316,8 +326,8 @@ Ask how a substance is built, or ask for it in 3D:
 
 1. The model opens right away.
 2. Turn the stick to look around the molecule. It stays where you turned it. Put it down and after 3 seconds the model turns slowly by itself.
-3. Press Button B to zoom (3 steps). Press Button A to ask something new.
-4. Press Button C to read the answer. A small cube at the bottom right means the model is still there: press Button C again, or rotate the stick to the opposite orientation and back.
+3. Hold Button B and choose "Zoom" to zoom (3 steps). Press Button A to ask something new.
+4. Click Button B to read the answer. A small cube at the bottom right means the model is still there: click Button B again, or rotate the stick to the opposite orientation and back.
 
 Good to know:
 - The bottom line names the molecule and its source, and shows which color is which atom: C, H, O, N and so on.
@@ -331,7 +341,9 @@ Good to know:
 
 Zitro can show much more than pictures. You don't choose a mode: just ask. Everything shown comes from a real source or exact math, and the bottom line names it. If there's nothing, you get the usual picture. Button A always asks something new.
 
-When a result opens, small tabs at the buttons show what each one does: a microphone at Button A for a new question, a magnifier for zoom, lines of text for the written answer, arrows for next and back. On a timeline the arrows point left and right, the way the years run. After 3 seconds they disappear so you can enjoy the whole picture. Press Button B or C and they show up again for a moment.
+When a result opens, small tabs at the buttons show what each one does: a microphone at Button A for a new question, and at Button B what a click does: lines of text for the written answer, an arrow for next, pause or play in music. After the small bar ▬ comes what holding does: ⋯ for the menu. On a timeline the arrows point left and right, the way the years run. After 3 seconds the tabs disappear so you can enjoy the whole picture. Press Button B and they show up again for a moment.
+
+In every result view, holding Button B opens the menu, and the view's other job waits there on top: "Zoom", "Zurück" (back), "Lautstärke" and so on (see "The menu").
 
 Proteins, anatomy, recipes, timelines, dinosaur fact sheets and the detailed globe load their data from zitro.spot, so they need WiFi.
 
@@ -346,10 +358,12 @@ German: Alle meine Entchen, Hänschen klein, Fuchs du hast die Gans gestohlen, K
 English and others: Twinkle Twinkle Little Star, Row Row Row Your Boat, London Bridge, Jingle Bells, Ode to Joy, Here We Go Round the Mulberry Bush.
 
 - **Button A:** new question.
-- **Button B:** pause. Press again to carry on.
-- **Double-click Button B:** colourful note heads on or off. Every note gets its own colour, as on Boomwhackers: C red, D orange, E yellow, F green, G teal, A indigo, B violet (H in German). A sharp or flat keeps the colour of its letter, so F♯ is green. The colours switch about a second after your double click, and the song only stops for a moment. Zitro remembers your choice for the next song. Pausing and carrying on within a second counts as a double click too, so if the colours appear by surprise, double-click again.
-- **Button C:** change the volume: silent, low, regular, loud, and round again. The speaker symbol at the button shows the level for a moment: no sound waves means silent. Each new song starts loud.
-- **Hold Button C for a second:** show the text answer and stop the music. Press Button C once to hear the song from the start.
+- **Click Button B:** pause. Click again to carry on.
+- **Hold Button B** for the menu. On top:
+  - **Lautstärke** (Volume): change the volume: silent, low, regular, loud, and round again. Each new song starts loud.
+  - **Farbige Noten** (Coloured notes): colourful note heads on or off. Every note gets its own colour, as on Boomwhackers: C red, D orange, E yellow, F green, G teal, A indigo, B violet (H in German). A sharp or flat keeps the colour of its letter, so F♯ is green. Zitro remembers your choice for the next song. This works on the StickS3 too now.
+  - **Text zeigen** (Show text): show the text answer and stop the music. Click Button B there to hear the song from the start.
+  - The song waits while the menu is open and goes on when you close it.
 
 The music plays with one click on Button A, and loud means your normal volume from the settings. It keeps going round until you stop it, and pauses by itself after 5 minutes.
 
@@ -360,8 +374,8 @@ Jingle Bells plays the chorus only. Stille Nacht is the version sung today.
 Ask Zitro to show a curve, for example "Visualisiere sin(x)", "Zeichne x^2 minus 3" or "Wie sieht die Kurve von 1 durch x aus?". Zitro draws the graph itself and calculates every point exactly.
 
 - **Tilt the stick** left or right and hold it to slide along the curve. Hold it level again to stop. The top line shows x and y at the white dot.
-- **Button B** zooms: closer, then far away, then back to where you started.
-- **Button C** shows the text answer. Press it again to return to the graph.
+- **Click Button B** for the text answer. Click it again to return to the graph.
+- **Hold Button B** and choose **Zoom**: closer, then far away, then back to where you started, one step each time.
 - **Button A** asks a new question.
 
 Where a curve has no value, the line stops. That's correct: `1/x` has no value at 0, so there's a gap.
@@ -374,11 +388,11 @@ Ask how to make something: "Wie mache ich Pfannkuchen?" or "How do I make pizza?
 
 First you see what you need, then one step at a time.
 
-- **Button C**: next. After the last step you're back at the text answer.
-- **Button B**: back.
+- **Click Button B**: next. After the last step you're back at the text answer.
+- **Hold Button B** and choose **Zurück**: back.
 - **Button A**: new question, as always.
 
-"Schritt 3/8" means step 3 of 8. A small number at the bottom right, such as 2/3, means this step goes on: press Button C.
+"Schritt 3/8" means step 3 of 8. A small number at the bottom right, such as 2/3, means this step goes on: click Button B.
 
 An orange **"Erwachsene fragen"** marker means the step has something hot or sharp in it, or the oven. Ask a grown-up to help. Without the marker you should still take care: Zitro only looks for certain words.
 
@@ -395,8 +409,8 @@ Ask where a place is: "Where is the Matterhorn?" or "Wo liegt Paris?". Zitro sho
 - **Flick it quickly** and the globe keeps spinning, then slows down. Move the stick again to stop it.
 - **Lost the pin?** A yellow arrow shows which way it is.
 - **The little white house** is your home city, when it's on your side of the globe. Right next to the pin it stays away, so you can see where the pin points.
-- **Button B** zooms in, three steps.
-- **Button C** shows the written answer. Go back to the globe and the pin is in the middle again.
+- **Click Button B** for the written answer. Go back to the globe and the pin is in the middle again.
+- **Hold Button B** and choose **Zoom** to zoom in, one of three steps each time.
 - **Button A** asks a new question.
 
 Zitro only shows a globe for places Wikipedia has a position for, on Earth. For anything else, such as Mars, you get the picture. "What does the Matterhorn look like?" also gets a picture.
@@ -411,8 +425,8 @@ Zitro shows the Earth turned to that city, with a yellow pin. The time there is 
 
 - **Turn the stick** to turn the globe; **flick** it to spin.
 - **Turn it like a steering wheel** or hold it upright: the globe stays put and the writing turns to be read.
-- **Button B** zooms in.
-- **Button C** shows the answer as text. Go back to the globe and the city is in the middle again.
+- **Click Button B** for the answer as text. Go back to the globe and the city is in the middle again.
+- **Hold Button B** and choose **Zoom** to zoom in.
 
 Zitro has 320 cities built in: every capital and the biggest cities of the world. For other places, such as "Wie spät ist es in Knoxville?", it asks the Zitro server, so those need WiFi. If several places share the name, you get the biggest, and you can say which one you mean: "Wie spät ist es in Paris in Texas?". Zitro always works out the time itself, summer time included, so it needs to have been online once to set its clock. For a place it can't find, it says so.
 
@@ -424,7 +438,7 @@ Or let Zitro find its home: tick **Find home through zitro.spot** on the setup p
 
 Ask "Wo ist die ISS gerade?" or "Where is the ISS?". Zitro shows the Earth with the space station where it is right now, lit by the Sun as it is this moment. The grey line is where it has just been, the yellow one where it will fly in the next 90 minutes. At the top right: how high and how fast it flies; at the bottom: where it is. The little white house is your home: see when the ISS flies over you. Watch closely: it moves, once round the Earth in about an hour and a half.
 
-- **Turn the stick** to turn the globe; **Button B** zooms; **Button C** shows the answer as text. Go back to the globe and the space station is in the middle again, where it is now.
+- **Turn the stick** to turn the globe; **click Button B** for the answer as text; **hold Button B** and choose **Zoom** to zoom. Go back to the globe and the space station is in the middle again, where it is now.
 - **Turn it like a steering wheel** or hold it upright: the globe stays put and the writing turns to be read.
 
 A yellow arrow above the coordinates shows what lies right below the station: a sea such as the South Pacific, a country, a state such as Alaska, a canton, or an island such as Korsika. Long names scroll slowly. Over a few places whose border is disputed, such as Crimea or Kashmir, there's no name, only the coordinates.
@@ -451,8 +465,8 @@ The bottom line names what you see and where it comes from, such as "Haemoglobin
 | Button | What it does |
 | --- | --- |
 | A | Ask something new |
-| B | Zoom in, three steps |
-| C | Show the written answer |
+| B, click | Show the written answer |
+| B, hold | The menu: "Zoom" zooms in, three steps |
 
 #### Night sky
 
@@ -463,8 +477,8 @@ Zitro opens a star map. Turn the stick and look around. The stars move when you 
 The constellation you asked for is drawn in yellow. If you lose it, follow the yellow arrow.
 
 - **Button A:** new question
-- **Button B:** zoom in, three steps, then back
-- **Button C:** back to the written answer
+- **Click Button B:** back to the written answer
+- **Hold Button B** and choose **Zoom:** zoom in, three steps, then back
 
 This is a map of all the stars, not a window. The stick has no compass and doesn't know where you are, so it can't point at the real stars above you. It shows the stars as they sit on the whole sky, all year round, without planets or the Moon.
 
@@ -482,15 +496,15 @@ The Doppler and half-life scenes make sound: a siren that changes pitch, and the
 
 Questions like "Was ist ein Magnet?" still bring a photo.
 
-**Scenes:** Button B changes something: a heavier weight, a longer pendulum, another planet. Button C shows the written answer, and pressing it again brings the scene back. Button A asks something new.
+**Scenes:** a click of Button B shows the written answer, and clicking again brings the scene back. To change something (a heavier weight, a longer pendulum, another planet), hold Button B and choose **Anders einstellen** (in scenes with more than one setting). Button A asks something new.
 
 **Wave lab:** tilt Zitro left or right to make the tone higher or lower; held level it plays 440 Hz, the note A. Tilt it toward you or away from you to make it quieter or louder. The wave on screen stretches and squeezes with the tone, at its true length in air, and shows how many times a second it swings (Hz), how long one wave is, and the nearest note.
-- **Button B:** the next wave: sine, triangle, square, sawtooth, then two tones together: an octave, a fifth, and a beat that swells and fades.
-- **Hold Button B** (or press Button C; on the StickS3 press B twice) for the menu: "Ton an" switches the sound on, "Ton aus" off again, "Text" shows the written answer, "Schliessen" closes the menu. In the menu, each press of B moves down a row, Button A chooses.
+- **Click Button B:** the next wave: sine, triangle, square, sawtooth, then two tones together: an octave, a fifth, and a beat that swells and fades.
+- **Hold Button B** for the menu. On top: "Ton an" switches the sound on, "Ton aus" off again (the menu stays open, so you can switch back), "Text zeigen" shows the written answer. In the menu, each click of B moves down a row, Button A chooses, holding B closes it.
 - The little speaker in the corner shows how loud it is: up to three sound waves, none when the sound is off or Zitro's volume is at 0.
 - The sound is off every time the wave lab opens, and switches itself off 5 minutes after your last press, so Zitro can sleep.
 
-**Shapes:** turn the stick to look around the shape. Button B zooms. Shapes with flat sides show how many faces, edges and corners they have. Button C shows the written answer.
+**Shapes:** turn the stick to look around the shape. Shapes with flat sides show how many faces, edges and corners they have. A click of Button B shows the written answer; hold Button B and choose **Zoom** to zoom.
 
 #### Timelines with pictures
 
@@ -498,8 +512,8 @@ Ask for a timeline: "Zeig mir den Zeitstrahl der Weltkriege" or "Show me a timel
 
 Topics: world wars, space exploration, dinosaurs, Roman Empire, inventions, Swiss history, ancient Egypt, ancient Greece, Middle Ages, explorers, aviation, railways, computers, Moon missions, Mars missions, Olympic Games, medicine, scientists, composers, painters, Earth's history, Cold War, famous buildings, communication, cars, the history of life.
 
-- **Button C:** next event. After the last one you're back at the answer.
-- **Button B:** previous event.
+- **Click Button B:** next event. After the last one you're back at the answer.
+- **Hold Button B** and choose **Zurück:** previous event.
 - **Tip the stick** to the right for the next event, to the left for the previous one.
 - **Button A:** new question.
 
@@ -516,8 +530,8 @@ The pages, in this order (a page without content is skipped):
 - **Size**: the animal drawn to scale next to a person of 1.70 m. If nobody knows its height, you see only a line for its length.
 - **Fun fact**: "Wusstest du?", with its source.
 
-- **Button C:** next page. After the last one you're back at the answer.
-- **Button B:** previous page.
+- **Click Button B:** next page. After the last one you're back at the answer.
+- **Hold Button B** and choose **Zurück:** previous page.
 - **Tip the stick** to the right for the next page, to the left for the previous one.
 - **Button A:** new question.
 
@@ -529,9 +543,9 @@ Ask for a body part in 3D, or ask what's inside: "Zeig mir das Herz in 3D", "Was
 
 Zitro knows the heart, brain, lungs, stomach, liver, kidney, skeleton, skull, eye and hand bones. It also knows the animal cell, plant cell, red blood cell and nerve cell. For anything else, or when a model can't be loaded, you see a picture as usual.
 
-Turn the stick and the model turns with it. Button B zooms in. Button A asks something new.
+Turn the stick and the model turns with it. Hold Button B and choose **Zoom** to zoom in. Button A asks something new.
 
-Button C shows the other view: from the outside to the inside, or the other way round. Press it again for the text answer.
+A click of Button B shows the other view: from the outside to the inside, or the other way round. Click it again for the text answer. "Text zeigen" in the menu takes you straight there.
 
 The inside view is cut open, with the name of each part beside it in its colour. It always stays turned towards you. Zoom in and the words make room for the model.
 
@@ -545,9 +559,9 @@ Ask Zitro to calculate something: "Was ist die Ableitung von x^2 sin(x)?", "Lös
 
 The result opens right away, with real fractions, powers and roots. The small grey lines say what Wolfram assumed, like "assuming inner radius b": they matter, so read them.
 
-- **Button C**: next page. After the last page you see Zitro's text answer. Press again to go back to the start.
-- **Button B**: one page back.
-- **Hold Button B**: to print. Zitro fetches Wolfram's full picture of the result and opens the printer list. The print shows that picture, not the formula on the screen, and the picture stays on screen afterwards.
+- **Click Button B**: next page. After the last page you see Zitro's text answer. Click again to go back to the start.
+- **Hold Button B** for the menu. On top: **Drucken** to print, **Zurück** for one page back (from the second page on), **Text zeigen** for the text answer.
+- Printing: Zitro fetches Wolfram's full picture of the result and opens the printer list. The print shows that picture, not the formula on the screen, and the picture stays on screen afterwards.
 - **Button A**: new question.
 
 The numbers come straight from Wolfram|Alpha, unchanged, and a long number carries on in the next line. The bottom line shows what Wolfram understood. If Wolfram's answer can't be shown as text, you get the Wolfram picture as before. Some answers have a plot too: it comes as a page of its own.
@@ -604,7 +618,7 @@ The numbers come straight from Wolfram|Alpha, unchanged, and a long number carri
     - Print result
 - Timer / Reminder
   - Timer confirmation screen (white card: stopwatch with check, name, "in 10 Min")
-  - Timer list view (white card, stopwatch; tabs: ✓ Button A back, ▼ Button C next, trash Button B delete)
+  - Timer list view (white card, stopwatch; tabs: ✓ Button A back, Button B: a click for the next timer, holding for the menu with "Timer löschen")
   - Timer alert (swinging bell + text, blinking white/black, repeating sound, Button A to dismiss)
   - All three also in portrait when the stick is held upright
 - Sleep states
@@ -633,9 +647,11 @@ The numbers come straight from Wolfram|Alpha, unchanged, and a long number carri
 - If an image is available, a rotate icon appears on the text screen.
 - Toggle to the image by:
   - Rotating the device to the opposite orientation and back, or
-  - Pressing Button C.
+  - Clicking Button B.
 - Scroll a tall image:
-  - The upper side button scrolls up, the lower one scrolls down, however you hold the stick.
+  - Each click of Button B scrolls down, however you hold the stick. To scroll up, hold Button B and choose "Nach oben".
+  - On a picture that fits the screen, a click of Button B opens the menu.
+- Back to the text: hold Button B and choose "Text zeigen", or rotate the device and back.
 - Zoom:
   - Roll the device to toggle contain vs cover zoom.
 
@@ -646,21 +662,19 @@ The numbers come straight from Wolfram|Alpha, unchanged, and a long number carri
 
 ### Print an image
 1. Switch to image view (the picture must be on screen, not the text).
-2. Hold Button B for about 1 second to search for printers. Let go after 1 second: holding it 3 seconds resets WiFi.
+2. Hold Button B for about a second to open the menu, and choose "Drucken" (it's already selected at the top). Zitro searches for printers. On a Wolfram result, "Drucken" is in the menu too.
 3. The printer list shows each printer by its own name (for example "Canon TS5100 series") with a printer icon; the selected one is highlighted in white.
    Small tabs at the screen edge sit right next to the button they belong to:
    - ✓ (white tab, next to Button A): use the selected printer
-   - ▼ (next to Button C): next printer (only shown with two or more printers)
-   - ✕ (next to Button B): cancel
-   Hold the stick with the front button on the left and Button C is at the top left, Button B at the bottom.
-   Turn it around and the tabs move with the buttons: Button C at the bottom right, Button B at the top.
+   - Next to Button B: ▼ for a click, the next printer; then a small bar ▬ and ✕ for holding, which cancels printing
+   With only one printer there is no next one: then a click of Button B cancels too, and the tab shows ✕ alone.
    Hold the stick upright and the list turns to portrait: one printer at a time as a big card, with dots showing which one of how many. The tabs still sit next to the buttons.
-4. Pick the page size (the tabs work the same: ✓ print, ▼ next size, ✕ back to the printers). A small page picture in each row shows where your picture goes on the A4 sheet. Zitro remembers your last choice.
+4. Pick the page size (the buttons work the same: Button A prints, a click of Button B is the next size, holding Button B goes back to the printers). A small page picture in each row shows where your picture goes on the A4 sheet. Zitro remembers your last choice.
    - **Fit to page**: the whole picture, as large as it fits.
    - **Fill page**: fills the sheet; the edges of the picture get cut off.
    - **Half + text**: the whole picture in the top half, the answer in small text below it.
    - **Half page**: the whole picture in the top half, the rest stays empty.
-   - **Zoom**: press ✓, then ▼ to step from 10% to 200% of the "Fit to page" size, and ✓ to print. Above 100% the edges get cut off.
+   - **Zoom**: press ✓, then click Button B to step from 10% to 200% of the "Fit to page" size, and ✓ to print. Above 100% the edges get cut off.
 5. A printer icon with a check (Sent!) or a cross (Print failed) shows the result, then the picture comes back.
 
 Every page gets a small footnote at the bottom: where the picture comes from, and "Printed with" 🍋 https://zitro.spot. It follows the device language.
@@ -675,7 +689,7 @@ Good to know:
 
 1. Enter setup mode by either:
    - Waiting for the device to automatically enter AP mode (if no WiFi network or API key is stored, or when you ask a question and no known WiFi is around), or
-   - Triple-clicking Button C (not while a list, picture or 3D model is in use), or saying "Open settings page".
+   - Holding Button B and choosing "Einstellungen" (Settings) in the menu, or saying "Open settings page".
 
 2. Connect your phone or computer to "zitro" (or scan the QR code on the screen).
 3. The setup page opens automatically (captive portal). If not, open `zitro.local` in your browser (or `192.168.4.1`).
@@ -707,8 +721,9 @@ The device natively supports text in 30+ languages with proper character renderi
 Characters display correctly without conversion - umlauts and special characters render as they should.
 
 ### Reset WiFi credentials
-- Hold Button B for about 3 seconds in normal mode.
-- Hold Button B for about 5 seconds in AP mode.
+- Open the setup page first (see above).
+- On the setup page, hold Button B for about 5 seconds. Zitro asks "WLAN-Daten löschen und neu starten?" (Erase WiFi and restart?).
+- Press Button A to erase the WiFi networks and restart. A click of Button B, or waiting 10 seconds, keeps them.
 
 ### When your child shares a worry
 - Zitro is not a friend or a counsellor, and says so. If your child tells it about something sad, scary or painful ("Niemand will mit mir spielen", "Ich habe Kopfweh"), Zitro answers kindly in a sentence or two and suggests talking to you, a teacher or the school social worker.

@@ -1,5 +1,17 @@
 # Release Notes
 
+## Thu 24 Dec, 2026
+
+- **The side button works on the StickS3**: one click goes forward right away, on every screen and in the tour. No more waiting, no double presses. Hold it for a second and the menu opens.
+- **One menu everywhere**: hold the side button on any screen and the menu shows what you can do right there at the top: "Drucken", "Zoom", "Zurück", "Lautstärke", "Farbige Noten", "Text zeigen", "Timer löschen". Below them, the usual menu with your timers, the tour, the settings and the 16 things to try. Close it and you're right back where you were.
+- **Two buttons are enough**: the small power button on the Plus2 now just switches Zitro on and off. Everything else happens with the front button and the side button, the same way on the Plus2 and the StickS3.
+- **Print from the menu**: show the picture, hold the side button and choose "Drucken". In the printer list, click for the next printer, hold to cancel.
+- **Settings from the menu**: hold the side button and choose "Einstellungen". The triple press is gone.
+- **No WiFi lost by accident**: holding the side button no longer erases your WiFi. On the setup page, hold it for 5 seconds and Zitro asks first.
+- **Coloured notes on the StickS3 too**: hold the side button during a song and choose "Farbige Noten".
+- **A music tile in the tour**: on the tour's last pages, try "Spiel Twinkle Twinkle".
+- **Update your stick**: install Zitro again with the installer or on zitro.spot/install.html. Your WiFi and settings stay.
+
 ## Wed 23 Dec, 2026
 
 - **Your AI key comes with the installer**: open the personal link from your shipping mail, click "Install Zitro", and your StickS3 gets Zitro and your AI key in one go. Then just connect it to your WiFi.

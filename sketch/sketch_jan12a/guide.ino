@@ -48,8 +48,12 @@ static void guidePush(M5Canvas& c) {
   c.deleteSprite();
 }
 
+// Both sticks press the tour with B alone (Matthias, 2026-12-15): B's tab shows what a click does, and holding where
+// that's something else; C is never read
 static void guideTabs(M5Canvas& c, int kindA, int kindB, int kindC) {
-  drawButtonHints(c, M5.Display.getRotation(), kindA, kindB, kindC);
+  const int kindBHold = guideS3TabBHold(guideState, kindB, kindC, HINT_NONE);
+  kindB = guideS3TabB(guideState, kindB, kindC);
+  drawButtonHints(c, M5.Display.getRotation(), kindA, kindB, HINT_NONE, false, kindBHold);
 }
 
 static uint16_t guideCitrus(M5Canvas& c) {
@@ -355,6 +359,10 @@ void guideStop(bool markDone) {
   // M5Unified reports wasSingleClicked() after the click the tour already used, and a double tap on
   // "End tour" would leave a second one: neither may start a recording
   discardButtonA(800);
+  // B's clicks in the tour would otherwise be decided 1 s later on the next screen: as B, as C,
+  // or as the setup gesture. M5Unified resets its count when leaving "decide click count".
+  M5.BtnB.setState(millis(), m5::Button_Class::state_decide_click_count);
+  M5.BtnB.setState(millis(), m5::Button_Class::state_nochange);
   Serial.printf("Guide: tour stopped, done=%d\n", markDone);
 }
 
@@ -371,7 +379,7 @@ void guideOnHeard(const String& question) {
 }
 
 void guideDecorateScreen(M5Canvas& c) {
-  drawButtonHints(c, M5.Display.getRotation(), HINT_NONE, HINT_MENU, HINT_LATER);
+  guideTabs(c, HINT_NONE, HINT_MENU, HINT_LATER);
 }
 
 void guideDecorateProgress(M5Canvas& c) {
@@ -425,7 +433,8 @@ static void guideHandleEvent(GuideEvent event, bool menuWasOpen) {
   }
 }
 
-// Serial "guidekey a|b|c": presses a button, so the tour can be walked through and captured without hands
+// Serial "guidekey a|b|c", or o|h for a click or a hold of the StickS3's Button B: presses a button, so
+// the tour can be walked through and captured without hands
 void guideSerialKey(char key) {
   if (!guideActive()) {
     Serial.println("guidekey: the tour isn't running");
@@ -434,7 +443,8 @@ void guideSerialKey(char key) {
   guideLastPress = millis();
   resetToActiveState();
   const bool menuWasOpen = guideState.menuOpen;
-  const GuideButton button = key == 'a' ? GUIDE_BTN_A : key == 'b' ? GUIDE_BTN_B : GUIDE_BTN_C;
+  GuideButton button = key == 'a' ? GUIDE_BTN_A : key == 'b' ? GUIDE_BTN_B : GUIDE_BTN_C;
+  if (key == 'o' || key == 'h') button = guideS3Button(guideState, key == 'o' ? MENU_PRESS_NEXT : MENU_PRESS_BACK);
   guideHandleEvent(guidePress(guideState, button), menuWasOpen);
   Serial.printf("guide step=%d page=%d quote=%d menu=%d sel=%d\n", guideState.step, guideState.page, guideState.quote,
                 guideState.menuOpen, guideState.menuSel);
@@ -473,11 +483,14 @@ void guideTick() {
   if (!awake && !guideWasAsleep) updateGyroPower();  // Off while the screen is dark
   guideWasAsleep = !awake;
 
+  // Both sticks read B as every menu does (menuPressRead() below): a click acts at once, a hold after 1 s. Its
+  // clicks are forgotten as they come, so they never add up for loop() after the tour. C isn't read.
   const bool clickedA = M5.BtnA.wasClicked();
-  const bool clickedB = buttonBClicked();
-  const bool clickedC = buttonCClicked();
+  const bool clickedB = M5.BtnB.wasClicked();
+  const bool heldB = M5.BtnB.wasHold();
+  if (clickedB || heldB) forgetButtonBClicks();
   if (!guideAcceptsPress(awake, inWakeCooldown())) {
-    if (clickedA || clickedB || clickedC) {
+    if (clickedA || clickedB || heldB) {
       guideLastPress = now;
       timeWokeFromSleep = now;  // The cooldown, so a second tap doesn't act on a screen that has just come back
       resetToActiveState();
@@ -487,11 +500,12 @@ void guideTick() {
   }
   if (guideKeepAwake(now, guideLastPress)) lastActivityTime = now;
 
-  if (clickedA || clickedB || clickedC) {
+  const MenuPress press = menuPressRead(clickedA, clickedB, heldB);
+  if (press != MENU_PRESS_NONE) {
+    const GuideButton button = guideS3Button(guideState, press);
     guideLastPress = now;
     resetToActiveState();
     const bool menuWasOpen = guideState.menuOpen;
-    const GuideButton button = clickedA ? GUIDE_BTN_A : clickedB ? GUIDE_BTN_B : GUIDE_BTN_C;
     guideHandleEvent(guidePress(guideState, button), menuWasOpen);
     if (!guideActive()) return;
   }
@@ -499,7 +513,7 @@ void guideTick() {
   const GuideState& s = guideState;
   if (s.menuOpen) return;
   if (s.quote) {
-    if ((int32_t)(now - guideQuoteUntil) >= 0) {
+    if (guideQuoteEnds(now, guideQuoteUntil)) {
       guideState.quote = false;
       guideRenderStep();
     }

@@ -201,7 +201,7 @@ static void physicsHints(int& kindB, int& kindC) {
   if (physicsIsLab()) kindC = HINT_NONE;
 }
 
-// The wave lab's own menu row: the sound on or off (view_menu.ino adds "Text" and "Schliessen")
+// The wave lab's own menu row: the sound on or off, on top of the menu that holding B opens
 static int physicsMenuRowCount() { return physicsIsLab() ? 1 : 0; }
 
 static const char* physicsMenuRowLabel(int i, bool german) {

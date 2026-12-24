@@ -120,7 +120,7 @@ void gifAnimTick() {
   }
   // Paused, not stopped: waking up continues where it was
   if (currentDisplayMode != SHOW_IMAGE || displaySleeping || currentPowerState != POWER_ACTIVE ||
-      wakeFromLightSleep || inPrinterSelectionMode || timerAlertActive || inTimerListMode) {
+      wakeFromLightSleep || inPrinterSelectionMode || timerAlertActive || inTimerListMode || homeMenuActive()) {
     return;
   }
   unsigned long now = millis();

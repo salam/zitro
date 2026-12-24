@@ -12,12 +12,6 @@ inline int imageScrollDirection(int rotation, bool buttonC) {
   return buttonIsOnTop ? -1 : 1;
 }
 
-// Three quick Button C presses open the settings only where Button C has no other job:
-// in lists it steps, on a picture it scrolls, and with a picture or model it switches views.
-inline bool buttonCCountsForSettings(bool listOrAlertOpen, bool hasPicture, bool hasModel) {
-  return !listOrAlertOpen && !hasPicture && !hasModel;
-}
-
 // Button tabs in a result view: shown when the view opens and after each button press, then gone,
 // so the content has the whole screen. Times are millis() values, 32 bits as on the stick, so the subtraction survives the wrap.
 static const uint32_t MODEL_HINT_MS = 3000;

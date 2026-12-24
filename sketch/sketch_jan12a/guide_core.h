@@ -6,6 +6,8 @@
 #include <math.h>
 #include <stdint.h>
 
+#include "home_menu_core.h"  // menuPressRead(): the StickS3 reads B in the tour as in every menu
+
 enum GuideStep : uint8_t { GUIDE_OFF, GUIDE_ASK, GUIDE_RETRY, GUIDE_ANSWER, GUIDE_PHOTO, GUIDE_SKY, GUIDE_MUSIC, GUIDE_GRID, GUIDE_DONE };
 enum GuideButton : uint8_t { GUIDE_BTN_A, GUIDE_BTN_B, GUIDE_BTN_C };
 // GUIDE_EV_STEP: the step changed. GUIDE_EV_MENU: the menu opened, closed or moved.
@@ -43,7 +45,7 @@ static const char* const GUIDE_SKY_REF = "sky:Orion";
 static const char* const GUIDE_MUSIC_REF = "music:twinkle-twinkle";
 
 static const GuideTile GUIDE_TILES[GUIDE_PAGES * GUIDE_TILES_PER_PAGE] = {
-    {"print", "Drucken", "Bild zeigen, B 1 Sek. halten", "Print", "Show picture, hold B 1 s"},
+    {"print", "Drucken", "Bild zeigen, B halten > Drucken", "Print", "Show picture, hold B > Print"},
     {"time", "Zeitstrahl", "Zeitstrahl der Raumfahrt", "Timeline", "Timeline of spaceflight"},
     {"mol", "Moleküle", "Wie ist Koffein aufgebaut?", "Molecule", "How is caffeine built?"},
     {"body", "Körper", "Was ist im Herz?", "Body", "What's inside the heart?"},
@@ -58,7 +60,7 @@ static const GuideTile GUIDE_TILES[GUIDE_PAGES * GUIDE_TILES_PER_PAGE] = {
     {"speak", "Vorlesen", "M5 zweimal schnell", "Speak", "Press M5 twice"},
     {"shake", "Schütteln", "Bringt etwas Neues", "Shake", "For a surprise"},
     {"paint", "KI-Bilder", "Male einen Drachen mit Hut", "AI art", "Paint a dragon with a hat"},
-    {"camera", "Kamera", "M5 dreimal, mit Kamera-Modul", "Camera", "M5 3x, with camera module"},
+    {"music", "Musik", "Spiel Twinkle Twinkle", "Music", "Play Twinkle Twinkle"},
 };
 
 inline void guideStart(GuideState& s) {
@@ -165,6 +167,33 @@ inline GuideEvent guidePress(GuideState& s, GuideButton b) {
     return GUIDE_EV_QUOTE_SKIP;
   }
   return guideStepForward(s);
+}
+
+// The StickS3 has no Button C: in the tour, a press read by menuPressRead() stands for a Plus2 button (spec:
+// 2026-11-14-tour-sticks3-design.md, change of 2026-11-24). A click of B is C wherever C does something, otherwise
+// the menu; holding B is B (the menu, or closing it). Call it with A, a click or a hold, not MENU_PRESS_NONE.
+inline GuideButton guideS3Button(const GuideState& s, MenuPress p) {
+  if (p == MENU_PRESS_A) return GUIDE_BTN_A;
+  if (p != MENU_PRESS_NEXT) return GUIDE_BTN_B;
+  GuideState copy = s;  // Asks the state machine itself, so this can't drift from it
+  return guidePress(copy, GUIDE_BTN_C) != GUIDE_EV_NONE ? GUIDE_BTN_C : GUIDE_BTN_B;
+}
+
+// B's tab on the StickS3 shows what a click does
+inline int guideS3TabB(const GuideState& s, int kindB, int kindC) {
+  return guideS3Button(s, MENU_PRESS_NEXT) == GUIDE_BTN_C ? kindC : kindB;
+}
+
+// ...and next to it what holding does, where that's something else (Matthias, 2026-11-16: "show a one and two press
+// info", then 2026-11-24: "update to new menu logic"). Holding is the Plus2's B on every step (guideS3Button).
+// `none` (HINT_NONE) where a click is B too.
+inline int guideS3TabBHold(const GuideState& s, int kindB, int kindC, int none) {
+  return guideS3TabB(s, kindB, kindC) == kindB ? none : kindB;
+}
+
+// When a quote screen gives way to its view, safe across millis() wrapping
+inline bool guideQuoteEnds(uint32_t now, uint32_t until) {
+  return (int32_t)(now - until) >= 0;
 }
 
 inline GuideEvent guideVoiceResult(GuideState& s, GuideVoice v) {

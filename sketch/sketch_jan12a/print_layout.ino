@@ -287,8 +287,8 @@ void drawPrintSizeMenu() {
   } else {
     drawSizeListLandscape(canvas, rotation);
   }
-  // A: print (or open the zoom picker), B: back, C: next
-  drawButtonHints(canvas, rotation, HINT_OK, HINT_CANCEL, HINT_NEXT);
+  // A: print (or open the zoom picker); a click of B: next; holding B: back
+  drawOwnScreenTabs(canvas, rotation, HINT_OK, HINT_CANCEL, HINT_NEXT, false);
 
   if (!portrait) drawBatteryIndicator(canvas);
   captureCanvas(canvas);

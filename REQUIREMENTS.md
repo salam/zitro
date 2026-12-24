@@ -4,14 +4,50 @@
 - **M5Stack StickS3**: ESP32-S3 on its own USB (Espressif, vendor ID `0x303A`). Zitro runs on it from the same sketch, and the same installer puts Zitro on it (from 1.3; decided by Matthias on 2026-12-15: one app for both sticks, told apart by USB vendor ID, instead of a separate StickS3 installer). zitro.spot already offers both sticks (see "Requirements for Get Zitro and the Shop")
   - Build: `board.h` picks the board (`ZITRO_STICKS3` when `CONFIG_IDF_TARGET_ESP32S3`). ESP32 core 3.3.6 has no StickS3 board entry, so `verify.sh` builds `esp32:esp32:esp32s3` with 8 MB flash, OPI PSRAM, USB CDC on boot and the Plus2's partition table (`default_8MB`), next to the Plus2 build
   - Libraries: M5Unified 0.2.12 breaks the StickS3: its microphone is never switched on (fixed in 0.2.13), ESP32-S3 audio samples come out of order (0.2.20), its clock chip is driven as the wrong part (0.2.27). The StickS3 build takes M5Unified 0.2.29 and M5GFX 0.2.36, pinned by commit (`scripts/sticks3_libraries.sh`, used by `verify.sh`), and refuses to compile with an older M5Unified. The Plus2 keeps the installed versions until it has been tested with the new ones
-  - Buttons: A and B only, because the power button belongs to the power chip (M5PM1) and the firmware can't read it. Button B does Button C's job too: one click is B, a double click is C, three quick clicks open the setup page (where three presses of C would), holding B is holding C where holding B has no job of its own (music: back to the text). A single click on B counts once the double-click window has passed. Every B and C read goes through `buttonBClicked()`, `buttonCClicked()`, `buttonCHeld()`, `buttonBDoubleClicked()` and `setupPressesDone()`. The Plus2's double click on B in a view (coloured note heads in music) isn't there on the StickS3
-  - Button tabs (`drawButtonHints`): B's tab sits next to the StickS3's B, which is low on its side, not in the middle: measured 1 to 9 mm above the bottom edge of the 25 mm display, centre 192 px from the top with the stick upright (`BUTTON_B_FROM_TOP` in `board.h`). Rotation 3: bottom edge, 48 px from the left; rotation 1: top edge, 192; rotation 0: right edge, 192; rotation 2: left edge, 48. The tab is as long as the key and 6 px more, 82 px (`BUTTON_B_LENGTH`, 151 to 233 px from the top when upright; rotation 3: x 7 to 89); the other tabs stay 34 px (user at the stick, 2026-11-16: "so breit wie die physische Taste", then "make it 2px wider, same x-position", then "still 4px too narrow. make it 4px wider"). C's tab is never drawn, because no readable button sits there: C's job is a double click on B, and double clicks have no tab. Content moves out of the way where B's tab now sits: the tour's page dots go to the top left in rotation 1, its moon credit to the bottom right in rotation 3, the shop's row of stars 11 px up in rotation 3, and the low-battery boxes in rotation 1 from the top right corner to just left of the tab (x 128). Requested by the user on 2026-11-16, until the button module (`docs/superpowers/specs/2026-11-14-button-ui-module-design.md`) replaces it
+  - Buttons: A and B only, because the power button belongs to the power chip (M5PM1) and the firmware can't read it. Since 2026-12-15 both sticks press the same way (see "Requirements for the Buttons on Both Sticks"): the Plus2 doesn't read its Button C either. (Before, a double click of B was C here, three quick clicks opened the setup page and holding B was holding C in music; replaced.)
+  - Button tabs (`drawButtonHints`): B's tab sits next to the StickS3's B, which is low on its side, not in the middle: measured 1 to 9 mm above the bottom edge of the 25 mm display, centre 192 px from the top with the stick upright (`BUTTON_B_FROM_TOP` in `board.h`). Rotation 3: bottom edge, 48 px from the left; rotation 1: top edge, 192; rotation 0: right edge, 192; rotation 2: left edge, 48. The tab is as long as the key and 6 px more, 82 px (`BUTTON_B_LENGTH`, 151 to 233 px from the top when upright; rotation 3: x 7 to 89); the other tabs stay 34 px (user at the stick, 2026-11-16: "so breit wie die physische Taste", then "make it 2px wider, same x-position", then "still 4px too narrow. make it 4px wider"). C's tab is never drawn, on either stick (see "Requirements for the Buttons on Both Sticks"); B's tab shows a click and a hold where they differ. Content moves out of the way where B's tab now sits: the tour's page dots go to the top left in rotation 1, its moon credit to the bottom right in rotation 3, the shop's row of stars 11 px up in rotation 3, and the low-battery boxes in rotation 1 from the top right corner to just left of the tab (x 128). Requested by the user on 2026-11-16; kept by the button scheme of 2026-12-15
   - Speaker volume capped at 75 % (191 of 255), because the StickS3 can restart on battery above that (M5Stack's documentation)
   - Microphone and speaker share the StickS3's codec (ES8311) and its I2S pins: `micStart()` stops the speaker while recording. A microphone that doesn't start ends the recording with an error
   - 5V output for Grove and Hat off (`cfg.output_power = false` before `M5.begin()`; M5Unified switches it on by default): the power chip's boost converter for it (M5PM1 register 0x06 bit 3) hums audibly the whole time it runs, and Zitro uses neither port. Accessories on Grove or Hat get no power from the stick. The serial command `speaker` prints `5V output 0`
   - The speaker runs only around a sound: a running speaker keeps its amplifier (M5PM1 GPIO3) on and its I2S clocks going, which hums quietly even in silence, once the 5V converter is off (user's hearing test, 2026-11-15). `speakerOffWhenQuiet()`, called at the top of `loop()`, stops it once nothing has sounded for 3 s (`SPEAKER_IDLE_OFF_MS`), long enough to keep it on between a song's notes. Each sound starts it again (the sound sites call `M5.Speaker.begin()`, and M5Unified 0.2.29 also starts it on `playRaw()` and `tone()`); `micStop()` leaves it off. The serial command `speaker` prints `running 0` at rest. The Plus2's buzzer is silent at rest and keeps running
   - No GPIO4 power latch (on the StickS3 it is the Hat2-Bus boot pin) and no MPU6886 gyro standby register (its BMI270 keeps the gyro on; `M5.Imu.sleep()` still switches it off for sleep)
   - Development build with `-DZITRO_MIC_DIAG` (`mic_diag.ino`): serial commands `hwinfo`, `micdiag <seconds> <r|l|s>` (raw samples as hex) and `asktest` (a recorded question through Whisper), and no sleep. Never in a release
+
+# Requirements for the Buttons on Both Sticks (2026-12-15)
+
+Decided by Matthias on 2026-12-15. Pure logic in `button_scheme.h` (host tests: `tests/button_scheme/run.sh`); `button_router.ino` reads B once per pass of `loop()`, after the timer alert and before every screen's own handling, and hands the chosen job to the screen's handlers as a one-time press (`board.h`: `buttonBClicked()`, `buttonCClicked()`, `buttonBDoubleClicked()` for coloured notes, `buttonPrintRequested()`).
+
+- Both sticks (M5StickC Plus2 and M5Stack StickS3) press the same way. Button A is unchanged.
+- Button B: a click goes forward at once (no double-click window, no double press). Holding B (1 s, `setHoldThresh(1000)`) opens the menu.
+- The Plus2's Button C (`M5.BtnPWR`) only switches the stick on and off. Nothing in the firmware reads it. The StickS3 never had a usable C.
+- Each screen keeps the two jobs B and C used to have (`ButtonJobs.kindB` / `kindC`). A click does C's old job where the screen has one, else B's old job (`schemeClick()`). Exceptions: in music a click is B's job (pause/play, `clickIsB`); on a picture held so that B is at the bottom, the click is still "scroll down". Deleting a timer never happens on a click. Where a screen has no forward job (the home screen, a plain written answer), a click opens the menu.
+- **One menu everywhere:** holding B opens the home menu (`homeMenuOpenWith()`) with the rows of the screen it opened over on top, the first of them selected, in this order (`schemeContextRows()`): the view's own rows (the wave lab's "Ton an"/"Ton aus"), "Drucken", the job the click doesn't take (`schemeOtherJob()`, labelled by its tab kind: "Zoom", "Zurück", "Lautstärke", "Andere Ansicht", "Timer löschen", or the screen's own label: "Nach oben", "Anders einstellen"), "Farbige Noten" (music, was B's double click), "Text zeigen" (where the click doesn't already show the text). Then a line, the home menu's own rows and the 16 example questions (see "Requirements for the Home Menu").
+- "Menü schliessen" or holding B returns to the screen underneath (`redrawPreviousResult()`). A 3D view only pauses while the menu is open (`loop()` hands over to `homeMenuTick()` before the view's frame). Choosing a screen row runs its job on that screen; choosing a function or a question leaves the screen underneath.
+- Tabs (`drawJobTabs()`): B's tab shows what a click does (`schemeClickKind()`), then the hold bar ▬ and what holding does where that differs (`schemeHoldKind()`, usually ⋯ for the menu). On the Plus2 B's tab is 64 px long when it shows both (34 px otherwise). C never gets a tab on either stick. The home screen, plain text answers and the picture view still show no tabs.
+- Unchanged: B cancels a recording; the timer alert reads A only.
+- Serial for tests: `bpress click|hold` presses B through the router on the next pass.
+
+| Screen | Click | Hold | Rows on top of the menu |
+|---|---|---|---|
+| Home screen, plain text answer | menu | menu | none |
+| Text answer with a picture or a view | the picture / the view | menu | "Drucken" (Wolfram only) |
+| Picture that fits the screen | menu | menu | "Drucken", "Text zeigen" |
+| Picture taller than the screen | scroll down | menu | "Drucken", "Nach oben", "Text zeigen" |
+| Globe, world clock, ISS, night sky, molecule, protein, crystal, solid, graph | the written answer | menu | "Zoom" (one step per choice) |
+| Physics scene | the written answer | menu | "Anders einstellen" (scenes with more than one setting) |
+| Wave lab | next wave | menu | "Ton an"/"Ton aus" (keeps the menu open), "Text zeigen" |
+| Music | pause / play | menu | "Lautstärke", "Farbige Noten", "Text zeigen" |
+| Recipe, timeline, dino fact sheet, Wolfram | next page (the text after the last) | menu | "Drucken" (Wolfram), "Zurück" (from page 2), "Text zeigen" (before the last page) |
+| Anatomy | the other view, then the text | menu | "Zoom", "Text zeigen" (while the click leads to the other view) |
+| Timer list, 2+ timers | next timer | menu | "Timer löschen" |
+| Timer list, 1 timer | menu | menu | "Timer löschen" |
+| "Keine Timer aktiv." | home screen | home screen | no menu |
+| Printer, page size and zoom lists | next printer / size / value | one step back / cancel | no menu |
+| Vocabulary trainer and shop game screens | their C job ("?", next), else their B job (their menu) | their B job (their own menu) | no menu |
+| Menus and lists (home menu, tour menu, trainer and shop lists) | next row | close / back | — |
+
+- Settings: "Einstellungen" in the menu. The triple press of C (of B on the StickS3) is gone. Error hints say "B halten, dann Einstellungen." / "Hold B, then choose Settings."
+- WiFi reset: the 3-second hold of B anywhere is gone. Only on the setup page (AP mode): holding B for 5 s asks "WLAN-Daten löschen und neu starten?" (`confirmWifiReset()`): A = yes, a click of B or 10 s = no.
 
 # Requirements for Feature Image Downsampling 
 
@@ -64,7 +100,7 @@
 - Anthropic: Messages API, `x-api-key`, `anthropic-version: 2026-10-21`, `max_tokens` >= 2048 (thinking is always on), `output_config.effort: low`, no sampling parameters; server-side refusal fallback (`fallbacks: "default"` + beta header) on Opus 5.x / Sonnet 5.5 / Fable 5.x; `refusal` stop reason shows a friendly message
 - Responses are parsed with ArduinoJson (text blocks concatenated for Anthropic); the answer JSON may be wrapped in text or code fences
 - Errors: 401/403 "API key rejected", 429 "Too many requests", 402 or Zitro 429 "Zitro quota reached"
-- On screen, "API key rejected" adds the way to fix it: "Triple-press the side button for settings."
+- On screen, "API key rejected" adds the way to fix it: "KI-Schlüssel abgelehnt. B halten, dann Einstellungen." / "API key rejected. Hold B, then choose Settings." (2026-12-15; was "Triple-press the side button for settings.")
 
 ### Tests
 - Host unit tests (no hardware): `test/host/run_tests.sh` covers request bodies per provider, response parsing (thinking blocks, refusals, HTTP errors, non-JSON bodies), answer-JSON parsing (code fences, string/float values), and the memory window (expiry, capacity, UTF-8 truncation, switches)
@@ -84,7 +120,7 @@
   - Configurable via web interface
   - Affects RECORD_SECONDS and RECORD_SAMPLES globals
 - **Button A during recording**: one tap restarts the recording; a second tap within 500 ms cancels it and shows the last answer (or the home screen). Further taps of the burst are swallowed.
-- **Button B during recording** (both recorders, `recordAudio()` and `recordSpeech()`): cancels at once, like A's double tap. `releaseButtonBAfterCancel()` waits for B's release and forgets its clicks, so it doesn't open the home menu afterwards, and a long hold doesn't reset WiFi. Requested by the user on 2026-11-16
+- **Button B during recording** (both recorders, `recordAudio()` and `recordSpeech()`): cancels at once, like A's double tap. `releaseButtonBAfterCancel()` waits for B's release and forgets its clicks, so it doesn't open the menu afterwards. Requested by the user on 2026-11-16
 - **Wake press**: the Button A press that wakes the device (display, light or deep sleep) never starts a recording. Pending clicks are discarded after wake, and a 2 s cooldown applies after every wake.
 
 ### Language Settings
@@ -135,7 +171,7 @@
 - Setup hotspot (open WiFi) is named "zitro"; mDNS makes the setup page reachable at `zitro.local`. The WiFi QR code (`WIFI:T:nopass;S:zitro;P:;;`, QR version 3, 93x93 px) is made by `generate_wifi_qr.py` and `convert_wifi_qr.sh`
 - Setup page follows zitro.spot (webpage2/styles.css): paper palette, Sniglet headings, lemon-shaped citrus buttons. Sniglet is served from flash (`setup_fonts.h`, `/f/sniglet-400.woff2`, `/f/sniglet-800.woff2`, made by `scripts/make_setup_fonts.py`) because setup mode has no internet
 - Home screen (`drawHomeScreen()`, drawn whenever `MAIN_QUESTION` is shown): "[lemon] Press [M5] button" on one line: small citrus lemon (#f2b705, with leaf), then "Press", a keycap labeled "M5" like the stick's front button (rounded dark grey face with white outline, smaller DejaVu 12 text, 2 px mid-grey key side showing bottom and right), then "button"; "to ask a question"; half-line gap; shake icon (`shakeIcon`, phone slightly tilted) + "Shake for a surprise."
-  - One click of Button B there opens the home menu (see Requirements for the Home Menu)
+  - A click of Button B there opens the menu, and so does holding it (see Requirements for the Buttons on Both Sticks and for the Home Menu)
   - On the StickS3 the key looks like its front button (`drawFrontKeycap()`): an upright blue pill with no label, face 7 px wide and as tall as the M5 key's face, corner radius 3, fill `0x3C7F`, the same 2 px mid-grey side bottom and right. The tour, the vocabulary trainer and the shop draw their keys with it too, so the StickS3 never shows "M5"
   - In German (Settings → language DE, the default): "[lemon] Drück die [M5] Taste", "und stell eine Frage", shake icon + "Schüttle mich!" ("Schüttle für eine Überraschung." is 281 px wide, the screen 240)
 - WiFi search icon (see WiFi in the Background): three arcs over a dot, 17x14 px, drawn with primitives, top right at (WIDTH-21, 3), left of the battery indicator when that shows. Only on the home screen, the recording screen, and the screens that wait for WiFi while showing something else ("Restoring...", "Restoring image..."). Pulses grey (90) to white and back every 1.4 s while searching, stays grey once a search found nothing. When the connection stands it turns into the connected icon
@@ -145,7 +181,7 @@
   - Connected: "Verbunden!" / "Connected!", the network's name, white symbol, full bar
   - Nothing found: "Kein bekanntes WLAN" / "No known WiFi found", "Öffne die Einrichtung..." / "Opening setup...", grey and still, no bar
 - Setup screen: "SETUP: Connect to:" / bold citrus (#f2b705) zitro / "and open:" / bold underlined citrus "zitro.local" / "Then press BUTTON" "to retry." (retry lines only with stored networks), WiFi QR code on the right. Opens at boot without stored networks or AI key, on request, or when a recorded question finds no known WiFi
-- "Opening settings" (Button C triple-press or voice request) uses the same QR screen with "Opening settings..." / "Connect to:" as its first lines, before the hotspot starts
+- "Opening settings" ("Einstellungen" in the menu, or a voice request) uses the same QR screen with "Opening settings..." / "Connect to:" as its first lines, before the hotspot starts
 - Recording progress: one slightly rounded box (3 px radius) per second, filled when recorded
 - Volume changes ("Lautstaerke auf N gesetzt.") show a 2x speaker icon (`volumeIcon`) left of the word-wrapped text, also when the response is redrawn later
 - Mic error: 2x broken microphone icon (`micBrokenIcon`) + "Mic error"
@@ -159,17 +195,17 @@
 - Print screens follow how the stick is held: landscape (rotation 1/3, from accel x) or portrait (rotation 0/2, from accel y, `getPortraitRotation()`); the timer screens (set, alert, list) do the same; all other screens stay landscape
 - Portrait printer list: one printer at a time as a white card (2x printer icon, name word-wrapped to up to 3 lines), position dots on the side away from Button A; status screens put the icon above the text
 - Button hints are tabs at the screen edge next to the physical button:
-  - Rotation 3 (landscape, buttons left): A ✓ left-middle, C ▼ top-left, B ✕ bottom-center
-  - Rotation 1 (landscape, buttons right): A ✓ right-middle, C ▼ bottom-right, B ✕ top-center
-  - Rotation 0 (portrait, A at the bottom): A ✓ bottom-center, C ▶ left edge low, B ✕ right-middle
-  - Rotation 2 (portrait, A on top): A ✓ top-center, C ▶ right edge high, B ✕ left-middle
-  - The C (next) tab is hidden with only one printer
-  - On the StickS3, B's tab sits lower and is as long as the key, and C's tab isn't drawn (see "Requirements for Supported Boards")
-- Button C triple-press (open settings) only counts where Button C has no other job (`buttonCCountsForSettings()` in `button_rules.h`): not in the printer list, the timer list or a timer alert (C is "next"), and not while the answer has a picture or 3D model (C scrolls or switches views). There the settings open by voice
+  - Rotation 3 (landscape, buttons left): A ✓ left-middle, B bottom-center
+  - Rotation 1 (landscape, buttons right): A ✓ right-middle, B top-center
+  - Rotation 0 (portrait, A at the bottom): A ✓ bottom-center, B right-middle
+  - Rotation 2 (portrait, A on top): A ✓ top-center, B left-middle
+  - Since 2026-12-15 (`drawPrintButtonHints()` → `drawOwnScreenTabs()`): a click of B is the next printer (▼), holding B cancels (▬ ✕), and B's tab shows both. With only one printer there is no next job, so a click cancels too and the tab shows ✕ alone. No C tab (it was ▼ next, top-left / bottom-right)
+  - On the StickS3, B's tab sits lower and is as long as the key (see "Requirements for Supported Boards")
+- The triple press of Button C that opened the settings (`buttonCCountsForSettings()`) is gone since 2026-12-15: "Einstellungen" in the menu, or by voice
 - While the printer list is open, shake, rotate-to-toggle and roll are ignored; turning the stick (every 200 ms check) redraws the list in the new orientation, and does not count toward the text/image toggle
 
 ### Print Pages
-- After the printer list, Button A opens a size list; Button A there prints (Zoom opens a percentage picker first). Button B goes one step back, Button C steps through the choices. Same tabs, rotations and gesture guards as the printer list; the last size and zoom are remembered (Preferences namespace `print`)
+- After the printer list, Button A opens a size list; Button A there prints (Zoom opens a percentage picker first). Holding B goes one step back, a click of B steps through the choices (until 2026-12-15: B back, C next). Same tabs, rotations and gesture guards as the printer list; the last size and zoom are remembered (Preferences namespace `print`)
 - Sizes: Fit to page (contain), Fill page (cover, cropped), Half + text, Half page, Zoom 10/25/33/50/66/75/100/125/150/200% of the Fit size (centered, cropped evenly above 100%). Each row has a page pictogram showing the picture's position
 - Half + text / Half page: picture contained in the top half of the sheet. Half + text puts the answer in small text (Roboto 14 pt glyphs x2, about 2.7 mm lines) starting just below the middle
 - Every page ends with a grey footnote (Roboto 10 pt glyphs x2) in the device language: image credit, "Printed with" / "Gedruckt mit", the home screen lemon in colour, underlined https://zitro.spot. Credit: "Wolfram|Alpha", "AI-generated" / "KI-generiert", or Wikipedia/Wikimedia Commons plus the link to the file's description page, derived from `currentImageUrl`
@@ -240,7 +276,7 @@
   - Mic error → "Mikrofehler", "No known WiFi found." → "Kein bekanntes WLAN gefunden.", "Couldn't hear. Try again." → "Nicht verstanden. Versuch es nochmal.", "Retrying WiFi connection..." → "Verbinde das WLAN nochmal...", "Connected!" → "Verbunden!", the welcome screen without an AI key, "Not enough memory for the 3D view." and the image errors
   - Printing: "Ich suche...", "Drucke...", "Gesendet!", "Drucken ging nicht", "Kein Drucker gefunden", "Kein Bild"
   - Texts that were German only now have English: "No timers running.", "All timers cleared.", "Sleeping z z z"
-  - Not yet: the setup screen (built-in font 2 has no umlauts), the image decode errors, and the error hints with "Triple-press the side button" (the button UI module owns that wording)
+  - Not yet: the setup screen (built-in font 2 has no umlauts), the image decode errors, and the error hints, now "B halten, dann Einstellungen." / "Hold B, then choose Settings." (2026-12-15; the German "voice needs a key" hint has no button instruction yet)
 
 ### Language-Specific Prompt Handling
 - German (DE): No prompt modification (system default)
@@ -521,13 +557,8 @@ Design: `docs/superpowers/specs/2026-11-05-3d-view-design.md`. Molecules are des
 - **ISS live**: [docs/features/iss.md](docs/features/iss.md). The zitro.spot server (`webpage2/api/iss.php`) turns NASA's ephemeris into a track; the written answer is computed, never the AI's. With `?places=1` it also names the place under the track from Natural Earth (`webpage2/data/iss`, made by `scripts/make_iss_places.py`); disputed regions inside a country stay blank
 - **Proteins, DNA and crystals**: [docs/features/protein.md](docs/features/protein.md)
 - **Night sky**: [docs/features/sky.md](docs/features/sky.md)
-- **Physics scenes and geometric solids**: [docs/features/physics.md](docs/features/physics.md). Includes the wave lab (`physics:wave-lab`, 2026-11-17): tilt for pitch and loudness, Button B for seven waves and patterns, a held sound switched in its menu
-- **A view's own menu** (`view_menu.ino`, `view_menu_core.h`, 2026-11-17): a view whose feature has its own rows (`EduFeature.menuRowCount/menuRowLabel/menuRowChoose`; today only the wave lab's "Ton an"/"Ton aus") opens a menu over itself when Button B is held, and, until the button module removes Button C, on Button C (the StickS3's double press of B). Matthias: "C is not available on S3. Instead, use the menu to toggle sound on/off, etc."
-  - Rows: the feature's rows (the first preselected), "Text" (back to the written answer), "Schliessen". Labels are read on every redraw, so a row can switch; a feature row that returns true keeps the menu open.
-  - Presses as the home menu (`menuPressRead()`): each click of B is the next row, holding B closes, A chooses; B's clicks are forgotten as they come and holding B never runs on into the WiFi reset (`buttonBHeldForMenu`). A's late single click never starts a recording.
-  - The view keeps running under the menu (its sound too), drawn on the same sprite with the menu's tabs (A ✓, B ▼).
-  - It closes by itself after 20 s without a press, when the screen goes dark, when a timer alert comes, and when the view ends.
-  - Interim: the button module's shared menu (feature/button-ui, ai-stick-0a) is to take the feature's rows over, with the hooks shaped for that (agreed 2026-11-17)
+- **Physics scenes and geometric solids**: [docs/features/physics.md](docs/features/physics.md). Includes the wave lab (`physics:wave-lab`, 2026-11-17): tilt for pitch and loudness, a click of B for seven waves and patterns, a held sound switched by "Ton an"/"Ton aus" on top of the menu
+- **A view's own menu rows** (`EduFeature.menuRowCount/menuRowLabel/menuRowChoose`; today only the wave lab's "Ton an"/"Ton aus"): since 2026-12-15 they sit on top of the one menu that holding B opens (see "Requirements for the Buttons on Both Sticks"). Labels are read on every redraw, so a row can switch; a row whose choose returns true keeps the menu open. (2026-11-17 to 2026-12-15 the view had its own menu, `view_menu.ino`, with "Text" and "Schliessen", running over the view with its sound; replaced.)
 - **Timelines with pictures**: [docs/features/timeline.md](docs/features/timeline.md)
 - **Dinosaur fact sheets** (picture, facts, size next to a 1.70 m person, fun fact): [docs/features/dino.md](docs/features/dino.md)
 - **Organs, skeleton and cells**: [docs/features/anatomy.md](docs/features/anatomy.md)
@@ -552,14 +583,14 @@ Design: `docs/superpowers/specs/2026-11-05-3d-view-design.md`. Molecules are des
 - Up to 200 atoms and 250 bonds, otherwise not available. Atoms, bonds and hydrogens are never dropped
 
 ## View (`model_view.ino`, pure logic in `model_core.h`)
-- `DisplayMode` `SHOW_MODEL`. An answer with a model opens straight in the view. Button C goes to the text and back, rotate-to-toggle enters from the text, Button B click zooms (3 steps), Button B hold does nothing yet, 3 s still resets WiFi; three quick Button C presses do not open settings here
+- `DisplayMode` `SHOW_MODEL`. An answer with a model opens straight in the view. A click of B does the view's C job (the text and back, or the feature's own: next page, other view), rotate-to-toggle enters from the text; the B job (zoom, 3 steps, or the feature's own) is a row on top of the menu that holding B opens (see "Requirements for the Buttons on Both Sticks")
 - Shake, roll, rotate-to-toggle and landscape flip are off; rotation locks on entry
 - The globe views (globe, world clock, ISS: `EduFeature.levels`) stay level inside that locked rotation. The globe sits in the middle of the screen at a fixed size (`GLOBE_LEVEL_RADIUS`, between the top and the bottom line) and is drawn turned by the stick's roll, so turning the stick in its own plane, or holding it upright, leaves the globe exactly where it is with north up. Gravity in the screen's plane alone sets the roll, ignoring readings off 1 g by more than 0.35 g (shakes); lying flat (under 0.35 g in the plane) the roll holds. The gyro isn't used for it: an offset like the Plus2's start-up zero would turn the picture by itself. Tilt and swivel turn the globe as before, in the upright picture's axes; the in-plane turn no longer spins it. The text, the pin, the markers, the bottom line and the button tabs snap to the nearest of the four ways to read (the sprite's own rotation) once the stick is 55 degrees past the last one; the tabs stay next to the physical buttons. Pure logic in `levelStep`/`levelMatrix`/`levelToReading` (`model_core.h`, `tests/model/run.sh`); serial `roll <degrees>` / `roll off` forces the roll for screenshots. During the tour the text stays in landscape. Requested by the user on 2026-11-15
 - The globe views draw the home city as a small white house with a black rim, upright for the viewer, under the pin; only on the near side and never as an arrow. Requested by the user on 2026-11-15. Where it would sit on the pin's or the station's tip (within `GLOBE_HOME_SIZE / 2 + 2` px each way, some 900 km at the first zoom) it is left out, so it doesn't blur where the pin points (found in the stick test on 2026-11-16; not yet confirmed by the user)
 - Text in the globe views (world clock, ISS) has a 1 px black rim and no box behind it: boxes cut notches out of the centred globe and wiped the top of the line below (stick test 2026-11-16). In landscape the ISS's top right uses the whole width beside "ISS", so "422 km hoch" fits
 - One non-blocking frame per `loop()`, at most 25 per second. Measured on the Plus2 at full speed: 50 atoms 58-62 fps, 100 atoms 51-55 fps, 200 atoms 42-46 fps
 - Gyro integrated, 2x gain. It turns by itself at 0.35 rad/s only once the hand has stayed under 3 deg/s for 3 s (`modelIdleTurnAllowed`, `button_rules.h`), so what the hand turned to stays in view. The anatomy cutaway's rocking waits the same way (`modelIdleTurning`). Opening the view counts as long ago: lying still, it turns at once. Requested by the user on 2026-11-07
-- Button tabs in every result view, like the print menu's: for 3 s when the view opens (also after Button C back from the text and after a wake) and for 3 s after each Button B or C press, then gone so the content has the whole screen. Button A: microphone (new question), filled. B and C: the feature's `hints()`; without one, a magnifier for zoom (no `buttonB`) and text lines for the written answer (no `buttonC`). Paging views (recipe, timeline, Wolfram) show ▲ back, none on the first page, and ▼ next, or text lines on the last page. Anatomy shows a half-filled circle while Button C leads to the other view. Physics scenes show ▼ for Button B when the scene has more than one setting. Music: pause or play, and the volume speaker. Tabs cover the content for those 3 s, the bottom line included. Hold and double-click actions have no tab. A view that keeps its picture (Wolfram) redraws once when the tabs go (`modelViewRedraw`). Requested by the user on 2026-11-07
+- Button tabs in every result view, like the print menu's: for 3 s when the view opens (also after coming back from the text and after a wake) and for 3 s after each job of B (a click, or a row chosen in the menu), then gone so the content has the whole screen. Button A: microphone (new question), filled. The view's two jobs come from the feature's `hints()` (`modelJobKinds()`); without one, zoom (no `buttonB`) and the written answer (no `buttonC`). Paging views (recipe, timeline, Wolfram) have back (none on the first page) and next, or the written answer on the last page; anatomy the other view (a half-filled circle) while there is one; physics scenes "next setting" when the scene has more than one; music pause or play and the volume. Since 2026-12-15 only B has a tab (`drawJobTabs()`): the click's job (text lines, ▼ next, pause/play; on a timeline the arrows point left and right), then the hold bar ▬ and ⋯ for the menu. The other job is a menu row with its tab symbol as icon (the volume speaker as the "Lautstärke" row's icon). C has no tab. Tabs cover the content for those 3 s, the bottom line included. A view that keeps its picture (Wolfram) redraws once when the tabs go (`modelViewRedraw`). Requested by the user on 2026-11-07
 - The sprite (internal RAM, PSRAM as fallback) lives only while the view is on screen: freed for questions, timer alerts and setup. No memory: a short note, then the text
 - Atoms in PubChem colours (`atom_table.h`, made by `scripts/make_atom_table.py`), dark rim for depth, no highlight on small atoms because it reads as a + sign. Footer: label, source, element letters in colour; a smaller ASCII font unless the label needs the full font. The label is shortened with "..." to fit; when not one letter of it fits (a turned globe view with an umlaut name), the footer shows the source alone, in the small font if it can (`eduFooterFit`, `model_core.h`)
 
@@ -569,7 +600,7 @@ Design: `docs/superpowers/specs/2026-11-05-3d-view-design.md`. Molecules are des
 
 ## Tests
 - `tests/model/run.sh`: reference parsing, SDF parsing with real PubChem files and broken input, rotation, depth order, colours
-- Serial commands: `model <kind:query>`, `ask <question>` (typed question instead of the mic), `forget` (clear conversation memory), `pressb`, `pressbb` (double click), `pressc`, `holdc` (the view's button actions), `speaker` (volume and whether a tone is sounding), `modelbench <atoms>`, `modelgyro`, `modelhost <host>`, `modelnomem 1`
+- Serial commands: `model <kind:query>`, `ask <question>` (typed question instead of the mic), `forget` (clear conversation memory), `pressb`, `pressbb` (coloured notes, was the double click), `pressc` (the view's B and C jobs, straight to the view), `bpress click|hold` (Button B through the router), `speaker` (volume and whether a tone is sounding), `modelbench <atoms>`, `modelgyro`, `modelhost <host>`, `modelnomem 1`
 
 ---
 
@@ -577,11 +608,10 @@ Design: `docs/superpowers/specs/2026-11-05-3d-view-design.md`. Molecules are des
 
 Requested by the user on 2026-11-15: "Beim Hauptscreen der Button B soll das Menü zeigen, mit Settings, aber auch mit 10+ Fragen, die die Multimedia-Sachen auslösen", then the functions "direkt ins Menü nach B", "Timer anzeigen" prominent, and a line above the questions instead of a sub-list. Spec: `docs/superpowers/specs/2026-11-15-home-menu-design.md`.
 
-- **Opening:** one click of Button B on any `SHOW_TEXT` screen (`buttonBClicked()`, both sticks): the home screen and every written answer, where B had no job. Or serial `home`.
+- **Opening:** since 2026-12-15 it is the one menu on both sticks ("ein Menü überall", see "Requirements for the Buttons on Both Sticks"): holding B opens it on every screen, with the screen's own rows on top (`homeMenuOpenWith()`); a click opens it where the screen has nothing to go forward to (the home screen, a plain written answer). Or serial `home`.
   - Not the home screen alone, because `response` keeps the last answer: after one answer, the home screen can't be told apart from it.
-  - Except on "Keine Timer aktiv." (`noTimersShown()`): a passing note, where B goes back to the home screen (`goHomeScreen()`: no answer kept). The note also drops the last answer's picture and 3D view, so no rotate or cube hint shows on it. User, 2026-11-16. Its only tab is B's, ◀ (`HINT_BACK`), drawn by `drawScreen()` for that text (`drawNoTimersTab()`); A asks something new here as everywhere and has no tab (user, 2026-11-16: "still shows no button GUI")
-  - The button module (`feature/button-ui`) will open it through `homeMenuOpen()` with its own press reader.
-- **Code:** `home_menu.ino`. Rows, questions and presses are pure in `home_menu_core.h`, with host tests in `tests/home_menu/run.sh`. While it is open, `loop()` hands over to `homeMenuTick()` after the shop block, as for the trainer.
+  - Except on "Keine Timer aktiv." (`noTimersShown()`): a passing note, where any press of B (click or hold) goes back to the home screen (`goHomeScreen()`: no answer kept). The note also drops the last answer's picture and 3D view, so no rotate or cube hint shows on it. User, 2026-11-16. Its only tab is B's, ◀ (`HINT_BACK`), drawn by `drawScreen()` for that text (`drawNoTimersTab()`); A asks something new here as everywhere and has no tab (user, 2026-11-16: "still shows no button GUI")
+- **Code:** `home_menu.ino`. Rows, questions and presses are pure in `home_menu_core.h`, with host tests in `tests/home_menu/run.sh`. While it is open, `loop()` hands over to `homeMenuTick()` right after `buttonRouterPass()`, before the timer list, the tour, the trainer and the shop, so it works over any screen (2026-12-15; before, after the shop block).
 - **Rows:**
   1. Timer anzeigen / Show timers: `showTimerList(false)`.
   2. Tour starten / Start the tour: `guideStartNow()`.
@@ -591,20 +621,21 @@ Requested by the user on 2026-11-15: "Beim Hauptscreen der Button B soll das Men
   6. Menü schliessen / Close menu.
   - A grey line (0x7BEF) above row 7.
   - Rows 7–22: the 16 example questions (`HOME_QUESTIONS`).
-  - Row 1 is preselected.
+  - Row 1 is preselected, or the screen's first row when it has rows on top. Those come before row 1, with a grey line under them; they get the tab symbol of their job as icon, a small printer for "Drucken", three coloured dots for "Farbige Noten".
+  - "Menü schliessen" (and holding B) returns to the screen underneath; every other row below the line leaves it (`inTimerListMode` off, an open 3D view ended).
 - **Look:** as `vocabDrawMenu`.
   - Landscape, 3 rows at y 14 + k × 36.
   - The selected row is a white rounded rectangle 204 × 30 at x 20, with black ink.
   - Each row has its own 20 × 20 icon at x 26 (`HOME_ROW_ICONS`, `home_menu_icons.h`), drawn in the row's ink: a timer, a flag (tour), a parcel (surprise), 文A (words), gears (settings), a cross (close); for the questions a star, a satellite, a rocket, a moon, a camera, a T. rex, a heart, DNA, a crystal, a drop, an icosahedron, a parabola, mountains, a clock, a pan and a note. Material Symbols Rounded (Apache 2.0), the T. rex, the parabola and the icosahedron drawn in the same grid; made by `scripts/make_home_menu_icons.py`. Requested by the user on 2026-11-16 ("Icons ... für Settings (Zahnräder), Timer (Timer-Uhr), Tour, Überraschung (Päckli). Stretch goal: für Orion, etc. auch")
   - Label at x 50 in `getFont12pt()` (Roboto 10 pt), at most 174 px wide (checked by the host test).
   - Scroll bar at x 230.
-  - Tabs ✓ (A) and ▼ (B); no C tab.
+  - Tabs ✓ (A) and B: ▼ for a click, ▬ ✕ for holding; no C tab.
 - **Presses:**
   - Read by `menuPressRead(M5.BtnA.wasClicked(), M5.BtnB.wasClicked(), M5.BtnB.wasHold())` (pure, `home_menu_core.h`), on both sticks. The user, 2026-11-16: "in the menu double button b shouldn't have it's own function".
   - B click: next row at once, wrapping. No double-click window to wait for: two quick clicks are two rows.
   - Closing: holding B, or "Menü schliessen". Button C isn't read.
-  - `forgetButtonBClicks()` after every B press, so the menu's clicks never come back to `loop()` as a single, double or triple press (the setup page) once it has closed.
-  - A hold that closes the menu sets `buttonBHeldForMenu`. Until B is released, `loop()`'s 3-second WiFi reset doesn't count that press.
+  - `forgetButtonBClicks()` after every B press, so the menu's clicks never come back to `loop()` once it has closed.
+  - (Until 2026-12-15 a hold that closed the menu set `buttonBHeldForMenu` against the 3-second WiFi reset; both are gone.)
   - A: choose. It is read as `M5.BtnA.wasClicked()`, with `discardButtonA(0)` before and after.
 - **Questions:**
 
@@ -645,7 +676,7 @@ Requested by the user on 2026-11-15: "Beim Hauptscreen der Button B soll das Men
 - **Moved out for it, with no change in behaviour:**
   - `showTimerList(bool playAudio)`, from the voice path. "Keine Timer aktiv." / "No timers running." now follows the language.
   - `showSurprise()`, from the shake block. It returns true where the block used to end the loop pass.
-  - `openSettings()`, from the triple press.
+  - `openSettings()`, from the triple press (gone since 2026-12-15; "Einstellungen" is the way now).
 - **Example pictures:** `imageQuery` is an English Wikipedia title, because `searchWikipedia` asks en.wikipedia.org's summary for that exact title. All were checked live on 2026-11-15 and have a picture, except "Twinkle, Twinkle, Little Star". The song is built in and doesn't need one.
 
 # Requirements for Timer/Reminder System
@@ -688,7 +719,7 @@ Voice-controlled timer and reminder system. Users set timers via natural languag
 - ✓ tab next to Button A (same edge tabs as the print screens); no instruction text
 - Alert sound: embedded WAV (16-bit PCM mono 16kHz, ~0.93 seconds), repeated with a 0.3 s pause until dismissed. Non-blocking, so the blink and Button A keep working; Button A cuts the sound off at once
 - The sound keeps going while the display sleeps and ends when the stick enters light sleep (default 90 s without a button press), because light sleep switches the speaker off. Waking the stick with the alert still open starts it again
-- Alert stays on screen until Button A is pressed to dismiss
+- Alert stays open until Button A is pressed to dismiss, but the sleep timers keep running (decided 2026-11-15: no longer ring or stay-awake time): the display sleeps after the display timeout, light sleep ends the sound, and with no other timers pending the deep sleep deadline ends the alert unseen
 - During alert, all other button actions are blocked
 
 ## Timer List View
@@ -696,10 +727,11 @@ Voice-controlled timer and reminder system. Users set timers via natural languag
 - One timer per screen as a white rounded card: stopwatch icon (2x `timerIcon`), label (10 pt), remaining time (14 pt), dots for index/total when more than one timer
 - Landscape: dots centered horizontally in the card. Portrait: stopwatch above label (up to 2 lines) and time, dots above or below the card on the side away from Button A (like the printer list)
 - Remaining time redraws every second (also follows the stick: landscape flip, portrait)
-- Edge tabs next to the buttons, same layout as the printer list: ✓ Button A (back), ▼ Button C (next, hidden with one timer), trash can Button B (delete)
-- Button C: navigate to next timer
-- Button B: delete the currently displayed timer
+- Edge tabs next to the buttons, same layout as the printer list: ✓ Button A (back); B's tab (`drawJobTabs(timerListJobs())`): ▼ next and ▬ ⋯ with two or more timers, ⋯ alone with one
+- A click of B: the next timer (with two or more timers). With one timer, a click opens the menu
+- Holding B: the menu, with "Timer löschen" on top (deletes the timer shown). A click never deletes a timer. "Menü schliessen" returns to the list
 - Button A: exit list view, return to previous screen
+- Until 2026-12-15: C next, B delete (replaced)
 
 ## Sleep Mode Interaction
 
@@ -724,12 +756,15 @@ Design: `docs/superpowers/specs/2026-11-08-guided-tour-design.md`. Logic in `gui
 
 - Ask (one real recording and AI answer) > Answer > Photo > Sky (`sky:Orion`) > Music (`music:twinkle-twinkle`) > Grid (4 pages, 2x2) > Done. Only the first question calls the AI
 - Not heard or mic error: Retry screen. Cancelled: back to Ask
-- During the tour, `loop()` hands over to `guideTick()` right after the timer blocks: no other button handler runs. Button C doesn't count towards opening the settings, holding Button B doesn't reset WiFi, and tabs stay on the screen
-- C is next. Button A opens the menu, except on Ask, Retry and Done, where it records or starts the first normal question. Button B opens the menu everywhere
-- Menu: Continue (preselected), One step back (not on Ask), End tour. A confirms, C moves and wraps, B closes
+- During the tour, `loop()` hands over to `guideTick()` right after the timer blocks: no other button handler runs, and tabs stay on the screen
+- The state machine still speaks of the Plus2's old buttons: C is next, Button A opens the menu, except on Ask, Retry and Done, where it records or starts the first normal question, and B opens the menu everywhere. `guideS3Button()` maps the real presses onto them
+- Both sticks (since 2026-12-15; the StickS3 alone since 2026-11-24, user: "update to new menu logic"): B reads as in every menu (`menuPressRead()`, `home_menu_core.h`), and C isn't read. A click is next wherever C is next, at once, and opens the menu where there is no next step (Ask, Done); the first click on a quote screen skips the quote. Holding B for 1 s opens the menu, and closes it when it is open. In the menu, a click moves to the next row and A confirms. Two clicks are two steps: there is no double press in the tour, so tapping fast through the grid never lands in the menu. Each click of B is forgotten as soon as it is read (`forgetButtonBClicks()`), so it never comes back as a double or triple press after the tour. B's tab shows what a click does, and there is no C tab. Where holding does something else (the steps with ▶, and the menu), B's tab has two fields: "1×" and the click's symbol first (left or top), then a 9 × 3 px bar for holding and its symbol, with a thin line between (`guideS3TabBHold()`, `kindBHold` of `drawButtonHints()`; the bar is the hold mark the user picked on 2026-11-22). So the steps with a next step show 1× ▶ │ ▬ ⋯, and the menu 1× ▼ │ ▬ ✕; Ask and Done show ⋯ alone. (2026-11-14 to 2026-11-24 the tour counted once, twice and held with a 400 ms window; replaced.)
+- Menu: Continue (preselected), One step back (not on Ask), End tour. A confirms, a click of B moves and wraps, holding B closes
+- When the tour ends, pending clicks of Button B are forgotten, like Button A's, so they can't act on the next screen
 - One step back: grid page n to n-1, grid page 1 to Music, Music to Sky, Sky to Photo, Photo to Answer (to Retry without an answer), Answer and Retry to Ask, Done to the last grid page. It brings back the child's own result
-- A quote screen comes before Photo, Sky and Music (1.9 s, C skips it, not when going back). Music stops while the menu is open
-- Grid slides with C or tilting (timeline gesture), and the pages have no back button
+- A quote screen comes before Photo, Sky and Music (1.9 s, a click of B skips it, not when going back). Music stops while the menu is open
+- Grid slides with a click of B or tilting (timeline gesture), and the pages have no back button
+- Grid tiles (2026-12-15): the print tile says "Bild zeigen, B halten > Drucken" / "Show picture, hold B > Print"; the camera tile is replaced by a music tile, "Musik" / "Spiel Twinkle Twinkle" (there is no camera code); on the StickS3 "M5" in a tile's sentence reads "Blaue Taste" / "blue key" ("Blaue Taste zweimal schnell")
 
 ## Sleep
 
@@ -741,7 +776,7 @@ Design: `docs/superpowers/specs/2026-11-08-guided-tour-design.md`. Logic in `gui
 - Moon picture: `guide_moon.h`, made by `scripts/make_guide_moon.sh` from `File:Moon nearside LRO.jpg` (Wikimedia Commons, public domain, NASA/GSFC/Arizona State University)
 - Tile sentences use `DejaVu9` (ASCII only); the test checks titles and sentences against the real fonts
 - No world wars in the tour's examples
-- Serial for tests: `guide` starts the tour, `guidekey a|b|c` presses a button, `guidetype <text>` stands in for the next recording
+- Serial for tests: `guide` starts the tour, `guidekey a|b|c` presses a button of the state machine, `guidekey o|h` presses B as a click or a hold, `guidetype <text>` stands in for the next recording
 
 ---
 
@@ -759,10 +794,11 @@ spike results: [docs/features/vocab.md](docs/features/vocab.md).
 
 ## What changes for existing behaviour
 
-- In the trainer, Button A answers instead of asking a new question (like the tour); B opens the trainer's menu, C is
-  "I don't know". The menu and the choice of books and lists (`vocabListActive()`) press as the home menu
-  (`menuPressRead()`): each click of B is the next row, holding B goes back, A chooses, C isn't read; tabs ✓ and ▼
-  (user, 2026-11-16). Holding B doesn't reset WiFi and three presses of C don't open the settings there.
+- In the trainer, Button A answers instead of asking a new question (like the tour). The trainer keeps its two jobs,
+  B = its menu and C = "I don't know", pressed as everywhere since 2026-12-15 (`drawOwnScreenTabs()`): a click does
+  the C job where the screen has one, else the B job; holding B does the B job. The home menu doesn't open here. The
+  menu and the choice of books and lists (`vocabListActive()`) press as the home menu (`menuPressRead()`): each click
+  of B is the next row, holding B goes back, A chooses, C isn't read; tabs ✓ and ▼ │ ▬ ✕ (user, 2026-11-16).
 - Spelling records at 16 kHz for up to 15 s and stops after a pause, whatever the recording settings say. Normal
   questions are unchanged.
 - `transcribeAudio()` and `speakText()` gained parameterised versions (`transcribeSamples()` with language and prompt,
@@ -788,10 +824,11 @@ Screens drawn by the stick's own drawing code: `screenshots/shop/`.
 
 ## What changes for existing behaviour
 
-- In the game, Button A answers, B opens the game's menu, C is "?" (like the vocabulary trainer). Holding B doesn't
-  reset WiFi and three presses of C don't open the settings there.
+- In the game, Button A answers. Its two jobs, B = the game's menu and C = "?" (on the start screen: the next place),
+  press as in the vocabulary trainer since 2026-12-15: a click does the C job where there is one, else the B job;
+  holding B does the B job.
 - The game's menu presses as the home menu (`menuPressRead()`): each click of B is the next row, holding B goes back,
-  A chooses, C isn't read; tabs ✓ and ▼ (user, 2026-11-16)
+  A chooses, C isn't read; tabs ✓ and ▼ │ ▬ ✕ (user, 2026-11-16)
 - The answer JSON has a new field `shop`; the prompt has one more rule.
 - `speakTextVoiced()` takes the voice; `speakTextStyled()` and `speakText()` still use "nova".
 - The vocabulary trainer's recording loop moved to `record_speech.ino` (`recordSpeech()`), unchanged, with the screen

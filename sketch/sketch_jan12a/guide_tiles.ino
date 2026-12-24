@@ -109,11 +109,13 @@ void guideDrawIcon(M5Canvas& c, const char* id, int x, int y) {
     c.fillCircle(x + 19, y + 11, 2, blue);
     c.fillCircle(x + 18, y + 18, 2, green);
     c.fillCircle(x + 10, y + 19, 2, guideRgb(c, 0x101010));
-  } else if (name == "camera") {
-    c.fillRoundRect(x + 1, y + 7, 24, 16, 3, light);
-    c.fillRect(x + 9, y + 3, 8, 5, light);
-    c.fillCircle(x + 13, y + 15, 5, guideRgb(c, 0x101010));
-    c.fillCircle(x + 13, y + 15, 3, blue);
+  } else if (name == "music") {  // Two eighth notes on a beam
+    c.fillEllipse(x + 7, y + 20, 4, 3, citrus);
+    c.fillEllipse(x + 19, y + 18, 4, 3, citrus);
+    c.fillRect(x + 10, y + 5, 2, 15, white);
+    c.fillRect(x + 22, y + 3, 2, 15, white);
+    c.fillTriangle(x + 10, y + 5, x + 24, y + 3, x + 24, y + 7, white);
+    c.fillTriangle(x + 10, y + 5, x + 10, y + 9, x + 24, y + 7, white);
   }
 }
 
@@ -129,8 +131,12 @@ static void guideDrawTile(M5Canvas& c, const GuideTile& t, int x, int y, bool ge
   c.setTextSize(1);
   c.setTextColor(guideRgb(c, 0xD7D7D7));
   c.setTextDatum(textdatum_t::top_left);
+  String say = german ? t.sayDe : t.sayEn;
+#if ZITRO_STICKS3
+  say.replace("M5", german ? "Blaue Taste" : "blue key");  // the StickS3's front key has no label
+#endif
   String lines[2];
-  const int n = wrapToLines(c, german ? t.sayDe : t.sayEn, 109, lines, 2);
+  const int n = wrapToLines(c, say, 109, lines, 2);
   for (int i = 0; i < n; i++) c.drawString(lines[i], x + 4, y + 29 + i * 10);
 }
 

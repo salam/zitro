@@ -300,6 +300,99 @@ static void references_open() {
   CHECK(musicFindBuiltIn(ref.query) != nullptr);
 }
 
+// StickS3: Button B reads as in every menu (menuPressRead): a click stands for C where C has a job, holding for B
+// (spec: 2026-11-14-tour-sticks3-design.md, change of 2026-11-24)
+static void s3_click_goes_on_where_C_does() {
+  for (GuideStep st : {GUIDE_RETRY, GUIDE_ANSWER, GUIDE_PHOTO, GUIDE_SKY, GUIDE_MUSIC, GUIDE_GRID}) {
+    GuideState s = at(st);
+    CHECK(guideS3Button(s, MENU_PRESS_NEXT) == GUIDE_BTN_C);
+  }
+  for (GuideStep st : {GUIDE_ASK, GUIDE_DONE}) {
+    GuideState s = at(st);
+    CHECK(guideS3Button(s, MENU_PRESS_NEXT) == GUIDE_BTN_B);  // No next step there: the menu
+  }
+}
+
+static void s3_hold_is_the_menu_and_A_stays_A() {
+  for (GuideStep st : {GUIDE_ASK, GUIDE_RETRY, GUIDE_ANSWER, GUIDE_PHOTO, GUIDE_SKY, GUIDE_MUSIC, GUIDE_GRID, GUIDE_DONE}) {
+    GuideState s = at(st);
+    CHECK(guideS3Button(s, MENU_PRESS_BACK) == GUIDE_BTN_B);
+    CHECK(guideS3Button(s, MENU_PRESS_A) == GUIDE_BTN_A);
+  }
+}
+
+static void s3_menu_click_moves_and_hold_closes() {
+  GuideState s = at(GUIDE_PHOTO);
+  guidePress(s, guideS3Button(s, MENU_PRESS_BACK));
+  CHECK(s.menuOpen && s.menuSel == 0);
+  guidePress(s, guideS3Button(s, MENU_PRESS_NEXT));
+  CHECK(s.menuOpen && s.menuSel == 1);
+  guidePress(s, guideS3Button(s, MENU_PRESS_NEXT));
+  guidePress(s, guideS3Button(s, MENU_PRESS_NEXT));
+  CHECK(s.menuOpen && s.menuSel == 0);  // Three rows, wraps
+  guidePress(s, guideS3Button(s, MENU_PRESS_BACK));
+  CHECK(!s.menuOpen && s.step == GUIDE_PHOTO);
+}
+
+// Tapping fast walks the whole tour: every click is one step and none opens the menu, as there's no double press
+static void s3_walk_whole_tour_with_clicks() {
+  GuideState s = at(GUIDE_ANSWER);
+  int presses = 0;
+  while (s.step != GUIDE_DONE && !s.menuOpen && presses < 50) {
+    guidePress(s, guideS3Button(s, MENU_PRESS_NEXT));
+    presses++;
+  }
+  CHECK(s.step == GUIDE_DONE && !s.menuOpen);
+  CHECK(presses == 11);  // 3 steps with a quote (2 presses each), Music to Grid, 3 pages, Done
+  guidePress(s, guideS3Button(s, MENU_PRESS_NEXT));
+  CHECK(s.menuOpen);  // On Done, a click is the menu
+}
+
+static void s3_end_tour_from_menu() {
+  GuideState s = at(GUIDE_GRID, 1);
+  guidePress(s, guideS3Button(s, MENU_PRESS_BACK));
+  guidePress(s, guideS3Button(s, MENU_PRESS_NEXT));
+  guidePress(s, guideS3Button(s, MENU_PRESS_NEXT));
+  CHECK(s.menuSel == 2);
+  CHECK(guidePress(s, guideS3Button(s, MENU_PRESS_A)) == GUIDE_EV_FINISH);
+  CHECK(s.step == GUIDE_OFF);
+}
+
+static void s3_tab_shows_what_a_click_does() {
+  const int MENU = 19, LATER = 18, CANCEL = 1, NEXT = 0, NONE = -1;  // HINT_* values
+  CHECK(guideS3TabB(at(GUIDE_ASK), MENU, NONE) == MENU);
+  CHECK(guideS3TabB(at(GUIDE_RETRY), MENU, LATER) == LATER);
+  CHECK(guideS3TabB(at(GUIDE_ANSWER), MENU, LATER) == LATER);
+  CHECK(guideS3TabB(at(GUIDE_GRID, 3), MENU, LATER) == LATER);
+  CHECK(guideS3TabB(at(GUIDE_DONE), MENU, NONE) == MENU);
+  GuideState m = at(GUIDE_SKY);
+  m.menuOpen = true;
+  CHECK(guideS3TabB(m, CANCEL, NEXT) == NEXT);
+}
+
+// B's tab has a hold field where holding does something else than a click (Matthias: "show a one and two press
+// info", 2026-11-16, then "update to new menu logic", 2026-11-24)
+static void s3_tab_shows_hold_where_it_differs() {
+  const int MENU = 19, LATER = 18, CANCEL = 1, NEXT = 0, NONE = -1;  // HINT_* values
+  CHECK(guideS3TabBHold(at(GUIDE_ASK), MENU, NONE, NONE) == NONE);      // click and hold both open the menu
+  CHECK(guideS3TabBHold(at(GUIDE_RETRY), MENU, LATER, NONE) == MENU);   // click ▶, hold ⋯
+  CHECK(guideS3TabBHold(at(GUIDE_ANSWER), MENU, LATER, NONE) == MENU);
+  CHECK(guideS3TabBHold(at(GUIDE_GRID, 3), MENU, LATER, NONE) == MENU);
+  CHECK(guideS3TabBHold(at(GUIDE_DONE), MENU, NONE, NONE) == NONE);
+  GuideState m = at(GUIDE_SKY);
+  m.menuOpen = true;
+  CHECK(guideS3TabBHold(m, CANCEL, NEXT, NONE) == CANCEL);  // click ▼ next row, hold ✕ closes the menu
+  // The hold field is what holding really does: the Plus2's B, on every step
+  CHECK(guideS3Button(at(GUIDE_ANSWER), MENU_PRESS_BACK) == GUIDE_BTN_B);
+}
+
+// A quote ends on time: no press is being counted any more
+static void s3_quote_ends_on_time() {
+  CHECK(!guideQuoteEnds(1899, 1900));
+  CHECK(guideQuoteEnds(1900, 1900));
+  CHECK(guideQuoteEnds(5, 0xFFFFFFF0u));  // millis() wrapped since
+}
+
 int main() {
   ask_records_on_A_and_menu_on_B();
   ask_menu_has_no_back_row();
@@ -324,6 +417,14 @@ int main() {
   slide_converges_without_overshoot();
   tiles_are_complete_and_fit();
   references_open();
+  s3_click_goes_on_where_C_does();
+  s3_hold_is_the_menu_and_A_stays_A();
+  s3_menu_click_moves_and_hold_closes();
+  s3_walk_whole_tour_with_clicks();
+  s3_end_tour_from_menu();
+  s3_tab_shows_what_a_click_does();
+  s3_tab_shows_hold_where_it_differs();
+  s3_quote_ends_on_time();
   printf("guide: %d checks, %d failures\n", checks, failures);
   return failures ? 1 : 0;
 }

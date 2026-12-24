@@ -3,7 +3,7 @@ import { InstallError, PLUS2_VENDOR, S3_VENDOR, install, loadPackage, sendSettin
 
 // The firmware to install: a folder that installer/publish_web.sh has put online. Each release has its own, so a
 // page that's still open never mixes two versions.
-const FIRMWARE = 'downloads/firmware/2026-12-15-592d547/';
+const FIRMWARE = 'downloads/firmware/2026-12-24-c3f6097/';
 
 // Translated text for the chosen language (site.js loads it); English when there is none
 const T = (s) => (window.zitroT ? window.zitroT(s) : s);

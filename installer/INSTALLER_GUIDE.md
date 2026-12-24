@@ -81,7 +81,7 @@ python3 native_flasher/tests/run_tests.py    # no hardware needed
 ../test/host/run_tests.sh                    # firmware's settings rules
 ```
 
-The simulated stick can't show real USB timing. Checked on a real StickS3 on 2026-12-15 with installer 1.3: writing from manual download mode, the watchdog writes, the stub, `zitro-ping` over its USB, and the watchdog reset out of manual download mode (sent by hand with esptool's library). With UiFlow2 on it, the first try ends in `stalled` and the stick needs manual download mode. Not checked yet: 1.4's own restart on a real stick, real settings sent to a StickS3, and 1.3 or later on a Plus2.
+The simulated stick can't show real USB timing. Checked on a real StickS3 on 2026-12-15 with installer 1.3: writing from manual download mode, the watchdog writes, the stub, `zitro-ping` over its USB, and the watchdog reset out of manual download mode (sent by hand with esptool's library). With UiFlow2 on it, the first try ends in `stalled` and the stick needs manual download mode. On 2026-12-24 1.4's flasher installed the release firmware on a real StickS3 running Zitro, restarted it and got `zitro-ping` back. Not checked yet: 1.4's restart out of manual download mode on a real stick, real settings sent to a StickS3, and 1.3 or later on a Plus2.
 
 Testing on a real stick overwrites its firmware. Back up its settings first if they matter:
 

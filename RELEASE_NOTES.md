@@ -11,6 +11,7 @@
 - **Coloured notes on the StickS3 too**: hold the side button during a song and choose "Farbige Noten".
 - **A music tile in the tour**: on the tour's last pages, try "Spiel Twinkle Twinkle".
 - **Your StickS3 starts right after installing**: Install Zitro 1.4 now wakes your stick by itself, even after you held the power button to get it ready. It also checks that Zitro is really running, and tells you if one press on the power button is needed.
+- **Install Zitro on Windows**: open zitro.spot/install.html in Chrome or Edge, plug in your stick and click. No download needed. Choose Windows under "Get Zitro" and the e-mail takes you there too.
 - **Update your stick**: install Zitro again with the installer or on zitro.spot/install.html. Your WiFi and settings stay.
 
 ## Wed 23 Dec, 2026

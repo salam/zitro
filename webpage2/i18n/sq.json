@@ -25,7 +25,6 @@
   "1f97232a": "Lidhja e shkarkimit do të të vijë me e-mail. Do të marrësh lajme kur produkti përparon. E respektojmë privatësinë tënde. Mund të çabonohesh kurdo.",
   "4af28d5e": "Faleminderit! Lidhja e shkarkimit po vjen në kutinë tënde postare.",
   "491b44fd": "Faleminderit! Të dërguam një e-mail. Instaluesi për StickS3 është rrugës dhe do të të shkruajmë sërish sapo të jetë gati.",
-  "4f02f7e0": "Për momentin, Zitro instalohet nga një Mac. Më shumë në e-mail.",
   "8ee3507d": "zitro · 17 g · hyn në xhep, në zinxhir, në një shirit qafe",
   "b2c94434": "<span>0 feed-e</span><span class=\"proof-dot\">·</span><span>0 njoftime</span><span class=\"proof-dot\">·</span><span>0 reklama</span>",
   "8aac746a": "përgjigjet, pastaj errësohet",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Je tashmë te kompjuteri yt me Linux? <a href=\"install.html\">Instaloje Zitro menjëherë</a>.",
   "161731bf": "Instaloje Zitro nga shfletuesi yt",
-  "6b332c6d": "Krijuar për Linux",
   "1d16990a": "Vendose Zitro në stick-un tënd",
   "ba166b41": "Drejt nga kjo faqe, pa shkarkuar asgjë. Lidhe stick-un dhe fillo.",
   "b1500ae6": "Ky shfletues nuk e arrin dot stick-un tënd",
@@ -615,7 +613,9 @@
   "40d04970": "Faqja kontrollon së pari nëse është lloji i duhur i stick-ut dhe çdo pajisje tjetër e lë siç është. Pastaj e shkruan Zitro dhe i kërkon stick-ut të konfirmojë çdo pjesë. Nëse diçka e ndërpret, thjesht fillo nga e para: stick-u yt mund të instalohet gjithmonë sërish.",
   "d60ea0c9": "Ke një Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Merr aplikacionin «Install Zitro»</a>. Ai vendos në stick edhe rrjetin tënd WiFi dhe çelësin tënd IA.",
-  "cef96d57": "Vendose Zitro në M5StickC PLUS2 ose M5Stack StickS3 drejt nga shfletuesi yt. Krijuar për Linux, pa shkarkuar asgjë."
+  "6f58bc0b": "Je tashmë te kompjuteri yt me Windows? <a href=\"install.html\">Instaloje Zitro menjëherë</a> në Chrome ose Edge.",
+  "ae13957d": "Krijuar për Linux dhe Windows",
+  "36db3187": "Vendose Zitro në M5StickC PLUS2 ose M5Stack StickS3 drejt nga shfletuesi yt. Krijuar për Linux dhe Windows, pa shkarkuar asgjë."
  },
  "js": {
   "+ Full list": "+ Lista e plotë",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Hap skedarin e shkarkuar dhe nis “Install Zitro”. Lidhe stick-un me një kabllo të dhënash USB-C dhe ndiq aplikacionin. Zgjat rreth një minutë.",
   "Zitro for your {stick} is on its way": "Zitro për {stick} tënd është rrugës",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Faleminderit për interesin për Zitro! Instaluesi për {stick} nuk është ende gati, por është rrugës. Do të të dërgojmë një e-mail sapo të jetë gati.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Zgjodhe Windows: për momentin, Zitro instalohet nga një Mac (macOS 11 ose më i ri).",
   "All the best,": "Të fala të përzemërta,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Hape këtë faqe në kompjuterin tënd me Linux në Chrome, Chromium ose Edge. Lidhe stick-un me një kabllo të dhënash USB-C dhe kliko “Instalo Zitro”. Zgjat rreth një minutë."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Hape këtë faqe në kompjuterin tënd me Linux në Chrome, Chromium ose Edge. Lidhe stick-un me një kabllo të dhënash USB-C dhe kliko “Instalo Zitro”. Zgjat rreth një minutë.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Hape këtë faqe në kompjuterin tënd me Windows në Chrome ose Edge. Lidhe stick-un me një kabllo të dhënash USB-C dhe kliko “Instalo Zitro”. Zgjat rreth një minutë."
  }
 }

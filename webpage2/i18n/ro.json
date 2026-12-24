@@ -25,7 +25,6 @@
   "1f97232a": "Îți vom trimite un link de descărcare. Vei primi noutăți când produsul avansează. Îți respectăm confidențialitatea. Te poți dezabona oricând.",
   "4af28d5e": "Mulțumim! Linkul de descărcare e pe drum spre căsuța ta de e-mail.",
   "491b44fd": "Mulțumim! Ți-am trimis un e-mail. Programul de instalare pentru StickS3 e pe drum și îți scriem din nou imediat ce e gata.",
-  "4f02f7e0": "Deocamdată, Zitro se instalează de pe un Mac. Găsești mai multe în e-mail.",
   "8ee3507d": "zitro · 17 g · încape în buzunar, pe fermoar sau pe un șnur la gât",
   "b2c94434": "<span>0 feeduri</span><span class=\"proof-dot\">·</span><span>0 notificări</span><span class=\"proof-dot\">·</span><span>0 reclame</span>",
   "8aac746a": "răspunde, apoi se stinge",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Ești deja la computerul tău cu Linux? <a href=\"install.html\">Instalează Zitro chiar acum</a>.",
   "161731bf": "Instalează Zitro din browserul tău",
-  "6b332c6d": "Făcut pentru Linux",
   "1d16990a": "Pune Zitro pe stick-ul tău",
   "ba166b41": "Direct din această pagină, fără să descarci nimic. Conectează stick-ul și începe.",
   "b1500ae6": "Acest browser nu poate accesa stick-ul tău",
@@ -615,7 +613,9 @@
   "40d04970": "Pagina verifică mai întâi dacă este tipul potrivit de stick și lasă orice alt dispozitiv așa cum e. Apoi scrie Zitro și îi cere stick-ului să confirme fiecare parte. Dacă ceva întrerupe procesul, pur și simplu ia-o de la capăt: stick-ul tău poate fi oricând reinstalat.",
   "d60ea0c9": "Ai un Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Ia aplicația „Install Zitro”</a>. Ea pune pe stick și rețeaua ta WiFi, și cheia ta AI.",
-  "cef96d57": "Pune Zitro pe M5StickC PLUS2 sau M5Stack StickS3 direct din browser. Făcut pentru Linux, fără nimic de descărcat."
+  "6f58bc0b": "Ești deja la computerul tău cu Windows? <a href=\"install.html\">Instalează Zitro chiar acum</a> în Chrome sau Edge.",
+  "ae13957d": "Făcut pentru Linux și Windows",
+  "36db3187": "Pune Zitro pe M5StickC PLUS2 sau M5Stack StickS3 direct din browser. Făcut pentru Linux și Windows, fără nimic de descărcat."
  },
  "js": {
   "+ Full list": "+ Lista completă",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Deschide fișierul descărcat și pornește „Install Zitro”. Conectează dispozitivul cu un cablu de date USB-C și urmează aplicația. Durează cam un minut.",
   "Zitro for your {stick} is on its way": "Zitro pentru {stick} e pe drum",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Mulțumim pentru interesul față de Zitro! Programul de instalare pentru {stick} nu e încă gata, dar e pe drum. Îți trimitem un e-mail imediat ce e gata.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Ai ales Windows: deocamdată, Zitro se instalează de pe un Mac (macOS 11 sau mai nou).",
   "All the best,": "Toate cele bune,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Deschide această pagină pe computerul tău cu Linux, în Chrome, Chromium sau Edge. Conectează dispozitivul cu un cablu de date USB-C și dă clic pe „Instalează Zitro”. Durează cam un minut."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Deschide această pagină pe computerul tău cu Linux, în Chrome, Chromium sau Edge. Conectează dispozitivul cu un cablu de date USB-C și dă clic pe „Instalează Zitro”. Durează cam un minut.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Deschide această pagină pe computerul tău cu Windows, în Chrome sau Edge. Conectează dispozitivul cu un cablu de date USB-C și dă clic pe „Instalează Zitro”. Durează cam un minut."
  }
 }

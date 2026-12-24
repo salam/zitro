@@ -26,7 +26,7 @@
   "1f97232a": "A download link will be delivered to you. You will receive updates when the product advances. We respect your privacy. You can always opt out.",
   "4af28d5e": "Thanks! The download link is on its way to your inbox.",
   "491b44fd": "Thanks! We've sent you an e-mail. The StickS3 installer is on its way, and we'll write again as soon as it's ready.",
-  "4f02f7e0": "Zitro installs from a Mac for now. The e-mail tells you more.",
+  "6f58bc0b": "At your Windows computer already? <a href=\"install.html\">Install Zitro right now</a> in Chrome or Edge.",
   "e77b0cd5": "At your Linux computer already? <a href=\"install.html\">Install Zitro right now</a>.",
   "8ee3507d": "zitro · 17 g · fits a pocket, a zip, a lanyard",
   "b2c94434": "<span>0 feeds</span><span class=\"proof-dot\">·</span><span>0 notifications</span><span class=\"proof-dot\">·</span><span>0 ads</span>",
@@ -582,7 +582,7 @@
   "27542dda": "Order Zitro, the pocket-sized AI you ask and put down. Pre-flashed and ready to use out of the box.",
   "ad2bbd6b": "Zitro AI stick",
   "161731bf": "Install Zitro from your browser",
-  "6b332c6d": "Made for Linux",
+  "ae13957d": "Made for Linux and Windows",
   "1d16990a": "Put Zitro on your stick",
   "ba166b41": "Straight from this page, nothing to download. Plug in your stick and start.",
   "b1500ae6": "This browser can't reach your stick",
@@ -615,7 +615,7 @@
   "40d04970": "The page first checks that it's the right kind of stick, and leaves any other device as it is. Then it writes Zitro and has the stick confirm every part. If something interrupts it, just start again: your stick can always be installed anew.",
   "d60ea0c9": "On a Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Get the Install Zitro app</a>. It also puts your WiFi and your AI key on the stick.",
-  "cef96d57": "Put Zitro on your M5StickC PLUS2 or M5Stack StickS3 straight from your browser. Made for Linux, nothing to download."
+  "36db3187": "Put Zitro on your M5StickC PLUS2 or M5Stack StickS3 straight from your browser. Made for Linux and Windows, nothing to download."
  },
  "js": {
   "+ Full list": "+ Full list",
@@ -660,11 +660,11 @@
   "Hello,": "Hello,",
   "Your Zitro installer": "Your Zitro installer",
   "Thanks for your interest in Zitro! Here is the installer for your {stick}:": "Thanks for your interest in Zitro! Here is the installer for your {stick}:",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.",
   "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.",
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.",
   "Zitro for your {stick} is on its way": "Zitro for your {stick} is on its way",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).",
   "All the best,": "All the best,"
  },
  "languages": [

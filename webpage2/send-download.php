@@ -57,18 +57,20 @@ function loadMailStrings($lang) {
 }
 
 /**
- * E-mail to the visitor: the download link (for Linux, the installer page), or that the installer for their stick is on its way.
+ * E-mail to the visitor: the download link (for Linux and Windows, the installer page), or that the installer for their stick is on its way.
  * $to has passed filter_var(FILTER_VALIDATE_EMAIL) and goes only into mail()'s recipient, never into a header.
  */
 function sendVisitorEmail($to, $stickCode, $platform, $file, $lang) {
     $stick = deviceName($stickCode);
     $lines = [mailT('Hello,'), ''];
-    if ($platform === 'linux') {
+    if ($platform === 'linux' || $platform === 'windows') {
         $subject = mailT('Your Zitro installer');
         $lines[] = str_replace('{stick}', $stick, mailT('Thanks for your interest in Zitro! Here is the installer for your {stick}:'));
         $lines[] = LINUX_PAGE . ($lang === 'en' ? '' : "?lang=$lang");
         $lines[] = '';
-        $lines[] = mailT('Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click "Install Zitro". It takes about a minute.');
+        $lines[] = $platform === 'windows'
+            ? mailT('Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click "Install Zitro". It takes about a minute.')
+            : mailT('Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click "Install Zitro". It takes about a minute.');
     } elseif ($file !== null) {
         $subject = mailT('Your Zitro installer');
         $lines[] = str_replace('{stick}', $stick, mailT('Thanks for your interest in Zitro! Here is the installer for your {stick}:'));
@@ -78,10 +80,6 @@ function sendVisitorEmail($to, $stickCode, $platform, $file, $lang) {
     } else {
         $subject = str_replace('{stick}', $stick, mailT('Zitro for your {stick} is on its way'));
         $lines[] = str_replace('{stick}', $stick, mailT('Thanks for your interest in Zitro! The installer for the {stick} isn\'t ready yet, but it\'s on its way. We\'ll send you an e-mail as soon as it is.'));
-    }
-    if ($platform === 'windows') {
-        $lines[] = '';
-        $lines[] = mailT('You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).');
     }
     $lines[] = '';
     $lines[] = mailT('All the best,');
@@ -185,7 +183,7 @@ try {
     error_log("New download request: $email ($platform, device: $hasDevice, lang: $lang)");
 
     // E-mail the visitor in the page's language
-    $file = $platform === 'linux' ? basename(LINUX_PAGE) : $INSTALLERS[$stickCode] ?? null;
+    $file = ($platform === 'linux' || $platform === 'windows') ? basename(LINUX_PAGE) : $INSTALLERS[$stickCode] ?? null;
     $mailStrings = loadMailStrings($lang);
     $sent = false;
     if ($held) {

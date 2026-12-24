@@ -25,7 +25,6 @@
   "1f97232a": "Se tasal għandek link tat-tniżżil. Se tirċievi aġġornamenti meta l-prodott jiżviluppa. Nirrispettaw il-privatezza tiegħek. Tista’ dejjem tħassar l-abbonament.",
   "4af28d5e": "Grazzi! Il-link tat-tniżżil qed jasal fl-inbox tiegħek.",
   "491b44fd": "Grazzi! Bgħatnielek email. L-installer għall-StickS3 qed jasal, u niktbulek mill-ġdid malli jkun lest.",
-  "4f02f7e0": "Għalissa, Zitro jiġi installat minn Mac. L-email tgħidlek iktar.",
   "8ee3507d": "zitro · 17 g · jiddaħħal fil-but, fiż-zipp, fil-lanyard",
   "b2c94434": "<span>0 feeds</span><span class=\"proof-dot\">·</span><span>0 notifiki</span><span class=\"proof-dot\">·</span><span>0 reklami</span>",
   "8aac746a": "iwieġeb, imbagħad jinżamm mudlam",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Diġà qiegħed fuq il-kompjuter Linux tiegħek? <a href=\"install.html\">Installa Zitro issa stess</a>.",
   "161731bf": "Installa Zitro mill-browser tiegħek",
-  "6b332c6d": "Magħmul għal Linux",
   "1d16990a": "Poġġi Zitro fuq l-istick tiegħek",
   "ba166b41": "Direttament minn din il-paġna, mingħajr ma tniżżel xejn. Qabbad l-istick u ibda.",
   "b1500ae6": "Dan il-browser ma jistax jaċċessa l-istick tiegħek",
@@ -615,7 +613,9 @@
   "40d04970": "Il-paġna l-ewwel tiċċekkja li huwa t-tip tajjeb ta’ stick, u tħalli kull apparat ieħor kif inhu. Imbagħad tikteb Zitro u titlob lill-istick jikkonferma kull parti. Jekk xi ħaġa tinterrompi l-proċess, sempliċiment erġa’ ibda: l-istick tiegħek dejjem jista’ jiġi installat mill-ġdid.",
   "d60ea0c9": "Għandek Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Ikseb l-app “Install Zitro”</a>. Din tpoġġi wkoll il-WiFi u ċ-ċavetta AI tiegħek fuq l-istick.",
-  "cef96d57": "Poġġi Zitro fuq l-M5StickC PLUS2 jew l-M5Stack StickS3 tiegħek direttament mill-browser. Magħmul għal Linux, mingħajr ma tniżżel xejn."
+  "6f58bc0b": "Diġà qiegħed fuq il-kompjuter Windows tiegħek? <a href=\"install.html\">Installa Zitro issa stess</a> fi Chrome jew Edge.",
+  "ae13957d": "Magħmul għal Linux u Windows",
+  "36db3187": "Poġġi Zitro fuq l-M5StickC PLUS2 jew l-M5Stack StickS3 tiegħek direttament mill-browser. Magħmul għal Linux u Windows, mingħajr ma tniżżel xejn."
  },
  "js": {
   "+ Full list": "+ Lista sħiħa",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Iftaħ il-fajl li niżżilt u ibda “Install Zitro”. Qabbad l-istick b’kejbil tad-data USB-C u segwi l-app. Tieħu madwar minuta.",
   "Zitro for your {stick} is on its way": "Zitro għall-{stick} tiegħek qed jasal",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Grazzi tal-interess tiegħek f’Zitro! L-installer għall-{stick} għadu mhux lest, iżda qed jasal. Nibagħtulek email malli jkun lest.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Għażilt Windows: għalissa, Zitro jiġi installat minn Mac (macOS 11 jew aktar ġdid).",
   "All the best,": "L-aqwa xewqat,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Iftaħ din il-paġna fuq il-kompjuter Linux tiegħek fi Chrome, Chromium jew Edge. Qabbad l-istick b’kejbil tad-data USB-C u kklikkja fuq “Installa Zitro”. Tieħu madwar minuta."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Iftaħ din il-paġna fuq il-kompjuter Linux tiegħek fi Chrome, Chromium jew Edge. Qabbad l-istick b’kejbil tad-data USB-C u kklikkja fuq “Installa Zitro”. Tieħu madwar minuta.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Iftaħ din il-paġna fuq il-kompjuter Windows tiegħek fi Chrome jew Edge. Qabbad l-istick b’kejbil tad-data USB-C u kklikkja fuq “Installa Zitro”. Tieħu madwar minuta."
  }
 }

@@ -25,7 +25,6 @@
   "1f97232a": "Povezava za prenos ti bo poslana. O novostih te bomo obveščali, ko se izdelek razvija. Spoštujemo tvojo zasebnost. Odjaviš se lahko kadar koli.",
   "4af28d5e": "Hvala! Povezava za prenos je na poti v tvoj nabiralnik.",
   "491b44fd": "Hvala! Poslali smo ti e-pošto. Namestitveni program za StickS3 je na poti in ti bomo spet pisali, ko bo pripravljen.",
-  "4f02f7e0": "Zitro se zaenkrat namesti z Maca. Več piše v e-pošti.",
   "8ee3507d": "zitro · 17 g · gre v žep, na zadrgo, na trak okoli vratu",
   "b2c94434": "<span>0 feedov</span><span class=\"proof-dot\">·</span><span>0 obvestil</span><span class=\"proof-dot\">·</span><span>0 oglasov</span>",
   "8aac746a": "odgovori in ugasne",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Že sediš za svojim računalnikom z Linuxom? <a href=\"install.html\">Namesti Zitro takoj</a>.",
   "161731bf": "Namesti Zitro iz brskalnika",
-  "6b332c6d": "Narejeno za Linux",
   "1d16990a": "Naloži Zitro na svoj stick",
   "ba166b41": "Neposredno s te strani, brez prenašanja. Priključi stick in začni.",
   "b1500ae6": "Ta brskalnik ne more do tvojega sticka",
@@ -615,7 +613,9 @@
   "40d04970": "Stran najprej preveri, ali je to pravi stick, vsako drugo napravo pa pusti takšno, kot je. Nato zapiše Zitro, stick pa potrdi vsak del posebej. Če se vmes kaj prekine, preprosto začni znova: Zitro lahko na stick vedno namestiš na novo.",
   "d60ea0c9": "Imaš Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Prenesi aplikacijo Install Zitro</a>. Na stick zapiše tudi tvoj WiFi in tvoj UI ključ.",
-  "cef96d57": "Naloži Zitro na M5StickC PLUS2 ali M5Stack StickS3 neposredno iz brskalnika. Narejeno za Linux, brez prenašanja."
+  "6f58bc0b": "Že sediš za svojim računalnikom z Windows? <a href=\"install.html\">Namesti Zitro takoj</a> v Chromu ali Edgeu.",
+  "ae13957d": "Narejeno za Linux in Windows",
+  "36db3187": "Naloži Zitro na M5StickC PLUS2 ali M5Stack StickS3 neposredno iz brskalnika. Narejeno za Linux in Windows, brez prenašanja."
  },
  "js": {
   "+ Full list": "+ Celoten seznam",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Odpri preneseno datoteko in zaženi »Install Zitro«. Priključi stick s podatkovnim kablom USB-C in sledi aplikaciji. Traja približno minuto.",
   "Zitro for your {stick} is on its way": "Zitro za tvoj {stick} je na poti",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Hvala za zanimanje za Zitro! Namestitveni program za {stick} še ni pripravljen, a je na poti. Ko bo, ti pošljemo e-pošto.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Izbral si Windows: Zitro se zaenkrat namesti z Maca (macOS 11 ali novejši).",
   "All the best,": "Lep pozdrav,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Odpri to stran na svojem računalniku z Linuxom v brskalniku Chrome, Chromium ali Edge. Priključi stick s podatkovnim kablom USB-C in klikni »Namesti Zitro«. Traja približno minuto."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Odpri to stran na svojem računalniku z Linuxom v brskalniku Chrome, Chromium ali Edge. Priključi stick s podatkovnim kablom USB-C in klikni »Namesti Zitro«. Traja približno minuto.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Odpri to stran na svojem računalniku z Windows v brskalniku Chrome ali Edge. Priključi stick s podatkovnim kablom USB-C in klikni »Namesti Zitro«. Traja približno minuto."
  }
 }

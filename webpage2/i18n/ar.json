@@ -25,7 +25,6 @@
   "1f97232a": "سيصلك رابط التنزيل. وستتلقى تحديثات كلما تطوّر المنتج. نحن نحترم خصوصيتك، ويمكنك إلغاء الاشتراك في أي وقت.",
   "4af28d5e": "شكرًا! رابط التنزيل في طريقه إلى بريدك الوارد.",
   "491b44fd": "شكرًا! أرسلنا إليك رسالة بريد إلكتروني. برنامج التثبيت لجهاز StickS3 في الطريق، وسنكتب إليك مجددًا فور جاهزيته.",
-  "4f02f7e0": "حاليًا يُثبَّت Zitro من جهاز Mac. ستجد المزيد في الرسالة.",
   "8ee3507d": "zitro · 17 غ · يتسع لجيب أو سحّاب أو حبل تعليق",
   "b2c94434": "<span>0 خلاصات</span><span class=\"proof-dot\">·</span><span>0 إشعارات</span><span class=\"proof-dot\">·</span><span>0 إعلانات</span>",
   "8aac746a": "يجيب، ثم يعتم",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "هل تستخدم حاسوبك العامل بنظام Linux الآن؟ <a href=\"install.html\">ثبّت Zitro فورًا</a>.",
   "161731bf": "ثبّت Zitro من متصفحك",
-  "6b332c6d": "مصمَّم لنظام Linux",
   "1d16990a": "ضع Zitro على جهازك",
   "ba166b41": "مباشرةً من هذه الصفحة، من دون تنزيل أي شيء. صِل جهازك وابدأ.",
   "b1500ae6": "لا يستطيع هذا المتصفح الوصول إلى جهازك",
@@ -615,7 +613,9 @@
   "40d04970": "تتحقق الصفحة أولًا من أن الجهاز من النوع الصحيح، وتترك أي جهاز آخر كما هو. ثم تكتب Zitro وتطلب من الجهاز تأكيد كل جزء. وإذا انقطعت العملية لأي سبب، فما عليك إلا أن تبدأ من جديد: يمكن دائمًا إعادة التثبيت على جهازك.",
   "d60ea0c9": "هل تستخدم جهاز Mac؟",
   "e4ef6e5f": "<a href=\"index.html?download=true\">احصل على تطبيق «Install Zitro»</a>. وهو ينقل أيضًا بيانات شبكة WiFi ومفتاح الذكاء الاصطناعي إلى جهاز Zitro.",
-  "cef96d57": "ضع Zitro على جهاز M5StickC PLUS2 أو M5Stack StickS3 مباشرةً من متصفحك. مصمَّم لنظام Linux، من دون تنزيل أي شيء."
+  "6f58bc0b": "هل تستخدم حاسوبك العامل بنظام Windows الآن؟ <a href=\"install.html\">ثبّت Zitro فورًا</a> في Chrome أو Edge.",
+  "ae13957d": "مصمَّم لنظامَي Linux وWindows",
+  "36db3187": "ضع Zitro على جهاز M5StickC PLUS2 أو M5Stack StickS3 مباشرةً من متصفحك. مصمَّم لنظامَي Linux وWindows، من دون تنزيل أي شيء."
  },
  "js": {
   "+ Full list": "+ القائمة الكاملة",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "افتح الملف الذي نزّلته وشغّل «Install Zitro». صِل جهازك بكابل بيانات USB-C واتبع التطبيق. يستغرق الأمر نحو دقيقة.",
   "Zitro for your {stick} is on its way": "Zitro لجهاز {stick} الخاص بك في الطريق",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "شكرًا لاهتمامك بـ Zitro! برنامج التثبيت لجهاز {stick} ليس جاهزًا بعد، لكنه في الطريق. سنرسل إليك رسالة فور جاهزيته.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "اخترت Windows: حاليًا يُثبَّت Zitro من جهاز Mac (macOS 11 أو أحدث).",
   "All the best,": "مع أطيب التمنيات،",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "افتح هذه الصفحة على حاسوبك العامل بنظام Linux في Chrome أو Chromium أو Edge. صِل جهازك بكابل بيانات USB-C وانقر على «ثبّت Zitro». يستغرق الأمر نحو دقيقة."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "افتح هذه الصفحة على حاسوبك العامل بنظام Linux في Chrome أو Chromium أو Edge. صِل جهازك بكابل بيانات USB-C وانقر على «ثبّت Zitro». يستغرق الأمر نحو دقيقة.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "افتح هذه الصفحة على حاسوبك العامل بنظام Windows في Chrome أو Edge. صِل جهازك بكابل بيانات USB-C وانقر على «ثبّت Zitro». يستغرق الأمر نحو دقيقة."
  }
 }

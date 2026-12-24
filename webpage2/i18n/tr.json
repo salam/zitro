@@ -25,7 +25,6 @@
   "1f97232a": "İndirme bağlantısı size iletilecek. Ürün geliştikçe güncellemeler alacaksınız. Gizliliğinize saygı duyuyoruz. İstediğiniz zaman aboneliği bırakabilirsiniz.",
   "4af28d5e": "Teşekkürler! İndirme bağlantısı gelen kutunuza doğru yolda.",
   "491b44fd": "Teşekkürler! Size bir e-posta gönderdik. StickS3 için yükleyici yolda; hazır olur olmaz size yeniden yazacağız.",
-  "4f02f7e0": "Zitro şimdilik bir Mac'ten kuruluyor. Ayrıntılar e-postada.",
   "8ee3507d": "zitro · 17 g · cebe, fermuara, boyun ipine sığar",
   "b2c94434": "<span>0 akış</span><span class=\"proof-dot\">·</span><span>0 bildirim</span><span class=\"proof-dot\">·</span><span>0 reklam</span>",
   "8aac746a": "cevaplar, sonra kararır",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Linux bilgisayarınızın başında mısınız? <a href=\"install.html\">Zitro'yu hemen kurun</a>.",
   "161731bf": "Zitro'yu tarayıcınızdan kurun",
-  "6b332c6d": "Linux için hazırlandı",
   "1d16990a": "Zitro'yu cihazınıza yükleyin",
   "ba166b41": "Doğrudan bu sayfadan, hiçbir şey indirmeden. Cihazınızı takın ve başlayın.",
   "b1500ae6": "Bu tarayıcı cihazınıza erişemiyor",
@@ -615,7 +613,9 @@
   "40d04970": "Sayfa önce cihazın doğru türde olup olmadığını denetler ve diğer tüm cihazları olduğu gibi bırakır. Ardından Zitro'yu yazar ve her parçayı cihaza onaylatır. Araya bir şey girerse baştan başlamanız yeterli: cihazınıza her zaman yeniden kurulum yapılabilir.",
   "d60ea0c9": "Mac mi kullanıyorsunuz?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">“Install Zitro” uygulamasını edinin</a>. WiFi bilgilerinizi ve yapay zekâ anahtarınızı da Zitro cihazınıza yükler.",
-  "cef96d57": "Zitro'yu M5StickC PLUS2 veya M5Stack StickS3 cihazınıza doğrudan tarayıcınızdan yükleyin. Linux için hazırlandı, hiçbir şey indirmeniz gerekmez."
+  "6f58bc0b": "Windows bilgisayarınızın başında mısınız? <a href=\"install.html\">Zitro'yu hemen kurun</a>, Chrome veya Edge'de.",
+  "ae13957d": "Linux ve Windows için hazırlandı",
+  "36db3187": "Zitro'yu M5StickC PLUS2 veya M5Stack StickS3 cihazınıza doğrudan tarayıcınızdan yükleyin. Linux ve Windows için hazırlandı, hiçbir şey indirmeniz gerekmez."
  },
  "js": {
   "+ Full list": "+ Tam liste",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "İndirdiğiniz dosyayı açın ve “Install Zitro” uygulamasını başlatın. Cihazınızı bir USB-C veri kablosuyla bağlayın ve uygulamayı izleyin. Yaklaşık bir dakika sürer.",
   "Zitro for your {stick} is on its way": "{stick} için Zitro yolda",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Zitro'ya gösterdiğiniz ilgi için teşekkürler! {stick} için yükleyici henüz hazır değil ama yolda. Hazır olur olmaz size bir e-posta göndereceğiz.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Windows'u seçtiniz: Zitro şimdilik bir Mac'ten kuruluyor (macOS 11 veya daha yenisi).",
   "All the best,": "Sevgiler,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Bu sayfayı Linux bilgisayarınızda Chrome, Chromium veya Edge'de açın. Cihazınızı bir USB-C veri kablosuyla bağlayın ve “Zitro'yu kurun” düğmesine tıklayın. Yaklaşık bir dakika sürer."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Bu sayfayı Linux bilgisayarınızda Chrome, Chromium veya Edge'de açın. Cihazınızı bir USB-C veri kablosuyla bağlayın ve “Zitro'yu kurun” düğmesine tıklayın. Yaklaşık bir dakika sürer.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Bu sayfayı Windows bilgisayarınızda Chrome veya Edge'de açın. Cihazınızı bir USB-C veri kablosuyla bağlayın ve “Zitro'yu kurun” düğmesine tıklayın. Yaklaşık bir dakika sürer."
  }
 }

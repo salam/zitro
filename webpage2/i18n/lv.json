@@ -25,7 +25,6 @@
   "1f97232a": "Lejupielādes saite tiks nosūtīta jums. Jūs saņemsiet jaunumus, kad produkts attīstīsies. Mēs cienām jūsu privātumu. Jūs jebkurā laikā varat atteikties.",
   "4af28d5e": "Paldies! Lejupielādes saite jau ceļo uz jūsu pastkastīti.",
   "491b44fd": "Paldies! Mēs jums nosūtījām e-pastu. StickS3 instalētājs ir ceļā, un mēs jums atkal uzrakstīsim, tiklīdz tas būs gatavs.",
-  "4f02f7e0": "Pagaidām Zitro instalē no Mac datora. Vairāk ir e-pastā.",
   "8ee3507d": "zitro · 17 g · ietilpst kabatā, rāvējslēdzēja kabatā vai pie lentes ap kaklu",
   "b2c94434": "<span>0 plūsmu</span><span class=\"proof-dot\">·</span><span>0 paziņojumu</span><span class=\"proof-dot\">·</span><span>0 reklāmu</span>",
   "8aac746a": "tas atbild un tad nodziest",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Jau esat pie sava Linux datora? <a href=\"install.html\">Instalējiet Zitro uzreiz</a>.",
   "161731bf": "Instalējiet Zitro tieši no pārlūka",
-  "6b332c6d": "Radīts Linux datoriem",
   "1d16990a": "Instalējiet Zitro savā ierīcē",
   "ba166b41": "Tieši no šīs lapas, nekas nav jālejupielādē. Pievienojiet ierīci un sāciet.",
   "b1500ae6": "Šis pārlūks nevar piekļūt jūsu ierīcei",
@@ -615,7 +613,9 @@
   "40d04970": "Lapa vispirms pārbauda, vai tā ir īstā ierīce, un jebkuru citu atstāj neskartu. Pēc tam lapa ieraksta Zitro, un ierīce apstiprina katru daļu. Ja kaut kas to pārtrauc, vienkārši sāciet no jauna: Zitro ierīcē vienmēr var instalēt vēlreiz.",
   "d60ea0c9": "Jums ir Mac?",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Iegūstiet lietotni „Install Zitro”</a>. Tā ierīcē ieraksta arī jūsu WiFi datus un mākslīgā intelekta atslēgu.",
-  "cef96d57": "Instalējiet Zitro savā M5StickC PLUS2 vai M5Stack StickS3 tieši no pārlūka. Radīts Linux datoriem, nekas nav jālejupielādē."
+  "6f58bc0b": "Jau esat pie sava Windows datora? <a href=\"install.html\">Instalējiet Zitro uzreiz</a> pārlūkā Chrome vai Edge.",
+  "ae13957d": "Radīts Linux un Windows datoriem",
+  "36db3187": "Instalējiet Zitro savā M5StickC PLUS2 vai M5Stack StickS3 tieši no pārlūka. Radīts Linux un Windows datoriem, nekas nav jālejupielādē."
  },
  "js": {
   "+ Full list": "+ Pilns saraksts",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Atveriet lejupielādēto failu un palaidiet “Install Zitro”. Pievienojiet ierīci ar USB-C datu kabeli un sekojiet lietotnei. Tas aizņem apmēram minūti.",
   "Zitro for your {stick} is on its way": "Zitro jūsu ierīcei {stick} ir ceļā",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Paldies par interesi par Zitro! Instalētājs ierīcei {stick} vēl nav gatavs, bet tas ir ceļā. Mēs jums nosūtīsim e-pastu, tiklīdz tas būs gatavs.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Jūs izvēlējāties Windows: pagaidām Zitro instalē no Mac datora (macOS 11 vai jaunāka).",
   "All the best,": "Ar labākajiem vēlējumiem",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Atveriet šo lapu savā Linux datorā pārlūkā Chrome, Chromium vai Edge. Pievienojiet ierīci ar USB-C datu kabeli un noklikšķiniet uz “Instalēt Zitro”. Tas aizņem apmēram minūti."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Atveriet šo lapu savā Linux datorā pārlūkā Chrome, Chromium vai Edge. Pievienojiet ierīci ar USB-C datu kabeli un noklikšķiniet uz “Instalēt Zitro”. Tas aizņem apmēram minūti.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Atveriet šo lapu savā Windows datorā pārlūkā Chrome vai Edge. Pievienojiet ierīci ar USB-C datu kabeli un noklikšķiniet uz “Instalēt Zitro”. Tas aizņem apmēram minūti."
  }
 }

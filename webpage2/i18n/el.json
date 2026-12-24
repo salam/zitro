@@ -25,7 +25,6 @@
   "1f97232a": "Θα σου σταλεί ένας σύνδεσμος λήψης. Θα λαμβάνεις ενημερώσεις όσο το προϊόν εξελίσσεται. Σεβόμαστε την ιδιωτικότητά σου. Μπορείς να διαγραφείς οποιαδήποτε στιγμή.",
   "4af28d5e": "Ευχαριστούμε! Ο σύνδεσμος λήψης έρχεται στα εισερχόμενά σου.",
   "491b44fd": "Ευχαριστούμε! Σου στείλαμε ένα email. Το πρόγραμμα εγκατάστασης για το StickS3 έρχεται σύντομα, και θα σου ξαναγράψουμε μόλις είναι έτοιμο.",
-  "4f02f7e0": "Προς το παρόν, το Zitro εγκαθίσταται από Mac. Περισσότερα στο email.",
   "8ee3507d": "zitro · 17 g · χωράει σε τσέπη, σε φερμουάρ, σε κορδόνι λαιμού",
   "b2c94434": "<span>0 ροές</span><span class=\"proof-dot\">·</span><span>0 ειδοποιήσεις</span><span class=\"proof-dot\">·</span><span>0 διαφημίσεις</span>",
   "8aac746a": "απαντά και μετά σβήνει",
@@ -582,7 +581,6 @@
   "94f302bd": "Linux",
   "e77b0cd5": "Είσαι ήδη στον υπολογιστή σου με Linux; <a href=\"install.html\">Εγκατάστησε το Zitro τώρα</a>.",
   "161731bf": "Εγκατάστησε το Zitro από τον browser σου",
-  "6b332c6d": "Φτιαγμένο για Linux",
   "1d16990a": "Βάλε το Zitro στο stick σου",
   "ba166b41": "Κατευθείαν από αυτή τη σελίδα, χωρίς να κατεβάσεις τίποτα. Σύνδεσε το stick σου και ξεκίνα.",
   "b1500ae6": "Αυτός ο browser δεν μπορεί να συνδεθεί με το stick σου",
@@ -615,7 +613,9 @@
   "40d04970": "Η σελίδα ελέγχει πρώτα αν είναι το σωστό είδος stick και αφήνει κάθε άλλη συσκευή όπως είναι. Μετά γράφει το Zitro και ζητά από το stick να επιβεβαιώσει κάθε κομμάτι. Αν κάτι διακόψει τη διαδικασία, απλώς ξεκίνα πάλι: μπορείς πάντα να κάνεις νέα εγκατάσταση στο stick σου.",
   "d60ea0c9": "Έχεις Mac;",
   "e4ef6e5f": "<a href=\"index.html?download=true\">Πάρε την εφαρμογή «Install Zitro»</a>. Βάζει στο stick και το WiFi και το κλειδί AI σου.",
-  "cef96d57": "Βάλε το Zitro στο M5StickC PLUS2 ή στο M5Stack StickS3 σου κατευθείαν από τον browser σου. Φτιαγμένο για Linux, χωρίς να κατεβάσεις τίποτα."
+  "6f58bc0b": "Είσαι ήδη στον υπολογιστή σου με Windows; <a href=\"install.html\">Εγκατάστησε το Zitro τώρα</a> σε Chrome ή Edge.",
+  "ae13957d": "Φτιαγμένο για Linux και Windows",
+  "36db3187": "Βάλε το Zitro στο M5StickC PLUS2 ή στο M5Stack StickS3 σου κατευθείαν από τον browser σου. Φτιαγμένο για Linux και Windows, χωρίς να κατεβάσεις τίποτα."
  },
  "js": {
   "+ Full list": "+ Πλήρης λίστα",
@@ -657,8 +657,8 @@
   "Open the downloaded file and start \"Install Zitro\". Plug in your stick with a USB-C data cable and follow the app. It takes about a minute.": "Άνοιξε το αρχείο που κατέβασες και ξεκίνα το «Install Zitro». Σύνδεσε το stick με ένα καλώδιο δεδομένων USB-C και ακολούθησε την εφαρμογή. Διαρκεί περίπου ένα λεπτό.",
   "Zitro for your {stick} is on its way": "Το Zitro για το {stick} σου έρχεται σύντομα",
   "Thanks for your interest in Zitro! The installer for the {stick} isn't ready yet, but it's on its way. We'll send you an e-mail as soon as it is.": "Ευχαριστούμε για το ενδιαφέρον σου για το Zitro! Το πρόγραμμα εγκατάστασης για το {stick} δεν είναι ακόμη έτοιμο, αλλά έρχεται. Θα σου στείλουμε email μόλις είναι.",
-  "You chose Windows: for now, Zitro installs from a Mac (macOS 11 or newer).": "Επέλεξες Windows: προς το παρόν, το Zitro εγκαθίσταται από Mac (macOS 11 ή νεότερο).",
   "All the best,": "Με τις καλύτερες ευχές,",
-  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Άνοιξε αυτή τη σελίδα στον υπολογιστή σου με Linux σε Chrome, Chromium ή Edge. Σύνδεσε το stick με ένα καλώδιο δεδομένων USB-C και κάνε κλικ στο «Εγκατάσταση Zitro». Διαρκεί περίπου ένα λεπτό."
+  "Open this page on your Linux computer in Chrome, Chromium or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Άνοιξε αυτή τη σελίδα στον υπολογιστή σου με Linux σε Chrome, Chromium ή Edge. Σύνδεσε το stick με ένα καλώδιο δεδομένων USB-C και κάνε κλικ στο «Εγκατάσταση Zitro». Διαρκεί περίπου ένα λεπτό.",
+  "Open this page on your Windows computer in Chrome or Edge. Plug in your stick with a USB-C data cable and click \"Install Zitro\". It takes about a minute.": "Άνοιξε αυτή τη σελίδα στον υπολογιστή σου με Windows σε Chrome ή Edge. Σύνδεσε το stick με ένα καλώδιο δεδομένων USB-C και κάνε κλικ στο «Εγκατάσταση Zitro». Διαρκεί περίπου ένα λεπτό."
  }
 }

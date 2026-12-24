@@ -18,6 +18,7 @@ static ContextItem homeCtx[CONTEXT_MAX];     // its rows, on top
 static int homeCtxCount = 0;
 
 static int homeRowCountNow() { return homeCtxCount + HOME_ROW_COUNT; }
+static void homeLeaveModelView();
 
 bool homeMenuActive() { return homeOn; }
 
@@ -84,8 +85,15 @@ void homeMenuRedraw() {
   M5.Display.setRotation(getLandscapeRotation());
   M5Canvas c(&M5.Display);
   c.setPsram(true);
-  if (!c.createSprite(WIDTH, HEIGHT)) {
+  if (!c.createSprite(WIDTH, HEIGHT) && modelViewActive()) {
+    homeLeaveModelView();  // The view under it holds a sprite of its own: give it back, so the menu shows
+    homeCtxCount = 0;      // Its rows belonged to the view
+    homeSel = 0;
+    c.createSprite(WIDTH, HEIGHT);
+  }
+  if (!c.getBuffer()) {
     Serial.println("Home menu: no memory for the screen");
+    homeOn = false;  // Never an open menu nobody can see
     return;
   }
   c.fillSprite(TFT_BLACK);

@@ -97,7 +97,16 @@ ButtonJobs mainButtonJobs() {
 }
 
 static ButtonJobs currentButtonJobs() {
-  if (inPrinterSelectionMode || vocabActive() || shopActive()) return ownScreenJobs;
+  if (inPrinterSelectionMode || vocabActive() || shopActive()) {
+    // A screen of theirs without tabs (the trainer's QR code or a message): B leaves it, as every button does there
+    if (ownScreenJobs.kindB == HINT_NONE && ownScreenJobs.kindC == HINT_NONE) {
+      ButtonJobs leave;
+      leave.kindB = HINT_BACK;
+      leave.holdIsB = true;
+      return leave;
+    }
+    return ownScreenJobs;
+  }
   return mainButtonJobs();
 }
 
@@ -126,9 +135,15 @@ bool buttonRouterPass() {
   bool hold = M5.BtnB.wasHold() || serialPress == 2;
   serialPress = 0;
   if (!click && !hold) return false;
-  // A press on a dark screen, or just after it lit up, only wakes the stick (managePowerState)
+  // A press on a dark screen only wakes it and shows what was there, as A does; a press just after it lit up does
+  // nothing, so a second tap can't act on a screen the child hasn't seen yet
   if (displaySleeping || currentPowerState != POWER_ACTIVE || wakeFromLightSleep || inWakeCooldown()) {
     forgetButtonBClicks();
+    if (!wakeFromLightSleep && !inWakeCooldown()) {
+      resetToActiveState();
+      timeWokeFromSleep = millis();
+      redrawPreviousResult();
+    }
     return false;
   }
   const ButtonJobs j = currentButtonJobs();

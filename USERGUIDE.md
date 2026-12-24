@@ -179,6 +179,7 @@ The StickS3 has a front button (A) and a side button (B). Its power button only 
 - Button B, three quick clicks: open the setup page, in the same places as three clicks on Button C.
 - Holding Button B works as on the Plus2. Where holding B has no job, it does what holding C does: in music, back to the text.
 - Coloured note heads in music (a double click of Button B on the Plus2) can't be switched on the StickS3, because a double click there is Button C.
+- In the guided tour, the side button goes on with one press and opens the menu with two.
 - The speaker volume stops at 75 %: louder can restart the StickS3 when it runs on battery.
 - The Grove and Hat ports get no power from the StickS3: the converter that feeds them hummed quietly the whole time, and Zitro uses neither.
 
@@ -231,6 +232,8 @@ After setup, Zitro shows you around once by itself, also after an update. It tak
 5. **Everything else.** Four pages with four tiles each, printing on paper first. Press ▶ or tip the stick to slide. Tiles only show what's possible, they don't open.
 
 The ▶ tab at the upper side button goes on. Nothing ends the tour by accident: M5 or the lower button (⋯) first asks what you want: **Continue**, **One step back** or **End tour**. On the first screen and on "Your turn!" M5 is the thing to do, so there only the lower button opens this menu.
+
+**On the StickS3** the side button does it all, as in every menu: press it to go on (▶), hold it for a second for the menu. Each press counts at once, so tapping fast just goes faster. In the menu, a press moves to the next row, holding closes it, and the front button picks a row. The tab next to the side button shows both: "1× ▶" for a press and a small bar ▬ with ⋯ for holding (in the menu, "1× ▼" for the next row and ▬ ✕ to close it).
 
 Want to see it again? Ask "Was kannst du?" or "Show me the tour". "Start onboarding mode" still opens the WiFi setup.
 

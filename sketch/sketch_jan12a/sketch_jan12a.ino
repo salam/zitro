@@ -3783,46 +3783,8 @@ void drawCutMark(M5Canvas &canvas, int cx, int cy, uint16_t color) {
   }
 }
 
-// A tab that sticks out of the screen edge, with a symbol in its visible part.
-// pos: center along that edge. filled: main action (Button A). invert: screen is white.
-// The "next" triangle points down on top/bottom tabs and right on side tabs.
-// len: along the edge (the StickS3's B tab is as long as its key).
-void drawPrintHint(M5Canvas &canvas, int edge, int pos, int kind, bool filled = false, bool invert = false,
-                   int len = 34) {
-  const int depth = 15;    // visible part
-  const int hidden = 8;    // part beyond the screen edge (rounds only the inner corners)
-  int cw = canvas.width();
-  int ch = canvas.height();
-  bool sideEdge = (edge == EDGE_LEFT || edge == EDGE_RIGHT);
-  int x, y, w, h;
-  if (!sideEdge) {
-    w = len; h = depth + hidden; x = pos - len / 2;
-    y = (edge == EDGE_TOP) ? -hidden : ch - depth;
-  } else {
-    w = depth + hidden; h = len; y = pos - len / 2;
-    x = (edge == EDGE_LEFT) ? -hidden : cw - depth;
-  }
-
-  uint16_t fg = invert ? TFT_BLACK : TFT_WHITE;
-  uint16_t bg = invert ? TFT_WHITE : TFT_BLACK;
-  uint16_t symbolColor = filled ? bg : fg;
-  if (filled) {
-    canvas.fillRoundRect(x, y, w, h, 6, fg);
-  } else {
-    canvas.fillRoundRect(x, y, w, h, 6, invert ? (uint16_t)0xDEFB : PRINT_DARK_GREY);
-    canvas.drawRoundRect(x, y, w, h, 6, PRINT_GREY);
-  }
-
-  // Center of the visible part
-  int cx, cy;
-  if (!sideEdge) {
-    cx = pos;
-    cy = (edge == EDGE_TOP) ? depth / 2 : ch - depth / 2 - 1;
-  } else {
-    cy = pos;
-    cx = (edge == EDGE_LEFT) ? depth / 2 : cw - depth / 2 - 1;
-  }
-
+// One tab symbol centred on cx, cy. sideEdge: the tab is on a side edge, where "next" points right.
+static void drawHintSymbol(M5Canvas &canvas, int kind, int cx, int cy, bool sideEdge, uint16_t symbolColor) {
   if (kind == HINT_NEXT) {
     if (sideEdge) {
       canvas.fillTriangle(cx - 3, cy - 5, cx - 3, cy + 5, cx + 3, cy, symbolColor);
@@ -3873,9 +3835,89 @@ void drawPrintHint(M5Canvas &canvas, int edge, int pos, int kind, bool filled = 
   }
 }
 
+// The mark in front of a symbol in a two-field tab, centred on cx, cy: "1×" (10 px wide) for a click, or a 9 × 3 px
+// bar for holding the key, the hold mark Matthias picked for the StickS3's tabs on 2026-11-22
+static void drawPressMark(M5Canvas &canvas, bool hold, int cx, int cy, uint16_t color) {
+  if (hold) {
+    canvas.fillRect(cx - 4, cy - 1, 9, 3, color);
+    return;
+  }
+  canvas.setFont(&fonts::Font0);
+  canvas.setTextColor(color);
+  canvas.setTextDatum(MC_DATUM);
+  canvas.drawString("1", cx - 2, cy + 1);
+  canvas.drawLine(cx + 2, cy - 1, cx + 5, cy + 2, color);  // the ×
+  canvas.drawLine(cx + 2, cy + 2, cx + 5, cy - 1, color);
+}
+
+// A tab that sticks out of the screen edge, with a symbol in its visible part.
+// pos: center along that edge. filled: main action (Button A). invert: screen is white.
+// The "next" triangle points down on top/bottom tabs and right on side tabs.
+// len: along the edge (the StickS3's B tab is as long as its key).
+// kindHold: what holding the key does, where that's something else than a click (`kind`). The tab then shows both,
+// each after its mark: 1× in the first field (left or top), the hold bar in the second (Matthias: "show a one and two
+// press info", 2026-11-16, then "update to new menu logic", 2026-11-24).
+void drawPrintHint(M5Canvas &canvas, int edge, int pos, int kind, bool filled = false, bool invert = false,
+                   int len = 34, int kindHold = HINT_NONE) {
+  const int depth = 15;    // visible part
+  const int hidden = 8;    // part beyond the screen edge (rounds only the inner corners)
+  int cw = canvas.width();
+  int ch = canvas.height();
+  bool sideEdge = (edge == EDGE_LEFT || edge == EDGE_RIGHT);
+  int x, y, w, h;
+  if (!sideEdge) {
+    w = len; h = depth + hidden; x = pos - len / 2;
+    y = (edge == EDGE_TOP) ? -hidden : ch - depth;
+  } else {
+    w = depth + hidden; h = len; y = pos - len / 2;
+    x = (edge == EDGE_LEFT) ? -hidden : cw - depth;
+  }
+
+  uint16_t fg = invert ? TFT_BLACK : TFT_WHITE;
+  uint16_t bg = invert ? TFT_WHITE : TFT_BLACK;
+  uint16_t symbolColor = filled ? bg : fg;
+  if (filled) {
+    canvas.fillRoundRect(x, y, w, h, 6, fg);
+  } else {
+    canvas.fillRoundRect(x, y, w, h, 6, invert ? (uint16_t)0xDEFB : PRINT_DARK_GREY);
+    canvas.drawRoundRect(x, y, w, h, 6, PRINT_GREY);
+  }
+
+  // Center of the visible part
+  int cx, cy;
+  if (!sideEdge) {
+    cx = pos;
+    cy = (edge == EDGE_TOP) ? depth / 2 : ch - depth / 2 - 1;
+  } else {
+    cy = pos;
+    cx = (edge == EDGE_LEFT) ? depth / 2 : cw - depth / 2 - 1;
+  }
+
+  if (kindHold == HINT_NONE) {
+    drawHintSymbol(canvas, kind, cx, cy, sideEdge, symbolColor);
+    return;
+  }
+  const int quarter = len / 4;  // the middle of each field, from pos
+  if (sideEdge) canvas.drawFastHLine(cx - depth / 2 + 2, pos, depth - 4, PRINT_GREY);
+  else canvas.drawFastVLine(pos, cy - depth / 2 + 2, depth - 4, PRINT_GREY);
+  for (int k = 0; k < 2; k++) {
+    const int half = pos + (k ? quarter : -quarter);
+    const int halfKind = k ? kindHold : kind;
+    if (sideEdge) {
+      drawPressMark(canvas, k == 1, cx, half - 9, symbolColor);
+      drawHintSymbol(canvas, halfKind, cx, half + 6, true, symbolColor);
+    } else {
+      drawPressMark(canvas, k == 1, half - 9, cy, symbolColor);
+      drawHintSymbol(canvas, halfKind, half + 6, cy, false, symbolColor);
+    }
+  }
+}
+
 // Place a tab next to each physical button for this rotation (HINT_NONE: no tab).
-// Button A's tab is filled: it is the main action.
-void drawButtonHints(M5Canvas &canvas, int rotation, int kindA, int kindB, int kindC, bool invert = false) {
+// Button A's tab is filled: it is the main action. kindBHold: what holding B does, where that's something else than
+// a click: B's tab shows both (drawPrintHint).
+void drawButtonHints(M5Canvas &canvas, int rotation, int kindA, int kindB, int kindC, bool invert = false,
+                     int kindBHold = HINT_NONE) {
   int cw = canvas.width();
   int ch = canvas.height();
   int edgeA, posA, edgeB, posB, edgeC, posC;
@@ -3908,7 +3950,7 @@ void drawButtonHints(M5Canvas &canvas, int rotation, int kindA, int kindB, int k
   kindC = HINT_NONE;
 #endif
   if (kindA != HINT_NONE) drawPrintHint(canvas, edgeA, posA, kindA, true, invert);
-  if (kindB != HINT_NONE) drawPrintHint(canvas, edgeB, posB, kindB, false, invert, lenB);
+  if (kindB != HINT_NONE) drawPrintHint(canvas, edgeB, posB, kindB, false, invert, lenB, kindBHold);
   if (kindC != HINT_NONE) drawPrintHint(canvas, edgeC, posC, kindC, false, invert);
 }
 

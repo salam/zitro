@@ -11,6 +11,30 @@ const STUB_DEFAULT_SIZE = 4 * 1024 * 1024;  // What the stub assumes until it's 
 const S3_UART = 0x3fcef14c, S3_WDT_CONFIG0 = 0x60008098, S3_SWD_CONFIG = 0x600080b4;
 const S3_STRAP = 0x60004038, S3_WDT_CONFIG1 = 0x6000809c;
 
+/** The firmware's rules (provisioningError in ai_payload.ino): '' or the kind of field that's wrong. Lengths in bytes. */
+function provisioningError(fields) {
+    const bytes = (v) => new TextEncoder().encode(v).length;
+    if (!fields || typeof fields !== 'object' || Array.isArray(fields) || !Object.keys(fields).length) return 'json';
+    for (const [key, value] of Object.entries(fields)) {
+        if (typeof value !== 'string') return 'json';
+        const size = bytes(value);
+        if (key === 'provider') {
+            if (!['zitro', 'openai', 'anthropic', 'infomaniak', 'custom'].includes(value)) return 'provider';
+        } else if (key === 'ssid') {
+            if (size < 1 || size > 32) return 'ssid';
+        } else if (key === 'password') {
+            if (size && (size < 8 || size > 63)) return 'password';
+        } else if (['apiKey', 'claudeKey', 'ikKey', 'customKey', 'zitroKey', 'azKey'].includes(key)) {
+            if (size < 8 || size > 300 || value.includes(' ')) return 'key';
+        } else if (['oaModel', 'claudeModel', 'ikModel', 'ikProduct', 'customUrl', 'customModel'].includes(key)) {
+            if (size > 200 || (key === 'customUrl' && value && !value.startsWith('https://'))) return 'text';
+        } else {
+            return 'unknown';
+        }
+    }
+    return 'password' in fields && !('ssid' in fields) ? 'ssid' : '';
+}
+
 export class FakeStick extends EventTarget {
     /**
      * Options: chip ('plus2' | 'sticks3'), inflate, md5, and what goes wrong: vendor/product (another USB device),
@@ -18,7 +42,9 @@ export class FakeStick extends EventTarget {
      * holds the USB port), deaf (takes no data), slowOnly (loses data above 115200 baud), badWrites (number of
      * writes that flip a byte), unplugAfter (blocks), vanishOnRestart, manualLoader (put into download mode by hand: a
      * StickS3 then comes back there after every reset but the watchdog's), mute (its firmware never answers),
-     * silentProvision (takes settings without an answer), vanishOnProvision (leaves USB on the restart after settings).
+     * noiseOnReopen (a line error after the
+     * port opened again), reopenFails (the port
+     * doesn't open again after the install), silentProvision (takes settings without an answer), vanishOnProvision (leaves USB on the restart after settings).
      */
     constructor(options) {
         super();
@@ -46,11 +72,18 @@ export class FakeStick extends EventTarget {
 
     async open({ baudRate }) {
         if (this.readable) throw new DOMException('The port is already open.', 'InvalidStateError');
-        if (this.o.openFails) throw new DOMException('Failed to open serial port.', 'NetworkError');
+        if (this.o.openFails || (this.o.reopenFails && this.restarts)) throw new DOMException('Failed to open serial port.', 'NetworkError');
         this.hostBaud = baudRate;
         this.opened.push(baudRate);
         this.frame = null;
         this.readable = new ReadableStream({ start: (c) => { this.out = c; } });
+        if (this.o.noiseOnReopen && this.restarts) {
+            // A framing error: the stream breaks, the port offers a new one (Web Serial)
+            setTimeout(() => {
+                this.out.error(new DOMException('Framing error', 'FramingError'));
+                this.readable = new ReadableStream({ start: (c) => { this.out = c; } });
+            }, 20);
+        }
         this.writable = new WritableStream({
             write: (chunk) => this.o.deaf ? new Promise(() => {}) : this.receive(chunk)
         });
@@ -90,12 +123,11 @@ export class FakeStick extends EventTarget {
         }
     }
 
-    /** The firmware's provision command (provisioning.ino), for the fields the page sends. */
+    /** The firmware's provision command (provisioning.ino). */
     provision(json) {
         let fields, kind = '';
         try { fields = JSON.parse(json); } catch (e) { kind = 'json'; }
-        if (!kind && fields.provider !== undefined && !['zitro', 'openai', 'anthropic', 'infomaniak', 'custom'].includes(fields.provider)) kind = 'provider';
-        if (!kind && fields.apiKey !== undefined && !/^\S{8,300}$/.test(fields.apiKey)) kind = 'key';
+        if (!kind) kind = provisioningError(fields);
         if (kind) return this.out.enqueue(new TextEncoder().encode(`@@PROVISION FAIL ${kind}\r\n`));
         if (this.o.silentProvision) return;
         this.provisioned = fields;

@@ -62,7 +62,7 @@ Nothing waits forever. The port stays non-blocking. If the device takes no data 
 
 ## Settings over USB
 
-The app passes settings to `esp32flash` on stdin, never as arguments or files. `esp32flash` never prints the stick's serial output, because it can name WiFi networks.
+The installer page (`webpage2/install.js`) sends the same settings over Web Serial. The app passes settings to `esp32flash` on stdin, never as arguments or files. `esp32flash` never prints the stick's serial output, because it can name WiFi networks.
 
 ```
 > zitro-ping

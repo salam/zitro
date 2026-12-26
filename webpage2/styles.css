@@ -2223,6 +2223,52 @@ a.footer-col-head:hover {
     font-size: 0.95rem;
 }
 
+.install-done {
+    padding: 24px;
+    background: var(--leaf-soft);
+    border: 2px solid var(--leaf);
+    border-radius: var(--radius-md);
+}
+
+.install-done h2 {
+    color: var(--leaf-deep);
+}
+
+.install-done h2::before {
+    content: "\2713" / "";
+    margin-inline-end: 0.4em;
+}
+
+.install-settings {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.install-settings h3 {
+    font-size: 1.15rem;
+    margin-bottom: 6px;
+}
+
+.install-settings .panel-note {
+    margin-bottom: 16px;
+}
+
+.field-note,
+.field-error {
+    margin-top: 6px;
+    font-size: 0.85rem;
+}
+
+.field-error {
+    color: #b3261e;
+    font-weight: 600;
+}
+
+.install-settings input[aria-invalid="true"] {
+    border-color: #b3261e;
+}
+
 .install-bar {
     height: 12px;
     margin: 18px 0 14px;

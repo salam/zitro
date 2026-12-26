@@ -76,13 +76,19 @@ There's no Windows app. On Windows, open zitro.spot/install.html in Chrome or Ed
 
 1. Open [zitro.spot/install.html](https://zitro.spot/install.html) in Chrome, Chromium or Edge
 2. Plug in your M5StickC PLUS2 or StickS3 with a USB-C data cable
-3. Click "Install Zitro" and choose the stick in your browser's list ("USB Single Serial", "USB JTAG/serial debug unit" or "StickS3")
+3. If you like, enter your WiFi name and password, choose your AI service and enter its key. "Get a key" below the field takes you to the right page of OpenAI, Anthropic or Infomaniak
+4. Click "Install Zitro" and choose the stick in your browser's list ("USB Single Serial", "USB JTAG/serial debug unit" or "StickS3")
 
 New StickS3, straight from M5Stack? Hold its power button for about 2 seconds, until the green light blinks, and let go before you click.
 
-It takes about a minute. Your keys, WiFi networks and settings stay. New to Zitro? Join the WiFi called "zitro" afterwards and open zitro.local to enter your WiFi and AI key.
+It takes about a minute. With WiFi and key filled in, your stick is ready to go. Whatever you leave empty stays as it is on the stick. Skipped it? Join the WiFi called "zitro" afterwards and open zitro.local to enter your WiFi and AI key.
 
-Got a personal installer link from the shop by e-mail? Open it on your computer in Chrome or Edge. Your AI key is already in the link: tick the box that shows its last 4 characters, and it goes onto a StickS3 right after the install, and the page says when it has arrived. If it doesn't, wait for the Zitro logo and click "Send my key". Then you only connect Zitro to your WiFi. Keep the link to yourself: it holds your key.
+- **Your password and keys:** they go from the page straight to the stick over the USB cable. The page doesn't save them or send them anywhere else.
+- **Another AI service than OpenAI?** Add an OpenAI key for voice too: listening, speaking and pictures use OpenAI. Infomaniak also needs your AI Tools product ID, any other service its address and model name.
+- **Settings didn't arrive?** Wait for the Zitro logo and click "Send my settings". No new install needed.
+- **Stick opens the WiFi "zitro" anyway?** Something is missing or the WiFi password is wrong: join it and open zitro.local.
+
+Got a personal installer link from the shop by e-mail? Open it on your computer in Chrome or Edge. Your AI key is already in the link: tick the box that shows its last 4 characters, and it goes onto the stick right after the install, and the page says when it has arrived. If it doesn't, wait for the Zitro logo and click "Send my settings". Enter your WiFi on the page too, and Zitro is ready. Keep the link to yourself: it holds your key.
 
 - **The browser can't open the stick?** Many Linux systems lock it at first. The page has a command to paste into a terminal once; then unplug the stick and plug it in again. Chromium from the Snap store needs `sudo snap connect chromium:raw-usb` too.
 - **Stick not in the list, or no answer?** Same as on the Mac: try another cable, wake a StickS3 with its power button, or hold that button for about 2 seconds until the green light blinks and try again.

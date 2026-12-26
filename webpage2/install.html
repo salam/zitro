@@ -41,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Sniglet:wght@400;800&family=Instrument+Sans:wght@400;500;600&family=Fragment+Mono&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=1.1.17">
+    <link rel="stylesheet" href="styles.css?v=1.1.18">
     <script>/* Languages: keep the English text hidden until site.js has put in the translation (at most 2 s) */try{var zl=new URLSearchParams(location.search).get('lang')||localStorage.getItem('zitroLang')||navigator.language||'en';if(zl.slice(0,2).toLowerCase()!=='en'){document.documentElement.classList.add('i18n-wait');setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2000)}}catch(e){}</script>
 </head>
 <body>
@@ -86,14 +86,71 @@
                     <div id="stateReady">
                         <ol class="install-steps">
                             <li data-i18n="e97e46fe">Plug your M5StickC PLUS2 or StickS3 into your computer with a USB-C data cable.</li>
+                            <li data-i18n="eef4477b">Fill in your WiFi and your AI key below, or skip that and do it later on the stick.</li>
                             <li data-i18n="f3dc3c8c">Click "Install Zitro".</li>
                             <li data-i18n="a265de58">Choose the stick in your browser's list. It's called "USB Single Serial", "USB JTAG/serial debug unit" or "StickS3".</li>
                         </ol>
                         <p class="install-hint" data-i18n="b2344ee6">New StickS3, straight from M5Stack? Before you click, hold its power button for about 2 seconds, until the green light blinks, and let go.</p>
                         <p id="notChosen" class="install-hint hidden" data-i18n="6f3e74f1">Stick not in the list? Some USB-C cables only charge: try another one. A StickS3 may be asleep: press its power button once.</p>
+                        <!-- No <form> and no name attributes: these values must never end up in an address. install.js reads them -->
+                        <div id="settings" class="install-settings">
+                            <h3 data-i18n="15b72d7d">WiFi and AI key (optional)</h3>
+                            <p class="panel-note" data-i18n="0c1f61cc">They go straight to your stick over the USB cable. This page doesn't save them or send them anywhere else.</p>
+                            <div class="form-group">
+                                <label for="wifiName" data-i18n="b82fbf1b">WiFi name</label>
+                                <input type="text" id="wifiName" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="wifiNameError wifiNote">
+                                <p id="wifiNameError" class="field-error hidden" role="alert"></p>
+                                <p id="wifiNote" class="field-note" data-i18n="c05856ee">Zitro needs a 2.4 GHz network. Most home routers offer one.</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="wifiPassword" data-i18n="b576d8ac">WiFi password (leave empty for an open network)</label>
+                                <input type="password" id="wifiPassword" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="wifiPasswordError">
+                                <p id="wifiPasswordError" class="field-error hidden" role="alert"></p>
+                            </div>
+                            <div class="form-group">
+                                <label for="aiService" data-i18n="b5623d2c">AI service</label>
+                                <select id="aiService" autocomplete="off">
+                                    <option value="openai" translate="no">OpenAI (ChatGPT)</option>
+                                    <option value="anthropic" translate="no">Anthropic (Claude)</option>
+                                    <option value="infomaniak" data-i18n="716d8da8">Infomaniak AI (Switzerland)</option>
+                                    <option value="custom" data-i18n="81bf4377">Other (OpenAI-compatible)</option>
+                                </select>
+                            </div>
+                            <div class="form-group hidden" data-service="custom">
+                                <label for="customUrl" data-i18n="4db68880">Address (starts with https://)</label>
+                                <input type="url" id="customUrl" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="customUrlError">
+                                <p id="customUrlError" class="field-error hidden" role="alert"></p>
+                            </div>
+                            <div class="form-group hidden" data-service="custom">
+                                <label for="customModel" data-i18n="9d25228d">Model name</label>
+                                <input type="text" id="customModel" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="customModelError">
+                                <p id="customModelError" class="field-error hidden" role="alert"></p>
+                            </div>
+                            <div class="form-group">
+                                <label for="aiKey" data-i18n="20130a24">AI key</label>
+                                <input type="password" id="aiKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="aiKeyError">
+                                <p id="aiKeyError" class="field-error hidden" role="alert"></p>
+                                <p class="field-note" data-service="openai" data-i18n="42a37a7b"><a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Get a key from OpenAI</a></p>
+                                <p class="field-note hidden" data-service="anthropic" data-i18n="1f7594fa"><a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Get a key from Anthropic</a></p>
+                                <p class="field-note hidden" data-service="infomaniak" data-i18n="a7aaf25d"><a href="https://manager.infomaniak.com/" target="_blank" rel="noopener noreferrer">Get a key and the product ID from Infomaniak</a>, under "AI Tools".</p>
+                                <p class="field-note hidden" data-service="custom" data-i18n="19c75839">You get the key, the address and the model name from your AI service.</p>
+                            </div>
+                            <div class="form-group hidden" data-service="infomaniak">
+                                <label for="ikProduct" data-i18n="254cd89c">AI Tools product ID</label>
+                                <input type="text" id="ikProduct" inputmode="numeric" autocomplete="off" aria-describedby="ikProductError">
+                                <p id="ikProductError" class="field-error hidden" role="alert"></p>
+                            </div>
+                            <div class="form-group hidden" data-service="anthropic infomaniak custom">
+                                <label for="voiceKey" data-i18n="e952706c">OpenAI key for voice (optional)</label>
+                                <input type="password" id="voiceKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="voiceKeyError voiceNote">
+                                <p id="voiceKeyError" class="field-error hidden" role="alert"></p>
+                                <p id="voiceNote" class="field-note" data-i18n="70b2342f">Listening, speaking and pictures use OpenAI. Without this key the stick can't hear you. <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">Get a key from OpenAI</a></p>
+                            </div>
+                            <p class="install-show"><label><input type="checkbox" id="showSecrets" autocomplete="off"> <span data-i18n="b69ff8ac">Show password and keys</span></label></p>
+                        </div>
                         <p id="keyChoice" class="install-hint hidden"><label><input type="checkbox" id="useKey"> <span id="keyLabel"></span></label></p>
                         <button id="installBtn" type="button" class="btn btn-primary" data-i18n="48e3dae4">Install Zitro</button>
-                        <p class="panel-note" data-i18n="3cc777c4">It takes about a minute. Already using Zitro? Your keys, WiFi and settings stay.</p>
+                        <p class="panel-note" data-i18n="1cf2f649">It takes about a minute. Already using Zitro? Whatever you leave empty stays as it is on your stick.</p>
                     </div>
 
                     <div id="stateWorking" class="hidden">
@@ -104,8 +161,8 @@
 
                     <div id="stateDone" class="hidden">
                         <h2 data-i18n="00db37d1">Zitro is on your stick</h2>
-                        <p id="keyResult" class="hidden" role="status"></p>
-                        <button id="keyBtn" type="button" class="btn btn-primary hidden"></button>
+                        <p id="settingsResult" class="hidden" role="status"></p>
+                        <button id="settingsBtn" type="button" class="btn btn-primary hidden"></button>
                         <p id="doneNew" data-i18n="2e0caf3b">New to Zitro? Join the WiFi called "zitro" with your phone or computer and open zitro.local. There you enter your own WiFi and your AI key.</p>
                         <p data-i18n="a3abf940">Updated your Zitro? It's ready to use.</p>
                         <p id="notStarted" data-i18n="9522d714">Screen still dark? Press the power button once.</p>
@@ -150,7 +207,7 @@
                     <p data-i18n="40d04970">The page first checks that it's the right kind of stick, and leaves any other device as it is. Then it writes Zitro and has the stick confirm every part. If something interrupts it, just start again: your stick can always be installed anew.</p>
 
                     <h2 data-i18n="d60ea0c9">On a Mac?</h2>
-                    <p data-i18n="e4ef6e5f"><a href="index.html?download=true">Get the Install Zitro app</a>. It also puts your WiFi and your AI key on the stick.</p>
+                    <p data-i18n="c8ceb784"><a href="index.html?download=true">Get the Install Zitro app</a>. It does the same, without a browser.</p>
                 </div>
             </div>
         </section>
@@ -195,6 +252,6 @@
     </footer>
 
     <script src="site.js?v=1.2.0"></script>
-    <script type="module" src="install.js?v=1.1.1"></script>
+    <script type="module" src="install.js?v=1.2.0"></script>
 </body>
 </html>

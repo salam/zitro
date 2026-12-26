@@ -127,20 +127,27 @@ export async function loadPackage(stick, base, fetchFile = (url) => fetch(url)) 
 
 /**
  * Writes the package to the stick behind `port` and starts Zitro. Throws an InstallError.
- * onStep('connecting' | 'writing' | 'restarting'), onProgress(0..1), log(line): what happens, for the page.
+ * onStep('connecting' | 'writing' | 'restarting' | 'settings'), onProgress(0..1), log(line): what happens, for the page.
  * Returns { running }: whether Zitro answered after the restart. Asked of the StickS3 only, which can get stuck in
  * its loader; true for the PLUS2, which can't.
- * `settings` (optional, e.g. { provider, apiKey } from the buyer's link): sent to a StickS3 that answered, with the
- * firmware's `provision` command (docs/CONFIG_HANDOVER.md). Then the result also has `settings`: 'ok', 'fail <kind>',
- * 'no-answer' or 'not-sent' (PLUS2, or Zitro didn't answer). No value is ever logged.
+ * `settings` (optional, e.g. { ssid, password, provider, apiKey }): sent once Zitro answers, with the firmware's
+ * `provision` command (docs/CONFIG_HANDOVER.md). Then the result also has `settings`: 'ok', 'fail <kind>',
+ * 'no-answer' or 'not-sent' (Zitro didn't answer). They never make a finished install fail. No value is ever logged.
  */
 export async function install({ port, stick, images, onStep = () => {}, onProgress = () => {}, log = () => {},
-                                idleLimit = 45000, connectLimit = 15000, bootLimit = 20000, settings = null }) {
+                                idleLimit = 45000, connectLimit = 15000, bootLimit = 20000, settingsLimit = 60000, settings = null }) {
     // The StickS3's own USB has no baud rate: a slower second try would be the same try
     const bauds = stick.board === 'sticks3' ? [ROM_BAUD] : [FAST_BAUD, ROM_BAUD];
     for (let i = 0; i < bauds.length; i++) {
         try {
             const result = await attempt({ port, stick, images, baud: bauds[i], onStep, onProgress, log, idleLimit, connectLimit, bootLimit, settings });
+            // The PLUS2's port still runs at the flasher's speed: it opens anew at the firmware's
+            if (settings && stick.board === 'plus2') {
+                onStep('settings');
+                result.settings = await sendSettingsOnly({ port, settings, bootLimit: settingsLimit }).catch(() => 'not-sent');
+                if (result.settings === 'not-running') result.settings = 'not-sent';
+                log(`Settings: ${result.settings}`);
+            }
             if (settings && !result.settings) result.settings = 'not-sent';
             return result;
         } catch (error) {
@@ -232,6 +239,7 @@ async function attempt({ port, stick, images, baud, onStep, onProgress, log, idl
         log(running ? 'Zitro is running' : 'No answer from Zitro after the restart');
         if (settings && running && stick.board === 'sticks3') {
             phase = 'settings';
+            onStep('settings');
             sign();
             sent = await sendSettings(port, transport, settings, () => unplugged || abandoned);
             log(`Settings: ${sent}`);
@@ -390,7 +398,7 @@ export async function sendSettingsOnly({ port, settings, bootLimit = 20000, answ
         throw new InstallError('port-open', e.message);
     }
     const reader = port.readable.getReader();
-    let seen = '';
+    let seen = '', gone = false;
     const pump = (async () => {
         try {
             for (;;) {
@@ -399,6 +407,7 @@ export async function sendSettingsOnly({ port, settings, bootLimit = 20000, answ
                 seen = (seen + new TextDecoder().decode(value)).slice(-4096);
             }
         } catch (e) { /* Gone: what arrived is in seen */ }
+        gone = true;
     })();
     const send = async (text) => {
         const writer = port.writable.getWriter();
@@ -410,7 +419,7 @@ export async function sendSettingsOnly({ port, settings, bootLimit = 20000, answ
     try {
         const ready = Date.now() + bootLimit;
         while (!seen.includes('@@ZITRO READY')) {
-            if (Date.now() > ready) return 'not-running';
+            if (Date.now() > ready || gone) return 'not-running';
             await send('zitro-ping\n').catch(() => {});
             await sleep(500);
         }

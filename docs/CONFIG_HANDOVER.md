@@ -1,6 +1,6 @@
 # Configuration handover from installer to stick
 
-The installer sends settings to the running firmware over USB. The firmware validates them and stores them in Preferences, the same place the setup page uses.
+The installer (the Mac app, or the page zitro.spot/install.html) sends settings to the running firmware over USB. The firmware validates them and stores them in Preferences, the same place the setup page uses.
 
 An earlier design wrote a `config.json` to the SPIFFS partition for the firmware to read on boot. It was never implemented in the firmware, so those settings had no effect, and it left credentials in plain text in flash and in `/tmp` on the Mac. Installer 1.1 replaced it and wipes that sector.
 
@@ -41,3 +41,4 @@ All optional and all strings. A field that's left out keeps its stored value.
 - The channel is write-only: no serial command reads a key back, and answers never contain a value.
 - It needs physical USB access, which already allows replacing the whole firmware.
 - The Mac side keeps secrets in memory only and passes them to the flasher through a pipe.
+- The installer page keeps them in the page's memory only and writes them to the USB port itself. No server sees them.

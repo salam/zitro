@@ -1,7 +1,7 @@
 // The installer page itself (install.html, install.js) in headless Chromium, with a simulated stick behind Web Serial.
 // PLAYWRIGHT=<folder of the playwright package> node page_test.mjs [part of a test's name]; CHROMIUM=<binary> for another browser
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
@@ -219,18 +219,26 @@ const tests = {
         assert.equal(await p.page.getAttribute('#wifiPassword', 'type'), 'password');
         await p.page.check('#showSecrets');
         assert.equal(await p.page.getAttribute('#wifiPassword', 'type'), 'text');
-    },
-    'fits a narrow window in every language': async () => {
-        for (const lang of ['en', 'de', 'fr', 'fi', 'hu', 'el', 'ru', 'ar', 'bn']) {
-            const p = await open({ address: `install.html?lang=${lang}`, width: 360 });
+    }
+};
+
+// All 40 languages, in four parts that run at the same time
+const languages = readdirSync(join(SITE, 'i18n')).map(f => f.replace('.json', ''));
+assert.equal(languages.length, 40);
+for (let part = 0; part < 4; part++) {
+    const some = languages.filter((_, i) => i % 4 === part);
+    tests[`fits a narrow window: ${some.join(' ')}`] = async () => {
+        const p = await open({ width: 360 });
+        for (const lang of some) {
+            await p.page.goto(`${BASE}install.html?lang=${lang}`);
             await p.page.waitForFunction(l => document.documentElement.lang === l, lang);
             await p.page.selectOption('#aiService', 'infomaniak');
             const wide = await p.page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
             assert.ok(wide <= 0, `${lang}: ${wide} px too wide`);
             if (process.env.SHOTS) await (await p.page.$('#installer')).screenshot({ path: join(process.env.SHOTS, `${lang}.png`) });
         }
-    }
-};
+    };
+}
 
 const failed = await runTests(tests, process.argv[2]);
 await browser.close();

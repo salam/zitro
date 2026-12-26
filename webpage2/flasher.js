@@ -129,7 +129,7 @@ export async function loadPackage(stick, base, fetchFile = (url) => fetch(url)) 
  * Writes the package to the stick behind `port` and starts Zitro. Throws an InstallError.
  * onStep('connecting' | 'writing' | 'restarting' | 'settings'), onProgress(0..1), log(line): what happens, for the page.
  * Returns { running }: whether Zitro answered after the restart. Asked of the StickS3 only, which can get stuck in
- * its loader; true for the PLUS2, which can't.
+ * its loader; true for the PLUS2, which can't and is only asked when it gets settings.
  * `settings` (optional, e.g. { ssid, password, provider, apiKey }): sent once Zitro answers, with the firmware's
  * `provision` command (docs/CONFIG_HANDOVER.md). Then the result also has `settings`: 'ok', 'fail <kind>',
  * 'no-answer' or 'not-sent' (Zitro didn't answer). They never make a finished install fail. No value is ever logged.
@@ -397,16 +397,23 @@ export async function sendSettingsOnly({ port, settings, bootLimit = 20000, answ
     } catch (e) {
         throw new InstallError('port-open', e.message);
     }
-    const reader = port.readable.getReader();
-    let seen = '', gone = false;
+    let seen = '', gone = false, closing = false, reader = null;
     const pump = (async () => {
-        try {
-            for (;;) {
-                const { value, done } = await reader.read();
-                if (done) break;
-                seen = (seen + new TextDecoder().decode(value)).slice(-4096);
-            }
-        } catch (e) { /* Gone: what arrived is in seen */ }
+        // Noise on the line while the stick starts ends the stream, and the port goes on with a new one. After an
+        // unplug there is none, or still the broken one
+        for (let last = null; !closing && port.readable && port.readable !== last;) {
+            last = port.readable;
+            reader = last.getReader();
+            try {
+                for (;;) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    seen = (seen + new TextDecoder().decode(value)).slice(-4096);
+                }
+            } catch (e) { /* What arrived is in seen */ }
+            reader.releaseLock();
+            await sleep(0);
+        }
         gone = true;
     })();
     const send = async (text) => {
@@ -434,9 +441,9 @@ export async function sendSettingsOnly({ port, settings, bootLimit = 20000, answ
         }
         return 'no-answer';
     } finally {
-        await reader.cancel().catch(() => {});
+        closing = true;
+        await reader?.cancel().catch(() => {});
         await pump;
-        reader.releaseLock();
         await port.close().catch(() => {});
     }
 }

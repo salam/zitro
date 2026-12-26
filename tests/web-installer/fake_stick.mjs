@@ -42,7 +42,8 @@ export class FakeStick extends EventTarget {
      * holds the USB port), deaf (takes no data), slowOnly (loses data above 115200 baud), badWrites (number of
      * writes that flip a byte), unplugAfter (blocks), vanishOnRestart, manualLoader (put into download mode by hand: a
      * StickS3 then comes back there after every reset but the watchdog's), mute (its firmware never answers),
-     * reopenFails (the port
+     * noiseOnReopen (a line error after the
+     * port opened again), reopenFails (the port
      * doesn't open again after the install), silentProvision (takes settings without an answer), vanishOnProvision (leaves USB on the restart after settings).
      */
     constructor(options) {
@@ -76,6 +77,13 @@ export class FakeStick extends EventTarget {
         this.opened.push(baudRate);
         this.frame = null;
         this.readable = new ReadableStream({ start: (c) => { this.out = c; } });
+        if (this.o.noiseOnReopen && this.restarts) {
+            // A framing error: the stream breaks, the port offers a new one (Web Serial)
+            setTimeout(() => {
+                this.out.error(new DOMException('Framing error', 'FramingError'));
+                this.readable = new ReadableStream({ start: (c) => { this.out = c; } });
+            }, 20);
+        }
         this.writable = new WritableStream({
             write: (chunk) => this.o.deaf ? new Promise(() => {}) : this.receive(chunk)
         });

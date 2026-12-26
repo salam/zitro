@@ -168,6 +168,19 @@ const tests = {
         assert.deepEqual(s.port.provisioned, SETTINGS);
         noSecrets(s);
     },
+    'PLUS2: noise on the line while it starts does not stop the settings': async () => {
+        const s = await setUp('plus2', { noiseOnReopen: true });
+        assert.deepEqual(await s.run({ settings: SETTINGS }), { running: true, settings: 'ok' });
+        assert.deepEqual(s.port.provisioned, SETTINGS);
+        assert.equal(s.port.readable, null, 'the port is closed');
+    },
+    'PLUS2: unplugged after the install ends the wait at once': async () => {
+        const s = await setUp('plus2', { mute: true });
+        const start = Date.now();
+        const run = s.run({ settings: SETTINGS, onStep: step => { if (step === 'settings') setTimeout(() => s.port.unplug(), 300); } });
+        assert.deepEqual(await run, { running: true, settings: 'not-sent' });
+        assert.ok(Date.now() - start < 10000, 'not the whole minute');
+    },
     'PLUS2: the settings arrive after the slow second try too': async () => {
         const s = await setUp('plus2', { slowOnly: true });
         assert.deepEqual(await s.run({ settings: SETTINGS }), { running: true, settings: 'ok' });

@@ -4,6 +4,7 @@
 
 - **Ready right after installing**: enter your WiFi and your AI key on zitro.spot/install.html, click "Install Zitro" and start asking. Works for the Plus2 and the StickS3.
 - **Pick your AI**: OpenAI, Anthropic, Infomaniak or another service. No key yet? The link below the field takes you to the page where you get one.
+- **You can't miss it**: a big green box now tells you when Zitro is on your stick.
 
 ## Thu 24 Dec, 2026
 

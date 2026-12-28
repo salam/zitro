@@ -9,7 +9,8 @@ struct AudioEndpoint;
 enum Orientation { LANDSCAPE, PORTRAIT };
 enum DisplayMode { SHOW_TEXT, SHOW_IMAGE, SHOW_MODEL };
 enum ImageZoomMode { CONTAIN, COVER };
-enum ImageFetchResult { IMAGE_FETCH_OK, IMAGE_FETCH_TOO_LARGE, IMAGE_FETCH_NEEDS_DOWNSAMPLE, IMAGE_FETCH_ERROR };
+enum ImageFetchResult { IMAGE_FETCH_OK, IMAGE_FETCH_TOO_LARGE, IMAGE_FETCH_NEEDS_DOWNSAMPLE, IMAGE_FETCH_ERROR,
+                        IMAGE_FETCH_UNTRUSTED };  // The server's certificate didn't check out: no second model
 
 #include <M5Unified.h>
 #include <WiFi.h>
@@ -5526,7 +5527,7 @@ bool fetchWolframSimpleImage(const String &englishQuery) {
 
   HTTPClient http;
   WiFiClientSecure client;
-  client.setInsecure();
+  trustPublicServers(client);
 
   http.begin(client, url);
   http.setTimeout(30000);
@@ -5544,6 +5545,7 @@ bool fetchWolframSimpleImage(const String &englishQuery) {
 
   if (httpCode != 200) {
     Serial.printf("Failed to fetch Wolfram Alpha image, HTTP code: %d\n", httpCode);
+    if (httpCode < 0) serverUntrusted(client);  // Logs it
     String responseBody = http.getString();
     Serial.println("Response body: " + responseBody.substring(0, 200));
     http.end();
@@ -5881,7 +5883,7 @@ WikiResult searchWikipedia(const String &searchTerms) {
 
   HTTPClient http;
   WiFiClientSecure client;
-  client.setInsecure();
+  trustPublicServers(client);
 
   // URL encode search terms - replace spaces with underscores for REST API
   String encoded = searchTerms;
@@ -5902,9 +5904,10 @@ WikiResult searchWikipedia(const String &searchTerms) {
   // Handle connection errors
   if (httpCode < 0) {
     Serial.printf("Connection error: %d\n", httpCode);
-    Serial.println("Attempting WiFi reconnection...");
     http.end();
+    if (serverUntrusted(client)) return result;
 
+    Serial.println("Attempting WiFi reconnection...");
     if (reconnectWiFiNow()) {
       Serial.println("Retrying Wikipedia request...");
       http.begin(client, url);
@@ -6148,7 +6151,7 @@ bool downloadImage(const String &url) {
     Serial.println("WiFi not connected, attempting reconnection...");
     if (!reconnectWiFiNow()) {
       Serial.println("Failed to reconnect WiFi");
-      return IMAGE_FETCH_ERROR;
+      return false;
     }
   }
 
@@ -6162,7 +6165,7 @@ bool downloadImage(const String &url) {
 
   HTTPClient http;
   WiFiClientSecure client;
-  client.setInsecure();
+  trustPublicServers(client);
 
   Serial.println("Starting HTTP request...");
   http.begin(client, url);
@@ -6174,9 +6177,10 @@ bool downloadImage(const String &url) {
   // Handle connection errors
   if (httpCode < 0) {
     Serial.printf("Connection error: %d\n", httpCode);
-    Serial.println("Attempting WiFi reconnection...");
     http.end();
+    if (serverUntrusted(client)) return false;
 
+    Serial.println("Attempting WiFi reconnection...");
     if (reconnectWiFiNow()) {
       Serial.println("Retrying image download...");
       http.begin(client, url);
@@ -6855,7 +6859,7 @@ static ImageFetchResult generateImageWithModel(const String &prompt, const Strin
 
   HTTPClient http;
   WiFiClientSecure client;
-  client.setInsecure();
+  trustPublicServers(client);
 
   Serial.println("Connecting to image API at " + ep.host + "...");
   http.begin(client, imageUrl);
@@ -6906,9 +6910,10 @@ static ImageFetchResult generateImageWithModel(const String &prompt, const Strin
   // Handle connection errors
   if (httpCode < 0) {
     Serial.printf("Connection error: %d\n", httpCode);
-    Serial.println("Attempting WiFi reconnection...");
     http.end();
+    if (serverUntrusted(client)) return IMAGE_FETCH_UNTRUSTED;
 
+    Serial.println("Attempting WiFi reconnection...");
     if (reconnectWiFiNow()) {
       Serial.println("Retrying image generation request...");
       http.begin(client, imageUrl);
@@ -8316,11 +8321,12 @@ static int ttsSend(WiFiClientSecure& client, const String& host, const String& h
                    bool& chunked, long& contentLength) {
   chunked = false;
   contentLength = -1;
-  client.setInsecure();
+  trustPublicServers(client);
   client.setTimeout(60);
   Serial.println("TTS: Connecting to " + host + "...");
   if (!client.connect(host.c_str(), 443)) {
     Serial.println("ERROR: TTS connection failed");
+    serverUntrusted(client);  // Logs it; the answer stays on the screen, without a voice
     return 0;
   }
   Serial.println("TTS: Sending request...");

@@ -10,7 +10,7 @@ Zitro can answer with different AI providers. Pick one on the setup page under *
 | **OpenAI (ChatGPT)** | OpenAI API key | Default model `gpt-6-luna`; also `gpt-6.1-terra`, `gpt-6-astra`, `gpt-5.5`. |
 | **Anthropic (Claude)** | Claude API key + OpenAI API key | Default model `claude-opus-5-5`; also `claude-sonnet-5-5`, `claude-haiku-5-5`. |
 | **Infomaniak AI (Switzerland)** | API token (ai-tools scope), AI Tools product ID + OpenAI API key (not needed for voice input if you tick the box below) | Suggested model `qwen3`. Check the exact names your product offers in the Infomaniak Manager (or `GET /2/ai/{product}/openai/v1/models`). Tick **Transcribe my voice at Infomaniak too (Switzerland)** and your voice is transcribed in Switzerland as well. Read-aloud and pictures still go to OpenAI. |
-| **Other (OpenAI-compatible)** | Base URL (https), API key, model + OpenAI API key | For example Mistral, Groq or OpenRouter. |
+| **Other (OpenAI-compatible)** | Base URL (https), API key, model + OpenAI API key | For example Mistral, Groq or OpenRouter. A server of your own needs a certificate from a public authority such as Let's Encrypt; a self-made one is refused. |
 
 - Voice input (speech-to-text), read-aloud and picture creation run on OpenAI, or on the Zitro relay for subscribers, unless you pick other services below. Claude and most compatible providers can't hear or speak, so they need an OpenAI key as well. Without it, Zitro shows "Voice needs an OpenAI or Zitro key".
 - With Infomaniak you can keep your child's voice in Switzerland too: tick **Transcribe my voice at Infomaniak too (Switzerland)** on the AI tab. Zitro then uploads the recording to Infomaniak's Whisper and waits a second or two for the text. Read-aloud and pictures still need an OpenAI key; without one, Zitro answers in writing only. This option is new and hasn't been tried with a real Infomaniak account yet.
@@ -23,6 +23,7 @@ Zitro can answer with different AI providers. Pick one on the setup page under *
   - With Infomaniak answering, its box for voice input ticked and Azure reading aloud, only pictures still need OpenAI.
   - If the Azure key is missing, Zitro answers in writing; the setup page tells you what's missing. This option is new and hasn't been tried with a real Azure account yet.
 - Keys are stored only on the device. The setup page never shows them again, only the last 4 characters. Leave a key field empty to keep the stored key.
+- Before Zitro sends your question or your key, it checks that the server is the real one. If not, nothing is sent; see "Connection not secure" below.
 - Models: you can type any model name. The suggestions list the current models.
 
 ## Conversation memory
@@ -714,6 +715,16 @@ Good to know:
    - Set speaker volume (0-255, default 210)
 6. Add WiFi networks, reorder, or delete old ones.
 7. Save settings. They apply from the next question on; adding a WiFi network restarts the device.
+
+### "Connection not secure" ("Verbindung nicht sicher")
+
+Zitro shows this when the server that answers can't prove that it is the real one. Your question and your key stay on the stick.
+
+- It mostly happens in WiFi networks with a login page (hotel, train) and in some school or company networks that look into the traffic.
+- Use another WiFi: at home, or the hotspot of a phone.
+- If it happens in every WiFi, check the base URL of your own AI server on the setup page.
+- Some login pages answer nothing at all. Then Zitro shows "No connection" ("Keine Verbindung"). Another WiFi helps here too.
+- Pictures or the voice can be missing for the same reason. The answer still shows.
 
 ### Language and character support
 

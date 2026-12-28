@@ -23,8 +23,7 @@ bool eduHttpGet(const String& url, unsigned long deadline, char* buffer, size_t 
 }
 
 // The same with one request header (headerName nullptr: none). caCert: PEM roots the server's certificate must chain
-// to; give one whenever the header carries a secret (nullptr: not checked, as for the public lookups). Plain http://
-// works too, for a test server on the LAN.
+// to (nullptr: any public authority, see tls_trust.h). Plain http:// works too, for a test server on the LAN.
 bool eduHttpGetWithHeader(const String& url, unsigned long deadline, char* buffer, size_t capacity,
                           size_t& bodyLength, const char* headerName, const char* headerValue, const char* caCert) {
   bodyLength = 0;
@@ -32,7 +31,6 @@ bool eduHttpGetWithHeader(const String& url, unsigned long deadline, char* buffe
   if (remaining <= 500) return false;
   WiFiClientSecure client;
   if (caCert) client.setCACert(caCert);
-  else client.setInsecure();
   client.setHandshakeTimeout(max(1L, remaining / 1000));
   WiFiClient plainClient;
   HTTPClient http;
@@ -40,7 +38,9 @@ bool eduHttpGetWithHeader(const String& url, unsigned long deadline, char* buffe
   http.setTimeout(remaining);
   http.setUserAgent("Zitro");
   http.useHTTP10(true);  // No chunked replies, so the body can be read directly
-  const bool begun = url.startsWith("http://") ? http.begin(plainClient, url) : http.begin(client, url);
+  const bool begun = url.startsWith("http://") ? http.begin(plainClient, url)
+                     : caCert                  ? http.begin(client, url)
+                                               : httpBeginTrusted(http, client, url);
   if (!begun) return false;
   if (headerName) http.addHeader(headerName, headerValue ? headerValue : "");
   lastActivityTime = millis();
@@ -71,6 +71,7 @@ bool eduHttpGetWithHeader(const String& url, unsigned long deadline, char* buffe
     ok = !overflow && inTime && bodyLength > 0 && (expected < 0 || (int)bodyLength == expected);
   } else {
     Serial.printf("Model lookup: HTTP %d\n", code);
+    if (code < 0) serverUntrusted(client);  // Logs it
   }
   http.end();
   lastActivityTime = millis();

@@ -41,14 +41,13 @@ static bool wolframHttpGet(const String& url, bool sendKey, unsigned long deadli
   const long remaining = (long)(deadline - millis());
   if (remaining <= 500) return false;
   WiFiClientSecure client;
-  client.setInsecure();
   client.setHandshakeTimeout(max(1L, remaining / 1000));
   HTTPClient http;
   http.setConnectTimeout(remaining);
   http.setTimeout(remaining);
   http.setUserAgent("Zitro");
   http.useHTTP10(true);  // No chunked replies, so the body can be read directly
-  if (!http.begin(client, url)) return false;
+  if (!httpBeginTrusted(http, client, url)) return false;
   if (sendKey) http.addHeader("Authorization", "Bearer " WOLFRAM_APPID);
   lastActivityTime = millis();
   const int code = http.GET();
@@ -78,6 +77,7 @@ static bool wolframHttpGet(const String& url, bool sendKey, unsigned long deadli
   } else {
     // 501: Wolfram couldn't read the question. 403: bad key. Either way the picture gets its turn.
     Serial.printf("Wolfram LLM API: HTTP %d\n", code);
+    if (code < 0) serverUntrusted(client);  // Logs it
   }
   http.end();
   lastActivityTime = millis();

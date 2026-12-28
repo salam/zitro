@@ -398,6 +398,16 @@ void handleSerialCommands() {
     } else if (line.startsWith("ask ")) {
       serialTestQuestion = line.substring(4);
       handleVoiceQuery(false);
+    } else if (line.startsWith("tls ")) {
+      tlsProbe(line.substring(4));
+    } else if (line.startsWith("tlsfail ")) {
+      // Every certificate check fails, as if someone else answered
+      tlsForceUntrusted = line.substring(8).toInt() != 0;
+      Serial.printf("tlsfail %d\n", tlsForceUntrusted);
+    } else if (line.startsWith("tlsdrop ")) {
+      // The next requests find no server, to test the second attempt
+      tlsDropNext = line.substring(8).toInt();
+      Serial.printf("tlsdrop %d\n", tlsDropNext);
     } else if (line == "sleeptest") {
       // What deep sleep does to the state, without the sleep: Button A would be needed to wake
       if (hasImage) currentDisplayMode = SHOW_IMAGE;

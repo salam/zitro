@@ -295,6 +295,7 @@ static bool shopListen(String& text) {
   shopNow.note = nullptr;
   text.trim();
   if (!heard) Serial.println("Shop: transcription failed: " + error);
+  if (!heard && error == TLS_UNTRUSTED_ERROR) showServerUntrusted();
   return heard && text.length() > 0;
 }
 

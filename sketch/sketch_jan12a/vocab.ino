@@ -883,6 +883,7 @@ static bool vocabListen(String& text) {
   const bool ok = transcribeSamples(buffer, samples, rate, language, vocabSpelling ? VOCAB_SPELL_PROMPT : nullptr, text,
                                     error);
   free(buffer);
+  if (!ok && error == TLS_UNTRUSTED_ERROR) showServerUntrusted();
   text.trim();
   return ok && text.length() > 0;
 }

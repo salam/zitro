@@ -19,6 +19,22 @@ int main() {
   CHECK(tlsClassify(false, -1) == TLS_UNREACHABLE);
   CHECK(tlsClassify(false, 0) == TLS_UNREACHABLE);
 
+  // What transcribeAudio() returned: a question, or an error text in its place
+  CHECK(transcriptKind("Wie hoch ist der Eiger?") == TRANSCRIPT_QUESTION);
+  CHECK(transcriptKind(TLS_UNTRUSTED_ERROR) == TRANSCRIPT_UNTRUSTED);
+  CHECK(transcriptKind("Connection failed") == TRANSCRIPT_NO_CONNECTION);
+  CHECK(transcriptKind("Timeout") == TRANSCRIPT_NO_CONNECTION);
+  CHECK(transcriptKind("No WiFi") == TRANSCRIPT_NO_CONNECTION);
+  CHECK(transcriptKind("No transcription") == TRANSCRIPT_NOT_HEARD);
+  CHECK(transcriptKind("No speech key") == TRANSCRIPT_NOT_HEARD);
+  CHECK(transcriptKind("Parse error") == TRANSCRIPT_NOT_HEARD);
+  CHECK(transcriptKind("") == TRANSCRIPT_NOT_HEARD);
+  CHECK(transcriptKind("a") == TRANSCRIPT_NOT_HEARD);
+  CHECK(transcriptKind(nullptr) == TRANSCRIPT_NOT_HEARD);
+  // Questions that start like an error
+  CHECK(transcriptKind("No trains today?") == TRANSCRIPT_QUESTION);
+  CHECK(transcriptKind("Connection between Moon and tides?") == TRANSCRIPT_QUESTION);
+
   printf("%d checks, %d failures\n", checks, failures);
   return failures ? 1 : 0;
 }

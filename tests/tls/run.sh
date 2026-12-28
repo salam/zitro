@@ -11,7 +11,11 @@ cd ../../sketch/sketch_jan12a
 bad=0
 report() { [ -z "$2" ] || { echo "$1"; echo "$2"; bad=1; }; }
 report "FAIL: a connection without the check:" "$(grep -n 'setInsecure' ./*.ino ./*.h || true)"
-report "FAIL: http.begin() without a checked client:" "$(grep -nE 'http[A-Za-z]*\.begin\([^,]*\);' ./*.ino ./*.h || true)"
+# HTTPClient::begin(url) turns the check off by itself
+report "FAIL: http.begin() without a client:" "$(grep -nE 'http[A-Za-z]*\.begin\([^,()]*\)' ./*.ino ./*.h || true)"
+# The library forgets the root list whenever a connection ends, so every request has to set it again
+report "FAIL: a request that doesn't go through httpBeginTrusted() or connectTrusted():" \
+  "$(grep -nE '\.begin\(client,|client\.connect\(.*, 443\)' ./*.ino ./*.h | grep -vE '^\./(tls_trust|model_source)\.ino:' || true)"
 report "FAIL: setCACert() outside tls_trust.ino and model_source.ino:" \
   "$(grep -nE 'setCACert(Bundle)?\(' ./*.ino ./*.h | grep -vE '^\./(tls_trust|model_source)\.ino:' || true)"
 [ "$bad" = 0 ] && echo "Guard: every connection is checked"

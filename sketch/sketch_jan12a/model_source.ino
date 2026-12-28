@@ -31,7 +31,6 @@ bool eduHttpGetWithHeader(const String& url, unsigned long deadline, char* buffe
   if (remaining <= 500) return false;
   WiFiClientSecure client;
   if (caCert) client.setCACert(caCert);
-  else trustPublicServers(client);
   client.setHandshakeTimeout(max(1L, remaining / 1000));
   WiFiClient plainClient;
   HTTPClient http;
@@ -39,7 +38,9 @@ bool eduHttpGetWithHeader(const String& url, unsigned long deadline, char* buffe
   http.setTimeout(remaining);
   http.setUserAgent("Zitro");
   http.useHTTP10(true);  // No chunked replies, so the body can be read directly
-  const bool begun = url.startsWith("http://") ? http.begin(plainClient, url) : http.begin(client, url);
+  const bool begun = url.startsWith("http://") ? http.begin(plainClient, url)
+                     : caCert                  ? http.begin(client, url)
+                                               : httpBeginTrusted(http, client, url);
   if (!begun) return false;
   if (headerName) http.addHeader(headerName, headerValue ? headerValue : "");
   lastActivityTime = millis();

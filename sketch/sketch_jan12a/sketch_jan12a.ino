@@ -3349,13 +3349,12 @@ void createWavHeader(uint8_t* header, int dataSize) { createWavHeaderRate(header
 static bool pollInfomaniakTranscript(const SttEndpoint& ep, const String& batchId, String& text, String& error) {
   const String url = "https://" + ep.host + "/1/ai/" + ep.product + "/results/" + batchId;
   WiFiClientSecure client;
-  trustPublicServers(client);
   HTTPClient http;
   http.setReuse(true);
   const unsigned long start = millis();
   while (millis() - start < 30000) {
     delay(400);
-    http.begin(client, url);
+    httpBeginTrusted(http, client, url);
     http.addHeader("Authorization", "Bearer " + ep.key);
     http.setTimeout(15000);
     const int code = http.GET();
@@ -3404,11 +3403,10 @@ bool transcribeSamples(const int16_t* samples, int count, int sampleRate, const 
   }
 
   WiFiClientSecure client;
-  trustPublicServers(client);
   client.setTimeout(60);
 
   Serial.println("Connecting to " + ep.host + "...");
-  if (!client.connect(ep.host.c_str(), 443)) {
+  if (!connectTrusted(client, ep.host)) {
     Serial.println("ERROR: Connection failed!");
     error = serverUntrusted(client) ? TLS_UNTRUSTED_ERROR : "Connection failed";
     return false;
@@ -5527,9 +5525,8 @@ bool fetchWolframSimpleImage(const String &englishQuery) {
 
   HTTPClient http;
   WiFiClientSecure client;
-  trustPublicServers(client);
 
-  http.begin(client, url);
+  httpBeginTrusted(http, client, url);
   http.setTimeout(30000);
 
   // Force HTTP/1.1 to avoid HTTP/2 framing issues
@@ -5883,7 +5880,6 @@ WikiResult searchWikipedia(const String &searchTerms) {
 
   HTTPClient http;
   WiFiClientSecure client;
-  trustPublicServers(client);
 
   // URL encode search terms - replace spaces with underscores for REST API
   String encoded = searchTerms;
@@ -5893,7 +5889,7 @@ WikiResult searchWikipedia(const String &searchTerms) {
   String url = "https://en.wikipedia.org/api/rest_v1/page/summary/" + encoded;
 
   Serial.println("URL: " + url);
-  http.begin(client, url);
+  httpBeginTrusted(http, client, url);
   http.setTimeout(15000);
   http.addHeader("User-Agent", ZITRO_USER_AGENT);
   Serial.println("User-Agent: " ZITRO_USER_AGENT);
@@ -5910,7 +5906,7 @@ WikiResult searchWikipedia(const String &searchTerms) {
     Serial.println("Attempting WiFi reconnection...");
     if (reconnectWiFiNow()) {
       Serial.println("Retrying Wikipedia request...");
-      http.begin(client, url);
+      httpBeginTrusted(http, client, url);
       http.setTimeout(15000);
       http.addHeader("User-Agent", ZITRO_USER_AGENT);
       httpCode = http.GET();
@@ -5947,7 +5943,7 @@ WikiResult searchWikipedia(const String &searchTerms) {
     delay(delaySeconds * 1000);
 
     // Retry once after delay
-    http.begin(client, url);
+    httpBeginTrusted(http, client, url);
     http.setTimeout(15000);
     http.addHeader("User-Agent", ZITRO_USER_AGENT);
     httpCode = http.GET();
@@ -6007,7 +6003,7 @@ WikiResult searchWikipedia(const String &searchTerms) {
         parseUrl.replace(" ", "_");
 
         Serial.println("Fetching links from: " + parseUrl);
-        http.begin(client, parseUrl);
+        httpBeginTrusted(http, client, parseUrl);
         http.setTimeout(15000);
         http.addHeader("User-Agent", ZITRO_USER_AGENT);
 
@@ -6069,7 +6065,7 @@ WikiResult searchWikipedia(const String &searchTerms) {
               String retryUrl = "https://en.wikipedia.org/api/rest_v1/page/summary/" + firstLink;
 
               http.end(); // Close parse API connection
-              http.begin(client, retryUrl);
+              httpBeginTrusted(http, client, retryUrl);
               http.setTimeout(15000);
               http.addHeader("User-Agent", ZITRO_USER_AGENT);
 
@@ -6165,10 +6161,9 @@ bool downloadImage(const String &url) {
 
   HTTPClient http;
   WiFiClientSecure client;
-  trustPublicServers(client);
 
   Serial.println("Starting HTTP request...");
-  http.begin(client, url);
+  httpBeginTrusted(http, client, url);
   http.setTimeout(30000);
 
   int httpCode = http.GET();
@@ -6183,7 +6178,7 @@ bool downloadImage(const String &url) {
     Serial.println("Attempting WiFi reconnection...");
     if (reconnectWiFiNow()) {
       Serial.println("Retrying image download...");
-      http.begin(client, url);
+      httpBeginTrusted(http, client, url);
       http.setTimeout(30000);
       httpCode = http.GET();
       Serial.printf("Retry HTTP response code: %d\n", httpCode);
@@ -6859,10 +6854,9 @@ static ImageFetchResult generateImageWithModel(const String &prompt, const Strin
 
   HTTPClient http;
   WiFiClientSecure client;
-  trustPublicServers(client);
 
   Serial.println("Connecting to image API at " + ep.host + "...");
-  http.begin(client, imageUrl);
+  httpBeginTrusted(http, client, imageUrl);
   http.addHeader("Content-Type", "application/json");
   http.addHeader("Authorization", "Bearer " + ep.key);
   http.addHeader("Accept-Encoding", "identity");
@@ -6916,7 +6910,7 @@ static ImageFetchResult generateImageWithModel(const String &prompt, const Strin
     Serial.println("Attempting WiFi reconnection...");
     if (reconnectWiFiNow()) {
       Serial.println("Retrying image generation request...");
-      http.begin(client, imageUrl);
+      httpBeginTrusted(http, client, imageUrl);
       http.addHeader("Content-Type", "application/json");
       http.addHeader("Authorization", "Bearer " + ep.key);
       http.setTimeout(90000);
@@ -6924,9 +6918,9 @@ static ImageFetchResult generateImageWithModel(const String &prompt, const Strin
       Serial.printf("Retry HTTP response code: %d\n", httpCode);
     }
 
-    if (httpCode < 0 || httpCode != 200) {
+    if (httpCode != 200) {
       http.end();
-      return IMAGE_FETCH_ERROR;
+      return httpCode < 0 && serverUntrusted(client) ? IMAGE_FETCH_UNTRUSTED : IMAGE_FETCH_ERROR;
     }
   }
 
@@ -8321,10 +8315,9 @@ static int ttsSend(WiFiClientSecure& client, const String& host, const String& h
                    bool& chunked, long& contentLength) {
   chunked = false;
   contentLength = -1;
-  trustPublicServers(client);
   client.setTimeout(60);
   Serial.println("TTS: Connecting to " + host + "...");
-  if (!client.connect(host.c_str(), 443)) {
+  if (!connectTrusted(client, host)) {
     Serial.println("ERROR: TTS connection failed");
     serverUntrusted(client);  // Logs it; the answer stays on the screen, without a voice
     return 0;
@@ -9427,21 +9420,30 @@ void handleVoiceQuery(bool playAudio) {
   String question = typedQuestion ? serialTestQuestion : transcribeAudio();
   serialTestQuestion = "";
 
-  // The error comes back as if it were the question: it must not go to the AI
-  if (question == TLS_UNTRUSTED_ERROR) {
-    lastVoiceOutcome = GUIDE_VOICE_BLOCKED;
-    showServerUntrusted();
-    drawScreen(MAIN_QUESTION);
-    return;
-  }
-
-  if (question.length() < 2 || question.startsWith("No ") || question.startsWith("Parse") || question.startsWith("Connection") || question.startsWith("Timeout")) {
-    lastVoiceOutcome = GUIDE_VOICE_NOT_HEARD;
-    Serial.println("Transcription failed or empty");
-    drawScreen(uiText("Nicht verstanden.\nVersuch es nochmal.", "Couldn't hear.\nTry again."));
-    delay(2000);
-    drawScreen(MAIN_QUESTION);
-    return;
+  // An error comes back as if it were the question: it must not go to the AI
+  switch (transcriptKind(question.c_str())) {
+    case TRANSCRIPT_QUESTION:
+      break;
+    case TRANSCRIPT_UNTRUSTED:
+      lastVoiceOutcome = GUIDE_VOICE_BLOCKED;
+      showServerUntrusted();
+      drawScreen(MAIN_QUESTION);
+      return;
+    case TRANSCRIPT_NO_CONNECTION:
+      lastVoiceOutcome = GUIDE_VOICE_BLOCKED;
+      Serial.println("Transcription: no connection (" + question + ")");
+      drawScreen(uiText("Keine Verbindung.\nVersuch es nochmal\noder nimm ein\nanderes WLAN.",
+                        "No connection.\nTry again or use\nanother WiFi."));
+      delay(3000);
+      drawScreen(MAIN_QUESTION);
+      return;
+    case TRANSCRIPT_NOT_HEARD:
+      lastVoiceOutcome = GUIDE_VOICE_NOT_HEARD;
+      Serial.println("Transcription failed or empty");
+      drawScreen(uiText("Nicht verstanden.\nVersuch es nochmal.", "Couldn't hear.\nTry again."));
+      delay(2000);
+      drawScreen(MAIN_QUESTION);
+      return;
   }
 
   // Check if parental lock is enabled and it's restricted hours

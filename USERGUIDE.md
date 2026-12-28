@@ -723,6 +723,7 @@ Zitro shows this when the server that answers can't prove that it is the real on
 - It mostly happens in WiFi networks with a login page (hotel, train) and in some school or company networks that look into the traffic.
 - Use another WiFi: at home, or the hotspot of a phone.
 - If it happens in every WiFi, check the base URL of your own AI server on the setup page.
+- Some login pages answer nothing at all. Then Zitro shows "No connection" ("Keine Verbindung"). Another WiFi helps here too.
 - Pictures or the voice can be missing for the same reason. The answer still shows.
 
 ### Language and character support

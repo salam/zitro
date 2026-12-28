@@ -104,8 +104,9 @@ Decided by Matthias on 2026-12-15. Pure logic in `button_scheme.h` (host tests: 
 
 ### Server certificates (tls_trust.h / tls_trust.ino)
 - User 2026-12-28: every encrypted connection checks that the server is the real one. If the check fails, neither the key nor the question is sent
-- `trustPublicServers(client)` attaches the ESP32 core's list of public root certificates. Every connection uses it. The vocabulary list keeps its own, stricter root (ISRG Root X1). Nothing turns the check off, no debug command either; `tests/tls/run.sh` fails when `setInsecure` comes back
-- "Not the real server" is told apart from "not reachable", timeout and low memory (`tls_core.h`). Only the first counts as not secure, and then there is no WiFi reconnect and no second attempt
+- `httpBeginTrusted()` and `connectTrusted()` attach the ESP32 core's list of public root certificates. Every request goes through one of them, a second attempt too: the library forgets the list whenever a connection ends. The vocabulary list keeps its own, stricter root (ISRG Root X1). Nothing turns the check off, no debug command either; `tests/tls/run.sh` fails when `setInsecure` comes back or a request goes around the two functions
+- "Not the real server" is told apart from "not reachable", timeout and low memory (`tls_core.h`). Only the first counts as not secure, and then there is no WiFi reconnect and no second attempt. Exception: when memory runs out in the middle of checking a signature, the library reports the same error as for a wrong server
+- A voice question that finds no connection shows "Keine Verbindung. Versuch es nochmal oder nimm ein anderes WLAN." / "No connection. Try again or use another WiFi.", no longer "Nicht verstanden."
 - Voice question, AI answer, and the spoken answers in the vocabulary trainer and the shop game show "Verbindung nicht sicher. Anderes WLAN probieren." / "Connection not secure. Try another WiFi."
 - Read-aloud stays silent and pictures are left out while the answer stays. Wikipedia, Wolfram, PubChem and zitro.spot behave as if they couldn't be reached
 - Limits: the core doesn't check expiry dates (so a stick whose clock isn't set yet still connects) and speaks TLS 1.2 only. Networks that open encrypted traffic and AI servers with a self-made certificate don't work
@@ -615,7 +616,7 @@ Design: `docs/superpowers/specs/2026-11-05-3d-view-design.md`. Molecules are des
 
 ## Tests
 - `tests/model/run.sh`: reference parsing, SDF parsing with real PubChem files and broken input, rotation, depth order, colours
-- Serial commands: `model <kind:query>`, `ask <question>` (typed question instead of the mic), `forget` (clear conversation memory), `pressb`, `pressbb` (coloured notes, was the double click), `pressc` (the view's B and C jobs, straight to the view), `bpress click|hold` (Button B through the router), `speaker` (volume and whether a tone is sounding), `modelbench <atoms>`, `modelgyro`, `modelhost <host>`, `modelnomem 1`, `tls <host>` (checks that server's certificate and prints result, error, time, heap and stack; sends nothing), `tlsfail 1` (every check fails, `tlsfail 0` ends it)
+- Serial commands: `model <kind:query>`, `ask <question>` (typed question instead of the mic), `forget` (clear conversation memory), `pressb`, `pressbb` (coloured notes, was the double click), `pressc` (the view's B and C jobs, straight to the view), `bpress click|hold` (Button B through the router), `speaker` (volume and whether a tone is sounding), `modelbench <atoms>`, `modelgyro`, `modelhost <host>`, `modelnomem 1`, `tls <host>` (checks that server's certificate and prints result, error, time, heap and stack; sends nothing), `tlsfail 1` (every check fails, `tlsfail 0` ends it; not the vocabulary list's, which has its own root), `tlsdrop <n>` (the next n requests find no server)
 
 ---
 

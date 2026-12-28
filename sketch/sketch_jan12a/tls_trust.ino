@@ -21,13 +21,30 @@ mzAFs/R/5qnR+s0t3iPNZwHEwST935etScoCIC0bMykFigyCbOOU3uYrpR0E2KHx
 )PEM";
 
 bool tlsForceUntrusted = false;
+int tlsDropNext = 0;
 
-void trustPublicServers(WiFiClientSecure& client) {
+static void trustPublicServers(WiFiClientSecure& client) {
   if (tlsForceUntrusted) {
     client.setCACert(TLS_NOBODY_CA);
   } else {
     client.setCACertBundle(tlsBundleStart, tlsBundleEnd - tlsBundleStart);
   }
+}
+
+static bool dropThisOne() {
+  if (tlsDropNext <= 0) return false;
+  tlsDropNext--;
+  return true;
+}
+
+bool httpBeginTrusted(HTTPClient& http, WiFiClientSecure& client, const String& url) {
+  trustPublicServers(client);
+  return http.begin(client, dropThisOne() ? String("https://127.0.0.1:9/") : url);
+}
+
+bool connectTrusted(WiFiClientSecure& client, const String& host) {
+  trustPublicServers(client);
+  return dropThisOne() ? client.connect("127.0.0.1", 9) : client.connect(host.c_str(), 443);
 }
 
 bool serverUntrusted(WiFiClientSecure& client) {
@@ -50,9 +67,8 @@ void showServerUntrusted() {
 void tlsProbe(const String& host) {
   static const char* const names[] = {"ok", "unreachable", "untrusted"};
   WiFiClientSecure client;
-  trustPublicServers(client);
   const unsigned long start = millis();
-  const bool connected = client.connect(host.c_str(), 443);
+  const bool connected = connectTrusted(client, host);
   const unsigned long took = millis() - start;
   char text[100];
   const int code = connected ? 0 : client.lastError(text, sizeof(text));

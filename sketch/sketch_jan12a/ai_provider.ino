@@ -166,12 +166,11 @@ ChatResult aiChat(const String& systemPrompt, const String& userText, int maxTok
   Serial.printf("AI chat -> %s (%s), %d bytes\n", cfg.provider.c_str(), cfg.model.c_str(), body.length());
 
   WiFiClientSecure client;
-  trustPublicServers(client);
   HTTPClient http;
 
   int httpCode = -1;
   for (int attempt = 0; attempt < 2; attempt++) {
-    http.begin(client, cfg.url);
+    httpBeginTrusted(http, client, cfg.url);
     http.addHeader("Content-Type", "application/json");
     if (cfg.anthropic) {
       http.addHeader("x-api-key", cfg.key);

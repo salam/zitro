@@ -3,6 +3,7 @@
 ## Mon 28 Dec, 2026
 
 - **Zitro checks who it talks to**: your questions and your AI key only go to the real server. If something is wrong with the WiFi, Zitro tells you and sends nothing.
+- **Clearer help without internet**: Zitro now says "No connection" instead of "Couldn't hear" when the WiFi has no internet.
 
 ## Sat 26 Dec, 2026
 

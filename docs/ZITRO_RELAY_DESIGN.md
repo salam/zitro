@@ -87,8 +87,8 @@ Components:
 - Hardening on the stick: ESP32 secure boot v2 and flash encryption, so the private key can't be read out
   of flash. Rate limits per device and per subscription stop a leaked token from being resold.
 - Firmware note: the current build sends the `zk_...` value directly as a bearer token. Before launch, the
-  activation and token exchange above replace that, along with TLS pinning (today all connections use
-  `setInsecure()`).
+  activation and token exchange above replace that. The relay needs a certificate from a public authority: since
+  2026-12-28 every connection checks it (`tls_trust.h`).
 
 ## 4. Key translation and upstream credentials
 

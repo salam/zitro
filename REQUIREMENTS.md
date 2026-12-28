@@ -72,7 +72,7 @@ Decided by Matthias on 2026-12-15. Pure logic in `button_scheme.h` (host tests: 
   - `apiKey` (OpenAI), `claudeKey`, `ikKey` (Infomaniak token), `customKey`, `zitroKey`, `azKey` (Azure Speech)
   - Empty key fields on save keep the stored key
   - No key is compiled into the firmware. Open item: the Wolfram AppID from the untracked `local_secrets.h` still is (awaiting a decision)
-- **Provider options**: `oaModel`, `claudeModel`, `ikModel`, `ikProduct` (Infomaniak product ID), `customUrl` (must be https), `customModel`, `ikSpeech` (bool, default off: speech-to-text at Infomaniak too), `ttsProv` (`openai` default, or `azure`), `azRegion` (default `switzerlandnorth`), `azVoice` (default `de-DE-SeraphinaMultilingualNeural`)
+- **Provider options**: `oaModel`, `claudeModel`, `ikModel`, `ikProduct` (Infomaniak product ID), `customUrl` (must be https, with a certificate from a public authority), `customModel`, `ikSpeech` (bool, default off: speech-to-text at Infomaniak too), `ttsProv` (`openai` default, or `azure`), `azRegion` (default `switzerlandnorth`), `azVoice` (default `de-DE-SeraphinaMultilingualNeural`)
 - Device enters setup mode (AP) at boot if the selected chat provider is not configured
 - Speech-to-text (`gpt-transcribe`), text-to-speech (`gpt-4o-mini-tts`, unless Azure reads aloud, see below) and image generation (`gpt-image-2.5-flare`, fallback `gpt-image-2.6-flare`) use the OpenAI API, or the Zitro relay when `provider` is `zitro`
   - Non-OpenAI chat providers therefore also need `apiKey` for voice; the device shows a hint instead of recording when it's missing
@@ -101,6 +101,14 @@ Decided by Matthias on 2026-12-15. Pure logic in `button_scheme.h` (host tests: 
 - Responses are parsed with ArduinoJson (text blocks concatenated for Anthropic); the answer JSON may be wrapped in text or code fences
 - Errors: 401/403 "API key rejected", 429 "Too many requests", 402 or Zitro 429 "Zitro quota reached"
 - On screen, "API key rejected" adds the way to fix it: "KI-Schlüssel abgelehnt. B halten, dann Einstellungen." / "API key rejected. Hold B, then choose Settings." (2026-12-15; was "Triple-press the side button for settings.")
+
+### Server certificates (tls_trust.h / tls_trust.ino)
+- User 2026-12-28: every encrypted connection checks that the server is the real one. If the check fails, neither the key nor the question is sent
+- `trustPublicServers(client)` attaches the ESP32 core's list of public root certificates. Every connection uses it. The vocabulary list keeps its own, stricter root (ISRG Root X1). Nothing turns the check off, no debug command either; `tests/tls/run.sh` fails when `setInsecure` comes back
+- "Not the real server" is told apart from "not reachable", timeout and low memory (`tls_core.h`). Only the first counts as not secure, and then there is no WiFi reconnect and no second attempt
+- Voice question, AI answer, and the spoken answers in the vocabulary trainer and the shop game show "Verbindung nicht sicher. Anderes WLAN probieren." / "Connection not secure. Try another WiFi."
+- Read-aloud stays silent and pictures are left out while the answer stays. Wikipedia, Wolfram, PubChem and zitro.spot behave as if they couldn't be reached
+- Limits: the core doesn't check expiry dates (so a stick whose clock isn't set yet still connects) and speaks TLS 1.2 only. Networks that open encrypted traffic and AI servers with a self-made certificate don't work
 
 ### Tests
 - Host unit tests (no hardware): `test/host/run_tests.sh` covers request bodies per provider, response parsing (thinking blocks, refusals, HTTP errors, non-JSON bodies), answer-JSON parsing (code fences, string/float values), and the memory window (expiry, capacity, UTF-8 truncation, switches)
@@ -607,7 +615,7 @@ Design: `docs/superpowers/specs/2026-11-05-3d-view-design.md`. Molecules are des
 
 ## Tests
 - `tests/model/run.sh`: reference parsing, SDF parsing with real PubChem files and broken input, rotation, depth order, colours
-- Serial commands: `model <kind:query>`, `ask <question>` (typed question instead of the mic), `forget` (clear conversation memory), `pressb`, `pressbb` (coloured notes, was the double click), `pressc` (the view's B and C jobs, straight to the view), `bpress click|hold` (Button B through the router), `speaker` (volume and whether a tone is sounding), `modelbench <atoms>`, `modelgyro`, `modelhost <host>`, `modelnomem 1`
+- Serial commands: `model <kind:query>`, `ask <question>` (typed question instead of the mic), `forget` (clear conversation memory), `pressb`, `pressbb` (coloured notes, was the double click), `pressc` (the view's B and C jobs, straight to the view), `bpress click|hold` (Button B through the router), `speaker` (volume and whether a tone is sounding), `modelbench <atoms>`, `modelgyro`, `modelhost <host>`, `modelnomem 1`, `tls <host>` (checks that server's certificate and prints result, error, time, heap and stack; sends nothing), `tlsfail 1` (every check fails, `tlsfail 0` ends it)
 
 ---
 

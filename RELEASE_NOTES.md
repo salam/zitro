@@ -1,5 +1,9 @@
 # Release Notes
 
+## Mon 28 Dec, 2026
+
+- **Zitro checks who it talks to**: your questions and your AI key only go to the real server. If something is wrong with the WiFi, Zitro tells you and sends nothing.
+
 ## Sat 26 Dec, 2026
 
 - **Ready right after installing**: enter your WiFi and your AI key on zitro.spot/install.html, click "Install Zitro" and start asking. Works for the Plus2 and the StickS3.

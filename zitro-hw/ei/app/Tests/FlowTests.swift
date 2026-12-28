@@ -79,6 +79,18 @@ private final class Fake: URLProtocol {
     }
     func testWithoutABoardANoteWaits() { Egg.testing = false; defer { Egg.testing = true }; Mati.join = ""; egg.open("mati"); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Neues Board")); XCTAssertFalse(egg.canvas.said.contains("Nora")); Mati.pin("Hallo", egg); XCTAssertEqual(Mati.waiting.count, 1); XCTAssertEqual(Mati.notes.count, 3); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("1 Notiz wartet")) }
 
+    func testPasswordStaysWithItsServer() {
+        let c = "eins-zwei-drei", a = "https://a.example", b = "https://b.example"; defer { for o in [a, b] { Secret.set(Mati.key(c, o), nil) }; Mati.boards = [] }
+        func old() { for o in [a, b] { Secret.set(Mati.key(c, o), nil); try? FileManager.default.removeItem(at: Vault.url(Mati.key(c, o) + ".json")) }; Secret.set("mati-" + c, "geheim"); Vault.set("mati-\(c).json", Mati.Copy(data: "{}", at: Date())) }
+        // from before: one server is certain, two are not
+        old(); Mati.boards = Mati.moved([.init(code: c, origin: a)]); XCTAssertEqual(Secret.get(Mati.key(c, a)), "geheim"); XCTAssertNil(Secret.get(Mati.key(c, b))); XCTAssertNil(Secret.get("mati-" + c)); XCTAssertNotNil(Mati.copy(c, at: a)); XCTAssertNil(Mati.copy(c, at: b))
+        Mati.forget(c, at: b); XCTAssertNotNil(Secret.get(Mati.key(c, a))); Mati.forget(c, at: a); XCTAssertNil(Secret.get(Mati.key(c, a))); XCTAssertNil(Mati.copy(c, at: a))
+        old(); _ = Mati.moved([.init(code: c, origin: b), .init(code: c, origin: a, n: 3)]); for o in [a, b] { XCTAssertNil(Secret.get(Mati.key(c, o))) }; XCTAssertNil(Secret.get("mati-" + c)); XCTAssertNotNil(Mati.copy(c, at: a)); Mati.forget(c, at: a)
+    }
+    func testABoardOpensOnItsOwnServer() {
+        let was = Mati.origin; Egg.testing = false; defer { Egg.testing = true; MatiLive.shared?.stop(); MatiLive.shared = nil; Mati.join = ""; Mati.origin = was; Mati.boards = [] }
+        Mati.join = ""; Mati.origin = "http://127.0.0.1:9"; Mati.boards = [.init(code: "eins-zwei-drei", origin: "http://127.0.0.1:8")]; egg.open("mati"); egg.top.press(); XCTAssertEqual(MatiLive.shared?.origin, "http://127.0.0.1:8"); XCTAssertEqual(MatiLive.shared?.code, "eins-zwei-drei")
+    }
     func testAnswerYesLeadsToTheBoards() {
         Egg.testing = false; defer { Egg.testing = true }; Mati.join = ""; egg.open("weather"); egg.open(MatiNote(egg, "Milch kaufen")); egg.keyDown(.a); egg.keyUp(.a); XCTAssertTrue(egg.top is MatiBoard); XCTAssertEqual(Mati.waiting.map(\.0), ["Milch kaufen"]); XCTAssertEqual(egg.stack.filter { $0 is MatiBoard }.count, 1)
         egg.home(); egg.open("mati"); egg.open(MatiNote(egg, "Zwei")); egg.top.press(); XCTAssertEqual(egg.stack.filter { $0 is MatiBoard }.count, 1); XCTAssertEqual(Mati.waiting.count, 2)

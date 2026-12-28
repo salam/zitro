@@ -3,19 +3,28 @@ import CoreImage.CIFilterBuiltins
 
 extension Mati {
     /// A board that was open here: what this egg has already seen, and who wrote it, since MATI only knows the people who are there now.
-    struct Past: Codable { var code: String, origin: String, at = Date(), seen: [String: Int] = [:], names: [String: String] = [:], n = 0 }
+    struct Past: Codable { var code: String, origin: String, at = Date(), seen: [String: Int] = [:], names: [String: String] = [:], n = 0; var key: String { Mati.key(code, origin) } }
     struct Copy: Codable { var data: String, at: Date; var day: String { let f = DateFormatter(); f.dateFormat = "d.M."; return f.string(from: at) } }
-    static var boards: [Past] = Vault.get("mati-boards.json", [])
+    /// Password and copy belong to one board on one server; the same three words elsewhere never get them.
+    nonisolated static func key(_ c: String, _ o: String) -> String { "mati-\(c)-" + (o.lowercased().addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "") }
+    static var boards: [Past] = moved(Vault.get("mati-boards.json", []))
+    /// Until 28 December 2026 only the three words named them. A password whose server is not certain is dropped, a copy is always kept.
+    static func moved(_ l: [Past]) -> [Past] {
+        for c in Set(l.map(\.code)) { let p = l.filter { $0.code == c }, old = "mati-\(c)"
+            if let w = Secret.get(old) { if p.count == 1 { Secret.set(p[0].key, w) }; Secret.set(old, nil) }
+            let u = Vault.url(old + ".json"); if FileManager.default.fileExists(atPath: u.path) { try? FileManager.default.moveItem(at: u, to: Vault.url((p.first { $0.n > 0 } ?? p[p.count - 1]).key + ".json")) } }
+        return l
+    }
     static func remember(_ p: Past) { boards = Array(([p] + boards.filter { $0.code != p.code || $0.origin != p.origin }).prefix(12)); Vault.set("mati-boards.json", boards) }
-    static func forget(_ c: String) { boards.removeAll { $0.code == c }; Vault.set("mati-boards.json", boards); try? FileManager.default.removeItem(at: Vault.url("mati-\(c).json")); Secret.set("mati-\(c)", nil); if join == c { join = "" } }
-    static func copy(_ c: String) -> Copy? { Vault.get("mati-\(c).json", nil as Copy?) }
-    static func keep(_ c: String, _ d: String) { Vault.set("mati-\(c).json", Copy(data: d, at: Date())) }
+    static func forget(_ c: String, at o: String? = nil) { let o = o ?? origin, k = key(c, o); boards.removeAll { $0.code == c && $0.origin == o }; Vault.set("mati-boards.json", boards); try? FileManager.default.removeItem(at: Vault.url(k + ".json")); Secret.set(k, nil); if join == c, origin == o { join = "" } }
+    static func copy(_ c: String, at o: String? = nil) -> Copy? { Vault.get(key(c, o ?? origin) + ".json", nil as Copy?) }
+    static func keep(_ c: String, at o: String? = nil, _ d: String) { Vault.set(key(c, o ?? origin) + ".json", Copy(data: d, at: Date())) }
     /// The name that others see on the board.
     static var me: String { get { let n = Store.get("matiName", ""); return n.isEmpty ? "Zitro Ei" : n } set { Store.set("matiName", newValue) } }
     static var waiting: [(String, UIImage?)] = []
     static var demo = false
     static func isDemo(_ e: Egg) -> Bool { Egg.testing || !e.openIsReal || demo && join.isEmpty }
-    static func go(_ c: String, _ egg: Egg) { demo = false; join = c; _ = MatiLive.now(egg); egg.dirty = true }
+    static func go(_ c: String, at o: String? = nil, _ egg: Egg) { demo = false; if let o { origin = o }; join = c; _ = MatiLive.now(egg); egg.dirty = true }
     /// A new board from the server; the three words come from there.
     static func create(_ egg: Egg) async throws {
         guard let u = URL(string: origin + "/api/rooms") else { throw EggError.empty }; try await egg.net.server(up: 200, down: 300, think: 0.1); var r = URLRequest(url: u, timeoutInterval: 20); r.httpMethod = "POST"
@@ -32,13 +41,13 @@ final class MatiStart: MatiApp {
         s.text(233, 78, "MATI", 34, C.mati); let l = Mati.boards
         s.pill(233, 134, 290, 62, busy ? "…" : "Neues Board", C.btn, 31) { [self] in new() }
         if l.isEmpty { s.para("Oder den QR-Code eines Boards im Zahnrad scannen.", 27, C.sub, y: 220, margin: 70) }
-        for (i, b) in l.dropFirst(page * 3).prefix(3).enumerated() { let y = 208 + CGFloat(i) * 52; s.rect(66, y - 23, 400, y + 23, C.dark, 23); s.text(233, y + 9, b.code.replacingOccurrences(of: "-", with: " "), 26, C.white, 500, fit: 300); s.hit(CGRect(x: 66, y: y - 25, width: 334, height: 50), id: page * 3 + i) { [egg] in Mati.go(b.code, egg) } }
+        for (i, b) in l.dropFirst(page * 3).prefix(3).enumerated() { let y = 208 + CGFloat(i) * 52; s.rect(66, y - 23, 400, y + 23, C.dark, 23); s.text(233, y + 9, b.code.replacingOccurrences(of: "-", with: " "), 26, C.white, 500, fit: 300); s.hit(CGRect(x: 66, y: y - 25, width: 334, height: 50), id: page * 3 + i) { [egg] in Mati.go(b.code, at: b.origin, egg) } }
         s.text(233, Mati.waiting.isEmpty ? 376 : 372, Mati.waiting.isEmpty ? "Demo ansehen" : "\(Mati.waiting.count == 1 ? "1 Notiz wartet" : "\(Mati.waiting.count) Notizen warten")", 25, C.acc, 500); if Mati.waiting.isEmpty { s.hit(CGRect(x: 130, y: 350, width: 206, height: 40)) { [egg] in Mati.demo = true; egg.dirty = true } }; s.tabs(next: l.count > 3)
     }
     private func new() { guard !busy else { return }; busy = true; run { [self] in defer { busy = false }; try await Mati.create(egg) } }
-    override func press() { if let b = Mati.boards.first { Mati.go(b.code, egg) } else { new() } }
+    override func press() { if let b = Mati.boards.first { Mati.go(b.code, at: b.origin, egg) } else { new() } }
     override func next() { page = Mati.boards.count > (page + 1) * 3 ? page + 1 : 0 }
-    override func more(_ i: Int?) -> More { guard let i, i < Mati.boards.count else { return More(title: "MATI", acts: [Act("➕", "Neues Board") { [self] in new() }, Act("👀", "Demo") { [egg] in Mati.demo = true; egg.dirty = true }], common: false) }; let c = Mati.boards[i].code; return More(title: c.replacingOccurrences(of: "-", with: " "), acts: [Act("🧩", "Öffnen") { [egg] in Mati.go(c, egg) }, Act("🗑️", "Vergessen") { [egg] in Mati.forget(c); egg.note("Vergessen, auch die Kopie") }], common: false) }
+    override func more(_ i: Int?) -> More { guard let i, i < Mati.boards.count else { return More(title: "MATI", acts: [Act("➕", "Neues Board") { [self] in new() }, Act("👀", "Demo") { [egg] in Mati.demo = true; egg.dirty = true }], common: false) }; let c = Mati.boards[i].code, o = Mati.boards[i].origin; return More(title: c.replacingOccurrences(of: "-", with: " "), acts: [Act("🧩", "Öffnen") { [egg] in Mati.go(c, at: o, egg) }, Act("🗑️", "Vergessen") { [egg] in Mati.forget(c, at: o); egg.note("Vergessen, auch die Kopie") }], common: false) }
 }
 /// For others to join: the address as a code to scan, and the three words to say.
 final class MatiInvite: MatiApp {

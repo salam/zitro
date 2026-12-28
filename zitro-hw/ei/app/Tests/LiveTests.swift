@@ -43,9 +43,9 @@ import XCTest
     }
     /// Against a server that knows no board (MATI_NONE = its address), as MATI will answer later: with and without a password the egg says so, and keeps saying it.
     func testMatiUnknownBoard() async throws {
-        Egg.testing = false; let was = Mati.origin; defer { Egg.testing = true; MatiLive.shared?.stop(); MatiLive.shared = nil; Secret.set("mati-aaa-bbb-ccc", nil); Mati.forget("aaa-bbb-ccc"); Mati.join = ""; Mati.origin = was }
+        Egg.testing = false; let was = Mati.origin; defer { Egg.testing = true; MatiLive.shared?.stop(); MatiLive.shared = nil; Mati.forget("aaa-bbb-ccc"); Mati.join = ""; Mati.origin = was }
         guard let u = ProcessInfo.processInfo.environment["MATI_NONE"] else { throw XCTSkip("kein Server ohne Boards") }; egg.net.mode = .wifi; Mati.origin = u; Mati.join = "aaa-bbb-ccc"
-        for word in [nil, "geheim"] as [String?] { MatiLive.shared?.stop(); MatiLive.shared = nil; Secret.set("mati-aaa-bbb-ccc", word); let l = MatiLive.now(egg)!; await until(15, "unbekanntes Board") { l.state == "Dieses Board gibt es nicht" }; try await Task.sleep(for: .seconds(2)); XCTAssertEqual(l.state, "Dieses Board gibt es nicht"); XCTAssertFalse(l.ready) }
+        for word in [nil, "geheim"] as [String?] { MatiLive.shared?.stop(); MatiLive.shared = nil; Secret.set(Mati.key("aaa-bbb-ccc", u), word); let l = MatiLive.now(egg)!; await until(15, "unbekanntes Board") { l.state == "Dieses Board gibt es nicht" }; try await Task.sleep(for: .seconds(2)); XCTAssertEqual(l.state, "Dieses Board gibt es nicht"); XCTAssertFalse(l.ready) }
     }
     /// Against a local MATI server (MATI = its address); two clients see each other's note.
     func testMati() async throws {

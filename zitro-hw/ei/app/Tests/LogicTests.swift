@@ -35,6 +35,8 @@ import XCTest
         // Dark screen, leaving and reopening all lock; a name said waits behind the PIN
         a.lock(); XCTAssertFalse(a.unlocked); XCTAssertNil(a.big); a.heard("bank"); XCTAssertFalse(a.unlocked); pin("1234"); XCTAssertNotNil(a.big)
         let old = egg.timeout; egg.timeout = -1; egg.step(); egg.timeout = old; XCTAssertTrue(egg.asleep); XCTAssertFalse(a.unlocked); egg.wake()
+        // the iPhone leaves the app while something lies over the codes
+        a.heard("bank"); pin("1234"); XCTAssertTrue(a.unlocked); egg.lay(Wheel(egg, "Codes", a.more(nil).acts)); egg.lock(); XCTAssertFalse(a.unlocked); XCTAssertNil(a.big); egg.lay(nil)
         egg.home(); XCTAssertFalse(a.unlocked); let b = Auth(egg); egg.open(b, id: "auth"); XCTAssertFalse(b.unlocked)
         for _ in 0..<5 { XCTAssertEqual(Codes.wait, 0); XCTAssertFalse(Codes.opens("9999")) }; XCTAssertGreaterThan(Codes.wait, 25); XCTAssertFalse(Codes.opens("1234"))
         Codes.reset(); XCTAssertFalse(Codes.hasPin); XCTAssertTrue(Codes.all.isEmpty); XCTAssertEqual(try Importer.take(text: "otpauth://totp/GitHub?secret=GEZDGNBVGY3TQOJQ"), "1 Konto")
@@ -110,6 +112,11 @@ import XCTest
         var d = Data(), dir = Data(); func le(_ v: Int, _ n: Int) -> Data { Data((0..<n).map { UInt8(v >> (8 * $0) & 255) }) }
         for (n, t) in f { let b = Data(t.utf8), at = d.count, h = le(20, 2) + le(0, 8) + le(0, 4) + le(b.count, 4) + le(b.count, 4) + le(n.utf8.count, 2) + le(0, 2); d += le(0x04034b50, 4) + h + Data(n.utf8) + b; dir += le(0x02014b50, 4) + le(20, 2) + h + le(0, 10) + le(at, 4) + Data(n.utf8) }
         return d + dir + le(0x06054b50, 4) + le(0, 4) + le(f.count, 2) + le(f.count, 2) + le(dir.count, 4) + le(d.count, 4) + le(0, 2)
+    }
+    func testZipLimits() {
+        let d = Self.zip([("a", String(repeating: "x", count: 600)), ("b", String(repeating: "y", count: 600))]); XCTAssertEqual(Zip(d)?.files.count, 2); XCTAssertNil(Zip(d, most: 1000))
+        // a directory that calls the stored entries small
+        var l = d; let dir = d.range(of: Data([0x50, 0x4b, 1, 2]))!.lowerBound; for k in 24..<28 { l[dir + k] = 0 }; XCTAssertNil(Zip(l))
     }
     func testBooksAndPasses() throws {
         let long = String(repeating: "Ein Satz mit W&ouml;rtern &#8211; und mehr. ", count: 20)

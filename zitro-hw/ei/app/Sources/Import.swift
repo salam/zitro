@@ -24,7 +24,7 @@ struct Zip {
             guard n(e, 4) == 0x02014b50 else { return nil }
             let how = n(e + 10, 2), packed = n(e + 20, 4), size = n(e + 24, 4), ln = n(e + 28, 2), at = n(e + 42, 4); guard e + 46 + ln <= b.count else { return nil }
             let name = String(decoding: b[(e + 46)..<(e + 46 + ln)], as: UTF8.self), from = at + 30 + n(at + 26, 2) + n(at + 28, 2)
-            e += 46 + ln + n(e + 30, 2) + n(e + 32, 2); total += size; guard total < most, from + packed <= b.count else { return nil }
+            e += 46 + ln + n(e + 30, 2) + n(e + 32, 2); total += max(size, packed); guard total < most, how != 0 || packed == size, from + packed <= b.count else { return nil }
             if how == 0 { files[name] = Data(b[from..<(from + packed)]) }
             else if how == 8, size > 0 {
                 var out = [UInt8](repeating: 0, count: size)

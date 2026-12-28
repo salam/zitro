@@ -5,7 +5,7 @@ import SwiftUI
     @Environment(\.scenePhase) private var phase
     var body: some Scene {
         WindowGroup { Bench(egg: egg).onAppear { if let k = ProcessInfo.processInfo.environment["FOODALLY_KEY"], !k.isEmpty { Secret.set("foodallyKey", k) } }.onOpenURL { u in if u.isFileURL { do { egg.note(try Importer.take(u)) } catch { egg.note(error.localizedDescription) } } }.task { if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-figure"), let f = Study.all.first(where: { $0.id == ProcessInfo.processInfo.arguments[i + 1] }) { egg.open(f.make(egg), id: f.app) } else if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-app") { egg.open(ProcessInfo.processInfo.arguments[i + 1]); let v = UserDefaults.standard.double(forKey: "due"); if v > 0 { (egg.top as? TimerApp)?.start(v, "Testtimer") } } } }
-        .onChange(of: phase) { _, p in if p != .active { egg.top.lock(); egg.step() }
+        .onChange(of: phase) { _, p in if p != .active { egg.lock(); egg.step() }
             switch p { case .background: egg.diary.enter(nil, net: ""); let t = UIApplication.shared.beginBackgroundTask(); Task { await egg.clock.handOver(); UIApplication.shared.endBackgroundTask(t) }
             case .active: egg.clock.takeBack(); if !egg.asleep { egg.use(true) }; default: break } }
     }

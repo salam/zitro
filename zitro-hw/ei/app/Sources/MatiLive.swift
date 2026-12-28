@@ -35,10 +35,10 @@ import WebKit
     func userContentController(_ c: WKUserContentController, didReceive m: WKScriptMessage) {
         guard let s = m.body as? String, let j = try? JSONSerialization.jsonObject(with: Data(s.utf8)) as? [String: Any], let t = j["t"] as? String else { return }
         switch t {
-        case "ready": web?.callAsyncJavaScript("mati.go(o, c, n, p)", arguments: ["o": origin, "c": code, "n": Mati.me, "p": Secret.get("mati-\(code)") ?? ""], in: nil, in: .page)
+        case "ready": web?.callAsyncJavaScript("mati.go(o, c, n, p)", arguments: ["o": origin, "c": code, "n": Mati.me, "p": Secret.get(Mati.key(code, origin)) ?? ""], in: nil, in: .page)
         case "joined": joined = true; begin()
-        case "synced": synced = true; access = j["access"] as? String ?? ""; reborn = j["fresh"] as? Bool == true; old = Mati.copy(code); checked = false; begin()
-        case "copy": if let c = j["data"] as? String, c.utf8.count < 8_000_000, checked { Mati.keep(code, copyDay == nil ? c : Self.merged(old?.data ?? "", c)); past.n = j["n"] as? Int ?? 0; Mati.remember(past) }
+        case "synced": synced = true; access = j["access"] as? String ?? ""; reborn = j["fresh"] as? Bool == true; old = Mati.copy(code, at: origin); checked = false; begin()
+        case "copy": if let c = j["data"] as? String, c.utf8.count < 8_000_000, checked { Mati.keep(code, at: origin, copyDay == nil ? c : Self.merged(old?.data ?? "", c)); past.n = j["n"] as? Int ?? 0; Mati.remember(past) }
         case "status": if j["v"] as? String == "disconnected" { trouble = "Verbindung weg" } else if j["v"] as? String == "connected", trouble == "Verbindung weg" { trouble = "" }
         case "error": trouble = ["BOARD_LOCKED": "Board ist gesperrt", "ROOM_FULL": "Board ist voll", "INVALID_ROOM": "Dieses Board gibt es nicht", "ROOM_NOT_FOUND": "Dieses Board gibt es nicht", "BAD_PASSWORD": "Passwort stimmt nicht", "OFFLINE": "Board nicht erreichbar"][j["v"] as? String ?? ""] ?? "Beitritt abgelehnt"
         case "frame":
@@ -102,7 +102,7 @@ import WebKit
     func remove(_ id: String) { call("mati.remove(i)", ["i": id], up: 20, "Gelöscht") { [self] in undo = true } }
     func back() { call("mati.undo()", [:], up: 200, "Wieder da") { [self] in undo = false } }
     func write(_ t: String) { call("mati.write(b)", ["b": t], up: t.utf8.count, "Im Notizblock") }
-    func restore() { guard let c = old ?? Mati.copy(code) else { return }; call("mati.restore(d)", ["d": c.data], up: min(c.data.utf8.count, 200_000), "Kopie ist am Board") { [self] in dismiss() } }
+    func restore() { guard let c = old ?? Mati.copy(code, at: origin) else { return }; call("mati.restore(d)", ["d": c.data], up: min(c.data.utf8.count, 200_000), "Kopie ist am Board") { [self] in dismiss() } }
     /// One line of a list on a note: open or done.
     func tick(_ id: String, _ line: Int) { guard let x = items.first(where: { $0.id == id }) else { return }; body(id, Self.ticked(x.body, line), "") }
     static func ticked(_ t: String, _ line: Int) -> String { var l = t.components(separatedBy: "\n"); guard line < l.count else { return t }; if let r = l[line].range(of: "[ ]") { l[line].replaceSubrange(r, with: "[x]") } else if let r = l[line].range(of: "[x]", options: .caseInsensitive) { l[line].replaceSubrange(r, with: "[ ]") }; return l.joined(separator: "\n") }

@@ -89,6 +89,8 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
     var openIsReal: Bool { !looking }
     func use(_ on: Bool) { diary.enter(on && !looking ? openID : nil, net: net.mode.rawValue) }
     private func ended() { looking = false; Mati.demo = false; openID = nil; diary.enter(nil, net: net.mode.rawValue) }
+    /// Everything that is open locks, also what lies under a wheel or the quick panel.
+    func lock() { over?.lock(); for a in stack { a.lock() } }
     func lay(_ a: App?) { over = a; dirty = true; state += 1 }
     func menu() { if over == nil, stack.last is Launcher { return }; home(); open(Launcher(self)) }
     private(set) var often: [String: Int] = Store.get("often", [:])
@@ -151,7 +153,7 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
         if dirty || now.timeIntervalSince(drawn) >= wait { dirty = false; drawn = now; picture = render() }
     }
     /// Dark until a button is pressed; programs with secrets lock themselves.
-    func sleep() { guard !asleep else { return }; over = nil; finger = nil; asleep = true; sleptAt = Date(); base.lock(); dirty = true; state += 1; if !sound.loud { use(false) } }
+    func sleep() { guard !asleep else { return }; over = nil; finger = nil; asleep = true; sleptAt = Date(); lock(); dirty = true; state += 1; if !sound.loud { use(false) } }
     func wake() { if asleep, -sleptAt.timeIntervalSinceNow > 300, alert == nil { home() }; if asleep, openID != nil { use(true) }; asleep = false; touched = Date(); dirty = true; state += 1 }
     func endAlert() { alert = nil; sound.stopTone(); dirty = true }
 

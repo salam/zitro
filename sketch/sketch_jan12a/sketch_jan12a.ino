@@ -3348,7 +3348,7 @@ void createWavHeader(uint8_t* header, int dataSize) { createWavHeaderRate(header
 static bool pollInfomaniakTranscript(const SttEndpoint& ep, const String& batchId, String& text, String& error) {
   const String url = "https://" + ep.host + "/1/ai/" + ep.product + "/results/" + batchId;
   WiFiClientSecure client;
-  client.setInsecure();
+  trustPublicServers(client);
   HTTPClient http;
   http.setReuse(true);
   const unsigned long start = millis();
@@ -3360,7 +3360,13 @@ static bool pollInfomaniakTranscript(const SttEndpoint& ep, const String& batchI
     const int code = http.GET();
     const String body = code > 0 ? http.getString() : String();
     http.end();
-    if (code <= 0) continue;  // Network hiccup: try again until the time is up
+    if (code <= 0) {
+      if (serverUntrusted(client)) {
+        error = TLS_UNTRUSTED_ERROR;
+        return false;
+      }
+      continue;  // Network hiccup: try again until the time is up
+    }
     std::string transcript;
     const SttPoll state = sttParseInfomaniakResult(body.c_str(), transcript);
     if (state == STT_POLL_PENDING) continue;
@@ -3397,13 +3403,13 @@ bool transcribeSamples(const int16_t* samples, int count, int sampleRate, const 
   }
 
   WiFiClientSecure client;
-  client.setInsecure();
+  trustPublicServers(client);
   client.setTimeout(60);
 
   Serial.println("Connecting to " + ep.host + "...");
   if (!client.connect(ep.host.c_str(), 443)) {
     Serial.println("ERROR: Connection failed!");
-    error = "Connection failed";
+    error = serverUntrusted(client) ? TLS_UNTRUSTED_ERROR : "Connection failed";
     return false;
   }
   Serial.println("Connected");
@@ -5404,6 +5410,8 @@ GPTResponse askGPT(const String &question) {
       // Point to the fix: the key is changed on the settings page
       gptResult.answer = uiText("KI-Schlüssel\nabgelehnt. B halten,\ndann Einstellungen.",
                                 "API key rejected.\nHold B, then\nchoose Settings.");
+    } else if (chat.error == TLS_UNTRUSTED_ERROR) {
+      gptResult.answer = serverUntrustedText();
     } else {
       gptResult.answer = chat.error;
     }
@@ -9412,6 +9420,14 @@ void handleVoiceQuery(bool playAudio) {
 
   String question = typedQuestion ? serialTestQuestion : transcribeAudio();
   serialTestQuestion = "";
+
+  // The error comes back as if it were the question: it must not go to the AI
+  if (question == TLS_UNTRUSTED_ERROR) {
+    lastVoiceOutcome = GUIDE_VOICE_BLOCKED;
+    showServerUntrusted();
+    drawScreen(MAIN_QUESTION);
+    return;
+  }
 
   if (question.length() < 2 || question.startsWith("No ") || question.startsWith("Parse") || question.startsWith("Connection") || question.startsWith("Timeout")) {
     lastVoiceOutcome = GUIDE_VOICE_NOT_HEARD;

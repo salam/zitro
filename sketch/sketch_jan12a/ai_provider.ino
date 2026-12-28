@@ -166,7 +166,7 @@ ChatResult aiChat(const String& systemPrompt, const String& userText, int maxTok
   Serial.printf("AI chat -> %s (%s), %d bytes\n", cfg.provider.c_str(), cfg.model.c_str(), body.length());
 
   WiFiClientSecure client;
-  client.setInsecure();  // TODO: pin provider CAs (see docs/ZITRO_RELAY_DESIGN.md)
+  trustPublicServers(client);
   HTTPClient http;
 
   int httpCode = -1;
@@ -186,6 +186,10 @@ ChatResult aiChat(const String& systemPrompt, const String& userText, int maxTok
     if (httpCode >= 0) break;
 
     http.end();
+    if (serverUntrusted(client)) {
+      result.error = TLS_UNTRUSTED_ERROR;
+      return result;
+    }
     if (attempt == 0 && !reconnectWiFiNow()) break;
   }
 

@@ -25,4 +25,17 @@ import XCTest
         }
         egg.home()
     }
+    /// The place from cell towers with live data, and the screens as the wearer sees them on the neck: one sheet each.
+    func testPlaceAndNeck() async throws {
+        guard let out = ProcessInfo.processInfo.environment["SHOTS"] else { throw XCTSkip("kein Ordner") }
+        Vault.folder = "test"; let b = UserDefaults(suiteName: "test")!; b.removePersistentDomain(forName: "test"); Store.box = b; Egg.testing = false; defer { Egg.testing = true }; let egg = Egg(); egg.timeout = 1e6; egg.net.mode = .lte; egg.silent = true
+        func sheet(_ l: [CGImage], _ n: String, _ cols: Int) throws { let w = 330.0, rows = (l.count + cols - 1) / cols, f = UIGraphicsImageRendererFormat(); f.scale = 1
+            let im = UIGraphicsImageRenderer(size: CGSize(width: w * Double(cols), height: w * Double(rows)), format: f).image { c in UIColor.darkGray.setFill(); c.fill(CGRect(x: 0, y: 0, width: w * Double(cols), height: w * Double(rows))); for (i, p) in l.enumerated() { let r = CGRect(x: Double(i % cols) * w + 5, y: Double(i / cols) * w + 5, width: w - 10, height: w - 10); c.cgContext.saveGState(); c.cgContext.addEllipse(in: r); c.cgContext.clip(); UIImage(cgImage: p).draw(in: r); c.cgContext.restoreGState() } }
+            try im.pngData()!.write(to: URL(fileURLWithPath: "\(out)/\(n).png")) }
+        func pic() -> CGImage { egg.dirty = true; return egg.render()! }
+        egg.command("Wo bin ich"); let w = egg.top as! Where; for _ in 0..<200 where w.fix == nil || w.busy { egg.step(); try await Task.sleep(for: .milliseconds(100)) }; print("LIVE Ort: \(w.line), \(w.fix?.cells.count ?? 0) Zellen, daneben \(egg.place.off.map { Where.far($0) } ?? "?"), \(w.stops.prefix(3))"); XCTAssertNotNil(w.fix)
+        var l = [pic()]; w.next(); l.append(pic()); w.next(); l.append(pic()); try sheet(l, "p1-ort", 3)
+        egg.worn = true; Egg.testing = true; l = []; for id in ["Home", "calc", "weather", "departures", "timer", "tasks", "radio", "book", "auth", "chess", "tenor", "food"] { egg.home(); if id != "Home" { egg.open(id) }; l.append(pic()) }
+        egg.home(); egg.lay(Quick(egg)); l.append(pic()); egg.lay(nil); egg.open("weather"); egg.keyDown(.b); try await Task.sleep(for: .milliseconds(380)); l.append(pic()); egg.keyUp(.b); egg.keyDown(.c); try await Task.sleep(for: .milliseconds(380)); l.append(pic()); egg.keyUp(.c); egg.lay(Wheel(egg, "Wetter", [Act("🔄", "Neu") {}, Act("📅", "Fünf Tage") {}, Act("🏠", "Start") {}])); l.append(pic()); try sheet(l, "p2-hals", 4)
+    }
 }

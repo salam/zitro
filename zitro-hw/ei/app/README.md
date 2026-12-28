@@ -16,7 +16,9 @@ Alles ist in Swift nachgebaut, die Firmware läuft nicht mit.
 
 Schieber unten links: Mikrofon bleibt an. Nach einer Pause weckt der erste Druck nur auf.
 Beim Zeichnen wechseln die Seitenknöpfe die Farbe.
-Schwarz wecken geht nur mit dem blauen Knopf, damit in der Tasche nichts aufgeht.
+Aus dem Schwarz weckt jeder der drei Knöpfe; dieser Druck macht sonst nichts.
+
+Ansicht: «Vorne», «Hinten» oder «Am Hals». Auf dem Tisch dreht auch ein Finger neben dem Gehäuse. Am Hals sieht man das Ei von oben über einem Strickpulli, wie man es selbst trägt: Es steht auf dem Kopf, darum dreht sich das Bild. «Weiter» ist der Knopf, der dann rechts unten liegt, «zurück» der links unten, sprechen geht oben.
 
 Um das Ei herum: Netz wählen (Balken oben links), Originalgrösse, Daumen hoch oder runter, Tagebuch (mit CSV-Export), alle 88 Bilder der Studie.
 Zahnrad › «Daten holen und verbinden»: Importe, Preise, MATI-Board.
@@ -33,8 +35,11 @@ Zahnrad › «Daten holen und verbinden»: Importe, Preise, MATI-Board.
 - Kalender, Erinnerungen, Kontakte, Musik-App, Wecker (auch bei geschlossener App), Tickets
 - 2FA-Codes: hinter einer eigenen PIN (4 Ziffern, wird beim ersten Öffnen festgelegt). Die Liste zeigt nur Namen; antippen oder «Code für GitHub» zeigt einen Code. Sperrt sich beim Verlassen, beim dunklen Bildschirm und beim App-Wechsel; nach 5 falschen PINs Wartezeit. PIN vergessen heisst: Konten löschen und neu einrichten. Import: QR-Code (Kamera des iPhones oder Bild), `otpauth://`, Google Authenticator («Konten übertragen»), 2FAS und Aegis ohne Passwort. Authy hat keinen Export. Steam und Zähler-Codes (HOTP) gehen nicht.
 
+- Antennenstandorte des BAKOM (geo.admin.ch) für die Ortung
+
 ## Was simuliert ist
 
+- **Ortung aus Funkzellen:** «Wo bin ich?», Wetter und Haltestellen nehmen ohne GPS den Ort aus Funkzellen. iOS zeigt Apps die echten Zellen nicht. Die App rechnet darum aus dem Ort des iPhones und den echten Antennen, was das Modem hören würde (`Sources/Cells.swift`), und schätzt daraus den Ort wie später ein Server. Der Kreis fasst den wahren Ort in etwa drei bis vier von fünf Fällen. Gerechnet, nicht gemessen: Mitte rund 100 m daneben in Zürich, 500 m in Aarau, 2 km in den Bergen. Ausserhalb der Schweiz ein 2-km-Raster. Für das echte Gerät braucht es ein Verzeichnis mit Zellnummern (zum Beispiel OpenCelliD), das BAKOM nennt keine.
 - **Netz:** 4G 80 KB/s und 75 ms, 4G schwach 15 KB/s und 350 ms (Studie). WLAN 400 KB/s ist eine Annahme. Alles teilt sich eine Leitung.
 - **Anrufe:** Testanruf mit dem eigenen Echo und der Verzögerung des Netzes.
 - **Akku:** ein Modell, keine Messung. **Vibration:** Anlauf und Auslauf nachgeahmt.
@@ -47,6 +52,8 @@ Zahnrad › «Daten holen und verbinden»: Importe, Preise, MATI-Board.
     ./b.sh                      # Simulator
     ./b.sh tests && ./t.sh <Simulator-ID> [LogicTests|FlowTests|SpeakerTests|LiveTests|SheetTests|ShotTests]
     web/build.sh                # MATI-Brücke neu bündeln
+
+Die Bilder des Gehäuses (`Resources/shell`) rechnet Blender: `../film/app_shell.py` (vorne), `app_views.py` (Drehung, hinten, am Hals), dann `app_shell_pack.py`.
 
 `SheetTests` zeichnet alle Studienbilder neben die Vorlagen (`TEST_RUNNER_SHEET`, `TEST_RUNNER_SCREENS`), `LiveTests` fragt alle Quellen ab (`TEST_RUNNER_MATI` = lokaler MATI-Server, nie der öffentliche), `ShotTests` legt Bilder mit echten Daten ab (`TEST_RUNNER_SHOTS` = Ordner). Dem Simulator iOS 26.3 fehlen die Emojis.
 Aufs iPhone: Projekt nach `xcodegen` in Xcode öffnen und starten.

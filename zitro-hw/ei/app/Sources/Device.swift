@@ -110,7 +110,14 @@ enum EggError: LocalizedError { case offline, server(Int), blocked, empty, quota
 /// The egg has no GPS: by default it only knows the rough place that a WiFi lookup gives.
 @MainActor final class Place: NSObject, @preconcurrency CLLocationManagerDelegate {
     var gps: Bool = Store.get("gps", false) { didSet { Store.set("gps", gps) } }
-    private let m = CLLocationManager(); private(set) var last: CLLocation?; private(set) var heading: Double?
+    private let m = CLLocationManager(); private(set) var heading: Double?; weak var net: Net?
+    /// Where the iPhone really is. The egg may only see it if it has GPS; otherwise it gets what the cell towers say.
+    private var truth: CLLocation?
+    private(set) var fix: Fix? = Vault.get("fix.json", nil as Fix?) { didSet { Vault.set("fix.json", fix) } }
+    var last: CLLocation? { gps ? truth : fix?.place }
+    func forget() { fix = nil }
+    /// How far the cell towers are off, for the settings: no app of the egg uses it.
+    var off: Double? { fix.flatMap { f in truth.map { $0.distance(from: f.place) } } }
     static let zurich = CLLocation(latitude: 47.3769, longitude: 8.5417)
     override init() { super.init(); m.delegate = self }
     func start(precise: Bool = false) {
@@ -120,11 +127,22 @@ enum EggError: LocalizedError { case offline, server(Int), blocked, empty, quota
     }
     func stop() { m.stopUpdatingLocation(); m.stopUpdatingHeading() }
     var denied: Bool { [.denied, .restricted].contains(m.authorizationStatus) }
-    func here() async -> CLLocation { start(); for _ in 0..<30 where last == nil && !denied && !Egg.testing { try? await Task.sleep(for: .milliseconds(200)) }; stop(); return last ?? Self.zurich }
-    func locationManager(_ manager: CLLocationManager, didUpdateLocations l: [CLLocation]) { last = l.last }
+    func here(fresh: Bool = false) async -> CLLocation {
+        if Egg.testing { return Self.zurich }; if !gps, !fresh, let f = fix, -f.at.timeIntervalSinceNow < 120 { return f.place }
+        if !gps, net?.mode == .off { return fix?.place ?? Self.zurich }                    // no radio, no cells: the last place counts
+        let since = Date(); start(); for _ in 0..<30 where truth == nil || truth!.timestamp < since.addingTimeInterval(-60) { if denied { break }; try? await Task.sleep(for: .milliseconds(200)) }; stop()
+        guard let p = truth, !denied else { return last ?? Self.zurich }; if gps { return p }
+        do {
+            // abroad the register is empty: a place on a 2 km grid stands in for the cells
+            var f = try await Cells.fix(p) ?? Fix(lat: (p.coordinate.latitude / 0.02).rounded() * 0.02, lon: (p.coordinate.longitude / 0.03).rounded() * 0.03, radius: 2000, at: Date(), cells: [], rough: true)
+            try await net?.server(up: 250, down: 120, think: 0.15); f.at = Date(); fix = f                       // the egg sends the cells it hears and gets a place back
+        } catch {}
+        return last ?? Self.zurich
+    }
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations l: [CLLocation]) { truth = l.last }
     func locationManager(_ manager: CLLocationManager, didUpdateHeading h: CLHeading) { heading = h.trueHeading >= 0 ? h.trueHeading : h.magneticHeading }
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
-    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) { if !denied, last == nil, manager.authorizationStatus != .notDetermined { manager.startUpdatingLocation() } }
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) { if !denied, truth == nil, manager.authorizationStatus != .notDetermined { manager.startUpdatingLocation() } }
 }
 
 // ---------------------------------------------------------------- alarms, timers, reminders

@@ -33,6 +33,7 @@ import MapKit
         Entry(id: "ticket", name: "Tickets", emoji: "🎟️", group: "Unterwegs", words: ["tickets", "ticket", "billett"]) { Ticket($0) },
         Entry(id: "departures", name: "Abfahrt", emoji: "🚉", group: "Unterwegs", words: ["abfahrten", "abfahrt", "zug", "tram", "bus", "bahnhof"]) { Departures($0) },
         Entry(id: "directions", name: "Weg", emoji: "🧭", group: "Unterwegs", words: ["weg", "wegweiser", "navigation"]) { Directions($0) },
+        Entry(id: "where", name: "Ort", emoji: "📍", group: "Unterwegs", words: ["standort", "ortung", "position"]) { Where($0) },
         Entry(id: "ride", name: "Taxi", emoji: "🚕", group: "Unterwegs", words: ["taxi", "uber"]) { Ride($0) },
         Entry(id: "hotspot", name: "Hotspot", emoji: "📶", group: "Unterwegs", words: ["hotspot"]) { Hotspot($0) },
         Entry(id: "bank", name: "Banky", emoji: "🦉", group: "Mehr", words: ["banky", "geld", "ausgaben"]) { BankMonth($0) },
@@ -48,6 +49,7 @@ extension Egg {
     private func may(_ id: String) -> Bool { let ok = Catalog.all.first { $0.id == id }.map { Catalog.allowed($0, guardian) } ?? true; if !ok { note("Gesperrt") }; return ok }
     func command(_ text: String) {
         let t = text.lowercased(), w = Words.list(t); func has(_ s: String...) -> Bool { s.contains { t.contains($0) } }
+        if has("wo bin ich", "wo sind wir", "wo bist du") { open("where"); return }
         if has("erinner"), Words.when(text) != nil { let a = Reminder(self); open(a, id: "reminder"); a.heard(text); return }
         if has("weck"), Words.time(t) != nil { let a = AlarmApp(self); open(a, id: "alarm"); a.heard(text); return }
         if has("timer", "stell"), Words.duration(t) != nil { let a = TimerApp(self); open(a, id: "timer"); a.heard(text); return }
@@ -352,14 +354,14 @@ final class Reminder: App {
 // ---------------------------------------------------------------- on the way
 final class Departures: App {
     struct Row { let line: String, to: String, at: Date, train: Bool }
-    var stop = "", rows: [Row] = [], page = 0, demo = false, busy = false; private var loaded = Date.distantPast
-    override func open() { if !demo, !Egg.testing { let s = Store.get("stop", ""); find(s.isEmpty ? nil : s) } }
+    var stop = "", rows: [Row] = [], page = 0, demo = false, busy = false; private var near: [String] = [], loaded = Date.distantPast
+    override func open() { if !demo, !Egg.testing { if !stop.isEmpty { load(); return }; let s = Store.get("stop", ""); find(s.isEmpty ? nil : s) } }
     override func tick() { if !demo, !busy, !stop.isEmpty, -loaded.timeIntervalSinceNow > 60, !Egg.testing { load() } }
     private func find(_ name: String?) {
         busy = true; run { [self] in defer { busy = false }
             let q: String; if let name { q = "query=\(name.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")" } else { let l = await egg.place.here(); q = "x=\((l.coordinate.latitude * 1000).rounded() / 1000)&y=\((l.coordinate.longitude * 1000).rounded() / 1000)" }
             let j = try await egg.net.json("https://transport.opendata.ch/v1/locations?type=station&\(q)", asText: 600)
-            guard let n = (j["stations"] as? [[String: Any]])?.first(where: { $0["id"] is String })?["name"] as? String else { throw EggError.empty }; stop = n; try await fetch() }
+            let l = (j["stations"] as? [[String: Any]] ?? []).filter { $0["id"] is String }.compactMap { $0["name"] as? String }; guard let n = l.first else { throw EggError.empty }; near = name == nil ? l : []; stop = n; try await fetch() }
     }
     private func load() { busy = true; loaded = Date(); run { [self] in defer { busy = false }; try await fetch() } }
     private func fetch() async throws {
@@ -380,7 +382,9 @@ final class Departures: App {
     override func swipe(_ dx: Int, _ dy: Int) { if dx + dy < 0 { next() } else { page = max(0, page - 1) } }
     override func more(_ i: Int?) -> More {
         let saved = Store.get("stop", ""), here = Act("📍", "Hier in der Nähe") { [self] in Store.set("stop", ""); find(nil) }, keep = Act("⭐", saved == stop ? "Nicht mehr" : "Immer zeigen") { [self] in Store.set("stop", saved == stop ? "" : stop); egg.note(saved == stop ? "Wieder nach Ort" : "Gemerkt") }
-        guard let i, i < rows.count else { return More(title: stop.isEmpty ? "Abfahrt" : stop, acts: stop.isEmpty ? [here] : [keep, here]) }; let r = rows[i]
+        // the towers are often off by more than the next stop: the others around are one step away
+        let other = near.firstIndex(of: stop).map { k in near[(k + 1) % near.count] }.flatMap { n in n == stop ? nil : Act("⏭️", "Nächste") { [self] in stop = n; rows = []; load(); egg.note(n) } }
+        guard let i, i < rows.count else { return More(title: stop.isEmpty ? "Abfahrt" : stop, acts: stop.isEmpty ? [here] : [keep, here] + (other.map { [$0] } ?? [])) }; let r = rows[i]
         return More(title: "\(r.line) \(r.to)", acts: [Act("🔔", "5 min vorher") { [egg] in let d = r.at.addingTimeInterval(-300); guard d > Date() else { egg.note("Fährt gleich"); return }; egg.clock.allow(); egg.clock.list.append(Due(kind: .reminder, title: "\(r.line) nach \(r.to)", date: d)); egg.note("Erinnert um \(clockText(d))") }, keep, here], text: "\(r.line) nach \(r.to), \(clockText(r.at)) ab \(stop)") }
     override func press() { if !stop.isEmpty, !demo { load() } else if !demo { find(nil) } }
     override func heard(_ t: String) { find(t.replacingOccurrences(of: "(?i)abfahrten |abfahrt |haltestelle |von |ab ", with: "", options: .regularExpression)) }
@@ -411,7 +415,7 @@ final class Directions: App {
     override func press() { if let t = trips.dropFirst(page * 3).first { egg.sound.say("Um \(clockText(t.start)) ab \(t.from), an um \(clockText(t.end)), \(t.change == 0 ? "direkt" : "\(t.change) mal umsteigen").") } }
     override func more(_ i: Int?) -> More { guard let i, i < trips.count else { return More(title: "Weg") }; let t = trips[i]; return More(title: "\(clockText(t.start)) nach \(t.to)", acts: [Act("🔔", "10 min vorher") { [egg] in let d = t.start.addingTimeInterval(-600); guard d > Date() else { egg.note("Fährt gleich"); return }; egg.clock.allow(); egg.clock.list.append(Due(kind: .reminder, title: "Abfahrt nach \(t.to)", date: d)); egg.note("Erinnert um \(clockText(d))") }, Act("🔁", "Rückweg") { [self] in connect(t.to, t.from) }], text: "Ab \(t.from) \(clockText(t.start)), an \(t.to) \(clockText(t.end))") }
     override func draw(_ s: Canvas) {
-        if !demo, !egg.place.gps { if !trips.isEmpty { list(s); return }; s.emo(233, 112, "🚆", 70); if busy { s.text(233, 230, "Verbindung suchen …", 32, C.sub, 400) } else { s.para("Halten und sagen: «nach Bern» oder «von Olten nach Chur»", 32, C.white, 500, y: 200); s.text(233, 356, "zu Fuss führen: nur mit GPS", 22, C.sub, 400) }; s.tabs(next: false); return }
+        if !demo, !egg.place.gps { if !trips.isEmpty { list(s); return }; s.emo(233, 112, "🚆", 70); if busy { s.text(233, 230, "Verbindung suchen …", 32, C.sub, 400) } else { s.para("Halten und sagen: «nach Bern» oder «von Olten nach Chur»", 32, C.white, 500, y: 200); s.text(233, 344, "Start: Haltestelle in der Nähe,", 22, C.sub, 400); s.text(233, 372, "geschätzt aus Funkzellen", 22, C.sub, 400) }; s.tabs(next: false); return }
         if !demo, steps.isEmpty { s.emo(233, 130, "🧭", 70); s.para("Halte den Knopf und sag, wohin du willst.", 34, C.white, 500, y: 220); s.tabs(next: false); return }
         var ang: CGFloat = 0, dist = 120.0, text = "geradeaus"
         if !demo, let me = egg.place.last { let g = steps[k]; dist = me.distance(from: g.1); text = g.0; if dist < 15, k + 1 < steps.count { k += 1; egg.motor.buzz([0.2, 0.2]) }

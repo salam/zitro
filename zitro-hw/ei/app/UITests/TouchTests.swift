@@ -23,6 +23,16 @@ import XCTest
         func now(_ v: String, _ w: String) { XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", v), object: e)], timeout: 4), .completed, "\(w): \(e.value ?? "")") }
         now("Calc", "offen"); let m = at(a, 0, 5.5); m.press(forDuration: 1); now("Wheel", "lang"); m.tap(); now("Calc", "zurück")
     }
+    /// A finger beside the case turns it round; behind, the buttons are mirrored; on the neck they stand on their head with the picture.
+    func testTurnAndWear() {
+        let a = XCUIApplication(); a.launchArguments = ["-real", "YES", "-app", "calc"]; a.launch(); allow(); let e = a.descendants(matching: .any)["egg"]
+        func now(_ v: String, _ w: String, _ key: String = "value") { XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "\(key) == %@", v), object: e)], timeout: 5), .completed, "\(w): \(e.label) \(e.value ?? "")") }
+        now("Calc", "offen"); at(a, -26, -29).press(forDuration: 0.05, thenDragTo: at(a, -14, -29)); now("Zitro Ei, Vorne", "wenig gedreht", "label"); sleep(1)
+        at(a, -26, -29).press(forDuration: 0.05, thenDragTo: at(a, 24, -29)); now("Zitro Ei, Hinten", "gedreht", "label"); sleep(1); shot("t1-hinten"); at(a, 0, 5).tap(); now("Calc", "Rückseite hat kein Glas")
+        at(a, -17.5, 19.4).press(forDuration: 0.9); now("Launcher", "B von hinten"); at(a, 16.7, 20.8).tap(); now("Home", "C von hinten")
+        a.buttons["Am Hals"].tap(); now("Zitro Ei, Am Hals", "Hals", "label"); sleep(1); shot("t2-hals"); at(a, 15.8, -12.8).press(forDuration: 0.9); now("Launcher", "rechts unten halten"); shot("t3-hals-menue"); at(a, -16.6, -11.8).tap(); now("Home", "links unten")
+        a.buttons["Vorne"].tap(); now("Zitro Ei, Vorne", "zurück", "label"); at(a, 17, 19).press(forDuration: 0.9); now("Launcher", "vorne wie immer")
+    }
     /// Hold A: the microphone opens and closes again, the egg is ready afterwards.
     func testHoldAndSpeak() {
         let a = XCUIApplication(); a.launchArguments = ["-real", "YES", "-app", "tasks"]; a.launch(); let e = a.descendants(matching: .any)["egg"], A = at(a, 0, -18); A.press(forDuration: 1.5); allow(); sleep(2)

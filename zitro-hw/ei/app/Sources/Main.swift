@@ -20,6 +20,7 @@ struct Cell: View {
 struct Bench: View {
     @ObservedObject var egg: Egg
     @AppStorage("real") private var real = true
+    @State private var side = Side.front
     @State private var sheet: Sheet?
     @State private var voted: Bool?
     @State private var note = ""
@@ -29,6 +30,8 @@ struct Bench: View {
         let sent = ByteCountFormatter.string(fromByteCount: Int64(egg.net.total), countStyle: .file)
         return HStack(spacing: 10) { Cell(n: egg.cells, low: egg.percent < 15, charging: egg.charging).accessibilityLabel("Akku \(egg.percent) Prozent"); Text(sent).font(.footnote.monospacedDigit()).foregroundStyle(.secondary).accessibilityLabel("Übertragen: \(sent)") }
     }
+    /// The knit is busy: what lies on it gets a frosted strip to be readable.
+    @ViewBuilder private var frost: some View { if side == .neck { Capsule().fill(.regularMaterial).padding(.horizontal, 6) } }
     enum Sheet: String, Identifiable { case study, diary, settings; var id: String { rawValue } }
     var body: some View {
         VStack(spacing: 10) {
@@ -38,17 +41,18 @@ struct Bench: View {
                 TimelineView(.periodic(from: .now, by: 1)) { _ in meter }
                 Spacer()
                 Button { sheet = .settings } label: { Image(systemName: "gearshape").frame(width: 44, height: 44) }.accessibilityLabel("Einstellungen")
-            }.padding(.horizontal)
+            }.padding(.horizontal).background { frost }
             GeometryReader { g in
-                let full = min((g.size.width - 8) / 51, (g.size.height - 8) / 64); EggFace(egg: egg, mm: real ? Shell.pointsPerMM : full)
+                let full = min((g.size.width - 8) / 51, (g.size.height - 8) / 64); EggFace(egg: egg, mm: real ? Shell.pointsPerMM : full, side: $side)
             }.zIndex(-1)
+            Picker("Ansicht", selection: $side) { ForEach(Side.allCases, id: \.self) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented).background { if side == .neck { Capsule().fill(.regularMaterial) } }.padding(.horizontal, 40)
             HStack(spacing: 4) {
-                Button { real.toggle() } label: { Label(real ? "Originalgrösse" : "Vergrössert", systemImage: real ? "ruler" : "plus.magnifyingglass").lineLimit(1).fixedSize().frame(minHeight: 44) }
+                Button { real.toggle() } label: { Label(real ? side == .neck ? "Wie am Hals" : "Originalgrösse" : "Vergrössert", systemImage: real ? "ruler" : "plus.magnifyingglass").lineLimit(1).fixedSize().frame(minHeight: 44) }
                 Spacer()
                 if let id = egg.openID { Button { voted = true } label: { Image(systemName: "hand.thumbsup").frame(width: 44, height: 44) }.accessibilityLabel("\(name(id)) ist nützlich"); Button { voted = false } label: { Image(systemName: "hand.thumbsdown").frame(width: 44, height: 44) }.accessibilityLabel("\(name(id)) ist nicht nützlich") }
                 Button { sheet = .diary } label: { Image(systemName: "chart.bar").frame(width: 44, height: 44) }.accessibilityLabel("Tagebuch")
                 Button { sheet = .study } label: { Image(systemName: "square.grid.2x2").frame(width: 44, height: 44) }.accessibilityLabel("Alle Bilder der Studie")
-            }.padding(.horizontal).tint(.primary)
+            }.padding(.horizontal).background { frost }.tint(.primary)
         }
         .background(Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? rgb(62, 62, 60) : rgb(214, 213, 209) }).ignoresSafeArea()).tint(.primary)
         .sheet(item: $sheet) { s in switch s { case .study: StudyList(egg: egg); case .diary: DiaryView(egg: egg); case .settings: Settings(egg: egg) } }
@@ -84,6 +88,7 @@ struct Settings: View {
     @State private var wifi = 400.0
     @State private var timeout = 30.0
     @State private var gps = false
+    @State private var sim = Cells.net
     @State private var speaker = true
     @State private var motor = true
     @State private var charging = false
@@ -116,8 +121,9 @@ struct Settings: View {
             Picker("Bildschirm aus nach", selection: $timeout) { ForEach([15.0, 30, 60, 120], id: \.self) { Text("\(Int($0)) s").tag($0) } }.onChange(of: timeout) { egg.timeout = timeout }
             Toggle("Vibration", isOn: $motor).onChange(of: motor) { egg.motor.on = motor; egg.motor.buzz([0.2]) }
             Toggle("GPS und Kompass eingebaut", isOn: $gps).onChange(of: gps) { egg.place.gps = gps }
+            if !gps { Picker("SIM-Karte", selection: $sim) { ForEach(Cells.nets, id: \.self) { Text($0) } }.onChange(of: sim) { if Cells.net != sim { Cells.net = sim; egg.place.forget() } }; if let f = egg.place.fix { LabeledContent("Ortung aus Funkzellen", value: "± \(Where.far(f.radius))"); if let o = egg.place.off { LabeledContent("Abstand zum iPhone jetzt", value: Where.far(o)) } } }
             Toggle("Am Kabel", isOn: $charging).onChange(of: charging) { egg.charging = charging }; Button("Akku füllen (\(egg.percent) %)") { egg.fillUp() }
-        } header: { Text("Gerät") } footer: { Text("Der Klang folgt dem Datenblatt des vorgesehenen Lautsprechers (20 × 14 mm, 1 W, mono): kaum Bass unter 400 Hz. Am genauesten klingt es mit Kopfhörern, weil der Lautsprecher des iPhones selbst mitfärbt.") }
+        } header: { Text("Gerät") } footer: { Text("Ohne GPS schätzt das Ei seinen Ort aus Funkzellen. iOS verrät Apps die echten Zellen nicht: Die App rechnet mit den Antennen des BAKOM (nur Schweiz) nach, was das Modem hören würde, und fragt dafür geo.admin.ch nach Antennen in einem auf etwa 2 km gerundeten Umkreis. Der Klang folgt dem Datenblatt des vorgesehenen Lautsprechers (20 × 14 mm, 1 W, mono): kaum Bass unter 400 Hz. Am genauesten klingt es mit Kopfhörern, weil der Lautsprecher des iPhones selbst mitfärbt.") }
         Section { Toggle("Kinderschutz", isOn: Binding(get: { g.on }, set: { on in if on { g.on = true } else if Secret.get("pin") == nil { g.on = false } else { ask = true } }))
             if g.on { Toggle("Geld und Codes sperren", isOn: $g.money).disabled(locked); Toggle("Anrufe sperren", isOn: $g.calls).disabled(locked); Toggle("Schwere Nachrichten weglassen", isOn: $g.news).disabled(locked); Toggle("Nur ausgewählte Websites", isOn: $g.web).disabled(locked); Toggle("Ruhezeit", isOn: $g.hours).disabled(locked)
                 if g.hours { Stepper("Von \(g.from) Uhr", value: $g.from, in: 0...23).disabled(locked); Stepper("Bis \(g.to) Uhr", value: $g.to, in: 0...23).disabled(locked) }

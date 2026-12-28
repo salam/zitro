@@ -1,4 +1,5 @@
 import XCTest
+import CoreLocation
 @testable import ZitroEi
 
 /// Answers instead of the image service.
@@ -20,12 +21,57 @@ private final class Fake: URLProtocol {
     private func until(_ s: Double, _ n: String, _ f: () -> Bool) async { let t = Date(); while !f(), -t.timeIntervalSinceNow < s { await wait(0.05) }; XCTAssertTrue(f(), n) }
     private func hold(_ p: CGPoint = CGPoint(x: 233, y: 233)) async { _ = egg.render(); egg.touch(.began(p)); await wait(egg.top.patience + 0.1); egg.step() }
 
+    /// Every button wakes the dark egg, and that press does nothing else, however the fingers follow each other.
+    func testEveryButtonWakes() async {
+        for k in [Key.a, .b, .c] { egg.open("tasks"); egg.sleep(); egg.keyDown(k); XCTAssertFalse(egg.asleep); await wait(0.6); egg.keyUp(k); XCTAssertTrue(egg.top is Tasks); XCTAssertFalse(egg.listening) }
+        egg.sleep(); egg.keyDown(.b); egg.keyDown(.c); await wait(0.7); egg.keyUp(.b); egg.keyUp(.c); XCTAssertFalse(egg.asleep); XCTAssertTrue(egg.top is Tasks)
+        egg.keyDown(.c); egg.keyUp(.c); XCTAssertTrue(egg.top is Home)                                                   // afterwards they work as always
+    }
+    // ---- the case turned round and worn
+    private func view(_ s: Side) -> EggView { let v = EggView(egg), w = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 874)); v.frame = CGRect(x: 0, y: 110, width: 402, height: 600); w.addSubview(v); w.isHidden = false; v.show(s, still: true); v.layoutIfNeeded(); return v }
+    private func spot(_ v: EggView, _ s: Scenery, _ n: String, _ k: CGFloat) -> CGPoint { let p = s.keys[n]!; return CGPoint(x: v.bounds.midX + p[0] * k, y: v.bounds.midY - p[1] * k) }
+    func testEveryPictureIsThere() {
+        for n in ["front", "back", "neck"] + stride(from: Scenery.step, to: 360, by: Scenery.step).filter({ $0 != 180 }).map({ String(format: "turn%03d", $0) }) {
+            XCTAssertNotNil(Scenery.all[n], n); XCTAssertNotNil(Plate.shared.picture(n, dark: false, lamp: nil, down: ""), n); XCTAssertNotNil(Plate.shared.picture(n, dark: true, lamp: .red, down: ""), n) }
+        for (n, l) in [("front", "abcs"), ("back", "bcs"), ("neck", "abcs")] { for k in l { for d in ["day", "night"] { XCTAssertNotNil(Bundle.main.url(forResource: (n == "front" ? "" : n + "-") + d + "_\(k)", withExtension: "png"), "\(n) \(k)") } } }
+    }
+    func testQuadThereAndBack() {
+        let q = Quad([CGPoint(x: 10, y: 20), CGPoint(x: 210, y: 35), CGPoint(x: 190, y: 160), CGPoint(x: 30, y: 150)])
+        for (u, p) in [(CGPoint(x: 0, y: 0), CGPoint(x: 10, y: 20)), (CGPoint(x: 1, y: 0), CGPoint(x: 210, y: 35)), (CGPoint(x: 1, y: 1), CGPoint(x: 190, y: 160)), (CGPoint(x: 0, y: 1), CGPoint(x: 30, y: 150))] { let r = q.out(u); XCTAssertEqual(r.x, p.x, accuracy: 1e-6); XCTAssertEqual(r.y, p.y, accuracy: 1e-6) }
+        let l = CALayer(), h = CALayer(); h.addSublayer(l); l.anchorPoint = .zero; l.bounds = CGRect(x: 0, y: 0, width: 466, height: 466); l.transform = q.transform(466)
+        for u in [CGPoint(x: 0.3, y: 0.8), CGPoint(x: 0.9, y: 0.1)] { let b = q.into(q.out(u)), c = l.convert(CGPoint(x: u.x * 466, y: u.y * 466), to: h), e = q.out(u); XCTAssertEqual(b.x, u.x, accuracy: 1e-6); XCTAssertEqual(b.y, u.y, accuracy: 1e-6); XCTAssertEqual(c.x, e.x, accuracy: 0.01); XCTAssertEqual(c.y, e.y, accuracy: 0.01) }
+    }
+    func testButtonsFromBehindAndOnTheNeck() {
+        let f = view(.front); f.mm = 6; for (n, r) in [("a", EggView.Role.key(.a)), ("b", .key(.b)), ("c", .key(.c)), ("s", .slide)] { XCTAssertEqual(f.role(spot(f, Scenery.all["front"]!, n, 6)), r, n) }; XCTAssertFalse(egg.worn)
+        let b = view(.back); b.mm = 6; let s = Scenery.all["back"]!; XCTAssertLessThan(s.keys["b"]![0], 0); for (n, r) in [("b", EggView.Role.key(.b)), ("c", .key(.c)), ("s", .slide)] { XCTAssertEqual(b.role(spot(b, s, n, 6)), r, n) }
+        XCTAssertEqual(b.role(CGPoint(x: b.bounds.midX, y: b.bounds.midY)), .none); XCTAssertTrue(b.glass.isHidden)
+        // worn: the case stands on its head, so its left button is at the wearer's right, and the picture's upper edge is at the front button
+        let w = view(.neck), z = Scenery.all["neck"]!; XCTAssertTrue(egg.worn); let p = z.screen!.map { CGPoint(x: $0[0], y: $0[1]) }; XCTAssertLessThan(p[0].y, p[3].y); XCTAssertGreaterThan(p[0].x, p[1].x)
+        let k = w.shell.frame.width / 80; XCTAssertGreaterThanOrEqual(w.shell.frame.width, 402); XCTAssertLessThanOrEqual(w.convert(w.shell.frame, to: nil).minY, 0); XCTAssertGreaterThanOrEqual(w.convert(w.shell.frame, to: nil).maxY, 874)
+        XCTAssertGreaterThan(z.keys["c"]![0], 0); for (n, r) in [("a", EggView.Role.key(.a)), ("b", .key(.c)), ("c", .key(.b)), ("s", .slide)] { XCTAssertEqual(w.role(spot(w, z, n, k)), r, n) }
+        w.show(.front, still: true); XCTAssertFalse(egg.worn)
+    }
+
+    // ---- where the towers say one is
+    func testCellsGiveAnHonestCircle() throws {
+        let u = try XCTUnwrap(Bundle(for: FlowTests.self).url(forResource: "masts", withExtension: "json")), (n, l) = Cells.masts(try Data(contentsOf: u), "Swisscom"); XCTAssertGreaterThan(n, 60); XCTAssertGreaterThan(l.count, 15); XCTAssertLessThan(l.count, n)
+        var inside = 0, all = 0, off: [Double] = []
+        for i in -8...8 { for j in -8...8 { let p = CLLocation(latitude: 47.391 + Double(i) * 0.0012, longitude: 8.045 + Double(j) * 0.0018), c = Cells.hear(p, l); guard let f = Cells.locate(c) else { continue }; all += 1; let d = p.distance(from: f.place); off.append(d); if d <= f.radius { inside += 1 }
+            XCTAssertLessThanOrEqual(c.count, 6); XCTAssertEqual(c.map(\.dBm), c.map(\.dBm).sorted(by: >)); XCTAssertEqual(Cells.hear(p, l).map(\.dBm), c.map(\.dBm)) } }
+        let part = Double(inside) / Double(all); print("LIVE Funkzellen Aarau: \(all) Orte, Mitte \(Int(off.sorted()[all / 2])) m daneben, im Kreis \(Int(part * 100)) %"); XCTAssertEqual(all, 289); XCTAssertGreaterThan(part, 0.65); XCTAssertLessThan(part, 0.97); XCTAssertNil(Cells.locate([]))
+    }
+    func testWhereAmI() {
+        egg.command("Wo bin ich?"); let w = egg.top as! Where; _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains { $0.contains("Noch kein Ort") })
+        let m = [Mast(lat: 47.39, lon: 8.05, power: 64), Mast(lat: 47.40, lon: 8.04, power: 64)]; w.fix = Cells.locate(Cells.hear(CLLocation(latitude: 47.391, longitude: 8.045), m)); w.town = "Aarau"; w.stops = ["Aarau, Bahnhof", "Aarau, Kunsthaus"]
+        _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Aarau")); w.next(); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Eigene")); w.next(); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Aarau, Kunsthaus"))
+    }
+
     // ---- buttons and long touches
     func testBothUpperButtons() async {
         egg.open("tasks"); egg.keyDown(.b); egg.keyDown(.c); egg.keyUp(.b); egg.keyUp(.c); XCTAssertTrue(egg.top is Quick); XCTAssertTrue(egg.base is Tasks); _ = egg.render()
         egg.keyDown(.c); egg.keyDown(.b); egg.keyUp(.b); egg.keyUp(.c); XCTAssertTrue(egg.top is Tasks)                    // again: closes it, and neither button acts alone
         egg.keyDown(.b); egg.keyDown(.c); await wait(0.75); XCTAssertTrue(egg.asleep); egg.keyUp(.b); egg.keyUp(.c); XCTAssertTrue(egg.asleep); XCTAssertTrue(egg.base is Tasks)
-        egg.keyDown(.b); egg.keyUp(.b); XCTAssertTrue(egg.asleep); egg.keyDown(.a); egg.keyUp(.a); XCTAssertFalse(egg.asleep); XCTAssertTrue(egg.top is Tasks); egg.keyDown(.c); egg.keyUp(.c); XCTAssertTrue(egg.top is Home)
+        egg.keyDown(.b); egg.keyUp(.b); XCTAssertFalse(egg.asleep); XCTAssertTrue(egg.top is Tasks); egg.keyDown(.c); egg.keyUp(.c); XCTAssertTrue(egg.top is Home)
     }
     func testLongTouchOpensTheWheel() async {
         egg.open("weather"); await hold(); XCTAssertTrue(egg.top is Wheel); XCTAssertTrue(egg.base is Weather); egg.touch(.ended(CGPoint(x: 233, y: 233))); XCTAssertTrue(egg.top is Wheel)

@@ -176,22 +176,26 @@ final class Canvas {
 
     // ---- the marks beside the three buttons, as in the study
     enum Mark { case none, back, cancel }
+    /// Worn on the neck the picture stands on its head: next and back lie at the lower right and left, the front button at the top.
+    var worn = false
+    var nextAt: CGFloat { worn ? 116 : 30 }
+    var backAt: CGFloat { worn ? 210 : 296 }
     static let u: CGFloat = 0.1275 / (36.35 / 466)
     func tabs(next: Bool = true, menu: Bool = true, back: Mark = .back, a: Bool = true, live: Bool = false, mic: UIColor = C.btn) {
         let band = 22 * Self.u, mid = 233 - band / 2
         if next || menu {
-            arc(233, 30, 64, C.tab, band)
-            if next { let p = at(mid, 39); tri(p.x, p.y, 5 * Self.u, "right", C.white) }
-            if menu { let p = at(mid, next ? 55 : 47); for k in [-1, 0, 1] as [CGFloat] { dot(p.x + k * 6.5, p.y + k * 3.9, 2.2, C.white) } }
+            arc(233, nextAt, nextAt + 34, C.tab, band)
+            if next { let p = at(mid, nextAt + (worn && menu ? 25 : 9)); tri(p.x, p.y, 5 * Self.u, "right", C.white) }
+            if menu { let p = at(mid, nextAt + (next ? worn ? 9 : 25 : 17)); for k in [-1, 0, 1] as [CGFloat] { dot(p.x + k * 6.5, p.y + k * 3.9, 2.2, C.white) } }
         }
         if back != .none {
-            arc(233, 296, 330, C.tab, band); let p = at(mid, 313), r: CGFloat = 6.5
+            arc(233, backAt, backAt + 34, C.tab, band); let p = at(mid, backAt + 17), r: CGFloat = 6.5
             if back == .back { tri(p.x, p.y, 5 * Self.u, "left", C.white) }
             else { line([CGPoint(x: p.x - r, y: p.y - r), CGPoint(x: p.x + r, y: p.y + r)], C.white, 3); line([CGPoint(x: p.x - r, y: p.y + r), CGPoint(x: p.x + r, y: p.y - r)], C.white, 3) }
         }
         if a {
-            if live { dot(233, 466, 58, mix(C.black, mic, 0.35)) }
-            dot(233, 466, live ? 48 : 36, mic); micIcon(233, 448, 1.55, C.white)
+            let y: CGFloat = worn ? 0 : 466; if live { dot(233, y, 58, mix(C.black, mic, 0.35)) }
+            dot(233, y, live ? 48 : 36, mic); micIcon(233, worn ? 15 : 448, 1.55, C.white)
         }
     }
     func micIcon(_ x: CGFloat, _ y: CGFloat, _ s: CGFloat, _ c: UIColor) {
@@ -206,13 +210,31 @@ final class Canvas {
     /// Text bent along the circle, its baseline at radius r and its middle at angle a.
     func bent(_ t: String, _ r: CGFloat, _ a: CGFloat, _ px: CGFloat, _ c: UIColor = C.white, _ w: CGFloat = 600) {
         let was = quiet; quiet = true; let all = Self.degrees(Self.width(t, px, w), r), l = Array(t); var x: CGFloat = 0
-        for (i, ch) in l.enumerated() { let n = Self.width(String(l[...i]), px, w), mid = a - all / 2 + Self.degrees((x + n) / 2, r); turned(mid) { text(233, 233 - r, String(ch), px, c, w) }; x = n }
+        let low = a > 90 && a < 270                                                 // in the lower half the letters stand the other way round
+        for (i, ch) in l.enumerated() { let n = Self.width(String(l[...i]), px, w), q = Self.degrees((x + n) / 2, r) - all / 2; turned(low ? a - q + 180 : a + q) { text(233, low ? 233 + r + px * 0.7 : 233 - r, String(ch), px, c, w) }; x = n }
         quiet = was
     }
     /// Stairs as on the iPhone: the reached ones white, the others dark.
     func stairs(_ on: Int, _ a: CGFloat, _ c: UIColor = C.white) { for i in 0..<4 { let h = 8 + CGFloat(i) * 5; turned(a + Self.degrees(CGFloat(i) * 8 - 12, 214)) { rect(230, 30 - h, 236, 30, i < on ? c : C.key, 2) } } }
     /// WiFi: a dot and three pieces of circles around it.
     func waves(_ on: Int, _ a: CGFloat, _ c: UIColor = C.white) { turned(a) { let o = CGPoint(x: 233, y: 29); dot(o.x, o.y - 1, 3.2, on > 0 ? c : C.key); for i in 0..<3 { arc(10 + CGFloat(i) * 6.5, -43, 43, i < on ? c : C.key, 4, centre: o) } } }
+    /// No internet: the globe, crossed out.
+    func offline(_ a: CGFloat, _ c: UIColor = C.white) {
+        turned(a) {
+            let o = CGPoint(x: 233, y: 21), r: CGFloat = 13; cg.setStrokeColor(c.cgColor); cg.setLineWidth(1.8)
+            cg.strokeEllipse(in: CGRect(x: o.x - r, y: o.y - r, width: 2 * r, height: 2 * r)); cg.strokeEllipse(in: CGRect(x: o.x - 5.5, y: o.y - r, width: 11, height: 2 * r)); for y in [-5, 5] as [CGFloat] { line([CGPoint(x: o.x - 12, y: o.y + y), CGPoint(x: o.x + 12, y: o.y + y)], c, 1.8) }
+            struck(o)
+        }
+    }
+    /// Silent: the loudspeaker, crossed out.
+    func muted(_ a: CGFloat, _ c: UIColor = C.white) {
+        turned(a) {
+            let o = CGPoint(x: 233, y: 21); poly([(-13, -5.5), (-7, -5.5), (3, -13), (3, 13), (-7, 5.5), (-13, 5.5)].map { CGPoint(x: o.x + $0.0, y: o.y + $0.1) }, c)
+            for r in [9, 14] as [CGFloat] { arc(r, 50, 130, c, 2.2, centre: o) }
+            struck(o, 4.6, 2.2)
+        }
+    }
+    private func struck(_ o: CGPoint, _ gap: CGFloat = 6, _ w: CGFloat = 2.8) { let p = [CGPoint(x: o.x - 12, y: o.y - 12), CGPoint(x: o.x + 12, y: o.y + 12)]; line(p, C.black, gap, round: true); line(p, C.acc, w, round: true) }
     /// [▮▮▯] bent along the rim, middle at angle a.
     func cell(_ level: Int, _ a: CGFloat, low: Bool = false, charging: Bool = false) {
         let h: CGFloat = 7.2, line = low ? C.red : C.sub; cg.setStrokeColor(line.cgColor); cg.setLineWidth(2); cg.setLineJoin(.round); cg.addPath(Self.sectorPath(203, 224, a - h, a + h, gap: 0)); cg.strokePath(); arc(218, a + h + 0.5, a + h + 1.5, line, 9)

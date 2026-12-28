@@ -69,7 +69,9 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
     private var touched = Date(), sleptAt = Date(), drawn = Date.distantPast, message = "", messageUntil = Date.distantPast, dues = Date.distantPast
     private var aTimer: Task<Void, Never>?, bTimer: Task<Void, Never>?, cTimer: Task<Void, Never>?, heardTask: Task<Void, Never>?, swallow = false
 
-    init() { EggSpeaker.on = Store.get("eggSpeaker", true); stack = [Home(self)] }
+    init() { EggSpeaker.on = Store.get("eggSpeaker", true); stack = [Home(self)]; place.net = net }
+    /// Hanging on the neck: the wearer sees the case upside down, so the picture turns round, and the marks move to where the buttons are now.
+    var worn: Bool { get { canvas.worn } set { if newValue != worn { canvas.worn = newValue; dirty = true } } }
 
     // ---- programs
     func open(_ app: App, id: String? = nil, look: Bool = false) {
@@ -104,14 +106,14 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
             if guardian.closed(), alert == nil { s.emo(233, 170, "🌙", 90); s.text(233, 270, "Pause bis \(guardian.to) Uhr", 38, fit: 380); return }
             if let alert { drawAlert(s, alert); return }
             top.draw(s); s.quiet = true; holding(s)
-            if listening, !top.ownMic { hearing(s) } else if thinking { s.dot(233, 466, 66, C.black); for i in 0..<3 { s.dot(233 + CGFloat(i - 1) * 24, 446, 6 + 3 * abs(sin(Date().timeIntervalSince1970 * 4 + Double(i))), C.acc) } }
+            if listening, !top.ownMic { hearing(s) } else if thinking { s.dot(233, worn ? 0 : 466, 66, C.black); for i in 0..<3 { s.dot(233 + CGFloat(i - 1) * 24, worn ? 20 : 446, 6 + 3 * abs(sin(Date().timeIntervalSince1970 * 4 + Double(i))), C.acc) } }
             if messageUntil > Date() { let w = min(400, Canvas.width(message, 27, 500) + 44); s.rect(233 - w / 2, 356, 233 + w / 2, 404, C.acc, 24); s.text(233, 390, message, 27, C.ink, 500, fit: w - 24) }
         }
         return canvas.image()
     }
     /// While an upper button or the glass is held: how far it is and what will happen.
     private func holding(_ s: Canvas) {
-        for (k, on, a0, a1, name) in [(1, bTimer != nil, 30.0, 64.0, top.nameNext), (2, cTimer != nil, 296.0, 330.0, top.nameBack)] as [(Int, Bool, CGFloat, CGFloat, String)] {
+        for (k, on, a0, a1, name) in [(1, bTimer != nil, s.nextAt, s.nextAt + 34, top.nameNext), (2, cTimer != nil, s.backAt, s.backAt + 34, top.nameBack)] as [(Int, Bool, CGFloat, CGFloat, String)] {
             let two = pair != nil, t = -(two ? pairAt : downAt[k] ?? Date()).timeIntervalSinceNow; guard two || on, t > 0.12 else { continue }; let part = CGFloat(min(1, (t - 0.12) / (two ? 0.48 : 0.38))), word = two ? "Sperren" : name; guard !word.isEmpty else { continue }
             s.arc(233, a0, a1, C.dark, 36); s.arc(233, a0, a0 + (a1 - a0) * part, C.acc, 36); s.arc(196, (a0 + a1) / 2 - 20, (a0 + a1) / 2 + 20, C.black, 34); s.bent(word, 172, (a0 + a1) / 2, 25, C.acc)
         }
@@ -119,8 +121,8 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
     }
     /// The state of the device along the rim, between the marks of the two upper buttons.
     func status(_ s: Canvas) {
-        switch net.mode { case .wifi: s.waves(net.level, -10); case .off: s.bent("kein Netz", 206, -7, 21, C.acc, 500); default: s.stairs(net.level, -13.5); s.bent("4G", 206, -4, 22, C.white, 600) }
-        s.cell(cells, net.mode == .off ? 17 : net.mode == .wifi ? 6 : 11, low: percent < 15, charging: charging); if silent { s.emo(net.mode == .wifi ? 295 : 311, net.mode == .wifi ? 33 : 38, "🔇", 20) }
+        let a: CGFloat = worn ? -23 : -10; switch net.mode { case .wifi: s.waves(net.level, a); case .off: s.offline(a); default: s.stairs(net.level, a) }
+        s.cell(cells, worn ? 21 : 6, low: percent < 15, charging: charging); if silent { s.muted(worn ? 35.5 : 20.5) }
     }
     var cells: Int { percent < 15 ? 1 : max(1, min(3, Int((Double(percent) / 100 * 3).rounded()))) }
     private func hearing(_ s: Canvas) {
@@ -152,7 +154,7 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
         let wait = bTimer != nil || cTimer != nil || pair != nil || finger != nil ? 0.03 : listening || thinking || alert != nil ? 0.06 : asleep ? 9e9 : 1 / top.fps
         if dirty || now.timeIntervalSince(drawn) >= wait { dirty = false; drawn = now; picture = render() }
     }
-    /// Dark until a button is pressed; programs with secrets lock themselves.
+    /// Dark until any button is pressed, whose press then only wakes; programs with secrets lock themselves.
     func sleep() { guard !asleep else { return }; over = nil; finger = nil; asleep = true; sleptAt = Date(); lock(); dirty = true; state += 1; if !sound.loud { use(false) } }
     func wake() { if asleep, -sleptAt.timeIntervalSinceNow > 300, alert == nil { home() }; if asleep, openID != nil { use(true) }; asleep = false; touched = Date(); dirty = true; state += 1 }
     func endAlert() { alert = nil; sound.stopTone(); dirty = true }
@@ -184,9 +186,9 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
             if asleep { wake(); swallow = true; return }                 // the waking press only wakes, as on the stick
             if guardian.closed() { swallow = true; return }
             aTimer = Task { try? await Task.sleep(for: .milliseconds(200)); if !Task.isCancelled { micOn() } }
-        case .b: down.insert(1); guard ok else { swallow = true; return }; downAt[1] = Date(); if cTimer != nil { both(); return }
+        case .b: down.insert(1); if swallow { return }; if asleep, alert == nil { wake(); swallow = true; return }; guard ok else { swallow = true; return }; downAt[1] = Date(); if cTimer != nil { both(); return }
             bTimer = Task { try? await Task.sleep(for: .milliseconds(500)); if !Task.isCancelled { bTimer = nil; motor.buzz([0.05]); top.holdNext(); dirty = true } }
-        case .c: down.insert(2); guard ok else { swallow = true; return }; downAt[2] = Date(); if bTimer != nil { both(); return }
+        case .c: down.insert(2); if swallow { return }; if asleep, alert == nil { wake(); swallow = true; return }; guard ok else { swallow = true; return }; downAt[2] = Date(); if bTimer != nil { both(); return }
             cTimer = Task { try? await Task.sleep(for: .milliseconds(500)); if !Task.isCancelled { cTimer = nil; motor.buzz([0.05]); top.holdBack(); dirty = true } }
         }
     }

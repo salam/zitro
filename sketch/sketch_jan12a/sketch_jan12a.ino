@@ -45,6 +45,7 @@ enum ImageFetchResult { IMAGE_FETCH_OK, IMAGE_FETCH_TOO_LARGE, IMAGE_FETCH_NEEDS
 #include "stt_core.h"    // Speech-to-text at Infomaniak: batch id, then poll the result
 #include "care_core.h"   // Worries: send the child to people, helpline by home city
 #include "tts_core.h"    // Read-aloud at Azure Speech: voices, SSML
+#include "tls_trust.h"   // Only servers whose certificate checks out
 #include <SPIFFS.h>
 
 // Optional: Enable JPEG conversion for GIF/PNG images when printing

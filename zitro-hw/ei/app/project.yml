@@ -1,0 +1,45 @@
+name: ZitroEi
+options: { bundleIdPrefix: ch.sala, deploymentTarget: { iOS: "26.0" } }
+settings:
+  base: { DEVELOPMENT_TEAM: 259HA4GJSD, CODE_SIGN_STYLE: Automatic, SWIFT_VERSION: "5.0", MARKETING_VERSION: "0.1", CURRENT_PROJECT_VERSION: "1", TARGETED_DEVICE_FAMILY: "1" }
+targets:
+  ZitroEi:
+    type: application
+    platform: iOS
+    sources: [Sources, Resources]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: ch.sala.zitroei } }
+    info:
+      path: build/Info.plist
+      properties:
+        CFBundleDisplayName: Zitro Ei
+        CFBundleDevelopmentRegion: de
+        CFBundleLocalizations: [de]
+        UILaunchScreen: {}
+        UIAppFonts: [Roboto.ttf]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIBackgroundModes: [audio]
+        LSSupportsOpeningDocumentsInPlace: false
+        CFBundleDocumentTypes: [{ CFBundleTypeName: Import, LSHandlerRank: Alternate, LSItemContentTypes: [public.xml, public.comma-separated-values-text, public.plain-text, org.idpf.epub-container, com.apple.pkpass, com.adobe.pdf, public.image, public.vcard] }]
+        NSAppTransportSecurity: { NSAllowsLocalNetworking: true, NSExceptionDomains: { srg-ssr.ch: { NSIncludesSubdomains: true, NSExceptionAllowsInsecureHTTPLoads: true } } }
+        NSMicrophoneUsageDescription: Das Mikrofon hört nur, solange du Knopf A hältst oder den Schieber einschaltest.
+        NSSpeechRecognitionUsageDescription: Wandelt um, was du dem Ei sagst.
+        NSCameraUsageDescription: Liest QR-Codes für 2FA-Konten und MATI-Boards. Das Ei selbst hat keine Kamera.
+        NSLocationWhenInUseUsageDescription: Für Wetter, Haltestellen und Wege in deiner Nähe.
+        NSCalendarsFullAccessUsageDescription: Zeigt deine nächsten Termine auf dem Ei.
+        NSRemindersFullAccessUsageDescription: Holt deine offenen Erinnerungen als Aufgaben auf das Ei.
+        NSAppleMusicUsageDescription: Steuert die Musik-App vom Ei aus.
+        NSAlarmKitUsageDescription: Damit Wecker und Timer auch bei geschlossener App klingeln.
+  ZitroEiTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies: [{ target: ZitroEi }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
+  ZitroEiUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: ZitroEi }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, TEST_TARGET_NAME: ZitroEi } }
+schemes:
+  ZitroEi: { build: { targets: { ZitroEi: all, ZitroEiTests: [test], ZitroEiUITests: [test] } }, test: { targets: [ZitroEiTests, ZitroEiUITests] }, run: { config: Release } }

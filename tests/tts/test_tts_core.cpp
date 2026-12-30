@@ -1,7 +1,9 @@
 // Host tests for read-aloud at Azure Speech (tts_core.h). Run: tests/tts/run.sh
 // Voice names follow Microsoft's voice list (language-support?tabs=tts, checked 2026-11-15).
+#include <algorithm>
 #include <cstdio>
 #include <string>
+#include <vector>
 #include "../../sketch/sketch_jan12a/tts_core.h"
 
 static int failures = 0, checks = 0;
@@ -9,7 +11,119 @@ static int failures = 0, checks = 0;
 
 static bool has(const std::string& s, const char* part) { return s.find(part) != std::string::npos; }
 
+// A connection that hands out its bytes in the given pieces: one read never crosses a piece, and between two pieces
+// nothing is there for gapMs. At the end the server closes, or (hangs) stays connected and silent.
+struct FakeClient {
+  std::vector<std::string> pieces;
+  unsigned long gapMs = 0;
+  bool hangs = false;
+  unsigned long now = 0, quietUntil = 0;
+  size_t piece = 0, pos = 0;
+
+  int read(uint8_t* buf, size_t n) {
+    if (piece >= pieces.size() || now < quietUntil) return -1;
+    const std::string& p = pieces[piece];
+    n = std::min(n, p.size() - pos);
+    memcpy(buf, p.data() + pos, n);
+    pos += n;
+    if (pos == p.size()) { piece++; pos = 0; quietUntil = now + gapMs; }
+    return (int)n;
+  }
+  bool connected() const { return hangs || piece < pieces.size(); }
+  int available() const { return piece < pieces.size() && now >= quietUntil ? 1 : 0; }
+};
+
+static std::string pcm(size_t n) {
+  std::string s(n, 0);
+  for (size_t i = 0; i < n; i++) s[i] = (char)(i * 31 + i / 251);  // Holds every byte value, "\r\n" too
+  return s;
+}
+static std::string chunk(const std::string& data) {
+  char head[16];
+  snprintf(head, sizeof(head), "%zx\r\n", data.size());
+  return head + data + "\r\n";
+}
+static std::vector<std::string> cutInto(const std::string& s, size_t n) {
+  std::vector<std::string> out;
+  for (size_t i = 0; i < s.size(); i += n) out.push_back(s.substr(i, n));
+  return out;
+}
+// Reads the whole response and returns the audio
+static std::string readBody(FakeClient& c, size_t cap, bool chunked, long length, TtsBody::State& state) {
+  std::vector<uint8_t> buf(cap);
+  TtsBody body(buf.data(), cap, chunked, length);
+  state = ttsReadBody(c, body, [&] { return c.now; }, [&] { c.now++; });
+  return std::string((const char*)buf.data(), body.size());
+}
+
+static void testBody() {
+  TtsBody::State st;
+  const size_t cap = 30 * TTS_BYTES_PER_SECOND;
+
+  // Issue #79: 12 s of speech arrive whole, not only the first 4 s
+  const std::string speech = pcm(12 * TTS_BYTES_PER_SECOND);
+  std::string sent;
+  for (const std::string& p : cutInto(speech, 8192)) sent += chunk(p);
+  sent += "0\r\n\r\n";
+  { FakeClient c{{cutInto(sent, 1370)}}; CHECK(readBody(c, cap, true, -1, st) == speech); CHECK(st == TtsBody::COMPLETE); }
+  { FakeClient c{{cutInto(speech, 1370)}}; CHECK(readBody(c, cap, false, (long)speech.size(), st) == speech); CHECK(st == TtsBody::COMPLETE); }
+  // No length and no chunks: the end is where the server closes
+  { FakeClient c{{cutInto(speech, 1370)}}; CHECK(readBody(c, cap, false, -1, st) == speech); CHECK(st == TtsBody::COMPLETE); }
+
+  // One chunk of more than 100,000 bytes
+  { FakeClient c{{cutInto(chunk(speech) + "0\r\n\r\n", 1370)}}; CHECK(readBody(c, cap, true, -1, st) == speech); CHECK(st == TtsBody::COMPLETE); }
+
+  // Chunk sizes and line ends torn apart by a slow network, 200 ms between two bytes
+  {
+    const std::string tiny = pcm(300);
+    FakeClient c{cutInto(chunk(tiny.substr(0, 291)) + chunk(tiny.substr(291)) + "0\r\n\r\n", 1), 200};
+    CHECK(readBody(c, cap, true, -1, st) == tiny);
+    CHECK(st == TtsBody::COMPLETE);
+  }
+  // Chunk sizes in capitals, with an extension
+  { FakeClient c{{"A;name=x\r\n0123456789\r\n0\r\n\r\n"}}; CHECK(readBody(c, cap, true, -1, st) == "0123456789"); CHECK(st == TtsBody::COMPLETE); }
+
+  // Longer than the buffer: full, and no byte of the rest is taken for a chunk size
+  { FakeClient c{{cutInto(sent, 1370)}}; CHECK(readBody(c, 100001, true, -1, st) == speech.substr(0, 100001)); CHECK(st == TtsBody::CUT); }
+  { FakeClient c{{cutInto(speech, 1370)}}; CHECK(readBody(c, 100000, false, (long)speech.size(), st) == speech.substr(0, 100000)); CHECK(st == TtsBody::CUT); }
+  // Exactly full is not cut
+  { FakeClient c{{cutInto(sent, 1370)}}; CHECK(readBody(c, speech.size(), true, -1, st) == speech); CHECK(st == TtsBody::COMPLETE); }
+  { FakeClient c{{speech}}; CHECK(readBody(c, speech.size(), false, (long)speech.size(), st) == speech); CHECK(st == TtsBody::COMPLETE); }
+
+  // The server goes quiet in the middle of a chunk: what came is kept, and the wait ends
+  {
+    FakeClient c{{chunk(speech).substr(0, 5000)}, 0, true};
+    CHECK(readBody(c, cap, true, -1, st).size() > 4900);
+    CHECK(st == TtsBody::READING);
+    CHECK(c.now >= TTS_STALL_MS && c.now < TTS_STALL_MS + 1000);
+  }
+  // Pauses shorter than that are waited for
+  { FakeClient c{cutInto(sent, 100000), TTS_STALL_MS - 1000}; CHECK(readBody(c, cap, true, -1, st) == speech); CHECK(st == TtsBody::COMPLETE); }
+  // The connection breaks: with chunks or a length that's noticed
+  { FakeClient c{{chunk(speech).substr(0, 5000)}}; readBody(c, cap, true, -1, st); CHECK(st == TtsBody::READING); }
+  { FakeClient c{{speech.substr(0, 5000)}}; readBody(c, cap, false, 9000, st); CHECK(st == TtsBody::READING); }
+  // Not a chunk size
+  { FakeClient c{{"hello\r\n1234"}}; CHECK(readBody(c, cap, true, -1, st).empty()); CHECK(st == TtsBody::BROKEN); }
+  { FakeClient c{{"FFFFFFFFFF\r\n1234"}}; CHECK(readBody(c, cap, true, -1, st).empty()); CHECK(st == TtsBody::BROKEN); }
+  { FakeClient c{{""}}; CHECK(readBody(c, cap, false, 0, st).empty()); CHECK(st == TtsBody::COMPLETE); }
+
+  // How much memory: 30 s when the length isn't known, less when that isn't free, never an odd number of bytes
+  const size_t MB = 1024 * 1024;
+  CHECK(ttsBufferBytes(-1, 7 * MB) == 30 * TTS_BYTES_PER_SECOND);
+  CHECK(ttsBufferBytes(-1, 1800000) == 30 * TTS_BYTES_PER_SECOND);  // Plus2 with nothing else in PSRAM
+  CHECK(ttsBufferBytes(-1, 1000001) == ((1000001 - TTS_MEMORY_RESERVE) & ~(size_t)1));
+  CHECK(ttsBufferBytes(-1, 1000001) > 12 * TTS_BYTES_PER_SECOND);  // Still room for a normal answer
+  CHECK(ttsBufferBytes(-1, TTS_MEMORY_RESERVE) == 0);
+  CHECK(ttsBufferBytes(-1, 0) == 0);
+  CHECK(ttsBufferBytes(480000, 7 * MB) == 480000);
+  CHECK(ttsBufferBytes(480001, 7 * MB) == 480002);
+  CHECK(ttsBufferBytes(4000000, 7 * MB) == 4000000);  // A known length may be longer than 30 s
+  CHECK(ttsBufferBytes(4000000, 1 * MB) == 1 * MB - TTS_MEMORY_RESERVE);
+}
+
 int main() {
+  testBody();
+
   // Regions end up in the host name
   CHECK(ttsValidAzureRegion("switzerlandnorth"));
   CHECK(ttsValidAzureRegion("westeurope"));

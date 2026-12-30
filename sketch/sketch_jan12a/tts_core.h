@@ -1,6 +1,6 @@
-// Pure logic of read-aloud at Microsoft Azure Speech (region of the family's choice, Switzerland North by
-// default): voice choice, SSML and checks of what the setup page stores. Plain C++, tested on the host:
-// tests/tts/run.sh
+// Pure logic of read-aloud: receiving the audio (OpenAI and Azure, at the end of this file), and Microsoft Azure
+// Speech (region of the family's choice, Switzerland North by default): voice choice, SSML and checks of what the
+// setup page stores. Plain C++, tested on the host: tests/tts/run.sh
 //
 // POST https://{region}.tts.speech.microsoft.com/cognitiveservices/v1
 //   Ocp-Apim-Subscription-Key, Content-Type: application/ssml+xml, User-Agent (required),
@@ -66,7 +66,7 @@ inline std::string ttsXmlEscape(const char* text) {
   return out;
 }
 
-// Speaking rate in percent: a little slower for children. Kept small, the stick buffers about 4 s of audio.
+// Speaking rate in percent: a little slower for children. Kept small, so answers don't drag.
 inline int ttsAzureRate(TtsStyle style) {
   switch (style) {
     case TTS_STYLE_ENGLISH:
@@ -141,4 +141,116 @@ inline bool ttsHeaderValue(const char* line, const char* name, std::string& valu
   value = v;
   while (!value.empty() && (value.back() == '\r' || value.back() == '\n' || value.back() == ' ')) value.pop_back();
   return true;
+}
+
+// ---- Receiving the audio: raw 16-bit PCM, 24 kHz, mono ----
+
+#define TTS_BYTES_PER_SECOND 48000
+// Room for audio of unknown length (both services send chunks). An answer has at most 20 words, about 10 s
+#define TTS_MAX_SECONDS 30
+#define TTS_MEMORY_RESERVE 131072  // Left free for everything else while Zitro speaks
+#define TTS_STALL_MS 15000         // Nothing received for this long: play what's there
+
+// Bytes to reserve for one answer. contentLength: from the headers, -1 when unknown. largestFree: the largest free
+// block of PSRAM. The Plus2 has 2 MB in all, so with a picture loaded it can be less than TTS_MAX_SECONDS.
+inline size_t ttsBufferBytes(long contentLength, size_t largestFree) {
+  size_t want = contentLength >= 0 ? (size_t)contentLength + (contentLength & 1)
+                                   : (size_t)TTS_MAX_SECONDS * TTS_BYTES_PER_SECOND;
+  const size_t room = largestFree > TTS_MEMORY_RESERVE ? largestFree - TTS_MEMORY_RESERVE : 0;
+  if (want > room) want = room;
+  return want & ~(size_t)1;
+}
+
+// Takes a response body in pieces of any size and puts the audio in buf. Knows all three framings: chunks, a
+// Content-Length, or neither (then the end is where the server closes).
+class TtsBody {
+ public:
+  enum State : uint8_t { READING, COMPLETE, CUT /* longer than the buffer */, BROKEN /* not a chunk size */ };
+
+  TtsBody(uint8_t* buffer, size_t capacity, bool chunked, long contentLength)
+      : buf(buffer), cap(capacity), chunks(chunked), endless(!chunked && contentLength < 0),
+        left(!chunked && contentLength > 0 ? contentLength : 0) {
+    if (!chunked && contentLength == 0) st = COMPLETE;
+  }
+
+  void feed(const uint8_t* data, size_t n) {
+    while (n > 0 && st == READING) {
+      if (chunks && left == 0) {
+        header((char)*data);
+        data++;
+        n--;
+        continue;
+      }
+      size_t take = endless || n < left ? n : left;
+      const bool full = take > cap - used;
+      if (full) take = cap - used;
+      memcpy(buf + used, data, take);
+      used += take;
+      data += take;
+      n -= take;
+      if (full) {
+        st = CUT;
+      } else if (!endless) {
+        left -= take;
+        if (left == 0 && !chunks) st = COMPLETE;
+      }
+    }
+  }
+  // The server closed the connection
+  void closed() { if (st == READING && endless) st = COMPLETE; }
+
+  State state() const { return st; }
+  size_t size() const { return used; }
+
+ private:
+  // One character of "1f40;extension\r\n". The line end after a chunk's data reads as an empty line.
+  void header(char c) {
+    if (c == '\n') {
+      if (digits > 0) {
+        left = value;
+        if (left == 0) st = COMPLETE;
+      }
+      value = 0;
+      digits = 0;
+      extension = false;
+    } else if (c == ';') {
+      extension = true;
+    } else if (!extension && c != '\r' && c != ' ') {
+      const int d = c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1;
+      if (d < 0 || ++digits > 7) st = BROKEN;
+      else value = value * 16 + d;
+    }
+  }
+
+  uint8_t* buf;
+  size_t cap, used = 0;
+  bool chunks, endless;
+  size_t left;  // Bytes still to come in this chunk, or in the whole body
+  size_t value = 0;
+  int digits = 0;
+  bool extension = false;
+  State st = READING;
+};
+
+// Reads until the body ends, the buffer is full, the connection breaks or nothing comes for TTS_STALL_MS.
+// READING in the result means that the end is missing. now: milliseconds, wait: called when nothing is there.
+template <class Client, class Now, class Wait>
+TtsBody::State ttsReadBody(Client& client, TtsBody& body, Now now, Wait wait) {
+  uint8_t piece[1024];
+  unsigned long lastData = now();
+  while (body.state() == TtsBody::READING) {
+    const int n = client.read(piece, sizeof(piece));
+    if (n > 0) {
+      body.feed(piece, n);
+      lastData = now();
+    } else if (!client.connected() && !client.available()) {
+      body.closed();
+      break;
+    } else if (now() - lastData > TTS_STALL_MS) {
+      break;
+    } else {
+      wait();
+    }
+  }
+  return body.state();
 }

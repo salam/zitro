@@ -1,5 +1,9 @@
 # Release Notes
 
+## Wed 30 Dec, 2026
+
+- **Zitro finishes its sentences**: spoken answers no longer stop after 4 seconds. Double-click, ask, and hear the whole answer, on the Plus2 and the StickS3.
+
 ## Mon 28 Dec, 2026
 
 - **Zitro checks who it talks to**: your questions and your AI key only go to the real server. If something is wrong with the WiFi, Zitro tells you and sends nothing.

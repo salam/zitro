@@ -2,3 +2,5 @@ cache/*
 !cache/.htaccess
 voci-data/*
 !voci-data/.htaccess
+celldata/*
+!celldata/.htaccess

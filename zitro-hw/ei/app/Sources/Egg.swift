@@ -45,7 +45,7 @@ struct Act { let emoji: String, name: String, act: () -> Void; init(_ e: String,
 /// `text`: what reading aloud, asking, pinning and keeping work on; nil: everything the picture says. `common`: whether these four are offered. `secret`: only on the egg itself.
 struct More { var title = "", acts: [Act] = [], text: String? = nil, common = true, secret = false }
 
-/// A question and its answer in the plain chat; `at`: when the answer was there.
+/// A question and its answer; `at`: when the answer was there, or when its reading ended.
 struct Turn { let q: String, a: String, at: Date }
 
 struct Entry { let id: String, name: String, emoji: String, group: String, words: [String], make: (Egg) -> App }
@@ -268,14 +268,19 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
     }
 
     // ---- questions
-    /// The plain chat, only in memory. What was said goes along as long as no pause was longer than 90 s, from an answer's arrival to the start of the next question.
+    /// The talk so far, only in memory, with the questions about sketches, boards, news and the screen. It goes along as long as no pause was longer
+    /// than 90 s: from the end of an answer (its arrival, or the end of its reading) to the start of the next question.
     private(set) var chat: [Turn] = []
     private var began = Date()
     /// When the words that are being handled now began to be spoken.
     private(set) var spoke: Date?
     static let pause = 90.0, remembered = 4
-    func before(_ now: Date) -> [Turn] { if let l = chat.last, now.timeIntervalSince(l.at) > Self.pause { chat = [] }; return chat }
+    func before(_ now: Date) -> [Turn] { if !telling, let l = chat.last, now.timeIntervalSince(l.at) > Self.pause { chat = [] }; return chat }
     func remember(_ q: String, _ a: String, at: Date = Date()) { chat = Array((chat + [Turn(q: q, a: a, at: at)]).suffix(Self.remembered)) }
+    /// The last answer is being read.
+    private(set) var telling = false
+    func tell(_ a: String) { sound.say(a, quiet: { [weak self] in self?.told(a) }); telling = sound.speaking }
+    func told(_ a: String, at: Date = Date()) { telling = false; if let l = chat.last, l.a == a { chat[chat.count - 1] = Turn(q: l.q, a: a, at: at) } }
     var instructions = "Du bist Zitro, ein kleines Gerät mit rundem Bildschirm, für Erwachsene und Kinder. Antworte auf Deutsch mit Schweizer Schreibweise (ss statt ß), in höchstens 35 Wörtern, sachlich und freundlich. Erfinde nichts. Wenn du etwas nicht sicher weisst, sag das."
     static let model = "gpt-5.6-luna"
     /// The old default is switched off on 14 January 2027.

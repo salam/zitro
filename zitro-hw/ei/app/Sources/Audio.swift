@@ -87,16 +87,18 @@ import UIKit
 
     // ---- reading aloud: the voice is computed first and then played, so that it can pass the egg's speaker
     private let voice = AVSpeechSynthesizer(), mouth = AVAudioPlayerNode(); private var turn = 0, words1: [(at: Double, range: NSRange)] = []
-    private(set) var speaking = false
+    private(set) var speaking = false { didSet { if oldValue, !speaking { let f = quiet; quiet = nil; f?() } } }
+    /// Called once when the current reading ends, however it ends.
+    private var quiet: (() -> Void)?
     private static var voices: [String: AVSpeechSynthesisVoice] = [:]
     /// The best installed voice of a language ("de", "en", "fr").
     static func best(_ lang: String) -> AVSpeechSynthesisVoice? {
         if let v = voices[lang] { return v }; let home = ["de": "de-DE", "en": "en-GB", "fr": "fr-FR", "it": "it-IT"][lang] ?? lang
         let v = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix(lang) }.max { ($0.quality.rawValue, $0.language == home ? 1 : 0) < ($1.quality.rawValue, $1.language == home ? 1 : 0) }; voices[lang] = v; return v
     }
-    func say(_ t: String, lang: String = "de", range: ((NSRange) -> Void)? = nil, then: (() -> Void)? = nil) {
+    func say(_ t: String, lang: String = "de", range: ((NSRange) -> Void)? = nil, quiet: (() -> Void)? = nil, then: (() -> Void)? = nil) {
         stopTalk(); guard !Egg.testing, !egg.silent, !t.isEmpty, ready() else { return }
-        speaking = true; turn += 1; let me = turn, u = AVSpeechUtterance(string: t); u.voice = Self.best(lang) ?? Self.best("de"); words1 = []
+        self.quiet = quiet; speaking = true; turn += 1; let me = turn, u = AVSpeechUtterance(string: t); u.voice = Self.best(lang) ?? Self.best("de"); words1 = []
         let box = Mouth(drive.v); mouth.volume = volume
         voice.write(u, toBufferCallback: { b in
             guard let p = b as? AVAudioPCMBuffer else { return }; let end = p.frameLength == 0, o = end ? nil : box.pass(p), last = box.sum

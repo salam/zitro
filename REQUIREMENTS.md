@@ -95,6 +95,7 @@ Decided by Matthias on 2026-12-15. Pure logic in `button_scheme.h` (host tests: 
     - No copy is kept for a replay (nothing ever played one), and the recorded question is freed before the audio is received
     - 15 s without data end the wait and Zitro plays what it has. Chunks may have any size, and chunk sizes may arrive in parts
     - The sleep timers start after the last spoken word
+    - Serial `say <text>` reads a text aloud without a question and prints the seconds of room, the bytes received and whether something was cut
 - Wikipedia and Wikimedia requests (search, page summary, picture download) send `User-Agent: Zitro.spot/1.0 (https://zitro.spot; hello@zitro.spot)` (`ZITRO_USER_AGENT`): Wikimedia's API policy asks for a client name and a way to reach its operator. No personal address goes out
 
 ### AI Provider Layer (ai_provider.h / ai_provider.ino)

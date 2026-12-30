@@ -398,6 +398,9 @@ void handleSerialCommands() {
     } else if (line.startsWith("ask ")) {
       serialTestQuestion = line.substring(4);
       handleVoiceQuery(false);
+    } else if (line.startsWith("say ")) {
+      // Reads the text aloud, whatever its length, and says how much memory was free
+      Serial.printf("say %s\n", speakText(line.substring(4)) ? "done" : "failed");
     } else if (line.startsWith("tls ")) {
       tlsProbe(line.substring(4));
     } else if (line.startsWith("tlsfail ")) {

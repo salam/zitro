@@ -165,6 +165,12 @@ final class Canvas {
 
     // ---- touch
     /// `id`: which thing of the program lies there, for the long touch.
+    /// «Hold and speak» with an arrow towards the blue button.
+    func talk(_ y: CGFloat, up: Bool, px: CGFloat = 26) {
+        let t = "Halten und sprechen", w = Self.width(t, px, 500), x = 233 - (w + 54) / 2, m = y - px * 0.36, h: CGFloat = up ? -1 : 1
+        line([CGPoint(x: x + 7, y: m - 11 * h), CGPoint(x: x + 7, y: m + 10 * h)], C.white, 3); line([CGPoint(x: x, y: m + 3 * h), CGPoint(x: x + 7, y: m + 11 * h), CGPoint(x: x + 14, y: m + 3 * h)], C.white, 3)
+        dot(x + 34, m, 11, C.btn); text(x + 54, y, t, px, C.white, 500, .left)
+    }
     func hit(_ p: CGPath, id: Int? = nil, _ act: @escaping () -> Void) { hits.append(Hit(path: p, act: act, id: id)) }
     func hit(_ r: CGRect, id: Int? = nil, _ act: @escaping () -> Void) { hit(CGPath(rect: r, transform: nil), id: id, act) }
     func hit(_ x: CGFloat, _ y: CGFloat, _ r: CGFloat, id: Int? = nil, _ act: @escaping () -> Void) { hit(CGPath(ellipseIn: CGRect(x: x - r, y: y - r, width: 2 * r, height: 2 * r), transform: nil), id: id, act) }

@@ -2,10 +2,10 @@ import XCTest
 import CoreLocation
 @testable import ZitroEi
 
-/// Answers instead of the image service.
+/// Answers instead of the image service and the chat.
 private final class Fake: URLProtocol {
-    nonisolated(unsafe) static var status = 200, reply = Data(), asked: (URLRequest, Data)?
-    override class func canInit(with r: URLRequest) -> Bool { r.url?.path.hasSuffix("images/edits") == true }
+    nonisolated(unsafe) static var status = 200, reply = Data(), asked: (URLRequest, Data)?, chats = false
+    override class func canInit(with r: URLRequest) -> Bool { r.url?.path.hasSuffix("images/edits") == true || chats && r.url?.path.hasSuffix("chat/completions") == true }
     override class func canonicalRequest(for r: URLRequest) -> URLRequest { r }
     override func startLoading() {
         var d = Data(); if let s = request.httpBodyStream { s.open(); var b = [UInt8](repeating: 0, count: 65536); while true { let n = s.read(&b, maxLength: b.count); if n <= 0 { break }; d.append(contentsOf: b.prefix(n)) }; s.close() }
@@ -63,7 +63,9 @@ private final class Fake: URLProtocol {
     func testWhereAmI() {
         egg.command("Wo bin ich?"); let w = egg.top as! Where; _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains { $0.contains("Noch kein Ort") })
         let m = [Mast(lat: 47.39, lon: 8.05, power: 64), Mast(lat: 47.40, lon: 8.04, power: 64)]; w.fix = Cells.locate(Cells.hear(CLLocation(latitude: 47.391, longitude: 8.045), m)); w.town = "Aarau"; w.stops = ["Aarau, Bahnhof", "Aarau, Kunsthaus"]
-        _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Aarau")); w.next(); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Eigene")); w.next(); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Aarau, Kunsthaus"))
+        _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Aarau")); w.next(); w.next(); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Eigene")); XCTAssertTrue(egg.canvas.said.contains(w.middle))
+        XCTAssertEqual(Where.street("Bahnhofstrasse 43, Aarau", "Aarau"), "Bahnhofstrasse 43"); XCTAssertEqual(Where.street("Aarau", "Aarau"), ""); XCTAssertEqual(Where.street(nil, "Aarau"), "")
+        w.street = "Bahnhofstrasse 43"; w.fix!.radius = 450; XCTAssertEqual(w.address, "nahe Bahnhofstrasse 43"); w.fix!.radius = 12; XCTAssertEqual(w.address, "Bahnhofstrasse 43"); w.next(); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Aarau, Kunsthaus"))
     }
 
     // ---- buttons and long touches
@@ -99,6 +101,20 @@ private final class Fake: URLProtocol {
         XCTAssertEqual(try read([RealPrice].self, "[{\"code\":\"\",\"name\":\"Butter\",\"unit\":\"500 g\",\"shop\":\"Migros\",\"chf\":5.1,\"day\":\"2026-12-01\",\"own\":true}]")[0].chf, 5.1)
         XCTAssertEqual(try read(Weather.Data.self, "{\"town\":\"Bern\",\"now\":3,\"code\":1,\"hours\":[\"12\"],\"temps\":[4],\"days\":[[1,2]],\"at\":700000000}").town, "Bern")
         XCTAssertEqual(try read([Topic].self, "[{\"emoji\":\"⚽️\",\"name\":\"Sport\",\"text\":\"x\",\"from\":\"y\"}]")[0].name, "Sport")
+    }
+
+    // ---- the chat remembers
+    func testChatTakesTheLastFourAlong() async throws {
+        let old = Secret.get("aiKey"); Fake.chats = true; URLProtocol.registerClass(Fake.self); Secret.set("aiKey", "test"); egg.net.mode = .wifi; egg.silent = true; defer { Fake.chats = false; URLProtocol.unregisterClass(Fake.self); Secret.set("aiKey", old) }
+        func ask(_ q: String, about: String = "") async throws -> [String] {
+            Fake.status = 200; Fake.reply = try JSONSerialization.data(withJSONObject: ["choices": [["message": ["content": "Antwort auf \(q)"]]]]); Fake.asked = nil; let a = Answer(egg, q, about: about); egg.open(a, id: "ask"); await until(8, q) { !a.a.isEmpty }
+            let j = try XCTUnwrap(JSONSerialization.jsonObject(with: XCTUnwrap(Fake.asked).1) as? [String: Any]); return (j["messages"] as! [[String: Any]]).dropFirst().map { "\(($0["role"] as! String).prefix(1)):\($0["content"] as! String)" }
+        }
+        let one = try await ask("F1"); XCTAssertEqual(one, ["u:F1"]); let two = try await ask("F2"); XCTAssertEqual(two, ["u:F1", "a:Antwort auf F1", "u:F2"])
+        let board = try await ask("B", about: "Board"); XCTAssertEqual(board, ["u:Board\n\nFrage: B"])                                    // not the plain chat: gets nothing and leaves nothing
+        for i in 3...5 { _ = try await ask("F\(i)") }; let six = try await ask("F6"); XCTAssertEqual(six.count, 9); XCTAssertEqual(six.first, "u:F2"); XCTAssertEqual(six.last, "u:F6")
+        let t = egg.chat.last!.at; XCTAssertEqual(egg.before(t + 89).count, 4); XCTAssertEqual(egg.before(t + 91).count, 0); XCTAssertEqual(egg.before(t + 1).count, 0)      // a long pause ends the talk for good
+        egg.remember("a", "b"); var g = egg.guardian; g.on.toggle(); egg.guardian = g; XCTAssertTrue(egg.chat.isEmpty)
     }
 
     // ---- sketches

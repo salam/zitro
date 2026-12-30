@@ -45,13 +45,16 @@ struct Act { let emoji: String, name: String, act: () -> Void; init(_ e: String,
 /// `text`: what reading aloud, asking, pinning and keeping work on; nil: everything the picture says. `common`: whether these four are offered. `secret`: only on the egg itself.
 struct More { var title = "", acts: [Act] = [], text: String? = nil, common = true, secret = false }
 
+/// A question and its answer in the plain chat; `at`: when the answer was there.
+struct Turn { let q: String, a: String, at: Date }
+
 struct Entry { let id: String, name: String, emoji: String, group: String, words: [String], make: (Egg) -> App }
 
 @MainActor final class Egg: ObservableObject {
     static var testing = false
     let net = Net(), motor = Motor(), place = Place(), clock = Clock(), diary = Diary(), canvas = Canvas()
     private(set) lazy var sound = Sound(self)
-    @Published var guardian: Guardian = Store.get("guard", Guardian()) { didSet { Store.set("guard", guardian); home() } }
+    @Published var guardian: Guardian = Store.get("guard", Guardian()) { didSet { Store.set("guard", guardian); chat = []; home() } }
     @Published var picture: CGImage?
     @Published var state = 0                        // bumped for the frame around the egg
     var timeout: Double = Store.get("timeout", 30) { didSet { Store.set("timeout", timeout) } }
@@ -213,13 +216,13 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
         }
     }
     func setSlide(_ on: Bool) { guard on != slide else { return }; slide = on; touched = Date(); state += 1; if on { if asleep { wake() }; if !listening, ok { micOn() } } else if listening, !down.contains(0) { micOff() } }
-    private func micOn() { guard !listening else { return }; over = nil; finger = nil; heardTask?.cancel(); thinking = false; listening = true; motor.buzz([0.04]); sound.openMic(); top.micDown(); dirty = true; state += 1 }
+    private func micOn() { guard !listening else { return }; over = nil; finger = nil; heardTask?.cancel(); thinking = false; listening = true; began = Date(); motor.buzz([0.04]); sound.openMic(); top.micDown(); dirty = true; state += 1 }
     private func micOff() {
         listening = false; sound.closeMic(); touched = Date(); state += 1; let app = top
         if app.ownMic { app.micUp(); return }
         thinking = true
         heardTask = Task {
-            do { let t = try await sound.understood(); if Task.isCancelled { return }; thinking = false; if t.isEmpty { note(sound.problem ?? "Nichts verstanden") } else if app === top { app.heard(t) } }
+            do { let t = try await sound.understood(); if Task.isCancelled { return }; thinking = false; if t.isEmpty { note(sound.problem ?? "Nichts verstanden") } else if app === top { spoke = began; app.heard(t); spoke = nil } }
             catch { thinking = false; if !Task.isCancelled { note(error.localizedDescription) } }
             touched = Date(); dirty = true
         }
@@ -265,19 +268,29 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
     }
 
     // ---- questions
+    /// The plain chat, only in memory. What was said goes along as long as no pause was longer than 90 s, from an answer's arrival to the start of the next question.
+    private(set) var chat: [Turn] = []
+    private var began = Date()
+    /// When the words that are being handled now began to be spoken.
+    private(set) var spoke: Date?
+    static let pause = 90.0, remembered = 4
+    func before(_ now: Date) -> [Turn] { if let l = chat.last, now.timeIntervalSince(l.at) > Self.pause { chat = [] }; return chat }
+    func remember(_ q: String, _ a: String, at: Date = Date()) { chat = Array((chat + [Turn(q: q, a: a, at: at)]).suffix(Self.remembered)) }
     var instructions = "Du bist Zitro, ein kleines Gerät mit rundem Bildschirm, für Erwachsene und Kinder. Antworte auf Deutsch mit Schweizer Schreibweise (ss statt ß), in höchstens 35 Wörtern, sachlich und freundlich. Erfinde nichts. Wenn du etwas nicht sicher weisst, sag das."
     static let model = "gpt-5.6-luna"
     /// The old default is switched off on 14 January 2027.
     static var aiModel: String { let m = Store.get("aiModel", model); return m == "gpt-4o-mini" || m.isEmpty ? model : m }
     static var aiURL: String { Store.get("aiURL", "https://api.openai.com/v1/chat/completions") }
     /// `pics`: pictures the question is about. Only a model behind a key can see them; Apple's model on the phone gets the text alone.
-    func ask(_ q: String, about: String = "", pics: [UIImage] = []) async throws -> String {
+    func ask(_ q: String, about: String = "", pics: [UIImage] = [], before: [Turn] = []) async throws -> String {
         let extra = guardian.on ? " Es hört vielleicht ein Kind zu: antworte kindgerecht." : "", prompt = about.isEmpty ? q : "\(about)\n\nFrage: \(q)"
         if let key = Secret.get("aiKey") {
-            let seen = pics.compactMap { $0.jpegData(compressionQuality: 0.8) }; try await net.connect("ai"); try await net.pay(prompt.utf8.count + 1200 + seen.reduce(0) { $0 + $1.count * 4 / 3 })
+            let seen = pics.compactMap { $0.jpegData(compressionQuality: 0.8) }, old = before.reduce(0) { (n: Int, t: Turn) -> Int in n + t.q.utf8.count + t.a.utf8.count + 80 }; try await net.connect("ai"); try await net.pay(prompt.utf8.count + 1200 + old + seen.reduce(0) { $0 + $1.count * 4 / 3 })
             guard let to = URL(string: Egg.aiURL) else { throw EggError.empty }; var r = URLRequest(url: to, timeoutInterval: 60); r.httpMethod = "POST"
             r.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization"); r.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            r.httpBody = try JSONSerialization.data(withJSONObject: ["model": Egg.aiModel, "messages": [["role": "system", "content": instructions + extra], ["role": "user", "content": seen.isEmpty ? prompt as Any : ([["type": "text", "text": prompt]] + seen.map { ["type": "image_url", "image_url": ["url": "data:image/jpeg;base64," + $0.base64EncodedString()]] }) as [[String: Any]]]] as [[String: Any]]])
+            let past = before.flatMap { (t: Turn) -> [[String: Any]] in [["role": "user", "content": t.q], ["role": "assistant", "content": t.a]] }
+            let now: [String: Any] = ["role": "user", "content": seen.isEmpty ? prompt as Any : ([["type": "text", "text": prompt]] + seen.map { ["type": "image_url", "image_url": ["url": "data:image/jpeg;base64," + $0.base64EncodedString()]] }) as [[String: Any]]]
+            r.httpBody = try JSONSerialization.data(withJSONObject: ["model": Egg.aiModel, "messages": [["role": "system", "content": instructions + extra] as [String: Any]] + past + [now]])
             let (d, resp) = try await URLSession.shared.data(for: r); let c = (resp as? HTTPURLResponse)?.statusCode ?? 0; guard c == 200 else { throw EggError.server(c) }; try await net.pay(d.count)
             let j = try JSONSerialization.jsonObject(with: d) as? [String: Any], m = (j?["choices"] as? [[String: Any]])?.first?["message"] as? [String: Any]
             guard let t = m?["content"] as? String else { throw EggError.empty }; return t.replacingOccurrences(of: "ß", with: "ss")
@@ -285,7 +298,10 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
         #if canImport(FoundationModels)
         if case .available = SystemLanguageModel.default.availability {
             try await net.server(up: 1500, down: 800, think: 0)                 // the egg would ask online
-            return try await LanguageModelSession(instructions: instructions + extra).respond(to: prompt).content.replacingOccurrences(of: "ß", with: "ss")
+            func say(_ t: String) -> [Transcript.Segment] { [.text(.init(content: t))] }
+            var past: [Transcript.Entry] = [.instructions(.init(segments: say(instructions + extra), toolDefinitions: []))]; for t in before { past.append(.prompt(.init(segments: say(t.q)))); past.append(.response(.init(assetIDs: [], segments: say(t.a)))) }
+            if !before.isEmpty, let t = try? await LanguageModelSession(transcript: Transcript(entries: past)).respond(to: prompt).content { return t.replacingOccurrences(of: "ß", with: "ss") }
+            return try await LanguageModelSession(instructions: instructions + extra).respond(to: prompt).content.replacingOccurrences(of: "ß", with: "ss")      // the first question, or the talk did not fit
         }
         #endif
         if about.isEmpty { let (t, x) = try await Wiki.look(q, self); return "\(x) (Wikipedia: \(t))" }

@@ -86,7 +86,7 @@ final class Home: App {
         s.text(233, 240, clockText(n), 118)
         let d = egg.clock.list.filter { $0.on }.min { $0.date < $1.date }
         if let d, d.date.timeIntervalSinceNow < 86400 { s.text(233, 296, d.kind == .timer ? "Timer \(span(d.date.timeIntervalSinceNow))" : "\(clockText(d.date)) \(d.title)", 28, C.sub, 400, fit: 380) } else if let next1 { s.text(233, 296, next1, 28, C.sub, 400, fit: 380) }
-        s.text(233, 356, "Halten und sprechen", 28, C.white, 500)
+        s.talk(egg.worn ? 346 : 356, up: egg.worn)
         egg.status(s)
         s.tabs(back: .none)
     }
@@ -138,7 +138,7 @@ final class Answer: App {
     init(_ e: Egg, _ q: String, about: String = "", answer: String = "") { self.q = q; self.about = about; a = answer; super.init(e) }
     override var fps: Double { a.isEmpty ? 12 : 4 }
     override func open() { if a.isEmpty { load() } }
-    private func load() { let q = q; run { [self] in a = ""; page = 0; let t = try await egg.ask(q, about: about, pics: pics); guard q == self.q else { return }; a = t; egg.motor.buzz([0.06]); egg.sound.say(t) } }
+    private func load() { let q = q, plain = about.isEmpty && pics.isEmpty, before = plain ? egg.before(egg.spoke ?? Date()) : []; run { [self] in a = ""; page = 0; let t = try await egg.ask(q, about: about, pics: pics, before: before); if plain, egg.hasAI { egg.remember(q, t) }; guard q == self.q else { return }; a = t; egg.motor.buzz([0.06]); egg.sound.say(t) } }
     override func draw(_ s: Canvas) {
         let top: CGFloat = pic == nil ? 104 : 184
         if let pic { s.dot(233, 89, 55, C.paper); s.cg.saveGState(); s.cg.addEllipse(in: CGRect(x: 178, y: 34, width: 110, height: 110)); s.cg.clip(); s.image(pic, CGRect(x: 178, y: 34, width: 110, height: 110)); s.cg.restoreGState() }

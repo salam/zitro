@@ -34,7 +34,9 @@ import XCTest
             try im.pngData()!.write(to: URL(fileURLWithPath: "\(out)/\(n).png")) }
         func pic() -> CGImage { egg.dirty = true; return egg.render()! }
         egg.command("Wo bin ich"); let w = egg.top as! Where; for _ in 0..<200 where w.fix == nil || w.busy { egg.step(); try await Task.sleep(for: .milliseconds(100)) }; print("LIVE Ort: \(w.line), \(w.fix?.cells.count ?? 0) Zellen, daneben \(egg.place.off.map { Where.far($0) } ?? "?"), \(w.stops.prefix(3))"); XCTAssertNotNil(w.fix)
-        var l = [pic()]; w.next(); l.append(pic()); w.next(); l.append(pic()); try sheet(l, "p1-ort", 3)
+        print("LIVE Zentrum: \(w.middle), Karte: \(w.plan.map { "\($0.at) \($0.perMeter)" } ?? "keine")"); XCTAssertNotNil(w.plan); XCTAssertTrue(w.street.contains { $0.isNumber }, w.street)
+        var l = [pic()]; for _ in 0..<3 { w.next(); l.append(pic()) }; w.page = 0; egg.worn = true; l.append(pic()); egg.worn = false
+        for r in [2000.0, 12, 450] { w.fix!.radius = r; w.plan = try await Plan.make(w.fix!.place.coordinate, r); l.append(pic()) }; try sheet(l, "p1-ort", 4)
         egg.worn = true; Egg.testing = true; l = []; for id in ["Home", "calc", "weather", "departures", "timer", "tasks", "radio", "book", "auth", "chess", "tenor", "food"] { egg.home(); if id != "Home" { egg.open(id) }; l.append(pic()) }
         egg.home(); egg.lay(Quick(egg)); l.append(pic()); egg.lay(nil); egg.open("weather"); egg.keyDown(.b); try await Task.sleep(for: .milliseconds(380)); l.append(pic()); egg.keyUp(.b); egg.keyDown(.c); try await Task.sleep(for: .milliseconds(380)); l.append(pic()); egg.keyUp(.c); egg.lay(Wheel(egg, "Wetter", [Act("🔄", "Neu") {}, Act("📅", "Fünf Tage") {}, Act("🏠", "Start") {}])); l.append(pic()); try sheet(l, "p2-hals", 4)
     }

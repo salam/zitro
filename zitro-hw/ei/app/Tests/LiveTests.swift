@@ -30,7 +30,9 @@ import XCTest
     }
     func testAnswer() async throws { print("LIVE KI vorhanden: \(egg.hasAI)"); let a = try await egg.ask("Wie viele Beine hat eine Spinne?"); print("LIVE Antwort: \(a)"); if egg.hasAI { XCTAssertTrue(a.contains("8") || a.lowercased().contains("acht")) } }
     /// What exactly stops the sound on a device.
-    func testSoundWhy() async throws {
+/// The model really uses what was said before.
+    func testFollowUp() async throws { guard egg.hasAI else { throw XCTSkip("keine KI") }; let a = try await egg.ask("Und wie viele hat sie?", before: [Turn(q: "Ich habe eine Katze, sie heisst Mimi. Wie viele Beine hat eine Spinne?", a: "Eine Spinne hat acht Beine.", at: Date()), Turn(q: "Merke dir: meine Katze hat nur drei Beine.", a: "Verstanden, Mimi hat drei Beine.", at: Date())]); print("LIVE Nachfrage: \(a)"); XCTAssertTrue(a.contains("3") || a.lowercased().contains("drei"), a) }
+        func testSoundWhy() async throws {
         print("LIVE aktiv: \(UIApplication.shared.applicationState.rawValue)")
         for u in ["https://stream.srg-ssr.ch/m/drs2/mp3_128", "https://archive.org/download/verwandlung_mw_0811_librivox/verwandlung_01_kafka_64kb.mp3"] {
             egg.sound.stream(u, title: "x"); for _ in 0..<80 where egg.sound.position < 0.5 { try? await Task.sleep(for: .milliseconds(100)) }

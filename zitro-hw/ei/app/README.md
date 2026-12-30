@@ -26,6 +26,7 @@ Zahnrad › «Daten holen und verbinden»: Importe, Preise, MATI-Board.
 ## Was echt ist
 
 - Wetter (Open-Meteo), Abfahrten und Verbindungen (transport.opendata.ch), Wikipedia, Websites, Wechselkurse (frankfurter.dev), Feiertage und Schulferien aller Kantone (openholidaysapi.org)
+- Fragen an die KI (Apple Intelligence oder eigener Schlüssel). Im reinen Chat gehen die letzten vier Fragen mit Antwort als Zusammenhang mit, solange nie mehr als 90 Sekunden zwischen einer Antwort und der nächsten Frage lagen. Sie liegen nur im Arbeitsspeicher. Fragen zu Skizzen, Boards oder zum Bildschirm zählen nicht dazu.
 - Tenor.news: sechs Ausgaben zum Lesen, dazu die Aufnahme (`…/api/audio.php`). Gibt es keine, liest das Ei selbst; mit Kinderfilter immer.
 - Podcasts (Apple-Verzeichnis, OPML), Radio (SRG, radio-browser.info), Hörbücher (LibriVox), Bücher (Gutenberg, EPUB, TXT)
 - Ladenpreise von FoodAlly (Migros, Coop, Lidl, Aldi, Denner), ohne Schlüssel, 100 Fragen am Tag und Adresse. Aktionen mit Schlüssel: im Zahnrad eintragen oder `FOODALLY_KEY=…` einfügen; er liegt im Schlüsselbund. Dazu Open Prices und Open Food Facts (ODbL).
@@ -39,7 +40,7 @@ Zahnrad › «Daten holen und verbinden»: Importe, Preise, MATI-Board.
 
 ## Was simuliert ist
 
-- **Ortung aus Funkzellen:** «Wo bin ich?», Wetter und Haltestellen nehmen ohne GPS den Ort aus Funkzellen. iOS zeigt Apps die echten Zellen nicht. Die App rechnet darum aus dem Ort des iPhones und den echten Antennen, was das Modem hören würde (`Sources/Cells.swift`), und schätzt daraus den Ort wie später ein Server. Der Kreis fasst den wahren Ort in etwa drei bis vier von fünf Fällen. Gerechnet, nicht gemessen: Mitte rund 100 m daneben in Zürich, 500 m in Aarau, 2 km in den Bergen. Ausserhalb der Schweiz ein 2-km-Raster. Für das echte Gerät braucht es ein Verzeichnis mit Zellnummern (zum Beispiel OpenCelliD), das BAKOM nennt keine.
+- **Ortung aus Funkzellen:** «Wo bin ich?», Wetter und Haltestellen nehmen ohne GPS den Ort aus Funkzellen. iOS zeigt Apps die echten Zellen nicht. Die App rechnet darum aus dem Ort des iPhones und den echten Antennen, was das Modem hören würde (`Sources/Cells.swift`), und schätzt daraus den Ort wie später ein Server. Der Kreis fasst den wahren Ort in etwa drei bis vier von fünf Fällen. Gerechnet, nicht gemessen: Mitte rund 100 m daneben in Zürich, 500 m in Aarau, 2 km in den Bergen. Die Karte zeigt das geschätzte Zentrum, den Kreis und die nächste Adresse («nahe …», sobald der Kreis grösser als 50 m ist). Karte und Adresse kommen von Apple; das echte Gerät braucht dafür einen Server, zum Beispiel mit der leichten Basiskarte von swisstopo und dem Gebäuderegister. Ausserhalb der Schweiz ein 2-km-Raster. Für das echte Gerät braucht es ein Verzeichnis mit Zellnummern (zum Beispiel OpenCelliD), das BAKOM nennt keine.
 - **Netz:** 4G 80 KB/s und 75 ms, 4G schwach 15 KB/s und 350 ms (Studie). WLAN 400 KB/s ist eine Annahme. Alles teilt sich eine Leitung.
 - **Anrufe:** Testanruf mit dem eigenen Echo und der Verzögerung des Netzes.
 - **Akku:** ein Modell, keine Messung. **Vibration:** Anlauf und Auslauf nachgeahmt.

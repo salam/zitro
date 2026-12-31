@@ -127,6 +127,7 @@ enum Statement {
         if t.contains("BkToCstmr") { return try bank(Statement.camt(Data(s.utf8))) }
         if t.contains(":61:"), t.contains(":25:") { return try bank(Statement.mt940(s)) }
         if let m = t.firstMatch(of: /(?m)^(?:export\s+)?FOODALLY_KEY\s*=\s*["']?([^\s"']+)/) { Secret.set("foodallyKey", String(m.1)); return "FoodAlly-Schlüssel gespeichert" }
+        if let m = t.firstMatch(of: /(?m)^(?:export\s+)?EGG_KEY\s*=\s*["']?([^\s"']{32,128})/) { Secret.set("eggKey", String(m.1)); return "Schlüssel für die Karte gespeichert" }
         if t.lowercased().hasPrefix("otpauth") { return try token(t) }
         if t.hasPrefix("{"), let r = try backup(t) { return r }
         if t.contains("<opml") { return try opml(s) }

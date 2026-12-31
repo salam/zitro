@@ -6,6 +6,7 @@
 
 const WHERE_CREDIT_CELLS = ['text' => 'Cell tower data from OpenCelliD, CC BY-SA 4.0', 'url' => 'https://opencellid.org', 'license' => 'https://creativecommons.org/licenses/by-sa/4.0/'];
 const WHERE_NEIGHBOUR_KM = 10;    // A neighbour is only known by its PCI (0 to 503): the cell with that PCI in this reach
+const WHERE_CELL_M = 2000;        // The smallest circle for a cell
 const WHERE_NEAR_M = 50;          // With a wider circle the address is only "near"
 const WHERE_AGENT = 'Zitro/1.0 (+https://zitro.spot)';
 
@@ -87,9 +88,22 @@ function where_metres(float $lat1, float $lon1, float $lat2, float $lon2): float
     return 12742000 * asin(min(1.0, sqrt($a)));
 }
 
-/** The circle one cell stands for. Its place is the middle of where it was heard, not its antenna */
-function where_reach(array $c): float {
-    return min(35000, max($c['samples'] >= 10 ? 200 : 1000, (int)$c['reach']));
+/**
+ * The own cell: middle and reach. The middle is that of all cells on its mast (the last 8 bits only tell them apart),
+ * those heard more often count more: a cell seen once may lie many kilometres off. Works for an unknown cell of a known
+ * mast too. OpenCelliD's reach is mostly a default of 1000 m; with WHERE_CELL_M at least, four of five other cells of
+ * the same mast lie inside (Swiss export of 31 December 2026). When an often heard cell lies away from the middle of its
+ * mast, the circle reaches to it.
+ */
+function where_home(SQLite3 $db, array $own): ?array {
+    $q = $db->prepare('SELECT sum(lat * max(1, samples)) / sum(max(1, samples)) lat, sum(lon * max(1, samples)) / sum(max(1, samples)) lon,'
+        . ' max(reach) reach FROM cells WHERE mcc=:mcc AND mnc=:mnc AND cell BETWEEN :low AND :high');
+    foreach ([':mcc' => $own['mcc'], ':mnc' => $own['mnc'], ':low' => $own['cell'] & ~255, ':high' => $own['cell'] | 255] as $k => $v) $q->bindValue($k, $v, SQLITE3_INTEGER);
+    $row = $q->execute()->fetchArray(SQLITE3_ASSOC);
+    if (!$row || $row['lat'] === null) return null;
+    $cell = where_cell($db, $own);
+    $away = $cell && $cell['samples'] >= 10 ? where_metres($row['lat'], $row['lon'], $cell['lat'], $cell['lon']) : 0;
+    return ['lat' => (float)$row['lat'], 'lon' => (float)$row['lon'], 'radius' => (float)min(35000, max(WHERE_CELL_M, $away, ($cell ?? $row)['reach']))];
 }
 
 /**
@@ -100,15 +114,8 @@ function where_reach(array $c): float {
 function where_from_cells(SQLite3 $db, array $cells): ?array {
     $own = $cells[0] ?? null;
     if (!$own || !$own['full']) return null;
-    $home = where_cell($db, $own);
-    if (!$home) {
-        // Unknown: the other cells of the same mast (the last 8 bits only tell them apart)
-        $q = $db->prepare('SELECT avg(lat) lat, avg(lon) lon, max(reach) reach, sum(samples) samples FROM cells WHERE mcc=:mcc AND mnc=:mnc AND cell BETWEEN :low AND :high');
-        foreach ([':mcc' => $own['mcc'], ':mnc' => $own['mnc'], ':low' => $own['cell'] & ~255, ':high' => $own['cell'] | 255] as $k => $v) $q->bindValue($k, $v, SQLITE3_INTEGER);
-        $row = $q->execute()->fetchArray(SQLITE3_ASSOC);
-        if (!$row || $row['lat'] === null) return null;
-        $home = ['lat' => (float)$row['lat'], 'lon' => (float)$row['lon'], 'reach' => max(1000, (int)$row['reach']), 'samples' => (int)$row['samples']];
-    }
+    $home = where_home($db, $own);
+    if (!$home) return null;
     $known = [[$home, 1.0]];
     foreach (array_slice($cells, 1) as $c) {
         $found = $c['full'] ? where_cell($db, $c) : where_neighbour($db, $own, $home, $c['pci']);
@@ -120,7 +127,7 @@ function where_from_cells(SQLite3 $db, array $cells): ?array {
         $lat += $c['lat'] * $w / $all;
         $lon += $c['lon'] * $w / $all;
     }
-    return ['lat' => $lat, 'lon' => $lon, 'radius' => where_reach($home), 'known' => count($known)];
+    return ['lat' => $lat, 'lon' => $lon, 'radius' => $home['radius'], 'known' => count($known)];
 }
 
 function where_cell(SQLite3 $db, array $c): ?array {
@@ -133,7 +140,7 @@ function where_cell(SQLite3 $db, array $c): ?array {
 function where_neighbour(SQLite3 $db, array $own, array $home, int $pci): ?array {
     $dy = WHERE_NEIGHBOUR_KM / 111.0;
     $dx = $dy / max(0.1, cos(deg2rad($home['lat'])));
-    $q = $db->prepare('SELECT lat, lon, reach, samples FROM cells WHERE mcc=:mcc AND mnc=:mnc AND pci=:pci AND lat BETWEEN :s AND :n AND lon BETWEEN :w AND :e');
+    $q = $db->prepare('SELECT lat, lon FROM cells WHERE mcc=:mcc AND mnc=:mnc AND pci=:pci AND lat BETWEEN :s AND :n AND lon BETWEEN :w AND :e');
     foreach ([':mcc' => $own['mcc'], ':mnc' => $own['mnc'], ':pci' => $pci] as $k => $v) $q->bindValue($k, $v, SQLITE3_INTEGER);
     foreach ([':s' => $home['lat'] - $dy, ':n' => $home['lat'] + $dy, ':w' => $home['lon'] - $dx, ':e' => $home['lon'] + $dx] as $k => $v) $q->bindValue($k, $v, SQLITE3_FLOAT);
     $list = [];

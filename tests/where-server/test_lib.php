@@ -24,14 +24,17 @@ check(array_column($wifi, 'mac') === ['a4:91:b1:00:11:23', '00:11:22:33:44:55'],
 // Cells
 $db = new SQLite3($argv[1] . '/cells.db', SQLITE3_OPEN_READONLY);
 $ask = fn(array ...$c) => where_from_cells($db, where_cells($c));
-$p = $ask($own); check($p['lat'] === 47.39 && $p['radius'] == 600 && $p['known'] === 1, 'own cell');
-$p = $ask($own, ['pci' => 113, 'dbm' => -80]); check(abs($p['lat'] - 47.393) < 1e-6 && $p['radius'] == 600 && $p['known'] === 2, 'an equally strong neighbour pulls half way');
+$p = $ask($own); check($p['lat'] === 47.39 && $p['radius'] == 2000 && $p['known'] === 1, 'own cell');
+$p = $ask($own, ['pci' => 113, 'dbm' => -80]); check(abs($p['lat'] - 47.393) < 1e-6 && $p['radius'] == 2000 && $p['known'] === 2, 'an equally strong neighbour pulls half way');
 $p = $ask($own, ['pci' => 113, 'dbm' => -100]); check($p['lat'] > 47.39 && $p['lat'] < 47.391, 'a weak one hardly');
 check($ask($own, ['pci' => 200, 'dbm' => -80])['known'] === 1, 'a PCI that fits twice counts for nothing');
 check($ask(['cell' => 512001, 'mnc' => 2] + $own)['lat'] === 46.0, 'networks are kept apart');
-$p = $ask(['cell' => 256003] + $own); check($p && $p['lat'] === 47.39 && $p['radius'] == 1000, 'unknown sector of a known mast');
+$p = $ask(['cell' => 256003] + $own); check($p && $p['lat'] === 47.39 && $p['radius'] == 2000, 'unknown sector of a known mast');
+$p = $ask(['cell' => 1280001] + $own); check(abs($p['lat'] - 47.404) < 1e-6 && $p['radius'] == 2000, 'the often heard cells of the mast decide');
+$p = $ask(['cell' => 1280002] + $own); check(abs($p['lat'] - 47.404) < 1e-6 && $p['radius'] == 5000, 'a known wide reach stays');
+$p = $ask(['cell' => 1536001] + $own); check(abs($p['lat'] - 47.45) < 1e-6 && abs($p['radius'] - 5560) < 10, 'cells of one mast that disagree widen the circle');
 check($ask(['cell' => 99999] + $own) === null, 'unknown cell');
-check($ask(['cell' => 1024001] + $own)['radius'] == 1000, 'a cell seen once gets a wide circle');
+check($ask(['cell' => 1024001] + $own)['radius'] == 2000, 'a cell seen once');
 
 // WiFi
 $two = where_wifi([['mac' => '00:11:22:33:44:55', 'dbm' => -50, 'ch' => 6], ['mac' => '10:11:22:33:44:55', 'dbm' => -60]]);
@@ -55,6 +58,6 @@ check(where_address(52.5, 13.4, 'x', fn() => check(false, 'abroad asks nobody'))
 $f = map_frame(47.39, 8.045, 118, 196); check($f['z'] === 14 && abs($f['metres'] - 1) < 1e-9, 'one metre per pixel');
 check(map_frame(52.5, 13.4, 100, 233) === null, 'no map of Berlin');
 foreach ([40, 300, 2000, 9000, 1e9] as $r) check(count(map_tiles(map_frame(47.39, 8.045, $r, 196))) <= 9, "few tiles at $r m");
-foreach (["\x1a", "\x1a\x7f", "\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff", random_bytes(300)] as $junk) check(strlen(map_draw($f, ['8557/5722' => $junk], __DIR__ . '/../../webpage2/api/fonts/Roboto-Regular.ttf')) > 1000, 'broken tile: an empty map, no crash');
+foreach (["\x1a", "\x1a\x7f", "\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff", random_bytes(300)] as $junk) check(strlen(map_draw($f, ['8557/5722' => $junk])) > 1000, 'broken tile: an empty map, no crash');
 echo $bad ? "$bad failed\n" : "lib: ok\n";
 exit($bad ? 1 : 0);

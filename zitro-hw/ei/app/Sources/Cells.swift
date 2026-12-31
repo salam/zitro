@@ -64,24 +64,36 @@ struct Fix: Codable {
     }
 }
 
-/// A street map around a place, and where on it the place lies. Apple's map stands in for the one a server would draw for the egg.
-struct Plan { let image: UIImage, at: CGPoint, perMeter: CGFloat
-    @MainActor static func make(_ p: CLLocationCoordinate2D, _ radius: Double) async throws -> Plan {
+/// A street map around a place, and where on it the place lies: the one zitro.spot draws for the real egg, in the look of the Swiss national map (docs/EGG_LOCATION.md).
+/// Apple's map stands in abroad, without the key or when the server is silent.
+struct Plan { let image: UIImage, at: CGPoint, perMeter: CGFloat, swiss: Bool
+    static let server = "https://zitro.spot/api/map.php"
+    static var key: String? { Secret.get("eggKey") }
+    /// `y`: how far down the place goes, so that the picture fills the round screen.
+    @MainActor static func make(_ p: CLLocationCoordinate2D, _ radius: Double, y: CGFloat = 196) async throws -> Plan { if let k = key, let s = try? await drawn(p, radius, y, k) { return s }; return try await apple(p, radius) }
+    static func drawn(_ p: CLLocationCoordinate2D, _ radius: Double, _ y: CGFloat, _ key: String) async throws -> Plan {
+        var q = URLRequest(url: URL(string: server)!, timeoutInterval: 15); q.httpMethod = "POST"; q.setValue(key, forHTTPHeaderField: "X-Zitro-Egg"); q.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        q.httpBody = try JSONSerialization.data(withJSONObject: ["lat": p.latitude, "lon": p.longitude, "radius": radius, "y": Int(y)]); let (d, a) = try await URLSession.shared.data(for: q), h = a as? HTTPURLResponse
+        guard h?.statusCode == 200, let i = UIImage(data: d), let m = Double(h?.value(forHTTPHeaderField: "X-Metres-Per-Pixel") ?? ""), m > 0 else { throw EggError.server(h?.statusCode ?? 0) }
+        return Plan(image: i, at: CGPoint(x: 233, y: y), perMeter: 1 / m, swiss: true)
+    }
+    @MainActor private static func apple(_ p: CLLocationCoordinate2D, _ radius: Double) async throws -> Plan {
         let o = MKMapSnapshotter.Options(), m = max(radius, 40) / 118; o.size = CGSize(width: 466, height: 580); o.traitCollection = UITraitCollection { $0.displayScale = 1; $0.userInterfaceStyle = .light }
         o.region = MKCoordinateRegion(center: p, latitudinalMeters: m * 580, longitudinalMeters: m * 466); let c = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .default); c.pointOfInterestFilter = .excludingAll; o.preferredConfiguration = c
-        let s = try await MKMapSnapshotter(options: o).start(), a = s.point(for: p), b = s.point(for: CLLocationCoordinate2D(latitude: p.latitude + 100 / 110_574, longitude: p.longitude)); return Plan(image: s.image, at: a, perMeter: (a.y - b.y) / 100)
+        let s = try await MKMapSnapshotter(options: o).start(), a = s.point(for: p), b = s.point(for: CLLocationCoordinate2D(latitude: p.latitude + 100 / 110_574, longitude: p.longitude)); return Plan(image: s.image, at: a, perMeter: (a.y - b.y) / 100, swiss: false)
     }
 }
 
 /// «Wo bin ich?»: what the towers say on a map, with the honest circle around it and the address nearest to its middle.
 final class Where: App {
     var fix: Fix?, plan: Plan?, street = "", town = "", stops: [String] = [], page = 0, busy = false, demo = false
+    private var turned: CGFloat = 0
     override var fps: Double { busy ? 6 : 1 }
     override func open() { if !demo, !Egg.testing { load() } }
     private func load() {
         busy = true; run { [self] in defer { busy = false }; let l = await egg.place.here(fresh: true); guard !egg.place.denied else { throw EggError.blocked }; fix = egg.place.gps ? Fix(lat: l.coordinate.latitude, lon: l.coordinate.longitude, radius: max(10, l.horizontalAccuracy), at: Date(), cells: []) : egg.place.fix; guard fix != nil else { throw EggError.offline }; let m = (try? await MKReverseGeocodingRequest(location: CLLocation(latitude: l.coordinate.latitude, longitude: l.coordinate.longitude))?.mapItems)?.first      // the bare point: told the accuracy, Apple leaves the house number out
             town = m?.addressRepresentations?.cityName ?? "Hier"; street = Self.street(m?.address?.shortAddress, town)
-            plan = try? await Plan.make(l.coordinate, fix!.radius); if let d = plan?.image.jpegData(compressionQuality: 0.7) { try await egg.net.connect("zitro"); try await egg.net.pay(d.count) }; egg.dirty = true
+            plan = try? await Plan.make(l.coordinate, fix!.radius, y: spot); if let d = plan?.image.jpegData(compressionQuality: 0.7) { try await egg.net.connect("zitro"); try await egg.net.pay(d.count) }; egg.dirty = true
             let j = try await egg.net.json("https://transport.opendata.ch/v1/locations?type=station&x=\((l.coordinate.latitude * 1000).rounded() / 1000)&y=\((l.coordinate.longitude * 1000).rounded() / 1000)", asText: 400)
             stops = (j["stations"] as? [[String: Any]] ?? []).filter { $0["id"] is String }.compactMap { $0["name"] as? String } }
     }
@@ -97,8 +109,11 @@ final class Where: App {
         guard let f = fix else { s.emo(233, 150, "📍", 70); s.para(busy ? "Funkzellen hören …" : egg.place.denied ? "Das iPhone gibt den Ort nicht frei." : "Noch kein Ort. Knopf drücken.", 32, C.white, 500, y: 240); s.tabs(next: false); return }
         switch page { case 1: map(s, f); case 2: list(s, f); case 3: near(s); default: if let p = plan { chart(s, f, p) } else { map(s, f) } }; s.tabs(next: true)
     }
+    /// Where the place lies on the screen; around the neck the address is at the top.
+    private var spot: CGFloat { egg.worn ? 268 : 196 }
     private func chart(_ s: Canvas, _ f: Fix, _ p: Plan) {
-        let top: CGFloat = egg.worn ? 60 : 322, o = CGPoint(x: 233, y: egg.worn ? 268 : 196), r = max(12, f.radius * p.perMeter); s.image(p.image, CGRect(x: o.x - p.at.x, y: o.y - p.at.y, width: p.image.size.width, height: p.image.size.height))
+        if p.swiss, p.at.y != spot, turned != spot { turned = spot; Task { let y = spot; if let n = try? await Plan.make(f.place.coordinate, f.radius, y: y) { plan = n; egg.dirty = true } } }      // now worn, or no longer
+        let top: CGFloat = egg.worn ? 60 : 322, o = CGPoint(x: 233, y: spot), r = max(12, f.radius * p.perMeter); s.image(p.image, CGRect(x: o.x - p.at.x, y: o.y - p.at.y, width: p.image.size.width, height: p.image.size.height))
         s.dot(o, r, C.btn.withAlphaComponent(0.20)); s.arc(r, 0, 360, C.btn, 3, centre: o); s.dot(o, 13, C.white); s.dot(o, 9, C.btn)
         s.rect(233 - 158, top, 233 + 158, top + 82, UIColor(white: 0, alpha: 0.78), 24); s.text(233, top + 34, address, 30, C.white, 600, fit: 290)
         let t = Self.ago(f.at); s.text(233, top + 68, (street.isEmpty ? "" : town + "  ") + (f.rough ? "grob " : "") + "± \(Self.far(f.radius))" + (t.isEmpty ? "" : ", \(t)"), 26, C.acc, 600, fit: 280)

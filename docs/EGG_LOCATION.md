@@ -24,14 +24,20 @@ Answer:
 
 `title` is the first line for the screen, with «nahe» when the circle is larger than 50 m. `{"found": false}` when nothing is known. If `credit` has an entry, its text has to be readable on the egg (OpenCelliD's license asks for it), for example on the page with the cells.
 
-Then the map: `POST https://zitro.spot/api/map.php` with `{"lat": …, "lon": …, "radius": …, "y": 196}`. It answers a baseline JPEG of 466 × 466 (20 to 60 KB). The place lies at x 233 and the given y; the circle has `radius / X-Metres-Per-Pixel` pixels. The egg draws circle, dot and address itself and names swisstopo as the source of the map.
+Then the map: `POST https://zitro.spot/api/map.php` with `{"lat": …, "lon": …, "radius": …, "y": 196}`. It answers a baseline JPEG of 466 × 466 (30 to 110 KB). The place lies at x 233 and the given y; the circle has `radius / X-Metres-Per-Pixel` pixels. The egg draws circle, dot and address itself and names swisstopo as the source of the map.
+
+The map follows the Swiss national map: black houses, white streets with a dark edge, main roads yellow and salmon, motorways orange, railways and trams red, brown contour lines, grey relief, water blue. Names as there: municipalities bold and upright, towns in capitals, villages without a municipality of their own bold italic, quarters, hamlets and hills italic, water blue italic, streets upright. The colours follow swisstopo's own style and pictures; whether a road is yellow or salmon comes from the data (`is_route`). Different on purpose: names are larger, because the screen has about 325 dots per inch, and relief and contour lines only come from 2.5 metres per pixel on. swisstopo's typeface Frutiger is not free, Open Sans Condensed (SIL Open Font License) stands in for it. Names keep clear of the egg's dot.
 
 Errors: 403 `unknown_egg`, 400 `bad_request`, 413 `too_big`, 429 `too_many` (600 a day and egg for each address), 404 `no_map` (outside Switzerland), 502 `no_tiles`, 503 `no_gd`.
 
 ## How the place is found
 
 1. **WiFi**, if a service is set up: usually the exact one. It is ignored when it does not fit the heard cell (a router that moved house), or when the service only guessed from the address on the net.
-2. **Cells:** the middle of the heard cells, strong ones count more. A neighbour is looked up by its PCI near the own cell and left out when two could be meant. The circle is the reach OpenCelliD knows for the own cell. No triangulation: the modem gives no running times.
+2. **Cells:** the middle of all known cells on the mast of the own cell, those reported more often count more. The circle is the reach OpenCelliD knows for the own cell, at least 2 km, and reaches to the own cell when that one lies away from the middle. No triangulation: the modem gives no running times.
+
+**Neighbours hardly help today.** A neighbour is looked up by its PCI near the own cell, but the Swiss export of 31 December 2026 has no PCI for any of its 34 169 LTE cells. Until that changes, only a neighbour with a full cell identity counts.
+
+**How exact are the cells?** Measured on that export only, by comparing one often heard cell with the others of its mast: half lie within 0.9 km of the estimate, nine of ten within 3.7 km, and 82 % inside the circle. That says how well the data agrees with itself, not how far a real egg would be off. There are gaps: around Davos one of the three networks has no cell within 24 km, so the answer there is `found: false`.
 
 How large the circles have to be is a careful guess until a real egg was carried around.
 

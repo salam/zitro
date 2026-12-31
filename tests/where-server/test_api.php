@@ -20,7 +20,7 @@ check(!str_contains((string)@file_get_contents($log), '/wifi') , 'strangers caus
 check($s === 200 && $j == ['found' => true, 'lat' => 47.391, 'lon' => 8.046, 'radius' => 30, 'from' => 'wifi', 'title' => 'Dorfstrasse 1', 'street' => 'Dorfstrasse 1', 'town' => 'Musterwil', 'credit' => []], 'WiFi: ' . json_encode($j));
 check(str_contains($h['cache-control'], 'no-store'), 'never cached');
 $j = ask('where.php', ['cells' => [$own]])[3];
-check($j['from'] === 'cells' && $j['radius'] === 600 && $j['lat'] === 47.39 && str_starts_with($j['title'], 'nahe ') && str_contains($j['credit'][0]['text'], 'OpenCelliD'), 'cells: ' . json_encode($j));
+check($j['from'] === 'cells' && $j['radius'] === 2000 && $j['lat'] === 47.39 && str_starts_with($j['title'], 'nahe ') && str_contains($j['credit'][0]['text'], 'OpenCelliD'), 'cells: ' . json_encode($j));
 check(!str_contains(file_get_contents($log), '256001'), 'the WiFi service never hears about the cells');
 check(ask('where.php', ['wifi' => [['mac' => '20:11:22:33:44:55'], ['mac' => '30:11:22:33:44:55']]])[3] === ['found' => false], 'nothing known');
 check(ask('where.php', (object)[])[3] === ['found' => false], 'nothing heard');
@@ -29,6 +29,8 @@ check(ask('where.php', (object)[])[3] === ['found' => false], 'nothing heard');
 $im = @imagecreatefromstring($a);
 check($s === 200 && $h['content-type'] === 'image/jpeg' && $im && imagesx($im) === 466 && imagesy($im) === 466 && (float)$h['x-metres-per-pixel'] === 1.0 && str_contains($h['x-credit'], 'swisstopo'), 'map');
 if ($im) { $c = imagecolorsforindex($im, imagecolorat($im, 233, 233)); check($c['blue'] > 215 && $c['red'] < 180, 'the water of the tile is there'); }
+check(!str_contains(file_get_contents($log), '/tiles/relief/'), 'no relief on a map of a few streets');
+check(ask('map.php', ['lat' => 47.391, 'lon' => 8.046, 'radius' => 2000])[0] === 200 && str_contains(file_get_contents($log), '/tiles/relief/'), 'relief on a wide map');
 check(ask('map.php', ['lat' => 52.5, 'lon' => 13.4, 'radius' => 50])[0] === 404 && ask('map.php', ['lat' => '47', 'lon' => 8, 'radius' => 50])[0] === 400, 'map: abroad, nonsense');
 
 $file = glob(getenv('TEMP') . '/count/egg-*-where-*')[0]; file_put_contents($file, '600');

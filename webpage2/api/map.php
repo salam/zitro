@@ -14,9 +14,9 @@ foreach (['lat', 'lon', 'radius'] as $k) if (!is_int($q[$k] ?? null) && !is_floa
 if (!function_exists('imagettftext')) egg_reply(503, ['error' => 'no_gd']);
 $frame = map_frame((float)$q['lat'], (float)$q['lon'], (float)$q['radius'], where_int($q['y'] ?? null, 100, 366) ?? 233);
 if (!$frame) egg_reply(404, ['error' => 'no_map']);
-$tiles = map_load($frame, getenv('WHERE_TILES') ?: MAP_TILES);
+$tiles = map_load($frame, getenv('WHERE_TILES') ?: MAP_TILES, getenv('WHERE_TILES') ? getenv('WHERE_TILES') . '/relief' : MAP_RELIEF);
 if (!$tiles) egg_reply(502, ['error' => 'no_tiles']);
-$jpeg = map_draw($frame, $tiles, __DIR__ . '/fonts/Roboto-Regular.ttf');
+$jpeg = map_draw($frame, $tiles);
 header('Content-Type: image/jpeg');
 header('Content-Length: ' . strlen($jpeg));
 header('X-Metres-Per-Pixel: ' . sprintf('%.4F', $frame['metres']));

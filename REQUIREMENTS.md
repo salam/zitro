@@ -90,6 +90,12 @@ Decided by Matthias on 2026-12-15. Pure logic in `button_scheme.h` (host tests: 
     - `azRegion` must be lowercase letters and digits (spaces are removed, letters lowered on save), `azVoice` letters, digits, `-` and `:`; both are checked again before use. Logic in `tts_core.h`, host tests in `tests/tts/run.sh`
     - The response is read chunked, with a Content-Length, or until the server closes; header names in any case
     - Not yet tested against a live Azure Speech resource
+  - Receiving the audio (OpenAI and Azure): the whole answer goes into one PSRAM buffer, then plays in one piece, without gaps or clicks (`ttsBufferBytes()`, `TtsBody` and `ttsReadBody()` in `tts_core.h`, host tests in `tests/tts/run.sh`)
+    - Room for 30 s (1.44 MB) when the length isn't known, else exactly what the headers announce. If that isn't free, the largest free block minus 128 KB: the Plus2 has 2 MB of PSRAM in all, and a loaded picture stays in it. Until 2026-12-30 it was a fixed 200 KB, so every voice stopped after about 4 s (GitHub issue #79)
+    - No copy is kept for a replay (nothing ever played one), and the recorded question is freed before the audio is received
+    - 15 s without data end the wait and Zitro plays what it has. Chunks may have any size, and chunk sizes may arrive in parts
+    - The sleep timers start after the last spoken word
+    - Serial `say <text>` reads a text aloud without a question and prints the seconds of room, the bytes received and whether something was cut
 - Wikipedia and Wikimedia requests (search, page summary, picture download) send `User-Agent: Zitro.spot/1.0 (https://zitro.spot; hello@zitro.spot)` (`ZITRO_USER_AGENT`): Wikimedia's API policy asks for a client name and a way to reach its operator. No personal address goes out
 
 ### AI Provider Layer (ai_provider.h / ai_provider.ino)

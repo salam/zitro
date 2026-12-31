@@ -235,10 +235,6 @@ bool isWolframImage = false;  // Flag to track if current image is from Wolfram 
 int wolframScrollOffset = 0;  // Vertical scroll offset for Wolfram images
 int wolframMaxScrollOffset = 0;
 
-// TTS audio storage for replay
-int16_t* lastAudioBuffer = nullptr;
-int lastAudioSampleCount = 0;
-bool hasAudioForCurrentText = false;  // Track if current text has spoken audio
 int gyroPowerState = -1;            // Gyroscope power: -1 unknown (after Imu.begin), 0 off, 1 on
 unsigned long gyroEnabledAt = 0;
 
@@ -6770,12 +6766,6 @@ bool handleImageRetrieval(const GPTResponse &gptResponse, const String &original
       audioBuffer = nullptr;
       Serial.printf("Freed audio buffer, heap now: %d bytes\n", ESP.getFreeHeap());
     }
-    if (lastAudioBuffer) {
-      free(lastAudioBuffer);
-      lastAudioBuffer = nullptr;
-      lastAudioSampleCount = 0;
-      Serial.printf("Freed last audio buffer, heap now: %d bytes\n", ESP.getFreeHeap());
-    }
 
     // Generate and decode image directly into imageBuffer
     hasImage = generateImageWithFallback(gptResponse.imageQuery);
@@ -8280,33 +8270,6 @@ String escapeJson(const String &text) {
   return result;
 }
 
-void replayLastAudio() {
-  if (!lastAudioBuffer || lastAudioSampleCount == 0) {
-    Serial.println("No audio to replay");
-    return;
-  }
-
-  Serial.println("\n========== REPLAYING AUDIO ==========");
-  Serial.printf("Playing %d samples at 24kHz...\n", lastAudioSampleCount);
-
-  M5.Speaker.begin();  // Switched off during sleep (powerDownPeripherals)
-  M5.Speaker.playRaw(lastAudioBuffer, lastAudioSampleCount, 24000, false, 1, 0, false);
-
-  // Show voice indicator during playback
-  while (M5.Speaker.isPlaying()) {
-    drawVoicePlaybackIndicator();
-    delay(50);
-    M5.update();
-  }
-
-  // Clear the voice indicator after playback
-  clearVoicePlaybackIndicator();
-  discardButtonA(0);  // Taps during playback must not start a recording
-
-  Serial.println("Replay complete");
-  Serial.println("=====================================\n");
-}
-
 // Reads text aloud. instructions: how gpt-4o-mini-tts should speak (nullptr: the usual friendly voice for a child)
 // voice: one of the gpt-4o-mini-tts voices ("nova", ...); the shop game gives every guest its own
 // Sends one read-aloud request and reads the response headers. Returns the HTTP status, or 0 when the
@@ -8315,7 +8278,7 @@ static int ttsSend(WiFiClientSecure& client, const String& host, const String& h
                    bool& chunked, long& contentLength) {
   chunked = false;
   contentLength = -1;
-  client.setTimeout(60);
+  client.setTimeout(15000);  // Milliseconds, for connecting too
   Serial.println("TTS: Connecting to " + host + "...");
   if (!connectTrusted(client, host)) {
     Serial.println("ERROR: TTS connection failed");
@@ -8355,79 +8318,6 @@ static int ttsSend(WiFiClientSecure& client, const String& host, const String& h
   }
   Serial.println("ERROR: TTS response headers incomplete");
   return 0;
-}
-
-// Reads the raw PCM body into buf (chunked, with a Content-Length, or until the server closes).
-// Returns the number of bytes read; audio longer than the buffer is cut.
-static int ttsReadBody(WiFiClientSecure& client, uint8_t* buf, int cap, bool chunked, long contentLength) {
-  int totalBytesRead = 0;
-  if (!chunked) {
-    const long want = (contentLength >= 0 && contentLength < cap) ? contentLength : cap;
-    unsigned long lastData = millis();
-    while (totalBytesRead < want && (client.connected() || client.available())) {
-      const int n = client.read(buf + totalBytesRead, want - totalBytesRead);
-      if (n > 0) {
-        totalBytesRead += n;
-        lastData = millis();
-      } else {
-        if (millis() - lastData > 15000) break;
-        delay(1);
-      }
-    }
-    if (contentLength > cap) Serial.println("WARNING: Audio longer than the buffer, cut");
-    return totalBytesRead;
-  }
-
-  // Decode chunked transfer encoding
-  while (client.connected() || client.available()) {
-    // Read chunk size line (hex number followed by \r\n)
-    String chunkSizeLine = client.readStringUntil('\n');
-    chunkSizeLine.trim();  // Remove \r\n
-
-    if (chunkSizeLine.length() == 0) {
-      continue;  // Skip empty lines
-    }
-
-    // Parse hex chunk size
-    long chunkSize = strtol(chunkSizeLine.c_str(), NULL, 16);
-    Serial.printf("TTS: Chunk size: %ld (0x%s)\n", chunkSize, chunkSizeLine.c_str());
-
-    if (chunkSize == 0) {
-      // Last chunk - end of stream
-      Serial.println("TTS: Reached end of chunked stream");
-      break;
-    }
-
-    if (chunkSize < 0 || chunkSize > 100000) {
-      Serial.printf("ERROR: Invalid chunk size: %ld\n", chunkSize);
-      break;
-    }
-
-    // Read chunk data
-    int bytesRead = 0;
-    while (bytesRead < chunkSize && (client.connected() || client.available())) {
-      if (totalBytesRead + bytesRead >= cap) {
-        Serial.println("ERROR: Audio buffer full");
-        break;
-      }
-
-      int toRead = min((int)(chunkSize - bytesRead), cap - totalBytesRead - bytesRead);
-      int n = client.read(buf + totalBytesRead + bytesRead, toRead);
-      if (n > 0) {
-        bytesRead += n;
-      } else {
-        delay(1);
-      }
-    }
-
-    totalBytesRead += bytesRead;
-    Serial.printf("TTS: Read %d bytes (total: %d)\n", bytesRead, totalBytesRead);
-
-    // Read trailing \r\n after chunk data
-    client.read();  // \r
-    client.read();  // \n
-  }
-  return totalBytesRead;
 }
 
 // Reads text aloud: OpenAI (or the Zitro relay) with speaking-style instructions, or Azure Speech with
@@ -8500,47 +8390,39 @@ M5.Speaker.begin();
   // Now read the PCM audio data
   Serial.println("TTS: Reading PCM audio data...");
 
-  // Reserve space for roughly 200KB (typical size for short answers)
-  const int MAX_AUDIO_SIZE = 200000;
-  uint8_t* audioBuffer = (uint8_t*)malloc(MAX_AUDIO_SIZE);
+  if (audioBuffer) {  // The recorded question, up to 960 KB: it's text by now, and the next question gets a new one
+    free(audioBuffer);
+    audioBuffer = nullptr;
+  }
+  const size_t largestFree = heap_caps_get_largest_free_block(MALLOC_CAP_SPIRAM);
+  const size_t capacity = ttsBufferBytes(contentLength, largestFree);
+  uint8_t* speech = capacity > 0 ? (uint8_t*)ps_malloc(capacity) : nullptr;
+  Serial.printf("TTS: Room for %.1f s (largest free PSRAM block: %u bytes)\n",
+                (float)capacity / TTS_BYTES_PER_SECOND, (unsigned)largestFree);
 
-  if (!audioBuffer) {
+  if (!speech) {
     Serial.println("ERROR: Failed to allocate audio buffer");
     client.stop();
     return false;
   }
 
-  int totalBytesRead = ttsReadBody(client, audioBuffer, MAX_AUDIO_SIZE, chunked, contentLength);
-
+  TtsBody body(speech, capacity, chunked, contentLength);
+  const TtsBody::State end = ttsReadBody(client, body, [] { return millis(); }, [] { delay(1); });
   client.stop();
 
-  Serial.printf("TTS: Buffered %d PCM bytes\n", totalBytesRead);
+  Serial.printf("TTS: Buffered %u PCM bytes\n", (unsigned)body.size());
+  if (end == TtsBody::CUT) Serial.println("WARNING: Audio longer than the buffer, cut");
+  if (end == TtsBody::BROKEN) Serial.println("ERROR: Invalid chunk size, the rest of the audio is missing");
+  if (end == TtsBody::READING) Serial.println("ERROR: Connection lost, the rest of the audio is missing");
 
-  if (totalBytesRead < 2) {
+  if (body.size() < 2) {
     Serial.println("ERROR: No audio data received");
-    free(audioBuffer);
+    free(speech);
     return false;
   }
 
-  // Convert to int16_t samples for playback
-  int sampleCount = totalBytesRead / 2;
-  int16_t* samples = (int16_t*)audioBuffer;  // Reinterpret as int16_t array
-
-  // Save audio for replay
-  if (lastAudioBuffer) {
-    free(lastAudioBuffer);
-  }
-  lastAudioBuffer = (int16_t*)malloc(totalBytesRead);
-  if (lastAudioBuffer) {
-    memcpy(lastAudioBuffer, samples, totalBytesRead);
-    lastAudioSampleCount = sampleCount;
-    hasAudioForCurrentText = true;  // Mark that current text has audio
-    Serial.println("TTS: Audio saved for replay");
-  } else {
-    Serial.println("WARNING: Failed to allocate replay buffer");
-    lastAudioSampleCount = 0;
-    hasAudioForCurrentText = false;
-  }
+  const int sampleCount = body.size() / 2;
+  const int16_t* samples = (const int16_t*)speech;
 
   // Play entire audio buffer in one call - no gaps, no clicks
   Serial.printf("TTS: Playing %d samples at 24kHz...\n", sampleCount);
@@ -8556,7 +8438,7 @@ M5.Speaker.begin();
   // Clear the voice indicator after playback
   clearVoicePlaybackIndicator();
 
-  free(audioBuffer);
+  free(speech);
 
   Serial.printf("TTS: Playback complete (%d samples played)\n", sampleCount);
   Serial.println("====================================\n");
@@ -9673,13 +9555,9 @@ void showAnswer(GPTResponse& gptResponse, const String& question, bool playAudio
     Serial.println("Playing audio...");
     if (!speakText(gptResponse.answer)) {
       Serial.println("TTS failed, continuing without audio");
-      hasAudioForCurrentText = false;  // No audio available if TTS failed
     }
-  } else {
-    // Text-only mode: no audio for current text
-    hasAudioForCurrentText = false;
-    resetToActiveState(); // Reset to active state after audio
   }
+  resetToActiveState();  // The time until sleep counts from the last word, not from its start
 
   Serial.printf("Free heap at end: %d bytes\n", ESP.getFreeHeap());
   Serial.println("\n*** INTERACTION COMPLETE ***\n");

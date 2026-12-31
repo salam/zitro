@@ -133,6 +133,49 @@ import XCTest
         XCTAssertEqual(try Importer.take(text: "Produkt;Laden;Preis;Menge\nButter;Migros;5.10;500 g\nButter;Coop;5.40;500 g"), "2 Preise"); XCTAssertFalse(Food.known(Food.base[0]).contains { $0.name != "Butter" }); XCTAssertEqual(Food.known(Food.base[0]).filter(\.own).map(\.chf), [5.10, 5.40])
         for (s, v) in [("Migros 4.20", 4.2), ("Coop 4 Franken 20", 4.2), ("Lidl 3 Franken", 3.0), ("Denner 2,5", 2.5)] { XCTAssertEqual(FoodPrice.amount(s)!, v, accuracy: 0.001, s) }
     }
+    // ---- the shop game: the cases of the stick's tests (tests/shop/test_shop.cpp), with this app's goods
+    private func said(_ t: String) -> String { Shop.hear(t).lines.map { ($0.n < 0 ? "?" : "\($0.n)") + " " + $0.good.word }.joined(separator: ", ") }
+    private func o(_ l: (String, Int)...) -> [Shop.Line] { l.map { Shop.Line($0.0, $0.1) } }
+    func testShopGoods() {
+        for p in Shop.Place.allCases { XCTAssertEqual(p.goods.count, 8) }; XCTAssertEqual(Set(Shop.Good.all.map(\.id)).count, 25)
+        for g in Shop.Good.all { if g.place != nil { XCTAssertNotNil(UIImage(named: "shop-" + g.id), g.id) }; for n in 1...3 { XCTAssertEqual(Shop.hear(Shop.phrase(g, n)).lines, [Shop.Line(g, n)], Shop.phrase(g, n)) } }
+        for p in Shop.people + ["cook", "farmer"].flatMap({ n in ["man", "woman"].map { Shop.Person(pic: "seller-\(n)-\($0)", kind: .man, body: true) } }) { XCTAssertNotNil(UIImage(named: "shop-" + p.pic), p.pic) }; XCTAssertNotNil(UIImage(named: "shop-heart"))
+        for (g, n, t) in [("lemonade", 1, "a lemonade"), ("icecream", 1, "an ice cream"), ("egg", 1, "an egg"), ("orangejuice", 1, "an orange juice"), ("hotchocolate", 1, "a hot chocolate"), ("water", 2, "two glasses of water"), ("tea", 3, "three cups of tea"), ("bread", 1, "a loaf of bread"), ("tomato", 2, "two tomatoes")] { XCTAssertEqual(Shop.phrase(Shop.Good.of(g), n), t) }
+        XCTAssertEqual(Shop.list(o(("lemonade", 2))), "two lemonades"); XCTAssertEqual(Shop.list(o(("lemonade", 2), ("cookie", 1))), "two lemonades and a cookie"); XCTAssertEqual(Shop.list(o(("water", 1), ("cookie", 2), ("icecream", 1))), "a glass of water, two cookies and an ice cream")
+    }
+    func testShopHearing() {
+        for (t, w) in [("Two lemonades and a cookie, please.", "2 lemonade, 1 cookie"), ("2 lemonades", "2 lemonade"), ("I'd like a glass of water and two cups of tea.", "1 water, 2 tea"), ("Can I have an ice cream?", "1 ice cream"), ("ice-cream", "1 ice cream"),
+                       ("three apple juices", "3 apple juice"), ("an orange juice and an orange", "1 orange juice, 1 orange"), ("two bread rolls", "2 bread roll"), ("a piece of chocolate cake", "1 cake"), ("a hot chocolate", "1 hot chocolate"), ("a loaf of bread", "1 bread"), ("a cup cake and two muffins", "2 cupcake"),
+                       ("two biscuits", "2 cookie"), ("three donuts", "3 doughnut"), ("two tomatos", "2 tomato"), ("two lemonade please", "2 lemonade"), ("lemonades please", "? lemonade"), ("some apples", "? apple"), ("two big cold lemonades", "2 lemonade"), ("two, no, three lemonades", "3 lemonade"),
+                       ("TEN EGGS", "10 egg"), ("twenty eggs", "20 egg"), ("a lemonade and another lemonade", "2 lemonade"), ("two cookies, sorry, three cookies", "3 cookie"), ("two lemonades and cookies", "2 lemonade, ? cookie"), ("I want to have a cookie too", "1 cookie"),
+                       ("Hallo, zwei Limonaden bitte", ""), ("", ""), ("Zwei Limonaden und ein Keks, bitte.", ""), ("Drei Äpfel und eine Flasche Milch, bitte.", ""), ("Here you are, three orange juices.", "3 orange juice"), ("Two lemon, addes and a cookie, please.", "1 cookie"), ("We would like two bananas and four eggs.", "2 banana, 4 egg")] { XCTAssertEqual(said(t), w, t) }
+        XCTAssertTrue(Shop.hear("Two lemonades, please").please); XCTAssertFalse(Shop.hear("Two lemonades").please)
+        for (t, n) in [("Two.", 2), ("three please", 3), ("two lemonades", 0), ("hello", 0)] { XCTAssertEqual(Shop.bare(t), n, t) }
+    }
+    func testShopAnswers() {
+        let want = o(("lemonade", 2), ("cookie", 1)); func c(_ t: String, _ w: [Shop.Line]? = nil, _ p: Shop.Place = .cafe) -> (Shop.Match, [Shop.Diff]) { Shop.compare(w ?? want, Shop.hear(t), p) }
+        XCTAssertEqual(c("a cookie and two lemonades").0, .exact); XCTAssertEqual(c("Hallo").0, .nothing); XCTAssertEqual(c("two bananas").0, .notHere); XCTAssertEqual(c("a cupcake and a lemonade").1.map(\.good.id), ["lemonade", "cookie", "cupcake"])
+        for (t, a) in [("three lemonades and a cookie", "Just two lemonades, please."), ("a lemonade and a cookie", "I'd like two lemonades, please."), ("two lemonades", "And a cookie, please!"), ("lemonades and a cookie", "Two lemonades, please."), ("two lemonades, a cookie and two cupcakes", "I didn't order a cupcake.")] { XCTAssertEqual(Shop.complaint(c(t).1), a, t) }
+        XCTAssertEqual(Shop.complaint(c("two glasses of water", o(("water", 1))).1), "Just one glass of water, please.")
+        func r(_ t: String, _ w: [Shop.Line]? = nil, _ p: Shop.Place = .cafe) -> String { let x = c(t, w, p); return Shop.reply(x.0, Shop.hear(t), p, part: Shop.onlyMissing(x.1)) }
+        for (t, a) in [("Two lemonades and a cookie, please", "Of course! Here you are: two lemonades and a cookie."), ("two lemonades and a cookie", "Here you are: two lemonades and a cookie."), ("hallo", "Sorry? What would you like?"), ("two bananas", "Sorry, we don't have bananas."), ("a lemonade and an ice cream", "A lemonade and an ice cream?"),
+                       ("a lemonade and a cupcake", "Sorry, we don't have cupcakes. A lemonade?"), ("lemonades and a cookie", "How many lemonades?"), ("a cookie, please", "A cookie. Anything else?"), ("an apple juice", "Sorry, we don't have apple juice.")] { XCTAssertEqual(r(t), a, t) }
+        XCTAssertEqual(r("bananas and rolls, please", o(("roll", 3)), .bakery), "Sorry, we don't have bananas. How many bread rolls?"); XCTAssertEqual(Shop.asked(Shop.hear("bananas and rolls"), .bakery)?.id, "roll"); XCTAssertNil(Shop.asked(Shop.hear("bananas"), .bakery))
+        let both = Shop.merge(Shop.hear("a cookie, please"), Shop.hear("and two lemonades")); XCTAssertEqual(Shop.compare(want, both, .cafe).0, .exact); XCTAssertTrue(both.please); XCTAssertEqual(Shop.merge(Shop.hear("a lemonade"), Shop.hear("two lemonades")).lines, o(("lemonade", 2)))
+        XCTAssertFalse(Shop.onlyMissing(c("three lemonades").1)); XCTAssertFalse(Shop.onlyMissing(c("a cupcake").1)); XCTAssertEqual(Shop.model(want), "Ah, two lemonades and a cookie. Here you are!")
+        for p in Shop.Place.allCases { for _ in 0..<50 { for k in 0..<5 { let l = Shop.order(p, k); XCTAssertEqual(l.count, [1, 1, 2, 2, 3][k]); XCTAssertEqual(Set(l.map(\.good.id)).count, l.count); XCTAssertTrue(l.allSatisfy { $0.good.place == p && (1...(k == 0 ? 2 : 3)).contains($0.n) }); let t = Shop.sentence(l); XCTAssertEqual(Shop.compare(l, Shop.hear(t), p).0, .exact, t) } } }
+        for _ in 0..<50 { let q = Shop.queue(); XCTAssertEqual(Set(q.map(\.pic)).count, 5); XCTAssertLessThan(q.filter { $0.kind == .animal }.count, 3) }
+    }
+    func testShopTakesTheBestGuess() {
+        XCTAssertEqual(Shop.likeliest(["Three ankles and a bottle of milk", "Three apples and a bottle of milk", "Three apples and a bottle of silk"], .market), "Three apples and a bottle of milk")
+        XCTAssertEqual(Shop.likeliest(["two teas", "two peas", "three teas"], .cafe), "two teas"); XCTAssertEqual(Shop.likeliest(["hello", "hallo"], .cafe), "hello"); XCTAssertEqual(Shop.likeliest([], .cafe), "")
+    }
+    /// The requests of the stick's prompt check, and sentences that are meant for something else.
+    func testShopWish() {
+        for (t, p, s) in [("Lass uns Verkäuferlis spielen", nil, nil), ("lass uns Verkäufer Lis spielen", nil, nil), ("Verkäuferliste spielen", nil, nil), ("Ich will Bäckerei spielen, ich bin die Kundin", .bakery, false), ("Ich möchte im Laden Verkäufer spielen", .market, true), ("Wir spielen Café", .cafe, nil), ("Ich kaufe ein", nil, false), ("Let's play shop", .market, nil), ("Verkäuferlis im Café, ich verkaufe", .cafe, true)] as [(String, Shop.Place?, Bool?)] {
+            let w = Shop.wish(t); XCTAssertNotNil(w, t); XCTAssertEqual(w?.place, p, t); XCTAssertEqual(w?.sells, s, t) }
+        for t in ["Erinnere mich in 10 Minuten ans Einkaufen", "Was heisst Bäckerei auf Englisch", "Wie funktioniert eine Kasse", "Was kostet ein Brot", "Wann hat die Bäckerei offen", "Unit 3 Englisch üben", "Spiel Musik aus dem Café", "Setz Brot auf die Einkaufsliste", "Zum Beispiel ein Laden", "Was macht ein Verkäufer", "Spiel Schach"] { XCTAssertNil(Shop.wish(t), t) }
+    }
 }
 
 /// The computed loudspeaker against the numbers it is made from.

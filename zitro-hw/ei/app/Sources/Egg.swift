@@ -25,6 +25,8 @@ enum Drag { case began(CGPoint), moved(CGPoint), ended(CGPoint) }
     func holdBack() { egg.home() }
     func heard(_ t: String) { egg.command(t) }
     func micDown() {}
+    var tongue: String { "de" }                     // the language that is listened for, and words that are likely
+    var hints: [String] { [] }
     func micUp() {}                                 // only with ownMic
     func drag(_ d: Drag) -> Bool { false }          // true: the finger belongs to the app, no tap follows
     func swipe(_ dx: Int, _ dy: Int) {}
@@ -216,7 +218,7 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
         }
     }
     func setSlide(_ on: Bool) { guard on != slide else { return }; slide = on; touched = Date(); state += 1; if on { if asleep { wake() }; if !listening, ok { micOn() } } else if listening, !down.contains(0) { micOff() } }
-    private func micOn() { guard !listening else { return }; over = nil; finger = nil; heardTask?.cancel(); thinking = false; listening = true; began = Date(); motor.buzz([0.04]); sound.openMic(); top.micDown(); dirty = true; state += 1 }
+    private func micOn() { guard !listening else { return }; over = nil; finger = nil; heardTask?.cancel(); thinking = false; listening = true; began = Date(); motor.buzz([0.04]); sound.tongue = top.tongue; sound.hints = top.hints; sound.openMic(); top.micDown(); dirty = true; state += 1 }
     private func micOff() {
         listening = false; sound.closeMic(); touched = Date(); state += 1; let app = top
         if app.ownMic { app.micUp(); return }

@@ -181,4 +181,46 @@ private final class Fake: URLProtocol {
     func testNewsAreReadAloud() { TenorFeed.drawn = [Topic(emoji: "⚽️", name: "Sport", text: "Der FCB gewinnt.", from: "SRF"), Topic(emoji: "🌦️", name: "Wetter", text: "Regen.", from: "SRF")]; defer { TenorFeed.drawn = [] }; egg.command("Lies die Nachrichten"); XCTAssertTrue(egg.stack.contains { $0 is TenorWheel || $0 is TenorListen }); egg.home(); egg.open(TenorWheel(egg), id: "news"); _ = egg.render(); egg.keyDown(.a); egg.keyUp(.a); XCTAssertTrue(egg.top is TenorListen); _ = egg.render(); egg.home(); XCTAssertFalse(egg.sound.speaking) }
     func testRecordingOfTenor() { XCTAssertEqual(TenorFeed.tape("audio/mpeg", "inline; filename=\"audio-202612271746.mp3\""), "Stand 27.12. 17:46"); XCTAssertNil(TenorFeed.tape("text/html", "")); TenorFeed.which = 0; XCTAssertEqual(TenorFeed.audio, "https://tenor.news/api/audio.php"); TenorFeed.which = 3; XCTAssertEqual(TenorFeed.audio, "https://tenor.news/fcbasel/api/audio.php"); TenorFeed.which = 0 }
     func testMoney() { for (t, v, a, b) in [("50 Franken in Euro", 50.0, "CHF", "EUR"), ("20 Dollar in Franken", 20, "USD", "CHF"), ("Was sind 100 Euro in Franken", 100, "EUR", "CHF")] { let m = Money.said(t); XCTAssertEqual(m?.0, v, t); XCTAssertEqual(m?.1, a, t); XCTAssertEqual(m?.2, b, t) }; XCTAssertNil(Money.said("Was kostet Butter")) }
+
+    // ---- the shop game
+    private func shop(_ p: Shop.Place = .cafe, sells: Bool = true) -> ShopGame { egg.home(); egg.open("shop"); let a = egg.top as! ShopGame; a.choose(p, sells); a.press(); return a }
+    private func l(_ x: (String, Int)...) -> [Shop.Line] { x.map { Shop.Line($0.0, $0.1) } }
+    func testShopStartsByVoice() {
+        egg.command("Ich will Bäckerei spielen, ich bin die Kundin"); let a = egg.top as! ShopGame; XCTAssertEqual(a.stage, .start); XCTAssertEqual(a.place, .bakery); XCTAssertFalse(a.sells); XCTAssertEqual(a.tongue, "de"); a.heard("im Laden, ich verkaufe"); XCTAssertEqual(a.place, .market); XCTAssertTrue(a.sells)
+        egg.home(); egg.command("Verkäuferlis"); XCTAssertEqual((egg.top as! ShopGame).place, .market)                           // place and side are remembered
+        (egg.top as! ShopGame).heard("Timer 5 Minuten"); XCTAssertTrue(egg.top is TimerApp); egg.command("Wann hat die Bäckerei offen"); XCTAssertFalse(egg.top is ShopGame)
+    }
+    /// A whole round as the seller, with the finger only.
+    func testShopSellingByTouch() {
+        let a = shop(); for k in 0..<5 { XCTAssertEqual(a.stage, .play); XCTAssertEqual(a.turn, k); for x in a.order { for _ in 0..<x.n { a.tap(x.good) } }; XCTAssertEqual(a.counter, a.order); a.press(); XCTAssertTrue(a.served); XCTAssertEqual(a.bubble, .heart); a.press() }
+        XCTAssertEqual(a.stage, .done); XCTAssertEqual(a.stars, [1, 1, 1, 1, 1]); a.press(); XCTAssertEqual(a.stage, .play); XCTAssertEqual(a.stars, [0, 0, 0, 0, 0])
+        a.meet(l(("tea", 1))); a.tap(Shop.Good.of("tea")); a.tap(Shop.Good.of("tea")); a.takeBack(Shop.Good.of("tea")); XCTAssertEqual(a.counter, l(("tea", 1))); a.takeBack(Shop.Good.of("tea")); XCTAssertTrue(a.counter.isEmpty); a.press(); XCTAssertFalse(a.served); XCTAssertEqual(a.tries, 0)
+        // every field really lies where it is drawn, also for the wearer
+        for w in [false, true] { egg.worn = w; a.meet(l(("tea", 1), ("water", 1))); for g in a.place.goods { _ = egg.render(); let i = a.place.goods.firstIndex(of: g)!, (c, r) = a.spot(i); a.counter = []; egg.tap(c); XCTAssertEqual(a.counter.first?.good, g, g.id)
+            XCTAssertLessThan(hypot(c.x - 233, c.y - 233) + r, w ? 197 : 233, "unter der Marke"); if !w, i > 3 { XCTAssertGreaterThan(hypot(c.x - 233, c.y - 466), 36 + r - 4) } } }; egg.worn = false
+    }
+    func testShopSellingByVoice() {
+        let a = shop(); a.meet(l(("lemonade", 2), ("cookie", 1))); XCTAssertEqual(a.bubble, .dots); XCTAssertTrue(a.sentence.contains("two lemonades and a cookie") || a.sentence.contains("Two lemonades and a cookie"))
+        a.heard("Hallo"); XCTAssertEqual(a.line, "Sorry?"); XCTAssertEqual(a.note, "Gehört: «Hallo»"); XCTAssertEqual(a.tries, 0)
+        a.heard("Here you are, two lemonades"); XCTAssertEqual(a.line, "And a cookie, please!"); XCTAssertEqual(a.tries, 0); XCTAssertEqual(a.bubble, .dots); a.heard("a cookie"); XCTAssertTrue(a.served); XCTAssertEqual(a.stars[0], 1); XCTAssertEqual(a.counter, a.order)
+        a.advance(); a.meet(l(("tea", 1))); a.heard("three cups of tea"); XCTAssertEqual(a.line, "Just one cup of tea, please."); XCTAssertEqual(a.bubble, .pictures); a.heard("a cookie"); XCTAssertEqual(a.line, "And a cup of tea, please!"); a.heard("two teas"); XCTAssertEqual(a.line, "Never mind. Thank you! Bye!"); XCTAssertTrue(a.served); XCTAssertEqual(a.stars[1], 2); XCTAssertEqual(a.counter, a.order)
+        a.advance(); a.meet(l(("water", 2))); a.help(); XCTAssertEqual(a.bubble, .dots); a.help(); XCTAssertEqual(a.bubble, .pictures); a.heard("two glasses of water"); XCTAssertEqual(a.stars[2], 2)              // seen in pictures: no heart
+        a.advance(); a.meet(l(("tea", 1), ("water", 2))); a.tap(Shop.Good.of("tea")); a.heard("and two glasses of water"); XCTAssertTrue(a.served); XCTAssertEqual(a.stars[3], 1)                                // finger and voice together
+    }
+    func testShopShopping() {
+        let a = shop(.market, sells: false); a.meet(l(("apple", 3), ("milk", 1))); XCTAssertEqual(a.tongue, "en"); XCTAssertTrue(a.hints.contains("three apples"))
+        a.tap(Shop.Good.of("apple")); XCTAssertTrue(a.counter.isEmpty); XCTAssertEqual(a.note, "an apple"); a.press(); XCTAssertFalse(a.served)                   // pointing says the word, it does not order
+        a.heard("apples and a bottle of milk"); XCTAssertEqual(a.line, "How many apples?"); a.heard("three"); XCTAssertTrue(a.served); XCTAssertEqual(a.marks, [true, true]); XCTAssertEqual(a.stars[0], 2)
+        a.advance(); a.meet(l(("apple", 3), ("milk", 1))); a.heard("three apples please"); XCTAssertEqual(a.line, "Three apples. Anything else?"); XCTAssertEqual(a.marks, [true, false]); a.heard("a bottle of milk"); XCTAssertEqual(a.line, "Of course! Here you are: three apples and a bottle of milk."); XCTAssertEqual(a.stars[1], 1)
+        a.advance(); a.meet(l(("egg", 2))); a.help(); XCTAssertEqual(a.note, "egg"); a.help(); XCTAssertEqual(a.note, "two eggs, please."); for _ in 0..<3 { a.heard("four carrots") }; XCTAssertEqual(a.line, "Ah, two eggs. Here you are!"); XCTAssertEqual(a.marks, [true])
+    }
+    /// No sound: what is asked for shows at once. Leaving, sleeping and other languages.
+    func testShopAround() async {
+        egg.silent = true; let a = shop(); a.meet(l(("tea", 2))); XCTAssertEqual(a.bubble, .pictures); a.heard("a tea"); XCTAssertEqual(a.note, "I'd like two cups of tea, please."); egg.silent = false
+        a.meet(l(("tea", 2))); egg.sleep(); egg.wake(); XCTAssertTrue(egg.top === a); XCTAssertEqual(a.order, l(("tea", 2))); let t = a.turn; egg.open(Calc(egg)); egg.leave(); XCTAssertTrue(egg.top === a); XCTAssertEqual(a.turn, t); XCTAssertEqual(a.stage, .play)
+        egg.keyDown(.a); await wait(0.3); XCTAssertTrue(egg.listening); XCTAssertEqual(egg.sound.tongue, "en"); egg.keyUp(.a); await until(3, "zugehört") { !egg.thinking }
+        egg.keyDown(.c); egg.keyUp(.c); XCTAssertEqual(a.stage, .start); egg.keyDown(.c); egg.keyUp(.c); XCTAssertTrue(egg.top is Home)
+        egg.keyDown(.a); await wait(0.3); XCTAssertEqual(egg.sound.tongue, "de"); XCTAssertTrue(egg.sound.hints.isEmpty); egg.keyUp(.a); await until(3, "zugehört") { !egg.thinking }
+        let b = shop(); egg.keyDown(.b); egg.keyUp(.b); XCTAssertEqual(b.helps, 1); XCTAssertFalse(b.more(nil).common); b.more(nil).acts[0].act(); XCTAssertFalse(b.sells); XCTAssertEqual(b.stage, .start); let p = b.place; b.next(); XCTAssertNotEqual(b.place, p); b.swipe(1, 0); XCTAssertEqual(b.place, p)
+    }
 }

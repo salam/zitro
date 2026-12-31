@@ -3,6 +3,9 @@ import Network
 import Speech
 import UIKit
 
+/// Another voice than the egg's own: a person of the shop game. `rate` 1 is the usual speed.
+struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
+
 /// Microphone and loudspeaker of the egg. The microphone only has power while A is held or the slide is on; nothing else in the app can open it.
 @MainActor final class Sound: NSObject {
     unowned let egg: Egg
@@ -24,10 +27,14 @@ import UIKit
     private(set) var listening = false, words = "", level: Float = 0, levels: [Float] = [], began = Date(), pitch: Double = 0, taken = false
     var clip: URL { FileManager.default.temporaryDirectory.appendingPathComponent("clip.caf") }
     var problem: String?
+    /// What the program on top listens for; set anew each time the microphone opens.
+    var tongue = "de", hints: [String] = []
+    /// Everything the recognition thinks it could have been, the likeliest first.
+    private(set) var guesses: [String] = []
 
     func openMic() {
         guard !listening, !Egg.testing else { listening = true; began = Date(); return }
-        listening = true; began = Date(); words = ""; levels = []; pitch = 0; problem = nil; taken = false; hush()
+        listening = true; began = Date(); words = ""; guesses = []; levels = []; pitch = 0; problem = nil; taken = false; hush()
         Task {
             guard await AVAudioApplication.requestRecordPermission() else { problem = "Mikrofon nicht erlaubt"; return }
             let speech = await withCheckedContinuation { c in SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0 == .authorized) } }
@@ -48,12 +55,12 @@ import UIKit
     }
     private func recognise(_ r: SFSpeechAudioBufferRecognitionRequest) {
         r.shouldReportPartialResults = true; r.addsPunctuation = false
-        let rec = SFSpeechRecognizer(locale: Locale(identifier: "de-CH")) ?? SFSpeechRecognizer(locale: Locale(identifier: "de-DE")); if rec?.supportsOnDeviceRecognition == true { r.requiresOnDeviceRecognition = true }
-        request = r; task = rec?.recognitionTask(with: r) { [weak self] res, _ in guard let t = res?.bestTranscription.formattedString else { return }; Task { @MainActor in self?.words = t } }
+        r.contextualStrings = hints; let rec = (tongue == "en" ? ["en-GB", "en-US"] : ["de-CH", "de-DE"]).lazy.compactMap { SFSpeechRecognizer(locale: Locale(identifier: $0)) }.first; if rec?.supportsOnDeviceRecognition == true { r.requiresOnDeviceRecognition = true }
+        request = r; task = rec?.recognitionTask(with: r) { [weak self] res, _ in guard let t = res?.bestTranscription.formattedString else { return }; let l = res!.transcriptions.map(\.formattedString); Task { @MainActor in self?.words = t; self?.guesses = l } }
     }
     /// For the tests: a recording instead of the microphone, the rest of the way is the same.
     func hear(_ u: URL) async throws -> String {
-        words = ""; began = Date(); let r = SFSpeechAudioBufferRecognitionRequest(), f = try AVAudioFile(forReading: u); recognise(r)
+        words = ""; guesses = []; began = Date(); let r = SFSpeechAudioBufferRecognitionRequest(), f = try AVAudioFile(forReading: u); recognise(r)
         while f.framePosition < f.length, let b = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: 4096) { try f.read(into: b); r.append(b) }
         r.endAudio(); for _ in 0..<60 where words.split(separator: " ").count < 5 { try await Task.sleep(for: .milliseconds(100)) }; return try await understood()
     }
@@ -96,15 +103,22 @@ import UIKit
         if let v = voices[lang] { return v }; let home = ["de": "de-DE", "en": "en-GB", "fr": "fr-FR", "it": "it-IT"][lang] ?? lang
         let v = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix(lang) }.max { ($0.quality.rawValue, $0.language == home ? 1 : 0) < ($1.quality.rawValue, $1.language == home ? 1 : 0) }; voices[lang] = v; return v
     }
-    func say(_ t: String, lang: String = "de", range: ((NSRange) -> Void)? = nil, quiet: (() -> Void)? = nil, then: (() -> Void)? = nil) {
-        stopTalk(); guard !Egg.testing, !egg.silent, !t.isEmpty, ready() else { return }
-        self.quiet = quiet; speaking = true; turn += 1; let me = turn, u = AVSpeechUtterance(string: t); u.voice = Self.best(lang) ?? Self.best("de"); words1 = []
+    /// For the people in the shop game: British voices, without the robots. iOS brings only a man; until a British woman is downloaded, the Irish or the Australian one speaks for women.
+    private static let english = AVSpeechSynthesisVoice.speechVoices().filter { ["en-GB", "en-IE", "en-AU"].contains($0.language) && !$0.identifier.contains("eloquence") && $0.voiceTraits.isEmpty }
+    static func voice(_ who: Speaker) -> AVSpeechSynthesisVoice? {
+        for (land, any) in [("en-GB", false), ("en-IE", false), ("en-AU", false), ("en-GB", true)] { if let v = english.filter({ $0.language == land && (any || $0.gender == (who.woman ? .female : .male)) }).max(by: { $0.quality.rawValue < $1.quality.rawValue }) { return v } }; return nil
+    }
+    /// False: nothing will be heard.
+    @discardableResult func say(_ t: String, lang: String = "de", who: Speaker? = nil, range: ((NSRange) -> Void)? = nil, quiet: (() -> Void)? = nil, then: (() -> Void)? = nil) -> Bool {
+        stopTalk(); guard !Egg.testing, !egg.silent, !t.isEmpty, ready() else { return false }
+        self.quiet = quiet; speaking = true; turn += 1; let me = turn, u = AVSpeechUtterance(string: t); u.voice = who.flatMap(Self.voice) ?? Self.best(lang) ?? Self.best("de"); words1 = []; if let who { u.pitchMultiplier = who.pitch; u.rate = AVSpeechUtteranceDefaultSpeechRate * who.rate }
         let box = Mouth(drive.v); mouth.volume = volume
         voice.write(u, toBufferCallback: { b in
             guard let p = b as? AVAudioPCMBuffer else { return }; let end = p.frameLength == 0, o = end ? nil : box.pass(p), last = box.sum
             Task { @MainActor [weak self] in guard let self, self.turn == me else { return }; if let o { self.hand(o) } else if end { self.finish(me, last, then) } }
         }, toMarkerCallback: { l in let rate = box.rate, bytes = box.bytes; let w = l.filter { $0.mark == .word }.map { (at: Double($0.byteSampleOffset) / bytes / rate, range: $0.textRange) }; Task { @MainActor [weak self] in guard let self, self.turn == me else { return }; self.words1 += w } })
         if let range { Task { [weak self] in var i = 0; while let self, self.turn == me, self.speaking { while i < self.words1.count, self.words1[i].at <= self.spokenFor { range(self.words1[i].range); i += 1 }; try? await Task.sleep(for: .milliseconds(40)) } } }
+        return true
     }
     private final class Mouth: @unchecked Sendable { let d: Float; var speaker: EggSpeaker?, rate = 22050.0, bytes = 4.0, sum = 0.0; init(_ d: Float) { self.d = d }
         func pass(_ b: AVAudioPCMBuffer) -> AVAudioPCMBuffer? { rate = b.format.sampleRate; bytes = Double(b.format.streamDescription.pointee.mBytesPerFrame); if speaker == nil { speaker = EggSpeaker(rate: rate) }; sum += Double(b.frameLength) / rate; return EggSpeaker.buffer(b, drive: d, with: speaker) } }

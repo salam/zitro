@@ -30,6 +30,16 @@ import XCTest
     }
     func testAnswer() async throws { print("LIVE KI vorhanden: \(egg.hasAI)"); let a = try await egg.ask("Wie viele Beine hat eine Spinne?"); print("LIVE Antwort: \(a)"); if egg.hasAI { XCTAssertTrue(a.contains("8") || a.lowercased().contains("acht")) } }
     /// What exactly stops the sound on a device.
+    /// The pause of the talk starts only when the answer has been read to its end, or was cut off.
+    func testReadingIsNoPause() async throws {
+        egg.silent = false; let a = "Eine Spinne hat acht Beine, eine Ameise hat sechs."
+        for cut in [false, true] {
+            egg.remember("Beine?", a, at: Date(timeIntervalSinceNow: -300)); let t = Date(); egg.tell(a); XCTAssertTrue(egg.telling); XCTAssertFalse(egg.before(Date()).isEmpty)
+            if cut { try await Task.sleep(for: .milliseconds(400)); egg.sound.stopTalk() }
+            for _ in 0..<200 where egg.telling { try await Task.sleep(for: .milliseconds(100)) }
+            print("LIVE Vorlesen: \(-t.timeIntervalSinceNow) s"); XCTAssertFalse(egg.telling); XCTAssertLessThan(-egg.chat.last!.at.timeIntervalSinceNow, 1); XCTAssertEqual(egg.before(Date()).last?.a, a)
+        }
+    }
 /// The model really uses what was said before.
     func testFollowUp() async throws { guard egg.hasAI else { throw XCTSkip("keine KI") }; let a = try await egg.ask("Und wie viele hat sie?", before: [Turn(q: "Ich habe eine Katze, sie heisst Mimi. Wie viele Beine hat eine Spinne?", a: "Eine Spinne hat acht Beine.", at: Date()), Turn(q: "Merke dir: meine Katze hat nur drei Beine.", a: "Verstanden, Mimi hat drei Beine.", at: Date())]); print("LIVE Nachfrage: \(a)"); XCTAssertTrue(a.contains("3") || a.lowercased().contains("drei"), a) }
         func testSoundWhy() async throws {

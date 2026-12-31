@@ -111,9 +111,11 @@ private final class Fake: URLProtocol {
             let j = try XCTUnwrap(JSONSerialization.jsonObject(with: XCTUnwrap(Fake.asked).1) as? [String: Any]); return (j["messages"] as! [[String: Any]]).dropFirst().map { "\(($0["role"] as! String).prefix(1)):\($0["content"] as! String)" }
         }
         let one = try await ask("F1"); XCTAssertEqual(one, ["u:F1"]); let two = try await ask("F2"); XCTAssertEqual(two, ["u:F1", "a:Antwort auf F1", "u:F2"])
-        let board = try await ask("B", about: "Board"); XCTAssertEqual(board, ["u:Board\n\nFrage: B"])                                    // not the plain chat: gets nothing and leaves nothing
-        for i in 3...5 { _ = try await ask("F\(i)") }; let six = try await ask("F6"); XCTAssertEqual(six.count, 9); XCTAssertEqual(six.first, "u:F2"); XCTAssertEqual(six.last, "u:F6")
-        let t = egg.chat.last!.at; XCTAssertEqual(egg.before(t + 89).count, 4); XCTAssertEqual(egg.before(t + 91).count, 0); XCTAssertEqual(egg.before(t + 1).count, 0)      // a long pause ends the talk for good
+        let board = try await ask("B", about: "Board"); XCTAssertEqual(board, ["u:F1", "a:Antwort auf F1", "u:F2", "a:Antwort auf F2", "u:Board\n\nFrage: B"])      // questions about something belong to the talk
+        let three = try await ask("F3"); XCTAssertEqual(three.suffix(3), ["u:Board\n\nFrage: B", "a:Antwort auf B", "u:F3"])
+        for i in 4...5 { _ = try await ask("F\(i)") }; let six = try await ask("F6"); XCTAssertEqual(six.count, 9); XCTAssertEqual(six.first, "u:Board\n\nFrage: B"); XCTAssertEqual(six.last, "u:F6")
+        // the pause begins when the reading of the last answer ends
+        let l = egg.chat.last!, t = l.at; egg.told("etwas anderes", at: t + 500); XCTAssertEqual(egg.chat.last!.at, t); egg.told(l.a, at: t + 60); XCTAssertEqual(egg.before(t + 149).count, 4); XCTAssertEqual(egg.before(t + 151).count, 0); XCTAssertEqual(egg.before(t + 1).count, 0)
         egg.remember("a", "b"); var g = egg.guardian; g.on.toggle(); egg.guardian = g; XCTAssertTrue(egg.chat.isEmpty)
     }
 
@@ -168,6 +170,7 @@ private final class Fake: URLProtocol {
     func testSumsCompareTheSameGoods() { let r = Food.compare([["Migros": 2, "Coop": 3], ["Migros": 5, "Coop": 4], ["Migros": 1]]); XCTAssertFalse(r.demo); XCTAssertEqual(r.items + r.missing, 3); if r.rows.count == 2 { XCTAssertEqual(r.items, 2); XCTAssertEqual(r.rows.map(\.1), [7, 7]) } }
     func testOffersRunOut() { FoodAlly.reset(); defer { FoodAlly.reset() }; let p = { (n: String, to: String, k: Double) in Promo(shop: "Coop", name: n, size: "", chf: 1, was: 2, pct: k, to: to, cat: "Milchprodukte") }; FoodAlly.promos = [p("Butter", "2026-12-26", 50), p("Joghurt", "2026-12-28", 30), p("Vollmilch", "2026-12-28", 20)]; let o = FoodAlly.offers(["Milch"], today: "2026-12-27"); XCTAssertEqual(o.map(\.0.name), ["Vollmilch", "Joghurt"]); XCTAssertEqual(o.map(\.1), [true, false]) }
     func testOddDiscountsAreNotShown() { let x: [String: Any] = ["national": true, "vendorDisplay": "Lidl", "name": "Tomaten", "promoPrice": 1.69, "regularPrice": 12.0, "discountPct": 86.0, "validTo": "2026-12-29"]; XCTAssertNil(FoodAlly.promo(x)?.pct); XCTAssertNil(FoodAlly.promo(x)?.was); XCTAssertEqual(FoodAlly.promo(x.merging(["discountPct": 30.0]) { $1 })?.pct, 30) }
+    func testMapKeyComesInAsText() throws { let old = Secret.get("eggKey"); defer { Secret.set("eggKey", old) }; let k = String(repeating: "a1", count: 24); _ = try Importer.take(text: "EGG_KEY=\(k)\n"); XCTAssertEqual(Plan.key, k); XCTAssertThrowsError(try Importer.take(text: "EGG_KEY=short")) }
     func testKeyComesInAsText() throws { let old = Secret.get("foodallyKey"); defer { Secret.set("foodallyKey", old) }; XCTAssertEqual(try Importer.take(text: "# FoodAlly\nFOODALLY_KEY=abc_123\n"), "FoodAlly-Schlüssel gespeichert"); XCTAssertEqual(Secret.get("foodallyKey"), "abc_123") }
 
     // ---- news, money, trips

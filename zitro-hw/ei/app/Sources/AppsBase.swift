@@ -138,7 +138,7 @@ final class Answer: App {
     init(_ e: Egg, _ q: String, about: String = "", answer: String = "") { self.q = q; self.about = about; a = answer; super.init(e) }
     override var fps: Double { a.isEmpty ? 12 : 4 }
     override func open() { if a.isEmpty { load() } }
-    private func load() { let q = q, plain = about.isEmpty && pics.isEmpty, before = plain ? egg.before(egg.spoke ?? Date()) : []; run { [self] in a = ""; page = 0; let t = try await egg.ask(q, about: about, pics: pics, before: before); if plain, egg.hasAI { egg.remember(q, t) }; guard q == self.q else { return }; a = t; egg.motor.buzz([0.06]); egg.sound.say(t) } }
+    private func load() { let q = q, before = egg.before(egg.spoke ?? Date()); run { [self] in a = ""; page = 0; let t = try await egg.ask(q, about: about, pics: pics, before: before); if egg.hasAI { egg.remember(about.isEmpty ? q : "\(about.prefix(1500))\n\nFrage: \(q)", t) }; guard q == self.q else { return }; a = t; egg.motor.buzz([0.06]); egg.tell(t) } }
     override func draw(_ s: Canvas) {
         let top: CGFloat = pic == nil ? 104 : 184
         if let pic { s.dot(233, 89, 55, C.paper); s.cg.saveGState(); s.cg.addEllipse(in: CGRect(x: 178, y: 34, width: 110, height: 110)); s.cg.clip(); s.image(pic, CGRect(x: 178, y: 34, width: 110, height: 110)); s.cg.restoreGState() }
@@ -152,7 +152,7 @@ final class Answer: App {
     }
     override func next() { page = (page + 1) % max(1, pages) }
     override func swipe(_ dx: Int, _ dy: Int) { page = min(pages - 1, max(0, page - (dy == 0 ? dx : dy))) }
-    override func press() { egg.sound.speaking ? egg.sound.stopTalk() : egg.sound.say(a) }
+    override func press() { egg.sound.speaking ? egg.sound.stopTalk() : egg.tell(a) }
     override func heard(_ t: String) { if about.isEmpty { egg.command(t) } else { q = t; load() } }
     override func close() { egg.sound.stopTalk() }
 }

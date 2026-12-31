@@ -87,4 +87,18 @@ import XCTest
         // somebody else deleted a note while we were away and the board lived on: no copy is offered
         MatiLive.shared = nil; let f = MatiLive.now(egg)!; await until(20, "MATI Mitleser") { f.ready && f.items.count == e.items.count }; let gone = e.items.first { $0.body == "Eins" }!.id; e.stop(); try await Task.sleep(for: .seconds(1)); f.remove(gone); try await Task.sleep(for: .seconds(1)); MatiLive.shared = nil; let g = MatiLive.now(egg)!; await until(20, "MATI lebt weiter") { g.ready && !g.items.isEmpty }; XCTAssertNil(g.copyDay); f.stop(); g.stop(); MatiLive.shared = nil; try await Mati.create(egg); XCTAssertNotEqual(Mati.join, code); let n = MatiLive.now(egg)!; await until(20, "MATI neues Board") { n.ready }; n.stop(); MatiLive.shared = nil; Mati.join = ""
     }
+    /// The shop game with real speech: ORDERS = folder with recordings (say -v Daniel -o …), named place-number, beside each a .txt with what is said. Then a guest really speaks.
+    func testShopSpeech() async throws {
+        guard let dir = ProcessInfo.processInfo.environment["ORDERS"] else { throw XCTSkip("keine Aufnahmen") }
+        Vault.folder = "test"; let b = UserDefaults(suiteName: "test")!; b.removePersistentDomain(forName: "test"); Store.box = b; Egg.testing = false; defer { Egg.testing = true }; let egg = Egg(); egg.timeout = 1e6; egg.net.mode = .wifi; egg.sound.volume = 0.2
+        egg.open("shop"); let a = egg.top as! ShopGame; var good = 0, all = 0, british = (0, 0)
+        for f in try FileManager.default.contentsOfDirectory(atPath: dir).filter({ $0.hasSuffix(".wav") }).sorted() {
+            a.place = [Shop.Place.cafe, .bakery, .market][Int(f.prefix(1))!]; a.stage = .play; egg.sound.tongue = a.tongue; egg.sound.hints = a.hints; let want = try String(contentsOfFile: "\(dir)/\(f.dropLast(4)).txt", encoding: .utf8).trimmingCharacters(in: .whitespacesAndNewlines), raw = try await egg.sound.hear(URL(fileURLWithPath: "\(dir)/\(f)")), t = Shop.likeliest(egg.sound.guesses.isEmpty ? [raw] : egg.sound.guesses, a.place), ok = Shop.hear(t).lines == Shop.hear(want).lines
+            all += 1; good += ok ? 1 : 0; print("LIVE \(ok ? "ok  " : "NEIN") \(f): «\(want)» -> «\(t)» (erste von \(egg.sound.guesses.count): «\(raw)»)"); if f.contains("Daniel") { british.0 += 1; british.1 += ok ? 1 : 0 }
+        }
+        print("LIVE Bestellungen richtig gehört: \(good) von \(all)"); XCTAssertGreaterThanOrEqual(british.1 * 10, british.0 * 7)
+        for w in [true, false] { print("LIVE Stimme \(w ? "Frau" : "Mann"): \(Sound.voice(Speaker(woman: w)).map { "\($0.name) \($0.language)" } ?? "keine")"); XCTAssertEqual(Sound.voice(Speaker(woman: w))?.gender, w ? .female : .male) }
+        a.choose(.cafe, true); a.begin(); XCTAssertTrue(egg.sound.speaking); XCTAssertEqual(a.bubble, .dots); let t0 = Date(); while egg.sound.speaking, -t0.timeIntervalSinceNow < 12 { egg.step(); try await Task.sleep(for: .milliseconds(40)) }; XCTAssertFalse(egg.sound.speaking); print("LIVE Gast sprach \(Date().timeIntervalSince(t0)) s: \(a.sentence)")
+        a.help(); XCTAssertTrue(egg.sound.speaking); egg.home(); XCTAssertFalse(egg.sound.speaking)                             // leaving in the middle of a sentence is quiet at once
+    }
 }

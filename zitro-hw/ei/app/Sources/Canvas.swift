@@ -142,6 +142,15 @@ final class Canvas {
         }()
         im.draw(at: CGPoint(x: x - im.size.width / 2, y: y - im.size.height / 2), blendMode: .normal, alpha: dim ? 0.35 : 1)
     }
+    private static var pics: [String: UIImage] = [:]
+    /// A picture of the app by its name, its longer side `px` wide, scaled once and kept.
+    func pic(_ n: String, _ x: CGFloat, _ y: CGFloat, _ px: CGFloat, dim: Bool = false) {
+        let k = "\(n)\(px)"; if Self.pics[k] == nil, let i = UIImage(named: n) {
+            let z = px / max(i.size.width, i.size.height), f = UIGraphicsImageRendererFormat(), to = CGSize(width: i.size.width * z, height: i.size.height * z); f.scale = 1; f.opaque = false
+            Self.pics[k] = UIGraphicsImageRenderer(size: to, format: f).image { c in c.cgContext.interpolationQuality = .high; i.draw(in: CGRect(origin: .zero, size: to)) }
+        }
+        guard let im = Self.pics[k] else { return }; im.draw(at: CGPoint(x: x - im.size.width / 2, y: y - im.size.height / 2), blendMode: .normal, alpha: dim ? 0.35 : 1)
+    }
     /// Usable width of the circle for a line of text with its baseline at y.
     static func chord(_ y: CGFloat, _ margin: CGFloat, _ px: CGFloat) -> CGFloat {
         let r = 233 - margin; return [y - px * 0.41, y - px * 1.05].map { let d = abs($0 - 233); return d >= r ? 0 : 2 * sqrt(r * r - d * d) }.min()!
@@ -187,11 +196,11 @@ final class Canvas {
     var nextAt: CGFloat { worn ? 116 : 30 }
     var backAt: CGFloat { worn ? 210 : 296 }
     static let u: CGFloat = 0.1275 / (36.35 / 466)
-    func tabs(next: Bool = true, menu: Bool = true, back: Mark = .back, a: Bool = true, live: Bool = false, mic: UIColor = C.btn) {
+    func tabs(next: Bool = true, menu: Bool = true, back: Mark = .back, a: Bool = true, live: Bool = false, mic: UIColor = C.btn, ask: Bool = false) {
         let band = 22 * Self.u, mid = 233 - band / 2
         if next || menu {
             arc(233, nextAt, nextAt + 34, C.tab, band)
-            if next { let p = at(mid, nextAt + (worn && menu ? 25 : 9)); tri(p.x, p.y, 5 * Self.u, "right", C.white) }
+            if next { let p = at(mid, nextAt + (worn && menu ? 25 : 9)); if ask { let q = quiet; quiet = true; text(p.x, p.y + 10, "?", 28, C.white, 700); quiet = q } else { tri(p.x, p.y, 5 * Self.u, "right", C.white) } }
             if menu { let p = at(mid, nextAt + (next ? worn ? 9 : 25 : 17)); for k in [-1, 0, 1] as [CGFloat] { dot(p.x + k * 6.5, p.y + k * 3.9, 2.2, C.white) } }
         }
         if back != .none {

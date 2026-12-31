@@ -40,4 +40,18 @@ import XCTest
         egg.worn = true; Egg.testing = true; l = []; for id in ["Home", "calc", "weather", "departures", "timer", "tasks", "radio", "book", "auth", "chess", "tenor", "food"] { egg.home(); if id != "Home" { egg.open(id) }; l.append(pic()) }
         egg.home(); egg.lay(Quick(egg)); l.append(pic()); egg.lay(nil); egg.open("weather"); egg.keyDown(.b); try await Task.sleep(for: .milliseconds(380)); l.append(pic()); egg.keyUp(.b); egg.keyDown(.c); try await Task.sleep(for: .milliseconds(380)); l.append(pic()); egg.keyUp(.c); egg.lay(Wheel(egg, "Wetter", [Act("🔄", "Neu") {}, Act("📅", "Fünf Tage") {}, Act("🏠", "Start") {}])); l.append(pic()); try sheet(l, "p2-hals", 4)
     }
+    /// The shop game: every place and side, on the table and worn, and all its goods and guests.
+    func testShop() async throws {
+        guard let out = ProcessInfo.processInfo.environment["SHOTS"] else { throw XCTSkip("kein Ordner") }
+        Vault.folder = "test"; let b = UserDefaults(suiteName: "test")!; b.removePersistentDomain(forName: "test"); Store.box = b; Egg.testing = true; let egg = Egg(); var l: [CGImage] = []
+        func pic() { egg.dirty = true; l.append(egg.render()!) }; func o(_ x: (String, Int)...) -> [Shop.Line] { x.map { Shop.Line($0.0, $0.1) } }; func calm() async throws { try await Task.sleep(for: .milliseconds(850)) }
+        for w in [false, true] { egg.worn = w; l = []; egg.home(); egg.open("shop"); let a = egg.top as! ShopGame
+            a.choose(.cafe, true); try await calm(); pic(); a.begin(); a.meet(o(("lemonade", 2), ("cookie", 1), ("hotchocolate", 3))); try await calm(); pic(); a.help(); a.help(); pic(); a.tap(Shop.Good.of("lemonade")); a.tap(Shop.Good.of("lemonade")); a.tap(Shop.Good.of("cookie")); pic(); a.heard("three hot chocolates"); try await calm(); pic()
+            a.choose(.bakery, true); pic(); a.begin(); a.meet(o(("roll", 1), ("cake", 2))); try await calm(); a.heard("two rolls and a pretzel"); try await calm(); pic(); a.heard("Hallo"); try await calm(); pic(); a.choose(.bakery, false); a.begin(); a.meet(o(("croissant", 2), ("bread", 1))); try await calm(); pic(); a.heard("a croissant and a loaf of bread"); try await calm(); pic()
+            a.choose(.market, false); pic(); a.begin(); a.meet(o(("apple", 3), ("milk", 1), ("carrot", 2))); try await calm(); pic(); a.help(); pic(); a.heard("three apples, a bottle of milk and two carrots"); try await calm(); pic(); a.stars = [1, 1, 2, 1, 2]; a.stage = .done; pic(); a.choose(.cafe, false); a.begin(); try await calm(); pic()
+            egg.keyDown(.b); try await Task.sleep(for: .milliseconds(380)); pic(); egg.keyUp(.b); egg.lay(Wheel(egg, "Café", a.more(nil).acts)); pic(); egg.lay(nil); egg.open(Launcher(egg)); pic()
+            let c = 5, z = 466, f = UIGraphicsImageRendererFormat(); f.scale = 1; let rows = (l.count + c - 1) / c
+            try UIGraphicsImageRenderer(size: CGSize(width: c * z, height: rows * z), format: f).image { x in UIColor.darkGray.setFill(); x.fill(CGRect(x: 0, y: 0, width: c * z, height: rows * z)); for (i, p) in l.enumerated() { let r = CGRect(x: i % c * z + 3, y: i / c * z + 3, width: z - 6, height: z - 6); x.cgContext.saveGState(); x.cgContext.addEllipse(in: r); x.cgContext.clip(); UIImage(cgImage: p).draw(in: r); x.cgContext.restoreGState() } }.pngData()!.write(to: URL(fileURLWithPath: "\(out)/shop\(w ? "-worn" : "").png")) }
+        egg.home(); egg.worn = false
+    }
 }

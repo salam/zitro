@@ -38,6 +38,18 @@ Zahnrad › «Daten holen und verbinden»: Importe, Preise, MATI-Board.
 
 - Antennenstandorte des BAKOM (geo.admin.ch) für die Ortung
 
+## Verkäuferlis
+
+Englisch üben an der Theke, wie auf dem Stick ([docs/features/shop.md](../../../docs/features/shop.md)): Café, Bäckerei oder Laden, fünf Gäste oder Einkaufszettel pro Runde, ein Herz für jeden, der auf Anhieb und ohne Bilder stimmt. «Lass uns Verkäuferlis spielen», «Ich will Bäckerei spielen, ich bin die Kundin» oder im Menü.
+
+- **Verkaufen** (hören): Der Gast bestellt auf Englisch. Waren antippen oder sagen («Two lemonades and a cookie»), auch gemischt; antippen auf der Theke nimmt weg; Knopf A oder der grüne Haken gibt sie dem Gast.
+- **Einkaufen** (sprechen): Der Zettel zeigt Bilder, bestellt wird mit der Stimme. Antippen sagt nur das Wort, es bestellt nicht.
+- **«?»** (rechter Knopf oder den Gast antippen): nochmals langsam, beim zweiten Mal in Bildern. Ohne Ton kommen die Bilder sofort.
+- Regeln in `Sources/Shop.swift`, übertragen aus `shop_core.h` samt dessen Tests. Kein KI-Modell. Anders als auf dem Stick: Café statt Limonadenbar (Kaffee statt Apfelsaft), «cupcake» statt «muffin», weil es so aussieht.
+- Bilder: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) von Microsoft (MIT, Lizenz in `Resources/shop`), damit sie auch auf das echte Ei dürfen. Brötli, Milchflasche, heisse Schokolade, Limonade, Orangensaft und Wasser zeichnet `tools/shop_pictures.py` im gleichen Stil.
+- Gehört wird mit der Spracherkennung von iOS auf Englisch, nur während einer Runde. Gemessen im Simulator mit Computerstimmen: 8 von 10 Bestellungen einer britischen Stimme richtig, keine von 3 einer deutschen. Mit Kindern nicht getestet.
+- iOS bringt nur eine britische Männerstimme mit. Für Frauen und Kinder spricht die irische oder australische, bis in den iOS-Einstellungen eine britische Frauenstimme geladen ist.
+
 ## Was simuliert ist
 
 - **Ortung aus Funkzellen:** «Wo bin ich?», Wetter und Haltestellen nehmen ohne GPS den Ort aus Funkzellen. iOS zeigt Apps die echten Zellen nicht. Die App rechnet darum aus dem Ort des iPhones und den echten Antennen, was das Modem hören würde (`Sources/Cells.swift`), und schätzt daraus den Ort wie später ein Server. Der Kreis fasst den wahren Ort in etwa drei bis vier von fünf Fällen. Gerechnet, nicht gemessen: Mitte rund 100 m daneben in Zürich, 500 m in Aarau, 2 km in den Bergen. Die Karte zeigt das geschätzte Zentrum, den Kreis und die nächste Adresse («nahe …», sobald der Kreis grösser als 50 m ist). Die Karte zeichnet zitro.spot wie für das echte Gerät, im Stil der Landeskarte ([docs/EGG_LOCATION.md](../../../docs/EGG_LOCATION.md)); dafür braucht die App einen Schlüssel (`EGG_KEY=…` einfügen, er liegt im Schlüsselbund) und schickt den angezeigten Ort an zitro.spot, gespeichert wird er dort nicht. Ohne Schlüssel, im Ausland oder wenn der Server schweigt, springt Apples Karte ein. Die Adresse kommt von Apple. Der Server kann auch WLAN-Ortung, die iOS Apps nicht erlaubt. Ausserhalb der Schweiz ein 2-km-Raster. Für das echte Gerät braucht es ein Verzeichnis mit Zellnummern (zum Beispiel OpenCelliD), das BAKOM nennt keine.

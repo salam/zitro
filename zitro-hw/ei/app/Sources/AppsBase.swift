@@ -37,6 +37,7 @@ import MapKit
         Entry(id: "ride", name: "Taxi", emoji: "🚕", group: "Unterwegs", words: ["taxi", "uber"]) { Ride($0) },
         Entry(id: "hotspot", name: "Hotspot", emoji: "📶", group: "Unterwegs", words: ["hotspot"]) { Hotspot($0) },
         Entry(id: "bank", name: "Banky", emoji: "🦉", group: "Mehr", words: ["banky", "geld", "ausgaben"]) { BankMonth($0) },
+        Entry(id: "shop", name: "Verkäuferlis", emoji: "🧁", group: "Mehr", words: ["verkäuferlis"]) { ShopGame($0) },
         Entry(id: "chess", name: "Schach", emoji: "♟️", group: "Mehr", words: ["schach"]) { Chess($0) },
     ]
     /// Nothing behind these but a drawing: the study list still shows them, the menu does not.
@@ -49,6 +50,7 @@ extension Egg {
     private func may(_ id: String) -> Bool { let ok = Catalog.all.first { $0.id == id }.map { Catalog.allowed($0, guardian) } ?? true; if !ok { note("Gesperrt") }; return ok }
     func command(_ text: String) {
         let t = text.lowercased(), w = Words.list(t); func has(_ s: String...) -> Bool { s.contains { t.contains($0) } }
+        if let p = Shop.wish(text) { let a = ShopGame(self); open(a, id: "shop"); a.choose(p.place, p.sells); return }
         if has("wo bin ich", "wo sind wir", "wo bist du") { open("where"); return }
         if has("erinner"), Words.when(text) != nil { let a = Reminder(self); open(a, id: "reminder"); a.heard(text); return }
         if has("weck"), Words.time(t) != nil { let a = AlarmApp(self); open(a, id: "alarm"); a.heard(text); return }

@@ -1,5 +1,9 @@
 # Release Notes
 
+## Thu 31 Dec, 2026
+
+- **Install Zitro 1.5 is ready**: plug in your Plus2 or StickS3 and install again, with the Mac installer or on zitro.spot/install.html. You get the full spoken answers and the safer connection. Your WiFi and settings stay.
+
 ## Wed 30 Dec, 2026
 
 - **Zitro finishes its sentences**: spoken answers no longer stop after 4 seconds. Double-click, ask, and hear the whole answer, on the Plus2 and the StickS3.

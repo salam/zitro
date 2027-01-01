@@ -1,0 +1,5 @@
+atlas.bin, names.json: Natural Earth 5.1.2 (naturalearthdata.com), public domain.
+earth.jpg: NASA/Goddard Space Flight Center Scientific Visualization Studio, "The Blue Marble", public domain.
+sun, mercury, venus, moon, mars, jupiter, saturn, uranus, neptune (.jpg) and ring.png: Solar System Scope
+(solarsystemscope.com/textures), Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Changed: made smaller, the ring cut to one line. Made with tools/atlas_data.py.

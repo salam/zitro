@@ -13,6 +13,7 @@ Alles ist in Swift nachgebaut, die Firmware läuft nicht mit.
 | Links (C) | zurück | Startbild (auf dem Startbild: zuletzt benutzt) |
 | Beide oben | Schnellzugriff: Ton, Netz, 5 Minuten, Sperren | Sperren |
 | Finger auf dem Glas | antippen | Rad mit dem, was hier passt |
+| Zwei Finger auf der Karte | zoomen | |
 
 Schieber unten links: Mikrofon bleibt an. Nach einer Pause weckt der erste Druck nur auf.
 Beim Zeichnen wechseln die Seitenknöpfe die Farbe.
@@ -49,6 +50,18 @@ Englisch üben an der Theke, wie auf dem Stick ([docs/features/shop.md](../../..
 - Bilder: [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) von Microsoft (MIT, Lizenz in `Resources/shop`), damit sie auch auf das echte Ei dürfen. Brötli, Milchflasche, heisse Schokolade, Limonade, Orangensaft und Wasser zeichnet `tools/shop_pictures.py` im gleichen Stil.
 - Gehört wird mit der Spracherkennung von iOS auf Englisch, nur während einer Runde. Gemessen im Simulator mit Computerstimmen: 8 von 10 Bestellungen einer britischen Stimme richtig, keine von 3 einer deutschen. Mit Kindern nicht getestet.
 - iOS bringt nur eine britische Männerstimme mit. Für Frauen und Kinder spricht die irische oder australische, bis in den iOS-Einstellungen eine britische Frauenstimme geladen ist.
+
+## Karte, Weltkugel und Planeten
+
+«Wo bin ich?» lässt sich in einem Zug zoomen: Strasse, Schweiz, Europa, Weltkugel, Mond, Sonnensystem, und dort in jeden Planeten hinein.
+
+- **Zoomen:** zwei Finger auf dem Glas (auch wenn einer daneben aufsetzt), der Schieber am rechten Rand oder zweimal tippen. Ein Finger verschiebt und dreht. Links klicken führt zurück zum eigenen Ort.
+- **Sagen:** «Zeig mir die Weltkugel», «Planeten», «Flieg zum Saturn», «näher», «weiter weg», «zu mir». Knopf A liest vor, was man sieht.
+- **Echtes Ei:** Der Berührungschip CHSC6417 kann laut Hersteller höchstens zwei Finger, bei kleinen Bildschirmen ist ab Werk nur einer eingeschaltet. Vor der Bestellung Panox nach Zweifinger-Firmware fragen; sonst bleiben Schieber und Doppeltippen.
+- **Bilder nach Abstand** (`Sources/Zoom.swift`): bis 169 m pro Pixel die Strassenkarte vom Server, dann ein eigener Atlas (`Sources/Atlas.swift`, ohne Netz), ab etwa 6 km pro Pixel das Erdbild der NASA mit Tag und Nacht von jetzt.
+- **Planeten** (`Sources/Planets.swift`): Sie stehen, wo sie heute sind, gerechnet mit den Bahnen des JPL und gegen JPL Horizons geprüft (31. Dezember 2026, unter 0,4 % daneben). Bis zum Mars stimmen die Abstände untereinander, weiter aussen sind sie zusammengeschoben. Grössen, der Abstand des Mondes und die Drehung der Planeten stimmen nicht. Zahlen: NASA Planetary Fact Sheet.
+- **Quellen:** Natural Earth (gemeinfrei), NASA Blue Marble (gemeinfrei), Solar System Scope (CC BY 4.0, Nennung nötig, auch auf dem Gerät), siehe `Resources/atlas/SOURCES.txt`. `tools/atlas_data.py` baut alles neu. Umstrittene Gebiete innerhalb eines Landes bekommen wie auf dem Stick keinen Namen.
+- **Daten:** Jeder neue Ausschnitt der Strassenkarte ist eine Anfrage (30 bis 110 KB); der Server erlaubt 600 am Tag.
 
 ## Was simuliert ist
 

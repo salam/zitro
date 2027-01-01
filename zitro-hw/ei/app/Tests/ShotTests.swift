@@ -34,11 +34,26 @@ import XCTest
             try im.pngData()!.write(to: URL(fileURLWithPath: "\(out)/\(n).png")) }
         func pic() -> CGImage { egg.dirty = true; return egg.render()! }
         egg.command("Wo bin ich"); let w = egg.top as! Where; for _ in 0..<200 where w.fix == nil || w.busy { egg.step(); try await Task.sleep(for: .milliseconds(100)) }; print("LIVE Ort: \(w.line), \(w.fix?.cells.count ?? 0) Zellen, daneben \(egg.place.off.map { Where.far($0) } ?? "?"), \(w.stops.prefix(3))"); XCTAssertNotNil(w.fix)
-        print("LIVE Zentrum: \(w.middle), Karte: \(w.plan.map { "\($0.at) \($0.perMeter)" } ?? "keine")"); XCTAssertEqual(w.plan?.swiss, key != nil); XCTAssertTrue(w.street.contains { $0.isNumber }, w.street)
-        var l = [pic()]; for _ in 0..<3 { w.next(); l.append(pic()) }; w.page = 0; egg.worn = true; _ = pic(); if key != nil { for _ in 0..<80 where w.plan?.at.y != 268 { try await Task.sleep(for: .milliseconds(100)) }; XCTAssertEqual(w.plan?.at.y, 268) }; l.append(pic()); egg.worn = false; _ = pic(); try await Task.sleep(for: .seconds(2))
-        for r in [2000.0, 12, 450] { w.fix!.radius = r; w.plan = try await Plan.make(w.fix!.place.coordinate, r); l.append(pic()) }; try sheet(l, "p1-ort", 4)
+        func map() async throws { for _ in 0..<100 { egg.step(); try await Task.sleep(for: .milliseconds(100)); if !w.zoom.moving, !w.zoom.loading, let p = w.plan, abs(p.metres / w.zoom.metres - 1) < 0.1 { return } } }
+        try await map(); print("LIVE Zentrum: \(w.middle), Karte: \(w.plan.map { "\($0.at) \($0.metres) m" } ?? "keine")"); XCTAssertEqual(w.plan?.swiss, key != nil); XCTAssertTrue(w.street.contains { $0.isNumber }, w.street)
+        var l = [pic()]; for _ in 0..<3 { w.next(); l.append(pic()) }; w.page = 0; egg.worn = true; try await map(); l.append(pic()); egg.worn = false; try await map()
+        for r in [2000.0, 12, 450] { w.fix!.radius = r; w.found(w.fix!); try await map(); l.append(pic()) }; try sheet(l, "p1-ort", 4)
         egg.worn = true; Egg.testing = true; l = []; for id in ["Home", "calc", "weather", "departures", "timer", "tasks", "radio", "book", "auth", "chess", "tenor", "food"] { egg.home(); if id != "Home" { egg.open(id) }; l.append(pic()) }
         egg.home(); egg.lay(Quick(egg)); l.append(pic()); egg.lay(nil); egg.open("weather"); egg.keyDown(.b); try await Task.sleep(for: .milliseconds(380)); l.append(pic()); egg.keyUp(.b); egg.keyDown(.c); try await Task.sleep(for: .milliseconds(380)); l.append(pic()); egg.keyUp(.c); egg.lay(Wheel(egg, "Wetter", [Act("🔄", "Neu") {}, Act("📅", "Fünf Tage") {}, Act("🏠", "Start") {}])); l.append(pic()); try sheet(l, "p2-hals", 4)
+    }
+    /// The way from the street to the planets and each of them.
+    func testZoom() async throws {
+        guard let out = ProcessInfo.processInfo.environment["SHOTS"] else { throw XCTSkip("kein Ordner") }
+        Vault.folder = "test"; let b = UserDefaults(suiteName: "test")!; b.removePersistentDomain(forName: "test"); Store.box = b; Egg.testing = false; defer { Egg.testing = true }; let egg = Egg(); egg.timeout = 1e6; egg.net.mode = .lte; egg.silent = true; let old = Secret.get("eggKey"), key = ProcessInfo.processInfo.environment["EGG_KEY"]; Secret.set("eggKey", key); defer { Secret.set("eggKey", old) }
+        func sheet(_ l: [CGImage], _ n: String, _ cols: Int) throws { let w = 330.0, rows = (l.count + cols - 1) / cols, f = UIGraphicsImageRendererFormat(); f.scale = 1
+            let im = UIGraphicsImageRenderer(size: CGSize(width: w * Double(cols), height: w * Double(rows)), format: f).image { c in UIColor.darkGray.setFill(); c.fill(CGRect(x: 0, y: 0, width: w * Double(cols), height: w * Double(rows))); for (i, p) in l.enumerated() { let r = CGRect(x: Double(i % cols) * w + 5, y: Double(i / cols) * w + 5, width: w - 10, height: w - 10); c.cgContext.saveGState(); c.cgContext.addEllipse(in: r); c.cgContext.clip(); UIImage(cgImage: p).draw(in: r); c.cgContext.restoreGState() } }
+            try im.pngData()!.write(to: URL(fileURLWithPath: "\(out)/\(n).png")) }
+        func pic() -> CGImage { egg.dirty = true; return egg.render()! }
+        egg.command("Wo bin ich"); let w = egg.top as! Where; for _ in 0..<200 where w.fix == nil || w.busy { egg.step(); try await Task.sleep(for: .milliseconds(100)) }; XCTAssertNotNil(w.fix); w.fix!.radius = 450; w.found(w.fix!)
+        func map() async throws { for _ in 0..<60 { egg.step(); try await Task.sleep(for: .milliseconds(100)); if !w.zoom.moving, !w.zoom.loading, let p = w.plan, abs(p.metres / w.zoom.metres - 1) < 0.1 { return } } }
+        // the whole way out, both sides of every change of picture
+        let first = w.start.z; var l: [CGImage] = []; for z in [first, 5.5, 7, 8.2, 8.6, 8.9, 9.5, 11, 12, 13, 13.8, 14.6, 15.4, 16.2, 17, 17.8, 18.6, 19.4, 20.3, 21, 21.7, 22.5, 23.2, 24] { var c = w.start; c.z = z; w.zoom.fly(c); w.zoom.step(late: 9); w.zoom.touch(false); if w.zoom.street { try await map() }; l.append(pic()) }; try sheet(l, "p3-zoom", 6)
+        l = []; for b in Body.allCases { w.zoom.fly(.body(b)); for _ in 0..<3 { w.zoom.step(late: 9) }; l.append(pic()) }; egg.worn = true; l.append(pic()); w.zoom.fly(.planets); w.zoom.step(late: 9); l.append(pic()); egg.worn = false; try sheet(l, "p4-planeten", 6); _ = w.back()
     }
     /// The shop game: every place and side, on the table and worn, and all its goods and guests.
     func testShop() async throws {

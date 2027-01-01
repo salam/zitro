@@ -64,36 +64,47 @@ struct Fix: Codable {
     }
 }
 
-/// A street map around a place, and where on it the place lies: the one zitro.spot draws for the real egg, in the look of the Swiss national map (docs/EGG_LOCATION.md).
+/// A street map and the place in its middle: the one zitro.spot draws for the real egg, in the look of the Swiss national map (docs/EGG_LOCATION.md).
 /// Apple's map stands in abroad, without the key or when the server is silent.
-struct Plan { let image: UIImage, at: CGPoint, perMeter: CGFloat, swiss: Bool
-    static let server = "https://zitro.spot/api/map.php"
+struct Plan { let image: UIImage, at: CGPoint, lat: Double, lon: Double, metres: Double, swiss: Bool
+    static let server = "https://zitro.spot/api/map.php", closest = 40.0 / 118, widest = 20_000.0 / 118       // metres for one pixel
     static var key: String? { Secret.get("eggKey") }
-    /// `y`: how far down the place goes, so that the picture fills the round screen.
-    @MainActor static func make(_ p: CLLocationCoordinate2D, _ radius: Double, y: CGFloat = 196) async throws -> Plan { if let k = key, let s = try? await drawn(p, radius, y, k) { return s }; return try await apple(p, radius) }
-    static func drawn(_ p: CLLocationCoordinate2D, _ radius: Double, _ y: CGFloat, _ key: String) async throws -> Plan {
-        var q = URLRequest(url: URL(string: server)!, timeoutInterval: 15); q.httpMethod = "POST"; q.setValue(key, forHTTPHeaderField: "X-Zitro-Egg"); q.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        q.httpBody = try JSONSerialization.data(withJSONObject: ["lat": p.latitude, "lon": p.longitude, "radius": radius, "y": Int(y)]); let (d, a) = try await URLSession.shared.data(for: q), h = a as? HTTPURLResponse
-        guard h?.statusCode == 200, let i = UIImage(data: d), let m = Double(h?.value(forHTTPHeaderField: "X-Metres-Per-Pixel") ?? ""), m > 0 else { throw EggError.server(h?.statusCode ?? 0) }
-        return Plan(image: i, at: CGPoint(x: 233, y: y), perMeter: 1 / m, swiss: true)
+    /// Where the server has tiles without holes, as in map_lib.php.
+    static func covers(_ p: CLLocationCoordinate2D) -> Bool { p.latitude >= 45.7 && p.latitude <= 47.95 && p.longitude >= 5.8 && p.longitude <= 10.65 }
+    @MainActor static func make(_ p: CLLocationCoordinate2D, metres: Double) async throws -> Plan { let m = max(closest, min(widest, metres)); 
+        if let k = key, covers(p) { for i in 0..<3 { do { return try await drawn(p, m, k) } catch EggError.server(503) where i < 2 { try await Task.sleep(for: .milliseconds(1500)) } catch { break } } }      // the host says «busy» now and then, and is not a moment later
+        return try await apple(p, m)
     }
-    @MainActor private static func apple(_ p: CLLocationCoordinate2D, _ radius: Double) async throws -> Plan {
-        let o = MKMapSnapshotter.Options(), m = max(radius, 40) / 118; o.size = CGSize(width: 466, height: 580); o.traitCollection = UITraitCollection { $0.displayScale = 1; $0.userInterfaceStyle = .light }
+    static func drawn(_ p: CLLocationCoordinate2D, _ metres: Double, _ key: String) async throws -> Plan {
+        var q = URLRequest(url: URL(string: server)!, timeoutInterval: 15); q.httpMethod = "POST"; q.setValue(key, forHTTPHeaderField: "X-Zitro-Egg"); q.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        q.httpBody = try JSONSerialization.data(withJSONObject: ["lat": p.latitude, "lon": p.longitude, "radius": metres * 118, "y": 233]); let (d, a) = try await URLSession.shared.data(for: q), h = a as? HTTPURLResponse
+        guard h?.statusCode == 200, let i = UIImage(data: d), let m = Double(h?.value(forHTTPHeaderField: "X-Metres-Per-Pixel") ?? ""), m > 0 else { throw EggError.server(h?.statusCode ?? 0) }
+        return Plan(image: i, at: CGPoint(x: 233, y: 233), lat: p.latitude, lon: p.longitude, metres: m, swiss: true)
+    }
+    @MainActor private static func apple(_ p: CLLocationCoordinate2D, _ m: Double) async throws -> Plan {
+        let o = MKMapSnapshotter.Options(); o.size = CGSize(width: 466, height: 580); o.traitCollection = UITraitCollection { $0.displayScale = 1; $0.userInterfaceStyle = .light }
         o.region = MKCoordinateRegion(center: p, latitudinalMeters: m * 580, longitudinalMeters: m * 466); let c = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .default); c.pointOfInterestFilter = .excludingAll; o.preferredConfiguration = c
-        let s = try await MKMapSnapshotter(options: o).start(), a = s.point(for: p), b = s.point(for: CLLocationCoordinate2D(latitude: p.latitude + 100 / 110_574, longitude: p.longitude)); return Plan(image: s.image, at: a, perMeter: (a.y - b.y) / 100, swiss: false)
+        let s = try await MKMapSnapshotter(options: o).start(), a = s.point(for: p), b = s.point(for: CLLocationCoordinate2D(latitude: p.latitude + 100 / 110_574, longitude: p.longitude)); return Plan(image: s.image, at: a, lat: p.latitude, lon: p.longitude, metres: 100 / (a.y - b.y), swiss: false)
     }
 }
 
-/// «Wo bin ich?»: what the towers say on a map, with the honest circle around it and the address nearest to its middle.
+/// «Wo bin ich?»: what the towers say on a map, with the honest circle around it and the address nearest to its middle. Two fingers, the slider on the rim or two taps
+/// zoom, out to the globe and on to the planets.
 final class Where: App {
-    var fix: Fix?, plan: Plan?, street = "", town = "", stops: [String] = [], page = 0, busy = false, demo = false
-    private var turned: CGFloat = 0
-    override var fps: Double { busy ? 6 : 1 }
+    var fix: Fix?, street = "", town = "", stops: [String] = [], page = 0, busy = false, demo = false
+    private(set) lazy var zoom = Zoom(egg)
+    var plan: Plan? { zoom.shots.last }
+    private var worn = false, grab = 0, from = CGPoint.zero, last = CGPoint.zero, apart = 1.0, slid = false, lastTap = (Date.distantPast, CGPoint.zero)
+    override var fps: Double { page == 0 && zoom.moving ? 30 : busy || zoom.loading ? 6 : 1 }
     override func open() { if !demo, !Egg.testing { load() } }
+    override func tick() { if page == 0 { if worn != egg.worn { worn = egg.worn; if fix != nil { let a = zoom.away; zoom.home = start; if !a { zoom.goHome(start, fly: false) } } }; let m = zoom.moving; zoom.step(); if m { egg.dirty = true } } }
+    /// The view that opens: the circle fills half the screen and the place leaves room for the address.
+    var start: Zoom.Cam { guard let f = fix else { return Zoom.Cam() }; let m = max(40, min(20_000, f.radius)) / 118; return Zoom.Cam(lat: f.lat + (spot - 233) * m / Gaze.earth * 180 / .pi, lon: f.lon, z: Zoom.level(m)) }
+    /// A new place: the view follows, unless the user is elsewhere.
+    func found(_ f: Fix) { fix = f; worn = egg.worn; let a = zoom.away; zoom.home = start; if !a { zoom.goHome(start, fly: false) } }
     private func load() {
-        busy = true; run { [self] in defer { busy = false }; let l = await egg.place.here(fresh: true); guard !egg.place.denied else { throw EggError.blocked }; fix = egg.place.gps ? Fix(lat: l.coordinate.latitude, lon: l.coordinate.longitude, radius: max(10, l.horizontalAccuracy), at: Date(), cells: []) : egg.place.fix; guard fix != nil else { throw EggError.offline }; let m = (try? await MKReverseGeocodingRequest(location: CLLocation(latitude: l.coordinate.latitude, longitude: l.coordinate.longitude))?.mapItems)?.first      // the bare point: told the accuracy, Apple leaves the house number out
+        busy = true; run { [self] in defer { busy = false }; let l = await egg.place.here(fresh: true); guard !egg.place.denied else { throw EggError.blocked }; fix = egg.place.gps ? Fix(lat: l.coordinate.latitude, lon: l.coordinate.longitude, radius: max(10, l.horizontalAccuracy), at: Date(), cells: []) : egg.place.fix; guard let f = fix else { throw EggError.offline }; found(f); let m = (try? await MKReverseGeocodingRequest(location: CLLocation(latitude: l.coordinate.latitude, longitude: l.coordinate.longitude))?.mapItems)?.first      // the bare point: told the accuracy, Apple leaves the house number out
             town = m?.addressRepresentations?.cityName ?? "Hier"; street = Self.street(m?.address?.shortAddress, town)
-            plan = try? await Plan.make(l.coordinate, fix!.radius, y: spot); if let d = plan?.image.jpegData(compressionQuality: 0.7) { try await egg.net.connect("zitro"); try await egg.net.pay(d.count) }; egg.dirty = true
             let j = try await egg.net.json("https://transport.opendata.ch/v1/locations?type=station&x=\((l.coordinate.latitude * 1000).rounded() / 1000)&y=\((l.coordinate.longitude * 1000).rounded() / 1000)", asText: 400)
             stops = (j["stations"] as? [[String: Any]] ?? []).filter { $0["id"] is String }.compactMap { $0["name"] as? String } }
     }
@@ -106,17 +117,48 @@ final class Where: App {
     var middle: String { guard let f = fix else { return "" }; return String(format: "%.5f, %.5f", locale: Locale(identifier: "en_US_POSIX"), f.lat, f.lon) }
     var line: String { guard let f = fix else { return "" }; return "\(street.isEmpty ? "" : address + ", ")\(town), auf etwa \(Self.far(f.radius)) genau" }
     override func draw(_ s: Canvas) {
+        if page == 0, zoom.free { chart(s); return }
         guard let f = fix else { s.emo(233, 150, "📍", 70); s.para(busy ? "Funkzellen hören …" : egg.place.denied ? "Das iPhone gibt den Ort nicht frei." : "Noch kein Ort. Knopf drücken.", 32, C.white, 500, y: 240); s.tabs(next: false); return }
-        switch page { case 1: map(s, f); case 2: list(s, f); case 3: near(s); default: if let p = plan { chart(s, f, p) } else { map(s, f) } }; s.tabs(next: true)
+        switch page { case 1: map(s, f); case 2: list(s, f); case 3: near(s); default: chart(s); return }; s.tabs(next: true)
     }
     /// Where the place lies on the screen; around the neck the address is at the top.
     private var spot: CGFloat { egg.worn ? 268 : 196 }
-    private func chart(_ s: Canvas, _ f: Fix, _ p: Plan) {
-        if p.swiss, p.at.y != spot, turned != spot { turned = spot; Task { let y = spot; if let n = try? await Plan.make(f.place.coordinate, f.radius, y: y) { plan = n; egg.dirty = true } } }      // now worn, or no longer
-        let top: CGFloat = egg.worn ? 60 : 322, o = CGPoint(x: 233, y: spot), r = max(12, f.radius * p.perMeter); s.image(p.image, CGRect(x: o.x - p.at.x, y: o.y - p.at.y, width: p.image.size.width, height: p.image.size.height))
-        s.dot(o, r, C.btn.withAlphaComponent(0.20)); s.arc(r, 0, 360, C.btn, 3, centre: o); s.dot(o, 13, C.white); s.dot(o, 9, C.btn)
-        s.rect(233 - 158, top, 233 + 158, top + 82, UIColor(white: 0, alpha: 0.78), 24); s.text(233, top + 34, address, 30, C.white, 600, fit: 290)
-        let t = Self.ago(f.at); s.text(233, top + 68, (street.isEmpty ? "" : town + "  ") + (f.rough ? "grob " : "") + "± \(Self.far(f.radius))" + (t.isEmpty ? "" : ", \(t)"), 26, C.acc, 600, fit: 280)
+    private func chart(_ s: Canvas) {
+        let g = zoom.gaze, away = zoom.away, top: CGFloat = egg.worn ? 60 : 322, box = CGRect(x: 75, y: top, width: 316, height: 82); let me = fix.flatMap { g.screen($0.lat, $0.lon) }; zoom.draw(s, taken: [box] + (me.map { [CGRect(x: $0.x - 13, y: $0.y - 4, width: 26, height: 17)] } ?? []))
+        if let f = fix, zoom.cam.body == .earth, g.r > 110, zoom.cam.z < Zoom.leaves, let o = g.screen(f.lat, f.lon) {
+            let r = f.radius / g.metres; if r > 15, r < 900 { s.dot(o, r, C.btn.withAlphaComponent(0.20)); s.arc(r, 0, 360, C.btn, 3, centre: o) }; s.dot(o, 13, C.white); s.dot(o, 9, C.btn)
+        }
+        func sign(_ a: String, _ b: String) { s.rect(box.minX, box.minY, box.maxX, box.maxY, UIColor(white: 0, alpha: 0.78), 24); s.text(233, top + 34, a, 30, C.white, 600, fit: 290); s.text(233, top + 68, b, 26, C.acc, 600, fit: 280) }
+        if !away, let f = fix { let t = Self.ago(f.at); sign(address.isEmpty ? "Hier" : address, (street.isEmpty ? "" : town + "  ") + (f.rough ? "grob " : "") + "± \(Self.far(f.radius))" + (t.isEmpty ? "" : ", \(t)")) }
+        else if zoom.inSpace { let y: CGFloat = egg.worn ? 54 : 374; s.rect(143, y, 323, y + 36, UIColor(white: 0, alpha: 0.7), 18); s.text(233, y + 26, "Planeten heute", 24, C.acc, 600) }
+        else if g.r < 233 { sign(zoom.cam.body.name, zoom.cam.body.line(zoom.now)) }
+        let a = arc; s.arc(221, a, a + 52, UIColor(white: 0, alpha: 0.45), 13); s.arc(219, a, a + 52, rgb(150, 156, 168), 9); s.dot(at(214.5, a + 52 * (1 - zoom.part)), 15, C.ink); s.dot(at(214.5, a + 52 * (1 - zoom.part)), 13, C.acc); s.tabs(next: true)
+    }
+    /// The slider: closest at its upper end. Worn, the next button lies further down.
+    private var arc: CGFloat { egg.worn ? 56 : 72 }
+    private func angle(_ p: CGPoint) -> CGFloat { atan2(p.x - 233, 233 - p.y) * 180 / .pi }
+    private var live: Bool { page == 0 && (fix != nil || zoom.free) }
+    override func drag(_ d: Drag) -> Bool {
+        guard live else { return false }
+        switch d {
+        case .began(let p): from = p; last = p; slid = false; let a = angle(p); grab = hypot(p.x - 233, p.y - 233) > 178 && a > arc - 9 && a < arc + 61 ? 1 : 2
+        case .moved(let p): if hypot(p.x - from.x, p.y - from.y) > 12, !slid { slid = true; last = p }; guard slid || grab == 1 else { return true }; zoom.touch(true); if grab == 1 { zoom.part = max(0, min(1, 1 - (angle(p) - arc) / 52)) } else if grab == 2 { zoom.pan(p.x - last.x, p.y - last.y) }; last = p
+        case .ended(let p): let g = grab; grab = 0; zoom.touch(false); if slid { return true }; if g == 1 { zoom.part = max(0, min(1, 1 - (angle(p) - arc) / 52)); return true }; if g == 2 { tapped(p) }
+        }
+        return true
+    }
+    /// The finger stayed and became a long touch.
+    override func drop() { grab = 0; zoom.touch(false) }
+    private func tapped(_ p: CGPoint) {
+        if let (b, q, r) = zoom.other, hypot(p.x - q.x, p.y - q.y) < max(34, r + 12) { zoom.fly(.body(b)); return }
+        if zoom.inSpace { if let b = zoom.nearest(p, within: 34) { zoom.fly(.body(b)) }; return }
+        let two = -lastTap.0.timeIntervalSinceNow < 0.4 && hypot(p.x - lastTap.1.x, p.y - lastTap.1.y) < 50; lastTap = (two ? .distantPast : Date(), p); if two { zoom.zoom(-2, at: p) }
+    }
+    /// Two fingers: what lies between them stays there, and the zoom runs a little ahead of the fingers, or it would take ten pinches to the globe.
+    override func pinch(_ d: Pinch) -> Bool {
+        guard live else { return false }
+        switch d { case .began(let m, let w): grab = 0; last = m; apart = max(20, w); zoom.touch(true); case .moved(let m, let w): zoom.touch(true); zoom.zoom(-1.6 * log2(max(20, w) / apart), at: last, to: m); last = m; apart = max(20, w); case .ended: zoom.touch(false) }
+        return true
     }
     /// The heard towers around the estimate.
     private func map(_ s: Canvas, _ f: Fix) {
@@ -138,6 +180,15 @@ final class Where: App {
         for (i, n) in stops.prefix(4).enumerated() { let y = 160 + CGFloat(i) * 62; s.rect(60, y - 38, 406, y + 16, C.dark, 26); s.text(233, y, n, 28, C.white, 500, fit: 310); s.hit(CGRect(x: 60, y: y - 40, width: 346, height: 60), id: i) { [egg] in let d = Departures(egg); d.stop = n; egg.open(d, id: "departures") } }
     }
     override func next() { page = (page + 1) % 4 }
-    override func press() { if fix == nil { if !busy { load() } } else { egg.sound.say("Du bist ungefähr hier: \(line).") } }
-    override func more(_ i: Int?) -> More { More(title: town.isEmpty ? "Ort" : town, acts: [Act("🔄", "Neu suchen") { [self] in page = 0; load() }, Act("🚉", "Haltestellen") { [self] in page = 3 }, Act("📶", "Zellen") { [self] in page = 1 }], text: line) }
+    override func back() -> Bool { guard page == 0, zoom.away, zoom.home != nil else { return false }; zoom.fly(start, free: false); return true }
+    override func press() { if page == 0, zoom.free, zoom.inSpace || zoom.gaze.r < 233 { if egg.sound.speaking { egg.sound.stopTalk(); return }; egg.sound.say(zoom.inSpace ? "Das sind die acht Planeten, so wie sie heute um die Sonne stehen. Grössen und Abstände sind nicht massstäblich. Tippe auf einen." : zoom.cam.body.speech(zoom.now)); return }; if fix == nil { if !busy { load() } } else { egg.sound.say("Du bist ungefähr hier: \(line).") } }
+    override func more(_ i: Int?) -> More {
+        if page == 0, zoom.free, zoom.away { return More(title: zoom.inSpace ? "Sonnensystem" : zoom.cam.body.name, acts: [Act("📍", "Zu mir") { [self] in if fix == nil { load() } else { zoom.fly(start, free: false) } }, Act("🌍", "Weltkugel") { [self] in zoom.fly(.globe) }, Act("🪐", "Planeten") { [self] in zoom.fly(.planets) }], common: false) }
+        return More(title: town.isEmpty ? "Ort" : town, acts: [Act("🔄", "Neu suchen") { [self] in page = 0; load() }, Act("🌍", "Weltkugel") { [self] in page = 0; zoom.fly(.globe) }, Act("🪐", "Planeten") { [self] in page = 0; zoom.fly(.planets) }], text: line)
+    }
+    override func heard(_ t: String) {
+        let q = t.lowercased(); if let w = Body.wish(t) { page = 0; zoom.fly(w); return }
+        if live, q.firstMatch(of: /^(näher|zoom rein|rein ?zoomen|grösser|größer)/) != nil { zoom.zoom(-2, at: CGPoint(x: 233, y: 233)); return }; if live, q.firstMatch(of: /^(weiter weg|zoom raus|raus ?zoomen|kleiner)/) != nil { zoom.zoom(2, at: CGPoint(x: 233, y: 233)); return }
+        if fix != nil, q.contains("wo bin ich") || q.contains("zu mir") { page = 0; zoom.fly(start, free: false); return }; super.heard(t)
+    }
 }

@@ -88,7 +88,7 @@ struct EggFace: UIViewRepresentable {
 final class EggView: UIView {
     let egg: Egg, glass = CALayer(), shell = CALayer(); private var glow: UIColor?, link: CADisplayLink?, roles: [UITouch: Role] = [:], look = ""
     var mm: CGFloat = 6 { didSet { if mm != oldValue { setNeedsLayout() } } }
-    enum Role: Equatable { case key(Key), glass, slide, none }
+    enum Role: Equatable { case key(Key), glass, pinch, slide, none }
     init(_ e: Egg) {
         egg = e; super.init(frame: .zero); isMultipleTouchEnabled = true; layer.addSublayer(shell); layer.addSublayer(glass); glass.masksToBounds = true; glass.backgroundColor = UIColor.black.cgColor
         glass.magnificationFilter = .linear; glass.minificationFilter = .trilinear; glass.actions = ["contents": NSNull(), "bounds": NSNull(), "position": NSNull(), "transform": NSNull(), "hidden": NSNull(), "cornerRadius": NSNull(), "anchorPoint": NSNull()]; glass.allowsEdgeAntialiasing = true; shell.actions = glass.actions
@@ -110,7 +110,7 @@ final class EggView: UIView {
     private var spin: (from: CGFloat, to: CGFloat, since: Date)?, grip: (UITouch, CGFloat, CGFloat)?, quad: Quad?
     private var scene: (String, Scenery) { side == .neck ? ("neck", Scenery.all["neck"] ?? Scenery.all["front"]!) : Scenery.turned(angle) }
     func show(_ s: Side, still: Bool = false) {
-        guard s != side || still else { return }; let was = side; side = s; egg.worn = s == .neck; roles = [:]; grip = nil; spin = nil
+        guard s != side || still else { return }; let was = side; side = s; egg.worn = s == .neck; roles = [:]; if two != nil { two = nil; _ = egg.pinch(.ended) }; grip = nil; spin = nil
         if was == .neck || s == .neck || still { angle = s == .back ? 180 : 0; if window != nil { let f = CATransition(); f.type = .fade; f.duration = 0.35; layer.add(f, forKey: "side") } } else { rest(at: s == .back ? 180 : 0) }
         setNeedsLayout()
     }
@@ -143,19 +143,28 @@ final class EggView: UIView {
         let l = all.compactMap { n, r in v.keys[n].map { (hypot(p.x - pt($0).x, p.y - pt($0).y) / k, r) } }; guard let best = l.min(by: { $0.0 < $1.0 }) else { return .none }
         return best.0 < reach + 2 ? best.1 : .none
     }
+    private var two: (UITouch, UITouch)?
+    private func mid(_ a: UITouch, _ b: UITouch) -> CGPoint { let p = px(a), q = px(b); return CGPoint(x: (p.x + q.x) / 2, y: (p.y + q.y) / 2) }
+    private func apart(_ a: UITouch, _ b: UITouch) -> Double { let p = px(a), q = px(b); return hypot(p.x - q.x, p.y - q.y) }
     private func px(_ t: UITouch) -> CGPoint { let u = quad?.into(t.location(in: self)) ?? .zero; return CGPoint(x: u.x * 466, y: u.y * 466) }
     override func touchesBegan(_ ts: Set<UITouch>, with e: UIEvent?) {
         for t in ts {
-            var r = role(t.location(in: self)); if r == .glass, roles.values.contains(.glass) { r = .none }        // the panel only follows one finger reliably
+            var r = role(t.location(in: self))
+            // Two fingers zoom where the program can, also when one of them, or both, land beside the small glass (the real panel needs two-finger firmware for that).
+            if r == .glass || r == .none, two == nil, quad != nil, let a = roles.first(where: { $0.value == .glass })?.key ?? grip?.0, egg.pinch(.began(mid(a, t), apart(a, t))) {
+                two = (a, t); roles[a] = .pinch; r = .pinch; if grip != nil { grip = nil; if side != .neck { rest(at: side == .back ? 180 : 0) } }
+            } else if r == .glass, roles.values.contains(where: { $0 == .glass || $0 == .pinch }) { r = .pinch }           // elsewhere only the first finger counts
             roles[t] = r
-            switch r { case .key(let k): egg.keyDown(k); case .glass: egg.touch(.began(px(t))); case .slide: egg.setSlide(!egg.slide)
+            switch r { case .key(let k): egg.keyDown(k); case .glass: egg.touch(.began(px(t))); case .pinch: break; case .slide: egg.setSlide(!egg.slide)
             case .none: if side != .neck, grip == nil, roles.count == 1 { spin = nil; grip = (t, t.location(in: self).x, angle) } }                       // beside the case: take it and turn it
         }
     }
     override func touchesMoved(_ ts: Set<UITouch>, with e: UIEvent?) {
+        if let (a, b) = two, ts.contains(a) || ts.contains(b) { _ = egg.pinch(.moved(mid(a, b), apart(a, b))) }
         for t in ts { if roles[t] == .glass { egg.touch(.moved(px(t))) } else if let g = grip, g.0 === t { angle = g.2 + (t.location(in: self).x - g.1) / (24 * mm) * 180 / .pi } }
     }
     override func touchesEnded(_ ts: Set<UITouch>, with e: UIEvent?) {
+        if let (a, b) = two, ts.contains(a) || ts.contains(b) { two = nil; _ = egg.pinch(.ended) }                 // the finger that stays does nothing until it is lifted
         for t in ts {
             switch roles.removeValue(forKey: t) { case .key(let k): egg.keyUp(k); case .glass: egg.touch(.ended(px(t))); default: break }
             guard let g = grip, g.0 === t else { continue }; grip = nil; let moved = angle - g.2, back = Int((g.2 / 180).rounded())                      // a third of the way is enough

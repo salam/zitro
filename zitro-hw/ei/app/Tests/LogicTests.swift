@@ -1,3 +1,4 @@
+import simd
 import AVFoundation
 import XCTest
 @testable import ZitroEi
@@ -175,6 +176,55 @@ import XCTest
         for (t, p, s) in [("Lass uns Verkäuferlis spielen", nil, nil), ("lass uns Verkäufer Lis spielen", nil, nil), ("Verkäuferliste spielen", nil, nil), ("Ich will Bäckerei spielen, ich bin die Kundin", .bakery, false), ("Ich möchte im Laden Verkäufer spielen", .market, true), ("Wir spielen Café", .cafe, nil), ("Ich kaufe ein", nil, false), ("Let's play shop", .market, nil), ("Verkäuferlis im Café, ich verkaufe", .cafe, true)] as [(String, Shop.Place?, Bool?)] {
             let w = Shop.wish(t); XCTAssertNotNil(w, t); XCTAssertEqual(w?.place, p, t); XCTAssertEqual(w?.sells, s, t) }
         for t in ["Erinnere mich in 10 Minuten ans Einkaufen", "Was heisst Bäckerei auf Englisch", "Wie funktioniert eine Kasse", "Was kostet ein Brot", "Wann hat die Bäckerei offen", "Unit 3 Englisch üben", "Spiel Musik aus dem Café", "Setz Brot auf die Einkaufsliste", "Zum Beispiel ein Laden", "Was macht ein Verkäufer", "Spiel Schach"] { XCTAssertNil(Shop.wish(t), t) }
+    }
+
+    // ---- from the street to the planets
+    /// JPL Horizons, 31 December 2026, 12:00: heliocentric, ecliptic J2000, in astronomical units.
+    @MainActor func testPlanetsStandWhereTheyShould() {
+        let d = Date(timeIntervalSince1970: (2_461_406.0 - 2_440_587.5) * 86400), l: [(Body, SIMD3<Double>)] = [(.mercury, [0.05753, -0.45398, -0.04238]), (.venus, [-0.55497, 0.45477, 0.03827]), (.earth, [-0.16121, 0.97004, -0.00006]), (.mars, [-1.01916, 1.29197, 0.05206]), (.jupiter, [-3.98880, 3.54300, 0.07453]), (.saturn, [9.12155, 2.26394, -0.40252]), (.uranus, [8.60640, 17.41391, -0.04692]), (.neptune, [29.82053, 1.66845, -0.72157])]
+        for (b, p) in l { let q = b.place(d), r = simd_length(p); XCTAssertLessThan(simd_distance(p, q) / r, 0.004, "\(b) \(q)") }; XCTAssertEqual(Body.sun.far(d), 147.1, accuracy: 0.3)
+    }
+    /// At noon in Greenwich the Sun stands over the zero meridian, at the solstices over the tropics.
+    @MainActor func testNoon() {
+        func at(_ s: String) -> (Double, Double) { let v = Body.noon(ISO8601DateFormatter().date(from: s)!); return (asin(v.z) * 180 / .pi, atan2(v.y, v.x) * 180 / .pi) }
+        let j = at("2026-06-21T12:00:00Z"), d = at("2026-12-21T12:00:00Z"), m = at("2026-04-15T18:00:00Z"); XCTAssertEqual(j.0, 23.44, accuracy: 0.05); XCTAssertEqual(j.1, 0, accuracy: 1); XCTAssertEqual(d.0, -23.44, accuracy: 0.05); XCTAssertEqual(m.1, -90, accuracy: 1)
+    }
+    @MainActor func testGazeThereAndBack() {
+        for r in [150.0, 2000, 1e5, 1.8e7] { let g = Gaze(47.37, 8.54, r); for p in [CGPoint(x: 233, y: 233), CGPoint(x: 150, y: 300), CGPoint(x: 330, y: 180)] { let q = g.ground(p)!, b = g.screen(q.lat, q.lon)!; XCTAssertEqual(b.x, p.x, accuracy: 0.05, "\(r)"); XCTAssertEqual(b.y, p.y, accuracy: 0.05, "\(r)") } }
+        XCTAssertNil(Gaze(0, 0, 100).ground(CGPoint(x: 400, y: 233))); XCTAssertNil(Gaze(0, 0, 100).screen(0, 170))
+    }
+    /// What lies between the fingers stays there, on the map and among the planets.
+    @MainActor func testZoomKeepsThePoint() {
+        let z = Zoom(Egg()); for (lv, by) in [(2.0, 1.5), (6, -2), (12, -1.5), (13, 1)] { z.cam = .init(lat: 47.3, lon: 8.5, z: lv); let p = CGPoint(x: 310, y: 160), g = z.gaze.ground(p)!; z.zoom(by, at: p); let q = z.gaze.screen(g.lat, g.lon)!; XCTAssertEqual(z.cam.z, lv + by); XCTAssertLessThan(hypot(q.x - p.x, q.y - p.y), 1.5, "\(lv)") }
+        z.cam = .init(z: 21.5, x: 0.2, y: 0.1); let p = z.spot(.mars); z.zoom(-0.8, at: p); let q = z.spot(.mars); XCTAssertLessThan(hypot(q.x - p.x, q.y - p.y), 1)
+    }
+    /// No jump anywhere on the way out: neither in the size of the Earth nor in the places of the planets.
+    @MainActor func testZoomHasNoSteps() {
+        let z = Zoom(Egg()); z.cam = .init(); var was: (Double, [CGPoint])?
+        for i in 0...2400 { z.cam.z = Double(i) / 100; if z.cam.z < Zoom.leaves { let e = Body.earth.place(z.now); z.cam.x = e.x; z.cam.y = e.y }; let k = Zoom.sky(z.cam.z).k, l = [Body.sun, .earth, .jupiter].map { z.spot($0) }
+            if let w = was { if z.cam.z > 20 { for (a, b) in Swift.zip(w.1, l) { XCTAssertLessThan(hypot(a.x - b.x, a.y - b.y), 0.02 * k * 6 + 3, "\(z.cam.z)") } }; XCTAssertLessThan(abs(log2(w.0 / z.size(.earth))), 0.02) }; was = (z.size(.earth), l) }
+    }
+    @MainActor func testZoomEnds() {
+        let z = Zoom(Egg()), m = CGPoint(x: 233, y: 233); z.zoom(99, at: m); XCTAssertEqual(z.cam.z, 24); for b in Body.allCases where b != .moon { let p = z.spot(b); XCTAssertLessThan(hypot(p.x - 233, p.y - 233), 205, "\(b)") }
+        let s = z.spot(.saturn); z.zoom(-5, at: s); XCTAssertEqual(z.cam.body, .saturn); for _ in 0..<40 { z.step() }; let c = z.spot(.saturn); XCTAssertLessThan(hypot(c.x - 233, c.y - 233), 2); z.zoom(-99, at: m); XCTAssertEqual(z.cam.z, Zoom.skin)
+        z.fly(.body(.moon)); XCTAssertEqual(z.cam.body, .moon); z.zoom(4, at: m); XCTAssertEqual(z.cam.body, .earth); z.pan(9000, 9000); XCTAssertTrue(z.cam.x.isFinite); z.fly(.globe); XCTAssertEqual(z.cam.body, .earth); z.pan(0, 1e6); XCTAssertEqual(z.cam.lat, 89)
+    }
+    /// A picture of the whole solar system to look at (SHOTS).
+    @MainActor func testPlanetsPicture() throws {
+        let e = Egg(); e.command("Planeten"); let i = e.render()!; if let d = ProcessInfo.processInfo.environment["SHOTS"] { try UIImage(cgImage: i).pngData()!.write(to: URL(fileURLWithPath: d + "/planets.png")) }
+    }
+    @MainActor func testSpaceWishes() {
+        for (t, w) in [("Zeig mir die Weltkugel", Body.Wish.globe), ("Planeten", .planets), ("Zeig das Sonnensystem", .planets), ("Zeig mir den Mars", .body(.mars)), ("Flieg zum Saturn", .body(.saturn)), ("Zum Mond", .body(.moon)), ("Zeig mir bitte die Sonne.", .body(.sun))] { XCTAssertEqual(Body.wish(t), w, t) }
+        for t in ["Wie gross ist der Mars?", "Mars", "Wetter auf der Erde morgen", "Zeig mir Aktionen Mars", "Scheint morgen die Sonne", "Wie viele Planeten gibt es", "Was ist der Mond"] { XCTAssertNil(Body.wish(t), t) }
+    }
+    @MainActor func testAtlasIsWhole() {
+        let a = Atlas.now(); XCTAssertGreaterThan(a.paths.count, 15_000); XCTAssertEqual(a.paths.last?.to, a.points.count); XCTAssertTrue(a.points.allSatisfy { abs(simd_length($0) - 1) < 1e-4 }); XCTAssertTrue(a.names.contains { $0.text == "Schweiz" && !$0.city }); XCTAssertTrue(a.names.contains { $0.text == "Zürich" }); XCTAssertFalse(a.names.contains { $0.text.contains("ß") })
+        for b in Body.allCases { XCTAssertNotNil(Skin.of(b.skin), "\(b)") }
+    }
+    /// How long one picture takes at every level; only a release build says something.
+    @MainActor func testZoomSpeed() {
+        let e = Egg(); _ = Atlas.now(); let w = Where(e); e.open(w); w.fix = Fix(lat: 47.37, lon: 8.54, radius: 450, at: Date(), cells: []); w.found(w.fix!); var l: [String] = []
+        for z in [2.0, 8, 9.5, 11, 12.5, 13.8, 15, 16.6, 18, 20.5, 24] { var c = w.start; c.z = z; w.zoom.fly(c); _ = e.render(); let t = Date(); for i in 0..<10 { w.zoom.pan(i % 2 == 0 ? 3 : -3, 1); _ = e.render() }; l.append("\(z): \(Int(-t.timeIntervalSinceNow * 100)) ms") }; print("LIVE Bildzeit \(l.joined(separator: ", "))")
     }
 }
 

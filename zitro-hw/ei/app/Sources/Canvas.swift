@@ -114,7 +114,7 @@ final class Canvas {
     }
     static func width(_ t: String, _ px: CGFloat, _ w: CGFloat = 600) -> CGFloat { (t as NSString).size(withAttributes: [.font: font(px, w)]).width }
     /// Text with its baseline at y. `fit`: greatest width; the text shrinks to 70 % at most and is then cut.
-    func text(_ x: CGFloat, _ y: CGFloat, _ t: String, _ px: CGFloat, _ c: UIColor = C.white, _ w: CGFloat = 600, _ a: Anchor = .mid, fit: CGFloat? = nil, font custom: UIFont? = nil, edge: CGFloat = 0) {
+    func text(_ x: CGFloat, _ y: CGFloat, _ t: String, _ px: CGFloat, _ c: UIColor = C.white, _ w: CGFloat = 600, _ a: Anchor = .mid, fit: CGFloat? = nil, font custom: UIFont? = nil, edge: CGFloat = 0, rim: UIColor = C.ink) {
         if !quiet, custom == nil, !t.isEmpty { said.append(t) }
         var t = t, px = px, wd = custom.map { (t as NSString).size(withAttributes: [.font: $0]).width } ?? Self.width(t, px, w)
         if let fit, wd > fit {
@@ -123,7 +123,7 @@ final class Canvas {
         }
         let f = custom ?? Self.font(px, w); var at: [NSAttributedString.Key: Any] = [.font: f, .foregroundColor: c]
         let p = CGPoint(x: a == .left ? x : a == .mid ? x - wd / 2 : x - wd, y: y - f.ascender)
-        if edge > 0 { at[.strokeColor] = C.ink; at[.strokeWidth] = edge * 200 / f.pointSize; (t as NSString).draw(at: p, withAttributes: at); at[.strokeColor] = nil; at[.strokeWidth] = nil }
+        if edge > 0 { at[.strokeColor] = rim; at[.strokeWidth] = edge * 200 / f.pointSize; (t as NSString).draw(at: p, withAttributes: at); at[.strokeColor] = nil; at[.strokeWidth] = nil }
         (t as NSString).draw(at: p, withAttributes: at)
     }
     private static var emojis: [String: UIImage] = {

@@ -714,7 +714,11 @@ Good to know:
    - Find home through zitro.spot: off unless you tick it. Zitro then takes the town its internet address belongs to as home (roughly; IP Geolocation by DB-IP)
    - Set speaker volume (0-255, default 210)
 6. Add WiFi networks, reorder, or delete old ones.
-7. Save settings. They apply from the next question on; adding a WiFi network restarts the device.
+7. Save settings. The page says below the button whether it worked. They apply from the next question on; adding a WiFi network restarts the device.
+   - After saving a key, a green tick with its last 4 characters appears below the field. The field itself is empty again: that's normal, the key is stored.
+   - If a field is refused, the page names it and nothing is saved. Correct it and save again.
+   - If a WiFi network is stored, tap **Restart now** to leave setup mode and start asking. Pressing Button A on the stick works too.
+   - The setup page has no internet, so it can't try the key out. If the provider refuses it, Zitro says "API key rejected" at your first question.
 
 ### "Connection not secure" ("Verbindung nicht sicher")
 

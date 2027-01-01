@@ -865,7 +865,11 @@ const char* setupPage = R"rawliteral(
     .tab-content { display: none; }
     .tab-content.active { display: block; }
     a { color: var(--ink); }
-    .key-state { font-size: 13px; color: var(--leaf); }
+    .key-state { font-size: 13px; color: #4c7332; }
+    .key-state:empty { display: none; }
+    .error { background: #f3d9d3; color: #8a2f20; }
+    .note .btn { margin: 10px auto 4px; }
+    .btn:disabled { opacity: .6; cursor: default; }
     .tutorial-overlay { position: fixed; inset: 0; background: rgba(43,39,33,.55); z-index: 1000; display: none;
                         align-items: center; justify-content: center; padding: 20px; }
     .tutorial-overlay.active { display: flex; }
@@ -996,6 +1000,7 @@ const char* setupPage = R"rawliteral(
         </div>
 
         <button type="submit" class="btn btn-accent" id="saveAiBtn">Save AI settings</button>
+        <div class="note hidden" id="aiStatus" role="status" aria-live="polite"></div>
       </form>
     </div>
 
@@ -1052,6 +1057,7 @@ const char* setupPage = R"rawliteral(
         <div class="checkbox-group"><input type="checkbox" id="moveToggle" checked><label for="moveToggle" id="labelMoveToggle">Rotate to toggle</label></div>
 
         <button type="submit" class="btn" id="saveSettingsBtn">Save settings</button>
+        <div class="note hidden" id="settingsStatus" role="status" aria-live="polite"></div>
       </form>
     </div>
   </div>
@@ -1069,6 +1075,7 @@ const char* setupPage = R"rawliteral(
     var networks = [];
     var currentLang = 'EN';
     var firstRun = false;
+    var savedKeys = null;  // Which keys the stick holds; null until /settings answered
     var BOOL_KEYS = ['memory','searchImg','useWolfram','localQuotes','parentLock','shakeRandom','tripleAudio','autoAudio','moveZoom','moveToggle','homeAuto'];
     var SECRET_KEYS = ['apiKey','claudeKey','ikKey','customKey','zitroKey','azKey'];
     var TEXT_KEYS = ['oaModel','claudeModel','ikModel','ikProduct','customUrl','customModel','azRegion','azVoice'];
@@ -1092,7 +1099,7 @@ const char* setupPage = R"rawliteral(
         speechInfoOther: 'This provider cannot hear or speak, so voice input, read-aloud and pictures still use OpenAI.',
         labelIkSpeech: 'Transcribe my voice at Infomaniak too (Switzerland)',
         speechInfoIk: 'Your voice is transcribed by Infomaniak in Switzerland. Read-aloud and pictures still use OpenAI: without an OpenAI key, Zitro answers in writing only.',
-        saveAiBtn: 'Save AI settings', keySaved: 'saved', keyKeep: 'Saved key {k} - leave empty to keep',
+        saveAiBtn: 'Save AI settings', keySaved: 'Key saved {k}', keyKeep: 'Leave empty to keep the saved key',
         aiReady: 'Ready: answers and voice are set up.', aiNoSpeech: 'Answers are set up, but voice needs an OpenAI key.',
         aiNoVoiceOut: 'Ready: answers and voice input are set up. Read-aloud and pictures need an OpenAI key.',
         aiNoPictures: 'Ready: answers, voice input and read-aloud are set up. Pictures need an OpenAI key.',
@@ -1120,9 +1127,14 @@ const char* setupPage = R"rawliteral(
         tutorialText1: 'Two quick steps: choose which AI answers your questions, then connect me to your WiFi.',
         tutorialBtn1: "Let's start",
         loadingText: 'Loading...', noNetworks: 'No networks stored yet.',
-        saved: 'Saved!', aiSavedNext: 'Saved! Now add your WiFi network.', saveFailed: 'Could not save. Try again.',
-        needKey: 'Please paste a key first.',
-        restartNow: 'Saved! Restart Zitro now to start asking questions?', restarting: 'Zitro is restarting...'
+        saved: 'Saved!', aiSavedNext: 'Saved! Now add your WiFi network.',
+        needKey: 'Please paste a key first: {f}.', saving: 'Saving...',
+        errKey: 'Nothing was saved. Please check "{f}": a key has 8 to 300 characters and no spaces. Copy it again.',
+        errUrl: 'Nothing was saved. "{f}" must start with https://',
+        errField: 'Nothing was saved. Please check "{f}".',
+        errStorage: 'Zitro could not store everything. Restart it and save again.',
+        errOffline: 'No answer from Zitro, so nothing is confirmed. Is this device still in the "zitro" WiFi? Then save again.',
+        savedRestart: 'Saved! Restart Zitro to start asking questions.', restartBtn: 'Restart now', restarting: 'Zitro is restarting...'
       },
       DE: {
         tagline: 'Laut fragen. Dann wieder aufschauen.',
@@ -1142,7 +1154,7 @@ const char* setupPage = R"rawliteral(
         speechInfoOther: 'Dieser Anbieter kann nicht hören oder sprechen. Spracheingabe, Vorlesen und Bilder laufen weiter über OpenAI.',
         labelIkSpeech: 'Spracheingabe auch bei Infomaniak (Schweiz)',
         speechInfoIk: 'Deine Stimme wird bei Infomaniak in der Schweiz in Text umgewandelt. Vorlesen und Bilder laufen weiter über OpenAI: ohne OpenAI-Schlüssel antwortet Zitro nur schriftlich.',
-        saveAiBtn: 'KI-Einstellungen speichern', keySaved: 'gespeichert', keyKeep: 'Gespeicherter Schlüssel {k} - leer lassen zum Behalten',
+        saveAiBtn: 'KI-Einstellungen speichern', keySaved: 'Schlüssel gespeichert {k}', keyKeep: 'Leer lassen, um ihn zu behalten',
         aiReady: 'Bereit: Antworten und Sprache sind eingerichtet.', aiNoSpeech: 'Antworten sind eingerichtet, Sprache braucht einen OpenAI-Schlüssel.',
         aiNoVoiceOut: 'Bereit: Antworten und Spracheingabe sind eingerichtet. Vorlesen und Bilder brauchen einen OpenAI-Schlüssel.',
         aiNoPictures: 'Bereit: Antworten, Spracheingabe und Vorlesen sind eingerichtet. Bilder brauchen einen OpenAI-Schlüssel.',
@@ -1170,9 +1182,14 @@ const char* setupPage = R"rawliteral(
         tutorialText1: 'Zwei kurze Schritte: Wähle, welche KI antwortet, und verbinde mich dann mit deinem WLAN.',
         tutorialBtn1: 'Los geht\'s',
         loadingText: 'Lädt...', noNetworks: 'Noch keine Netzwerke gespeichert.',
-        saved: 'Gespeichert!', aiSavedNext: 'Gespeichert! Jetzt noch dein WLAN hinzufügen.', saveFailed: 'Speichern fehlgeschlagen.',
-        needKey: 'Bitte zuerst einen Schlüssel einfügen.',
-        restartNow: 'Gespeichert! Zitro jetzt neu starten und loslegen?', restarting: 'Zitro startet neu...'
+        saved: 'Gespeichert!', aiSavedNext: 'Gespeichert! Jetzt noch dein WLAN hinzufügen.',
+        needKey: 'Bitte zuerst einen Schlüssel einfügen: {f}.', saving: 'Speichert...',
+        errKey: 'Nichts gespeichert. Bitte "{f}" prüfen: Ein Schlüssel hat 8 bis 300 Zeichen und keine Leerzeichen. Kopiere ihn noch einmal.',
+        errUrl: 'Nichts gespeichert. "{f}" muss mit https:// beginnen.',
+        errField: 'Nichts gespeichert. Bitte "{f}" prüfen.',
+        errStorage: 'Zitro konnte nicht alles speichern. Starte es neu und speichere noch einmal.',
+        errOffline: 'Keine Antwort von Zitro, also ist nichts bestätigt. Ist dieses Gerät noch im WLAN "zitro"? Dann noch einmal speichern.',
+        savedRestart: 'Gespeichert! Starte Zitro neu und frag los.', restartBtn: 'Jetzt neu starten', restarting: 'Zitro startet neu...'
       }
     };
 
@@ -1224,12 +1241,83 @@ const char* setupPage = R"rawliteral(
       switchTab('ai');
     };
 
+    // Messages go into the page: the sign-in window that phones open for the "zitro" WiFi
+    // can swallow alert() and confirm().
+    var showStatus = function(id, text, kind) {
+      var el = $(id);
+      el.textContent = text;
+      el.className = 'note' + (kind ? ' ' + kind : '');
+      el.scrollIntoView({block: 'nearest'});
+    };
+
+    // Saved. With a WiFi network stored, offer the restart that leaves setup mode.
+    var showSaved = function(id) {
+      var tr = t[currentLang];
+      if (networks.length === 0) { showStatus(id, tr.saved, 'ok'); return; }
+      showStatus(id, tr.savedRestart, 'ok');
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'btn';
+      b.textContent = tr.restartBtn;
+      b.addEventListener('click', function() {
+        showStatus(id, tr.restarting, 'ok');
+        fetch('/restart', {method: 'POST'}).catch(function() {});
+      });
+      $(id).appendChild(b);
+      $(id).scrollIntoView({block: 'nearest'});
+    };
+
+    var fieldLabel = function(id) {
+      var el = document.querySelector('label[for="' + id + '"]');
+      return el ? el.textContent : id;
+    };
+
+    // The stick names what it refused: {"error":"key","field":"claudeKey"}
+    var saveErrorText = function(err) {
+      var tr = t[currentLang];
+      if (!err || !err.error) return tr.errOffline;
+      if (err.error === 'storage') return tr.errStorage;
+      var text = err.error === 'key' ? tr.errKey : (err.field === 'customUrl' ? tr.errUrl : tr.errField);
+      return text.replace('{f}', fieldLabel(err.field));
+    };
+
     var post = function(params) {
       return fetch('/savesettings', {
         method: 'POST',
         headers: {'Content-Type': 'application/x-www-form-urlencoded'},
         body: params.toString()
-      }).then(function(r) { if (!r.ok) throw new Error('save'); });
+      }).then(function(r) {
+        if (r.ok) return;
+        return r.json().catch(function() { return {error: 'storage'}; }).then(function(err) { throw err; });
+      });
+    };
+
+    // Sends the form, with the outcome shown below its button
+    var save = function(params, buttonId, statusId, onSaved) {
+      var button = $(buttonId);
+      button.disabled = true;
+      showStatus(statusId, t[currentLang].saving);
+      post(params).then(function() {
+        button.disabled = false;
+        loadSettings();
+        onSaved();
+      }, function(err) {
+        button.disabled = false;
+        showStatus(statusId, saveErrorText(err), 'error');
+      });
+    };
+
+    var showKeyState = function(k, hint) {
+      var tr = t[currentLang], input = $(k), state = $(k + 'State');
+      if (!state) {
+        state = document.createElement('div');
+        state.id = k + 'State';
+        state.className = 'key-state';
+        input.parentNode.insertBefore(state, input.nextSibling);
+      }
+      state.textContent = hint ? '✓ ' + tr.keySaved.replace('{k}', hint === 'set' ? '' : '(' + hint + ')') : '';
+      input.value = '';
+      if (hint) input.placeholder = tr.keyKeep;
     };
 
     var loadSettings = function() {
@@ -1239,11 +1327,9 @@ const char* setupPage = R"rawliteral(
           var tr = t[currentLang];
           $('provider').value = data.provider || 'openai';
           TEXT_KEYS.forEach(function(k) { $(k).value = data[k] || ''; });
-          SECRET_KEYS.forEach(function(k) {
-            var hint = data.keys && data.keys[k];
-            $(k).value = '';
-            if (hint) $(k).placeholder = tr.keyKeep.replace('{k}', hint === 'set' ? '' : hint);
-          });
+          var firstLoad = savedKeys === null;
+          savedKeys = data.keys || {};
+          SECRET_KEYS.forEach(function(k) { showKeyState(k, savedKeys[k]); });
           $('recordSec').value = data.recordSec || 5;
           $('sampleRate').value = data.sampleRate || 8000;
           $('language').value = data.language || 'DE';
@@ -1259,6 +1345,8 @@ const char* setupPage = R"rawliteral(
           updateProviderFields();
 
           var note = $('aiReadyNote');
+          note.classList.add('hidden');
+          firstRun = !data.aiReady;
           if (data.aiReady) {
             note.textContent = !data.speechReady ? tr.aiNoSpeech
               : (data.readAloudReady === false ? (data.ttsProv === 'azure' ? tr.aiNoAzure : tr.aiNoVoiceOut)
@@ -1266,12 +1354,11 @@ const char* setupPage = R"rawliteral(
             note.classList.remove('hidden');
             note.classList.toggle('ok', !!data.speechReady);
           }
-          if (!data.aiReady) {
-            firstRun = true;
+          if (firstRun && firstLoad) {
             $('tutorialOverlay').classList.add('active');
           }
         })
-        .catch(function() { updateProviderFields(); $('tutorialOverlay').classList.add('active'); });
+        .catch(function() { updateProviderFields(); if (savedKeys === null) $('tutorialOverlay').classList.add('active'); });
     };
 
     $('provider').addEventListener('change', updateProviderFields);
@@ -1288,20 +1375,15 @@ const char* setupPage = R"rawliteral(
       params.append('ttsProv', $('ttsProv').value);
       SECRET_KEYS.forEach(function(k) { if ($(k).value.trim()) params.append(k, $(k).value.trim()); });
       var mainKey = {zitro:'zitroKey', openai:'apiKey', anthropic:'claudeKey', infomaniak:'ikKey', custom:'customKey'}[p];
-      if (firstRun && !$(mainKey).value.trim()) { alert(t[currentLang].needKey); return; }
-      post(params).then(function() {
-        if (firstRun && networks.length === 0) {
-          alert(t[currentLang].aiSavedNext);
-          switchTab('wifi');
-        } else if (networks.length > 0 && confirm(t[currentLang].restartNow)) {
-          fetch('/restart', {method: 'POST'});
-          alert(t[currentLang].restarting);
-          return;
-        } else {
-          alert(t[currentLang].saved);
-        }
-        loadSettings();
-      }).catch(function() { alert(t[currentLang].saveFailed); });
+      if (!$(mainKey).value.trim() && savedKeys && !savedKeys[mainKey]) {
+        showStatus('aiStatus', t[currentLang].needKey.replace('{f}', fieldLabel(mainKey)), 'error');
+        $(mainKey).focus();
+        return;
+      }
+      save(params, 'saveAiBtn', 'aiStatus', function() {
+        if (networks.length === 0) showStatus('aiStatus', t[currentLang].aiSavedNext, 'ok');
+        else showSaved('aiStatus');
+      });
     });
 
     var cityNames = [];
@@ -1334,9 +1416,7 @@ const char* setupPage = R"rawliteral(
       ['recordSec','sampleRate','language','volume','homeCity'].forEach(function(k) { params.append(k, $(k).value.trim()); });
       ['dispSleep','lightSleep','deepSleep'].forEach(function(k) { params.append(k, $(k).value * 1000); });
       BOOL_KEYS.forEach(function(k) { params.append(k, $(k).checked ? '1' : '0'); });
-      post(params)
-        .then(function() { loadSettings(); alert(t[currentLang].saved); })
-        .catch(function() { alert(t[currentLang].saveFailed); });
+      save(params, 'saveSettingsBtn', 'settingsStatus', function() { showSaved('settingsStatus'); });
     });
 
     var loadNetworks = function() {
@@ -2284,10 +2364,64 @@ void handleGetCities() {
   server.send(200, "application/json; charset=utf-8", json);
 }
 
+// Tells the setup page what went wrong: the kind, and the field it is about. Never includes a value.
+void sendSaveError(int status, const char* error, const char* field) {
+  Serial.printf("Settings not saved: %s %s\n", error, field);
+  JsonDocument doc;
+  doc["error"] = error;
+  doc["field"] = field;
+  String json;
+  serializeJson(doc, json);
+  server.send(status, "application/json", json);
+}
+
+// Stores a text and reads it back: putString reports 0 both for a failure and for an empty text
+static bool storeSetting(Preferences& settingsPrefs, const char* key, const String& value) {
+  settingsPrefs.putString(key, value);
+  return settingsPrefs.getString(key, "") == value;
+}
+
+// An AI text setting as the setup page sent it, tidied up
+static String aiTextArg(const char* key) {
+  String value = server.arg(key);
+  value.trim();
+  // The Azure region goes into a host name: "Switzerland North" is stored as "switzerlandnorth"
+  if (strcmp(key, "azRegion") == 0) {
+    value.toLowerCase();
+    value.replace(" ", "");
+  }
+  return value;
+}
+
 void handleSaveSettings() {
   Serial.println("Saving settings");
+
+  // Check everything first: one refused field stores nothing, and the page says which one it is
+  if (server.hasArg("provider") && !isValidAiProvider(server.arg("provider"))) {
+    sendSaveError(400, "provider", "provider");
+    return;
+  }
+  for (const char* key : AI_TEXT_SETTING_KEYS) {
+    if (server.hasArg(key) && !isValidAiTextValue(key, aiTextArg(key))) {
+      sendSaveError(400, "text", key);
+      return;
+    }
+  }
+  for (const char* key : SECRET_SETTING_KEYS) {
+    String value = server.arg(key);
+    value.trim();
+    if (value.length() > 0 && !isValidSecretValue(value)) {
+      sendSaveError(400, "key", key);
+      return;
+    }
+  }
+
   Preferences settingsPrefs;
-  settingsPrefs.begin("settings", false);
+  if (!settingsPrefs.begin("settings", false)) {
+    sendSaveError(500, "storage", "");
+    return;
+  }
+  bool stored = true;  // False once the flash didn't take a value, e.g. because it is full
   bool homeTimeZoneChanged = false;
 
   // Registry settings, validated against their ranges
@@ -2299,7 +2433,7 @@ void handleSaveSettings() {
     if (strcmp(def.type, "bool") == 0) {
       bool on = (value == "1" || value == "true" || value == "on");
       if (strcmp(def.key, "homeAuto") == 0 && on != settingsPrefs.getBool(def.key, false)) homeTimeZoneChanged = true;
-      settingsPrefs.putBool(def.key, on);
+      if (settingsPrefs.putBool(def.key, on) == 0) stored = false;
       if (strcmp(def.key, "memory") == 0 && !on) memoryClear();
     } else if (strcmp(def.type, "int") == 0) {
       int v = value.toInt();
@@ -2308,11 +2442,11 @@ void handleSaveSettings() {
       } else {
         v = constrain(v, def.minVal, def.maxVal);
       }
-      settingsPrefs.putInt(def.key, v);
+      if (settingsPrefs.putInt(def.key, v) == 0) stored = false;
     } else if (strcmp(def.type, "long") == 0) {
       // Setup page sends milliseconds; ranges are defined in seconds
       long v = constrain(value.toInt(), (long)def.minVal * 1000, (long)def.maxVal * 1000);
-      settingsPrefs.putLong(def.key, v);
+      if (settingsPrefs.putLong(def.key, v) == 0) stored = false;
     } else if (strcmp(def.key, "homeCity") == 0) {
       value.trim();
       const int city = clockFindCity(value.c_str());
@@ -2320,71 +2454,61 @@ void handleSaveSettings() {
       ClockHomeRecord known;
       if (city >= 0) {
         if (settingsPrefs.getString(def.key, "Zurich") != CLOCK_CITIES[city].en) homeTimeZoneChanged = true;
-        settingsPrefs.putString(def.key, CLOCK_CITIES[city].en);
+        if (!storeSetting(settingsPrefs, def.key, CLOCK_CITIES[city].en)) stored = false;
         settingsPrefs.remove("homePending");
         settingsPrefs.remove("homeMiss");
       } else if (value == settingsPrefs.getString(def.key, "Zurich") || !clockHomeKey(value.c_str(), key, sizeof(key))) {
         continue;  // Unchanged, or not a name at all
       } else if (homeReadRecord(settingsPrefs, "homePlace", known) && strcmp(known.key, key) == 0) {
-        settingsPrefs.putString(def.key, value);  // Looked up before: no need to ask again
+        if (!storeSetting(settingsPrefs, def.key, value)) stored = false;  // Looked up before: no need to ask again
         settingsPrefs.remove("homePending");
         homeTimeZoneChanged = true;
       } else {
         // Setup mode has no internet: homeBackgroundTick looks it up once Zitro is online. Home stays until then.
-        settingsPrefs.putString("homePending", value);
+        if (!storeSetting(settingsPrefs, "homePending", value)) stored = false;
         settingsPrefs.remove("homeMiss");
       }
     } else {
       value.toUpperCase();
       if (def.allowedVals && ("," + String(def.allowedVals) + ",").indexOf("," + value + ",") < 0) continue;
       if (strcmp(def.key, "language") == 0 && settingsPrefs.getString("language", "DE") != value) memoryClear();
-      settingsPrefs.putString(def.key, value);
+      if (!storeSetting(settingsPrefs, def.key, value)) stored = false;
     }
   }
 
-  if (server.hasArg("provider")) {
-    String provider = server.arg("provider");
-    if (isValidAiProvider(provider)) {
-      settingsPrefs.putString("provider", provider);
-    }
-  }
+  if (server.hasArg("provider") && !storeSetting(settingsPrefs, "provider", server.arg("provider"))) stored = false;
 
   for (const char* key : AI_TEXT_SETTING_KEYS) {
-    if (!server.hasArg(key)) continue;
-    String value = server.arg(key);
-    value.trim();
-    // The Azure region goes into a host name: "Switzerland North" is stored as "switzerlandnorth"
-    if (strcmp(key, "azRegion") == 0) {
-      value.toLowerCase();
-      value.replace(" ", "");
-    }
-    if (isValidAiTextValue(key, value)) settingsPrefs.putString(key, value);
+    if (server.hasArg(key) && !storeSetting(settingsPrefs, key, aiTextArg(key))) stored = false;
   }
   // Read-aloud at OpenAI (or the Zitro relay) or at Azure Speech, see ttsEndpoint
   if (server.hasArg("ttsProv")) {
     const String v = server.arg("ttsProv");
-    if (v == "openai" || v == "azure") settingsPrefs.putString("ttsProv", v);
+    if ((v == "openai" || v == "azure") && !storeSetting(settingsPrefs, "ttsProv", v)) stored = false;
   }
   // Speech-to-text at Infomaniak (only used while Infomaniak answers, see sttEndpoint)
   if (server.hasArg("ikSpeech")) {
     const String v = server.arg("ikSpeech");
-    settingsPrefs.putBool("ikSpeech", v == "1" || v == "true" || v == "on");
+    if (settingsPrefs.putBool("ikSpeech", v == "1" || v == "true" || v == "on") == 0) stored = false;
   }
 
   // Empty key fields mean "keep the stored key"
   for (const char* key : SECRET_SETTING_KEYS) {
-    if (!server.hasArg(key)) continue;
     String value = server.arg(key);
     value.trim();
-    if (isValidSecretValue(value)) {
-      settingsPrefs.putString(key, value);
-      Serial.printf("%s saved\n", key);
-    }
+    if (value.length() == 0) continue;
+    const bool ok = storeSetting(settingsPrefs, key, value);
+    if (!ok) stored = false;
+    Serial.printf("%s %s\n", key, ok ? "saved" : "NOT saved");
   }
 
   settingsPrefs.end();
   if (homeTimeZoneChanged) homeChanged();
   loadSleepTimeouts();
+  if (!stored) {
+    sendSaveError(500, "storage", "");
+    return;
+  }
   server.send(200, "text/plain", "OK");
 }
 

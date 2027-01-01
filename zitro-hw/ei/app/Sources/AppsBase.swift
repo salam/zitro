@@ -52,6 +52,7 @@ extension Egg {
         let t = text.lowercased(), w = Words.list(t); func has(_ s: String...) -> Bool { s.contains { t.contains($0) } }
         if let p = Shop.wish(text) { let a = ShopGame(self); open(a, id: "shop"); a.choose(p.place, p.sells); return }
         if has("wo bin ich", "wo sind wir", "wo bist du") { open("where"); return }
+        if let g = Body.wish(text) { let a = Where(self); open(a, id: "where"); a.zoom.fly(g); return }
         if has("erinner"), Words.when(text) != nil { let a = Reminder(self); open(a, id: "reminder"); a.heard(text); return }
         if has("weck"), Words.time(t) != nil { let a = AlarmApp(self); open(a, id: "alarm"); a.heard(text); return }
         if has("timer", "stell"), Words.duration(t) != nil { let a = TimerApp(self); open(a, id: "timer"); a.heard(text); return }

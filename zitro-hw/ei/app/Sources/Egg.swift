@@ -6,6 +6,8 @@ import FoundationModels
 
 enum Key { case a, b, c }
 enum Drag { case began(CGPoint), moved(CGPoint), ended(CGPoint) }
+/// Two fingers: the point between them and how far they are apart.
+enum Pinch { case began(CGPoint, Double), moved(CGPoint, Double), ended }
 
 /// One program on the egg. It draws on the 466 px canvas and gets the three buttons, one finger and what was said.
 @MainActor class App: NSObject {
@@ -30,6 +32,7 @@ enum Drag { case began(CGPoint), moved(CGPoint), ended(CGPoint) }
     func micUp() {}                                 // only with ownMic
     func drag(_ d: Drag) -> Bool { false }          // true: the finger belongs to the app, no tap follows
     func swipe(_ dx: Int, _ dy: Int) {}
+    func pinch(_ d: Pinch) -> Bool { false }        // true: the program zooms with two fingers
     func double(_ p: CGPoint) -> Bool { false }
     var wantsDouble: Bool { false }
     var nameNext: String { "Menü" }                 // what holding the upper buttons does, shown while they are held; empty: nothing
@@ -261,6 +264,8 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
             tap(p)
         }
     }
+    /// A second finger on the glass. False: the program has no use for it, and the first finger goes on alone. True: this touch no longer taps, swipes or opens the wheel.
+    func pinch(_ d: Pinch) -> Bool { guard ok, !held, over == nil, base.pinch(d) else { return false }; touched = Date(); dirty = true; finger = nil; single?.cancel(); moved = true; return true }
     private(set) var point = CGPoint.zero
     func tap(_ p: CGPoint) {
         point = p

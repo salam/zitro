@@ -223,4 +223,30 @@ private final class Fake: URLProtocol {
         egg.keyDown(.a); await wait(0.3); XCTAssertEqual(egg.sound.tongue, "de"); XCTAssertTrue(egg.sound.hints.isEmpty); egg.keyUp(.a); await until(3, "zugehört") { !egg.thinking }
         let b = shop(); egg.keyDown(.b); egg.keyUp(.b); XCTAssertEqual(b.helps, 1); XCTAssertFalse(b.more(nil).common); b.more(nil).acts[0].act(); XCTAssertFalse(b.sells); XCTAssertEqual(b.stage, .start); let p = b.place; b.next(); XCTAssertNotEqual(b.place, p); b.swipe(1, 0); XCTAssertEqual(b.place, p)
     }
+
+    // ---- two fingers on the map
+    private func place(_ e: Egg) -> Where { e.open("where"); let w = e.top as! Where; w.found(Fix(lat: 47.37, lon: 8.54, radius: 450, at: Date(), cells: [])); w.street = "Teststrasse 1"; w.town = "Zürich"; _ = e.render(); return w }
+    func testPinchFromTheStreetToThePlanets() {
+        let egg = Egg(), w = place(egg), z0 = w.zoom.cam.z; XCTAssertFalse(w.zoom.away); XCTAssertTrue(egg.canvas.said.contains("nahe Teststrasse 1"))
+        egg.touch(.began(CGPoint(x: 150, y: 233))); let m = CGPoint(x: 233, y: 233); XCTAssertTrue(egg.pinch(.began(m, 300))); _ = egg.pinch(.moved(m, 75)); XCTAssertEqual(w.zoom.cam.z, z0 + 3.2, accuracy: 0.01); _ = egg.pinch(.ended)
+        XCTAssertTrue(w.zoom.away); for _ in 0..<8 { _ = egg.pinch(.began(m, 300)); _ = egg.pinch(.moved(m, 75)); _ = egg.pinch(.ended) }; XCTAssertEqual(w.zoom.cam.z, 24); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Planeten heute"))
+        let p = w.zoom.spot(.jupiter); egg.touch(.began(p)); egg.touch(.ended(p)); XCTAssertEqual(w.zoom.cam.body, .jupiter); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Jupiter"))
+        egg.keyDown(.c); egg.keyUp(.c); XCTAssertTrue(egg.top === w); XCTAssertFalse(w.zoom.away); XCTAssertEqual(w.zoom.cam.z, z0, accuracy: 0.01); egg.keyDown(.c); egg.keyUp(.c); XCTAssertFalse(egg.top === w)
+    }
+    /// The first finger of a pinch neither taps nor opens the wheel, and a program without a zoom does not notice the second.
+    func testPinchIsNoTouch() async throws {
+        let egg = Egg(), w = place(egg); egg.touch(.began(CGPoint(x: 233, y: 150))); XCTAssertTrue(egg.pinch(.began(CGPoint(x: 233, y: 200), 100))); try await Task.sleep(for: .milliseconds(700)); egg.step(); XCTAssertTrue(egg.top === w); _ = egg.pinch(.ended)
+        egg.open("calc"); XCTAssertFalse(egg.pinch(.began(CGPoint(x: 233, y: 200), 100)))
+    }
+    func testOneFingerOnTheMap() {
+        let egg = Egg(), w = place(egg), z0 = w.zoom.cam.z, o = w.zoom.cam; egg.touch(.began(CGPoint(x: 233, y: 233))); for i in 1...10 { egg.touch(.moved(CGPoint(x: 233 + i * 10, y: 233))) }; egg.touch(.ended(CGPoint(x: 333, y: 233))); XCTAssertLessThan(w.zoom.cam.lon, o.lon); XCTAssertTrue(w.zoom.away); XCTAssertTrue(egg.top === w)
+        XCTAssertTrue(w.back()); for _ in 0..<2 { egg.touch(.began(CGPoint(x: 200, y: 200))); egg.touch(.ended(CGPoint(x: 200, y: 200))) }; XCTAssertEqual(w.zoom.cam.z, z0 - 2, accuracy: 0.01)
+        let far = at(214, 124), near = at(214, 72); egg.touch(.began(near)); egg.touch(.moved(far)); egg.touch(.ended(far)); XCTAssertEqual(w.zoom.cam.z, 24, accuracy: 0.2); egg.touch(.began(far)); egg.touch(.moved(near)); egg.touch(.ended(near)); XCTAssertEqual(w.zoom.cam.z, 0, accuracy: 0.2); XCTAssertEqual(w.zoom.cam.body, .earth)
+        w.page = 3; w.stops = ["Bahnhof"]; _ = egg.render(); egg.touch(.began(CGPoint(x: 233, y: 150))); egg.touch(.ended(CGPoint(x: 233, y: 150))); XCTAssertTrue(egg.top is Departures)
+    }
+    func testSpaceByVoice() {
+        let egg = Egg(); egg.command("Zeig mir den Saturn"); var w = egg.top as! Where; XCTAssertEqual(w.zoom.cam.body, .saturn); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Saturn")); w.heard("weiter weg"); w.heard("Weltkugel"); XCTAssertEqual(w.zoom.cam.body, .earth); XCTAssertEqual(w.zoom.cam.z, Zoom.whole)
+        w.found(Fix(lat: 47.37, lon: 8.54, radius: 450, at: Date(), cells: [])); XCTAssertEqual(w.zoom.cam.z, Zoom.whole); w.heard("Zu mir"); XCTAssertFalse(w.zoom.away)
+        egg.command("Planeten"); w = egg.top as! Where; XCTAssertEqual(w.zoom.cam.z, 24); egg.command("Wo bin ich?"); XCTAssertTrue(egg.top is Where)
+    }
 }

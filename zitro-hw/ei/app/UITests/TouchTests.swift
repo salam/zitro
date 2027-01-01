@@ -52,4 +52,11 @@ import XCTest
         let a = XCUIApplication(); a.launchArguments = ["-app", "timer", "-due", "45"]; a.launch(); allow(); XCUIDevice.shared.press(.home); sleep(2)
         let t = home.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Testtimer'")).firstMatch; XCTAssertTrue(t.waitForExistence(timeout: 60), "nichts hat geklingelt"); shot("5-klingelt"); sleep(14); a.activate(); sleep(3); shot("8-wieder-offen"); XCTAssertNotEqual(a.descendants(matching: .any)["egg"].value as? String, "klingelt")
     }
+
+    /// Two real fingers: afterwards the left button first leads back to the own place, and only then out of the program. Needs a simulated place.
+    func testPinchTheMap() {
+        let a = XCUIApplication(); a.launchArguments = ["-real", "YES", "-app", "where"]; a.launch(); allow(); let e = a.descendants(matching: .any)["egg"], left = at(a, -16.5, 19)
+        func now(_ v: String, _ w: String) { XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", v), object: e)], timeout: 4), .completed, "\(w): \(e.value ?? "")") }
+        sleep(9); shot("z1-karte"); for i in 2...5 { e.pinch(withScale: 0.35, velocity: -1.5); sleep(1); shot("z\(i)") }; now("Where", "kein Rad, kein Tippen"); left.tap(); now("Where", "erst zurück zum Ort"); sleep(3); shot("z6-zurueck"); left.tap(); now("Home", "dann hinaus")
+    }
 }

@@ -1,5 +1,9 @@
 # Release Notes
 
+## Fri 1 Jan, 2027
+
+- **Real umlauts**: Zitro now writes "Löwe" instead of "Loewe" in its answers.
+
 ## Thu 31 Dec, 2026
 
 - **Install Zitro 1.5 is ready**: plug in your Plus2 or StickS3 and install again, with the Mac installer or on zitro.spot/install.html. You get the full spoken answers and the safer connection. Your WiFi and settings stay.

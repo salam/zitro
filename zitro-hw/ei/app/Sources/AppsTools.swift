@@ -6,6 +6,7 @@ final class Calc: App {
     var e = "", done = false, view: Bool?
     private var radial: Bool { view ?? Self.radial }
     private var result: String { Sum.value(e).map(Sum.show) ?? "" }
+    override var gist: String? { e.isEmpty ? "Null." : done || result.isEmpty ? e : result }
     func tap(_ k: String) {
         switch k { case "⌫": if done { e = "" } else if !e.isEmpty { e.removeLast() }; done = false
         case "=": if let v = Sum.value(e) { e = v.isFinite ? Sum.show(v) : ""; done = true; if !v.isFinite { egg.note("Geht nicht") } }
@@ -35,6 +36,7 @@ final class Calc: App {
 final class CalcVoice: App {
     let e: String; init(_ g: Egg, _ e: String) { self.e = e; super.init(g) }
     var value: String { Sum.value(e).map(Sum.show) ?? "?" }
+    override var gist: String? { value }
     override func open() { egg.sound.say(value) }
     override func draw(_ s: Canvas) { s.text(233, 150, e.map { "+−×÷".contains($0) ? " \($0) " : String($0) }.joined(), 40, C.sub, 400, fit: 330); s.text(233, 280, value, value.count > 6 ? 84 : 130, fit: 430); s.tabs(next: false) }
     override func heard(_ t: String) { let l = t.lowercased(); if let s = Words.sum((["plus", "minus", "mal", "durch", "geteilt"].contains { l.hasPrefix($0) } ? value + " " : "") + t) { egg.leave(); egg.open(CalcVoice(egg, s)) } else { egg.command(t) } }
@@ -93,6 +95,7 @@ struct Board {
 /// You are white. First the piece in the ring, then the square; both are coloured the same on the board.
 final class Chess: App {
     var b = Board(Store.get("chess", Board().fen)), from = -1, kind: Character = ".", page = 0, big = false, busy = false, last: Board.Move?, demo = false
+    override var gist: String? { let end = b.moves().isEmpty; return (last.map { "Letzter Zug: \(Board.name($0.from)) nach \(Board.name($0.to)). " } ?? "") + (end ? "Das Spiel ist zu Ende." : busy ? "Zitro denkt nach." : b.inCheck(true) ? "Schach! Du bist am Zug." : "Du bist am Zug.") }
     private static let kinds: [(Character, String, UIColor)] = [("k", "♚", rgb(255, 214, 40)), ("q", "♛", rgb(255, 120, 190)), ("r", "♜", rgb(255, 132, 60)), ("b", "♝", rgb(110, 220, 110)), ("n", "♞", rgb(95, 185, 255)), ("p", "♟", C.white)]
     private static let goals = [rgb(255, 214, 40), rgb(255, 120, 190), rgb(110, 220, 110), rgb(255, 132, 60), rgb(95, 185, 255), rgb(190, 140, 255), rgb(80, 230, 220)]
     private func glyph(_ s: Canvas, _ c: Character, _ x: CGFloat, _ y: CGFloat, _ px: CGFloat, _ col: UIColor, edge: CGFloat = 0) { let g = Self.kinds.first { $0.0 == Character(c.lowercased()) }!.1; s.text(x, y, g + "\u{FE0E}", px, col, font: UIFont(name: "AppleSymbols", size: px * 1.15) ?? .systemFont(ofSize: px), edge: edge) }

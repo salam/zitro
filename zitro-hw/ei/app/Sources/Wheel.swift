@@ -2,6 +2,7 @@ import UIKit
 
 /// What a long touch offers. The finger may slide to a field and let go, or tap it afterwards.
 final class Wheel: App {
+    override var rush: Bool { true }
     let title: String, l: [Act]; private var sel = -1
     init(_ e: Egg, _ t: String, _ a: [Act]) { title = t; l = a; super.init(e) }
     override var fps: Double { 12 }
@@ -20,6 +21,7 @@ final class Wheel: App {
 
 /// Both upper buttons clicked together: what one needs quickly in any program.
 final class Quick: App {
+    override var rush: Bool { true }
     override var fps: Double { 4 }
     override func draw(_ s: Canvas) {
         let off = egg.net.mode == .off

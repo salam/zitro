@@ -44,6 +44,7 @@ final class MatiStart: MatiApp {
         for (i, b) in l.dropFirst(page * 3).prefix(3).enumerated() { let y = 208 + CGFloat(i) * 52; s.rect(66, y - 23, 400, y + 23, C.dark, 23); s.text(233, y + 9, b.code.replacingOccurrences(of: "-", with: " "), 26, C.white, 500, fit: 300); s.hit(CGRect(x: 66, y: y - 25, width: 334, height: 50), id: page * 3 + i) { [egg] in Mati.go(b.code, at: b.origin, egg) } }
         s.text(233, Mati.waiting.isEmpty ? 376 : 372, Mati.waiting.isEmpty ? "Demo ansehen" : "\(Mati.waiting.count == 1 ? "1 Notiz wartet" : "\(Mati.waiting.count) Notizen warten")", 25, C.acc, 500); if Mati.waiting.isEmpty { s.hit(CGRect(x: 130, y: 350, width: 206, height: 40)) { [egg] in Mati.demo = true; egg.dirty = true } }; s.tabs(next: l.count > 3)
     }
+    override var gist: String? { let n = Mati.boards.count; return n == 0 ? "Noch kein Board. Einmal drücken legt eines an." : (n == 1 ? "Ein Board." : "\(n) Boards.") + " Einmal drücken öffnet das letzte." }
     private func new() { guard !busy else { return }; busy = true; run { [self] in defer { busy = false }; try await Mati.create(egg) } }
     override func press() { if let b = Mati.boards.first { Mati.go(b.code, at: b.origin, egg) } else { new() } }
     override func next() { page = Mati.boards.count > (page + 1) * 3 ? page + 1 : 0 }
@@ -61,6 +62,7 @@ final class MatiNews: Scroller {
     private var ids: [String] = []
     override func open() { guard let l = MatiLive.now(egg), lines.isEmpty else { return }; ids = l.new; let n = l.items.filter { ids.contains($0.id) }; head = n.count == 1 ? "1 Neuigkeit" : "\(n.count) Neuigkeiten"; set(n.map { x in (l.name(x.by).isEmpty ? "" : l.name(x.by) + ": ") + (x.body.isEmpty ? x.title.isEmpty ? "ein Bild" : x.title : MatiLive.plain(x.body).replacingOccurrences(of: "\n", with: ", ")) }.joined(separator: "\n")); for i in ids { l.read(i) } }
     override func draw(_ s: Canvas) { text(s); s.rect(0, 0, 466, 92, C.black); s.text(233, 76, head, 27, C.mati, 600); s.tabs() }
+    override func more(_ i: Int?) -> More { More(title: head, text: lines.map(\.0).joined(separator: " ")) }
     override func heard(_ t: String) { Mati.heard(t, egg) }
 }
 /// The text and the files that a board shares beside the notes.

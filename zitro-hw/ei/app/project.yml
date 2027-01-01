@@ -21,11 +21,13 @@ targets:
         LSSupportsOpeningDocumentsInPlace: false
         CFBundleDocumentTypes: [{ CFBundleTypeName: Import, LSHandlerRank: Alternate, LSItemContentTypes: [public.xml, public.comma-separated-values-text, public.plain-text, org.idpf.epub-container, com.apple.pkpass, com.adobe.pdf, public.image, public.vcard] }]
         NSAppTransportSecurity: { NSAllowsLocalNetworking: true, NSExceptionDomains: { srg-ssr.ch: { NSIncludesSubdomains: true, NSExceptionAllowsInsecureHTTPLoads: true } } }
+        NSBonjourServices: [_zitro-funk._tcp, _sonos._tcp]
+        NSLocalNetworkUsageDescription: Findet andere Geräte in deinem WLAN, zum Beispiel gekoppelte Eier für das Funkgerät und Lautsprecher.
         NSMicrophoneUsageDescription: Das Mikrofon hört nur, solange du Knopf A hältst oder den Schieber einschaltest.
         NSSpeechRecognitionUsageDescription: Wandelt um, was du dem Ei sagst.
         NSCameraUsageDescription: Liest QR-Codes für 2FA-Konten und MATI-Boards. Das Ei selbst hat keine Kamera.
-        NSLocationWhenInUseUsageDescription: Für Wetter, Haltestellen und Wege in deiner Nähe.
-        NSCalendarsFullAccessUsageDescription: Zeigt deine nächsten Termine auf dem Ei.
+        NSLocationWhenInUseUsageDescription: Für Wetter, Haltestellen, Anlässe, Sehenswertes und Wege in deiner Nähe.
+        NSCalendarsFullAccessUsageDescription: Zeigt deine nächsten Termine auf dem Ei und trägt Anlässe ein, die du dir merkst.
         NSRemindersFullAccessUsageDescription: Holt deine offenen Erinnerungen als Aufgaben auf das Ei.
         NSAppleMusicUsageDescription: Steuert die Musik-App vom Ei aus.
         NSAlarmKitUsageDescription: Damit Wecker und Timer auch bei geschlossener App klingeln.

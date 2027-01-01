@@ -67,8 +67,8 @@ struct Bench: View {
 
 struct StudyList: View {
     let egg: Egg; @Environment(\.dismiss) private var dismiss
-    var body: some View { NavigationStack { List { ForEach(Catalog.all, id: \.id) { e in let l = Study.all.filter { $0.app == e.id }; if !l.isEmpty { Section("\(e.emoji) \(e.name)") { ForEach(l) { f in
-        Button { if Catalog.allowed(e, egg.guardian) { egg.home(); egg.wake(); egg.open(f.make(egg), id: f.app, look: true) }; dismiss() } label: { HStack { Text(f.title); Spacer(); Text(["ok": "passt", "mid": "knapp", "no": "passt nicht"][f.verdict]!).font(.footnote).foregroundStyle(f.verdict == "ok" ? Color.secondary : f.verdict == "mid" ? .orange : .red) } } } } } } }.navigationTitle("Studie").toolbar { Button("Fertig") { dismiss() } } }.tint(.primary) }
+    var body: some View { NavigationStack { List { ForEach(Catalog.all, id: \.id) { e in let l = Study.all.filter { $0.app == e.id }; if !l.isEmpty { Section { ForEach(l) { f in
+        Button { if Catalog.allowed(e, egg.guardian) { egg.home(); egg.wake(); egg.open(f.make(egg), id: f.app, look: true) }; dismiss() } label: { HStack { Text(f.title); Spacer(); Text(["ok": "passt", "mid": "knapp", "no": "passt nicht"][f.verdict]!).font(.footnote).foregroundStyle(f.verdict == "ok" ? Color.secondary : f.verdict == "mid" ? .orange : .red) } } } } header: { HStack { Symbol(e: e.emoji); Text(e.name) } } } } }.navigationTitle("Studie").toolbar { Button("Fertig") { dismiss() } } }.tint(.primary) }
 }
 
 struct DiaryView: View {
@@ -114,7 +114,7 @@ struct Settings: View {
     @State private var wrong = false
     @State private var g = Guardian()
     var body: some View { NavigationStack { Form {
-        Section { NavigationLink { DataView(egg: egg) } label: { Label("Daten holen und verbinden", systemImage: "square.and.arrow.down") } }
+        Section { NavigationLink { DataView(egg: egg) } label: { Label("Daten holen und verbinden", systemImage: "square.and.arrow.down") }; NavigationLink { MailSetup(egg: egg) } label: { Label("Mail", systemImage: "envelope") }; NavigationLink { ChatSettings(egg: egg) } label: { Label("Chat-Konten", systemImage: "bubble.left.and.bubble.right") }; NavigationLink { McpSetup(egg: egg) } label: { Label("MCP-Dienste", systemImage: "powerplug") } }
         Section { LabeledContent("4G", value: "80 KB/s, 75 ms"); LabeledContent("4G schwach", value: "15 KB/s, 350 ms"); VStack(alignment: .leading) { Text("WLAN: \(Int(wifi)) KB/s"); Slider(value: $wifi, in: 50...1500, step: 50) }.onChange(of: wifi) { egg.net.wifiKB = wifi } } header: { Text("Netz") } footer: { Text("4G folgt der Studie. Der WLAN-Wert ist eine Annahme, bisher nicht gemessen.") }
         Section {
             Toggle("Klang des Ei-Lautsprechers", isOn: $speaker).onChange(of: speaker) { EggSpeaker.on = speaker; Store.set("eggSpeaker", speaker) }
@@ -125,15 +125,15 @@ struct Settings: View {
             Toggle("Am Kabel", isOn: $charging).onChange(of: charging) { egg.charging = charging }; Button("Akku füllen (\(egg.percent) %)") { egg.fillUp() }
         } header: { Text("Gerät") } footer: { Text("Ohne GPS schätzt das Ei seinen Ort aus Funkzellen. iOS verrät Apps die echten Zellen nicht: Die App rechnet mit den Antennen des BAKOM (nur Schweiz) nach, was das Modem hören würde, und fragt dafür geo.admin.ch nach Antennen in einem auf etwa 2 km gerundeten Umkreis. Die Strassenkarte zeichnet zitro.spot aus Daten von © swisstopo, ohne Schlüssel und im Ausland Apple; der gezeigte Ausschnitt geht dafür dorthin. Die Adresse kommt von Apple. Atlas: Natural Earth. Erde: NASA Blue Marble. Sonne, Mond und Planeten: Solar System Scope, CC BY 4.0, verkleinert. Der Klang folgt dem Datenblatt des vorgesehenen Lautsprechers (20 × 14 mm, 1 W, mono): kaum Bass unter 400 Hz. Am genauesten klingt es mit Kopfhörern, weil der Lautsprecher des iPhones selbst mitfärbt.") }
         Section { Toggle("Kinderschutz", isOn: Binding(get: { g.on }, set: { on in if on { g.on = true } else if Secret.get("pin") == nil { g.on = false } else { ask = true } }))
-            if g.on { Toggle("Geld und Codes sperren", isOn: $g.money).disabled(locked); Toggle("Anrufe sperren", isOn: $g.calls).disabled(locked); Toggle("Schwere Nachrichten weglassen", isOn: $g.news).disabled(locked); Toggle("Nur ausgewählte Websites", isOn: $g.web).disabled(locked); Toggle("Ruhezeit", isOn: $g.hours).disabled(locked)
+            if g.on { Toggle("Geld und Codes sperren", isOn: $g.money).disabled(locked); Toggle("Anrufe und Chat sperren", isOn: $g.calls).disabled(locked); Toggle("Schwere Nachrichten weglassen", isOn: $g.news).disabled(locked); Toggle("Nur ausgewählte Websites", isOn: $g.web).disabled(locked); Toggle("Ruhezeit", isOn: $g.hours).disabled(locked)
                 if g.hours { Stepper("Von \(g.from) Uhr", value: $g.from, in: 0...23).disabled(locked); Stepper("Bis \(g.to) Uhr", value: $g.to, in: 0...23).disabled(locked) }
                 if !locked { SecureField("PIN festlegen", text: $pin).keyboardType(.numberPad); Button("PIN speichern") { Secret.set("pin", pin); pin = "" }.disabled(pin.count < 4) } else { Button("Mit PIN ändern") { ask = true } } }
         } header: { Text("Familie") } footer: { Text("Im Normalfall aus. Die Auswahl der Nachrichten ist ein einfacher Wortfilter und kein sicherer Schutz.") }
-        Section { TextField("Papa, Oma, Mama", text: $people) } header: { Text("Leute zum Anrufen") } footer: { Text("Mit Komma getrennt. Anrufe sind Testanrufe: Du hörst dein eigenes Echo mit der Verzögerung des Netzes.") }
+        Section { TextField("Papa, Oma, Mama", text: $people) } header: { Text("Leute zum Anrufen") } footer: { Text("Mit Komma getrennt. Echte Anrufe gehen mit gekoppelten Leuten im selben WLAN, solange die App auf beiden Handys offen ist. Im Testanruf hörst du nur dein Echo.") }
         Section {
             if Codes.hasPin, !cOpen { Button("Konten anzeigen und ändern") { cText = ""; cAsk = true }; Button("PIN vergessen", role: .destructive) { cReset = true } }
             else { ForEach(tokens) { t in LabeledContent(t.name, value: t.account ?? "") }.onDelete { for i in $0 { Codes.remove(tokens[i]) }; tokens = Codes.all }
-                SecureField(Codes.hasPin ? "Neue PIN (4 Ziffern)" : "PIN festlegen (4 Ziffern)", text: $cNew).keyboardType(.numberPad); Button("Codes-PIN speichern") { cOpen = Codes.setPin(cNew); cNew = "" }.disabled(!Codes.isPin(cNew)) }
+                if !Codes.mayChoose { Text("Zuerst unter «Mail» eine PIN festlegen.").foregroundStyle(.secondary) }; SecureField(Codes.hasPin ? "Neue PIN (4 Ziffern)" : "PIN festlegen (4 Ziffern)", text: $cNew).keyboardType(.numberPad); Button("Codes-PIN speichern") { cOpen = Codes.setPin(cNew); cNew = "" }.disabled(!Codes.isPin(cNew) || !Codes.mayChoose) }
             Scanner { tokens = Codes.all; egg.dirty = true }
             TextField("Name", text: $tName); SecureField("Schlüssel (Base32)", text: $tKey); Button("Hinzufügen") { do { tBad = try Codes.add(Token(name: tName), tKey) ? "" : "Dieses Konto ist schon da."; tName = ""; tKey = ""; tokens = Codes.all } catch { tBad = error.localizedDescription } }.disabled(tName.isEmpty || Codes.base32(tKey) == nil); if !tBad.isEmpty { Text(tBad).foregroundStyle(.red) }
         } header: { Text("Codes (2FA)") } footer: { Text("Authy kann nicht exportieren. Beim neuen Einrichten eines Kontos wird der alte Code meist ungültig: Scanne den neuen QR-Code mit Authy und mit dem Ei, bevor du bestätigst, und bewahre die Notfallcodes auf. Aus Google Authenticator geht «Konten übertragen», aus 2FAS und Aegis die Sicherung ohne Passwort. Die Schlüssel liegen nur auf diesem iPhone, nicht im Backup. Wird diese App gelöscht, sind die Konten hier weg.") }
@@ -146,9 +146,14 @@ struct Settings: View {
         .navigationTitle("Einstellungen").toolbar { Button("Fertig") { dismiss() } }
         .onChange(of: phase) { if phase != .active { cOpen = false } }
         .alert("PIN für Codes", isPresented: $cAsk) { SecureField("PIN", text: $cText).keyboardType(.numberPad); Button("OK") { cOpen = Codes.opens(cText); cText = ""; tBad = cOpen ? "" : Codes.wait > 0 ? "Zu viele Versuche. Warte \(Codes.wait) s." : "Die PIN stimmt nicht." }; Button("Abbrechen", role: .cancel) {} }
-        .confirmationDialog("Ohne PIN lassen sich die Codes nur löschen. Alle 2FA-Konten von diesem iPhone entfernen?", isPresented: $cReset, titleVisibility: .visible) { Button("Alle Konten löschen", role: .destructive) { Codes.reset(); tokens = []; cOpen = false; egg.dirty = true } }
+        .confirmationDialog("Ohne PIN lassen sich die Codes nur löschen. Alle 2FA-Konten, die Karte zum Bezahlen, das Postfach und die behaltenen Gespräche von diesem iPhone entfernen?", isPresented: $cReset, titleVisibility: .visible) { Button("Alle Konten löschen", role: .destructive) { Codes.reset(); tokens = []; cOpen = false; egg.dirty = true } }
         .alert("PIN", isPresented: $ask) { SecureField("PIN", text: $pin).keyboardType(.numberPad); Button("OK") { if pin == Secret.get("pin") { Secret.set("pin", nil); g.on = false } else { wrong = true }; pin = "" }; Button("Abbrechen", role: .cancel) { pin = "" } } message: { Text(wrong ? "Die PIN stimmt nicht." : "Schaltet den Kinderschutz aus.") }
     }.tint(.primary)
         .onChange(of: g) { if g != egg.guardian { egg.guardian = g } } }
     private var locked: Bool { Secret.get("pin") != nil }
+}
+
+/// One of our own pictures in the iPhone's settings; the emoji itself where there is none yet.
+struct Symbol: View { let e: String; var size: CGFloat = 26
+    var body: some View { if let n = Canvas.icon(e), let i = UIImage(named: n) { Image(uiImage: i).resizable().scaledToFit().frame(width: size, height: size).accessibilityHidden(true) } else { Text(e) } }
 }

@@ -27,6 +27,33 @@ private final class Fake: URLProtocol {
         egg.sleep(); egg.keyDown(.b); egg.keyDown(.c); await wait(0.7); egg.keyUp(.b); egg.keyUp(.c); XCTAssertFalse(egg.asleep); XCTAssertTrue(egg.top is Tasks)
         egg.keyDown(.c); egg.keyUp(.c); XCTAssertTrue(egg.top is Home)                                                   // afterwards they work as always
     }
+    /// Twice on the front button reads the screen; once still does what it always did, only a moment later, and never in another program.
+    func testFrontButtonTwice() async {
+        func tap() { egg.keyDown(.a); egg.keyUp(.a) }
+        egg.open("tasks"); let a = egg.top as! Tasks; a.list = [Item(t: "Alt", done: true), Item(t: "Neu")]
+        _ = egg.render(); tap(); tap(); await wait(0.4); XCTAssertEqual(a.list.count, 2); XCTAssertEqual(egg.sound.last, "Eine Aufgabe: Neu.")          // read, nothing cleared
+        tap(); XCTAssertEqual(a.list.count, 2); await wait(0.45); XCTAssertEqual(a.list.map(\.t), ["Neu"])
+        a.list = [Item(t: "Alt", done: true)]; tap(); egg.open("timer"); await wait(0.45); XCTAssertEqual(a.list.count, 1); XCTAssertTrue(egg.clock.list.isEmpty)
+        egg.open("tasks"); let b = egg.top as! Tasks; b.list = [Item(t: "Alt", done: true)]; tap(); egg.keyDown(.b); XCTAssertTrue(b.list.isEmpty); egg.keyUp(.b)     // another button does not overtake it
+        egg.open("auth"); _ = egg.render(); tap(); tap(); await wait(0.4); XCTAssertEqual(egg.sound.last, "Eine Aufgabe: Neu.")          // codes stay silent
+        egg.home(); tap(); egg.keyDown(.a); await wait(0.5); XCTAssertTrue(egg.listening); egg.keyUp(.a); await until(3, "zugehört") { !egg.thinking }
+    }
+    /// The second of two clicks never reaches what lies below the thing the first one ended.
+    func testSecondClickFallsNowhere() async {
+        func tap() { egg.keyDown(.a); egg.keyUp(.a) }
+        egg.open("tasks"); let a = egg.top as! Tasks; a.list = [Item(t: "Alt", done: true), Item(t: "Neu")]
+        egg.sleep(); tap(); XCTAssertFalse(egg.asleep); tap(); await wait(0.45); XCTAssertEqual(a.list.count, 2); XCTAssertEqual(egg.sound.last, "Eine Aufgabe: Neu.")          // out of the dark: wakes, then reads
+        egg.lay(Wheel(egg, "Rad", [Act("✅", "Eins") {}])); tap(); XCTAssertTrue(egg.top === a); tap(); await wait(0.45); XCTAssertEqual(a.list.count, 2)
+        egg.open("calls"); let c = Call(egg, "Mama"); c.demo = true; c.state = .end; egg.open(c); tap(); tap(); await wait(0.45); XCTAssertTrue(egg.top is Contacts)          // not called again
+        egg.open("tasks"); let b = egg.top as! Tasks; b.list = [Item(t: "Alt", done: true), Item(t: "Neu")]; _ = egg.render(); tap(); egg.touch(.began(CGPoint(x: 233, y: 233))); XCTAssertEqual(b.list.count, 1); egg.touch(.ended(CGPoint(x: 233, y: 233)))      // the glass does not overtake a click
+        egg.home(); tap(); egg.sleep(); await wait(0.45); XCTAssertTrue(egg.asleep)
+    }
+    func testWhatIsSaidTwice() {
+        egg.open("timer"); XCTAssertEqual(egg.top.gist, "5 Minuten. Einmal drücken startet den Timer."); (egg.top as! TimerApp).start(61, "Ei"); XCTAssertTrue(["Ei: noch eine Minute eine Sekunde.", "Ei: noch eine Minute."].contains(egg.top.gist)); egg.clock.list = []
+        egg.open("alarm"); (egg.top as! AlarmApp).add(6, 45, [1, 2, 3, 4, 5]); XCTAssertEqual(egg.top.gist, "Wecker um 06:45 Uhr, an, jeden Werktag."); egg.clock.list = []
+        Mati.boards = [.init(code: "eins-zwei-drei", origin: "http://127.0.0.1:8")]; egg.open("mati"); XCTAssertFalse(egg.top.gist?.contains("zwei") ?? true); Mati.boards = []
+        XCTAssertEqual([0, 1, 60, 3600, 7380].map(Words.lasts), ["0 Sekunden", "eine Sekunde", "eine Minute", "eine Stunde", "2 Stunden 3 Minuten"])
+    }
     // ---- the case turned round and worn
     private func view(_ s: Side) -> EggView { let v = EggView(egg), w = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 874)); v.frame = CGRect(x: 0, y: 110, width: 402, height: 600); w.addSubview(v); w.isHidden = false; v.show(s, still: true); v.layoutIfNeeded(); return v }
     private func spot(_ v: EggView, _ s: Scenery, _ n: String, _ k: CGFloat) -> CGPoint { let p = s.keys[n]!; return CGPoint(x: v.bounds.midX + p[0] * k, y: v.bounds.midY - p[1] * k) }
@@ -141,7 +168,7 @@ private final class Fake: URLProtocol {
         XCTAssertEqual(MatiLive.plain("*fett* und _schräg_, 3*4*5, a_b_c"), "fett und schräg, 3*4*5, a_b_c"); XCTAssertEqual(MatiLive.sum("a"), MatiLive.sum("a")); XCTAssertNotEqual(MatiLive.sum("a"), MatiLive.sum("b"))
         Mati.tasks(t, egg); XCTAssertEqual((Store.get("tasks", []) as [Item]).first?.t, "Brot holen"); XCTAssertNotNil(Mati.qr("https://mati.sala.ch/r/a-b-c"))
     }
-    func testWithoutABoardANoteWaits() { Egg.testing = false; defer { Egg.testing = true }; Mati.join = ""; egg.open("mati"); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Neues Board")); XCTAssertFalse(egg.canvas.said.contains("Nora")); Mati.pin("Hallo", egg); XCTAssertEqual(Mati.waiting.count, 1); XCTAssertEqual(Mati.notes.count, 3); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("1 Notiz wartet")) }
+    func testWithoutABoardANoteWaits() async { Egg.testing = false; defer { Egg.testing = true }; Mati.join = ""; egg.open("mati"); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("Neues Board")); XCTAssertFalse(egg.canvas.said.contains("Nora")); Mati.pin("Hallo", egg); XCTAssertEqual(Mati.waiting.count, 1); XCTAssertEqual(Mati.notes.count, 3); _ = egg.render(); XCTAssertTrue(egg.canvas.said.contains("1 Notiz wartet")) }
 
     func testPasswordStaysWithItsServer() {
         let c = "eins-zwei-drei", a = "https://a.example", b = "https://b.example"; defer { for o in [a, b] { Secret.set(Mati.key(c, o), nil) }; Mati.boards = [] }
@@ -155,8 +182,8 @@ private final class Fake: URLProtocol {
         let was = Mati.origin; Egg.testing = false; defer { Egg.testing = true; MatiLive.shared?.stop(); MatiLive.shared = nil; Mati.join = ""; Mati.origin = was; Mati.boards = [] }
         Mati.join = ""; Mati.origin = "http://127.0.0.1:9"; Mati.boards = [.init(code: "eins-zwei-drei", origin: "http://127.0.0.1:8")]; egg.open("mati"); egg.top.press(); XCTAssertEqual(MatiLive.shared?.origin, "http://127.0.0.1:8"); XCTAssertEqual(MatiLive.shared?.code, "eins-zwei-drei")
     }
-    func testAnswerYesLeadsToTheBoards() {
-        Egg.testing = false; defer { Egg.testing = true }; Mati.join = ""; egg.open("weather"); egg.open(MatiNote(egg, "Milch kaufen")); egg.keyDown(.a); egg.keyUp(.a); XCTAssertTrue(egg.top is MatiBoard); XCTAssertEqual(Mati.waiting.map(\.0), ["Milch kaufen"]); XCTAssertEqual(egg.stack.filter { $0 is MatiBoard }.count, 1)
+    func testAnswerYesLeadsToTheBoards() async {
+        Egg.testing = false; defer { Egg.testing = true }; Mati.join = ""; egg.open("weather"); egg.open(MatiNote(egg, "Milch kaufen")); egg.keyDown(.a); egg.keyUp(.a); await wait(0.45); XCTAssertTrue(egg.top is MatiBoard); XCTAssertEqual(Mati.waiting.map(\.0), ["Milch kaufen"]); XCTAssertEqual(egg.stack.filter { $0 is MatiBoard }.count, 1)
         egg.home(); egg.open("mati"); egg.open(MatiNote(egg, "Zwei")); egg.top.press(); XCTAssertEqual(egg.stack.filter { $0 is MatiBoard }.count, 1); XCTAssertEqual(Mati.waiting.count, 2)
         egg.home(); egg.open(MatiBoard(egg), id: "mati", look: true); XCTAssertTrue(Mati.isDemo(egg)); egg.home(); XCTAssertFalse(Mati.isDemo(egg))         // a picture of the study leaves nothing behind
     }
@@ -178,7 +205,7 @@ private final class Fake: URLProtocol {
         let t = TenorFeed.parse("⚽️ Fussball: Der FCB gewinnt 2:1. (Blick, SRF)", [("Blick", "https://a"), ("SRF", "https://b")]); XCTAssertEqual(t?.name, "Fussball"); XCTAssertEqual(t?.text.contains("SRF"), false); XCTAssertEqual(t?.text.hasPrefix("Der FCB gewinnt 2:1"), true); XCTAssertEqual(t?.from, "Blick, SRF"); XCTAssertEqual(t?.links, ["https://a", "https://b"])
         let s = "Tor ⚽️ für Basel"; XCTAssertEqual(TenorFeed.spoken(s).utf16.count, s.utf16.count); XCTAssertFalse(TenorFeed.spoken(s).contains("⚽️"))
     }
-    func testNewsAreReadAloud() { TenorFeed.drawn = [Topic(emoji: "⚽️", name: "Sport", text: "Der FCB gewinnt.", from: "SRF"), Topic(emoji: "🌦️", name: "Wetter", text: "Regen.", from: "SRF")]; defer { TenorFeed.drawn = [] }; egg.command("Lies die Nachrichten"); XCTAssertTrue(egg.stack.contains { $0 is TenorWheel || $0 is TenorListen }); egg.home(); egg.open(TenorWheel(egg), id: "news"); _ = egg.render(); egg.keyDown(.a); egg.keyUp(.a); XCTAssertTrue(egg.top is TenorListen); _ = egg.render(); egg.home(); XCTAssertFalse(egg.sound.speaking) }
+    func testNewsAreReadAloud() async { TenorFeed.drawn = [Topic(emoji: "⚽️", name: "Sport", text: "Der FCB gewinnt.", from: "SRF"), Topic(emoji: "🌦️", name: "Wetter", text: "Regen.", from: "SRF")]; defer { TenorFeed.drawn = [] }; egg.command("Lies die Nachrichten"); XCTAssertTrue(egg.stack.contains { $0 is TenorWheel || $0 is TenorListen }); egg.home(); egg.open(TenorWheel(egg), id: "news"); _ = egg.render(); egg.keyDown(.a); egg.keyUp(.a); await wait(0.45); XCTAssertTrue(egg.top is TenorListen); _ = egg.render(); egg.home(); XCTAssertFalse(egg.sound.speaking) }
     func testRecordingOfTenor() { XCTAssertEqual(TenorFeed.tape("audio/mpeg", "inline; filename=\"audio-202612271746.mp3\""), "Stand 27.12. 17:46"); XCTAssertNil(TenorFeed.tape("text/html", "")); TenorFeed.which = 0; XCTAssertEqual(TenorFeed.audio, "https://tenor.news/api/audio.php"); TenorFeed.which = 3; XCTAssertEqual(TenorFeed.audio, "https://tenor.news/fcbasel/api/audio.php"); TenorFeed.which = 0 }
     func testMoney() { for (t, v, a, b) in [("50 Franken in Euro", 50.0, "CHF", "EUR"), ("20 Dollar in Franken", 20, "USD", "CHF"), ("Was sind 100 Euro in Franken", 100, "EUR", "CHF")] { let m = Money.said(t); XCTAssertEqual(m?.0, v, t); XCTAssertEqual(m?.1, a, t); XCTAssertEqual(m?.2, b, t) }; XCTAssertNil(Money.said("Was kostet Butter")) }
 
@@ -218,13 +245,21 @@ private final class Fake: URLProtocol {
     func testShopAround() async {
         egg.silent = true; let a = shop(); a.meet(l(("tea", 2))); XCTAssertEqual(a.bubble, .pictures); a.heard("a tea"); XCTAssertEqual(a.note, "I'd like two cups of tea, please."); egg.silent = false
         a.meet(l(("tea", 2))); egg.sleep(); egg.wake(); XCTAssertTrue(egg.top === a); XCTAssertEqual(a.order, l(("tea", 2))); let t = a.turn; egg.open(Calc(egg)); egg.leave(); XCTAssertTrue(egg.top === a); XCTAssertEqual(a.turn, t); XCTAssertEqual(a.stage, .play)
-        egg.keyDown(.a); await wait(0.3); XCTAssertTrue(egg.listening); XCTAssertEqual(egg.sound.tongue, "en"); egg.keyUp(.a); await until(3, "zugehört") { !egg.thinking }
+        egg.keyDown(.a); await wait(0.45); XCTAssertTrue(egg.listening); XCTAssertEqual(egg.sound.tongue, "en"); egg.keyUp(.a); await until(3, "zugehört") { !egg.thinking }
         egg.keyDown(.c); egg.keyUp(.c); XCTAssertEqual(a.stage, .start); egg.keyDown(.c); egg.keyUp(.c); XCTAssertTrue(egg.top is Home)
-        egg.keyDown(.a); await wait(0.3); XCTAssertEqual(egg.sound.tongue, "de"); XCTAssertTrue(egg.sound.hints.isEmpty); egg.keyUp(.a); await until(3, "zugehört") { !egg.thinking }
+        egg.keyDown(.a); await wait(0.45); XCTAssertEqual(egg.sound.tongue, "de"); XCTAssertTrue(egg.sound.hints.isEmpty); egg.keyUp(.a); await until(3, "zugehört") { !egg.thinking }
         let b = shop(); egg.keyDown(.b); egg.keyUp(.b); XCTAssertEqual(b.helps, 1); XCTAssertFalse(b.more(nil).common); b.more(nil).acts[0].act(); XCTAssertFalse(b.sells); XCTAssertEqual(b.stage, .start); let p = b.place; b.next(); XCTAssertNotEqual(b.place, p); b.swipe(1, 0); XCTAssertEqual(b.place, p)
     }
 
     // ---- two fingers on the map
+    /// The antennas behind the estimate are dots on the map, and gone once the map is too small for them.
+    func testAntennasOnTheMap() {
+        let egg = Egg(); egg.open("where"); let w = egg.top as! Where, own = Mast(lat: 47.372, lon: 8.54, power: 64), other = Mast(lat: 47.368, lon: 8.537, power: 64), c = [Cell4G(mast: own, dBm: -80), Cell4G(mast: other, dBm: -90)]
+        func at(_ l: [Cell4G], _ m: Mast) -> UIColor { w.found(Fix(lat: 47.37, lon: 8.54, radius: 450, at: Date(), cells: l)); egg.dirty = true; let g = egg.render()!, p = w.zoom.gaze.screen(m.lat, m.lon)!; XCTAssertLessThan(hypot(p.x - 233, p.y - 233), 233)
+            var b = [UInt8](repeating: 0, count: 4); let x = CGContext(data: &b, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!, k = CGFloat(g.width) / 466; x.draw(g, in: CGRect(x: -p.x * k, y: p.y * k - CGFloat(g.height) + 1, width: CGFloat(g.width), height: CGFloat(g.height))); return rgb(Int(b[0]), Int(b[1]), Int(b[2])) }
+        func near(_ a: UIColor, _ b: UIColor) -> Bool { func p(_ c: UIColor) -> [CGFloat] { c.cgColor.components! }; return zip(p(a), p(b)).allSatisfy { abs($0 - $1) < 0.06 } }
+        XCTAssertTrue(near(at(c, own), C.acc)); XCTAssertTrue(near(at(c, other), Where.mast)); XCTAssertFalse(near(at([], own), C.acc)); XCTAssertFalse(near(at([], other), Where.mast))
+    }
     private func place(_ e: Egg) -> Where { e.open("where"); let w = e.top as! Where; w.found(Fix(lat: 47.37, lon: 8.54, radius: 450, at: Date(), cells: [])); w.street = "Teststrasse 1"; w.town = "Zürich"; _ = e.render(); return w }
     func testPinchFromTheStreetToThePlanets() {
         let egg = Egg(), w = place(egg), z0 = w.zoom.cam.z; XCTAssertFalse(w.zoom.away); XCTAssertTrue(egg.canvas.said.contains("nahe Teststrasse 1"))

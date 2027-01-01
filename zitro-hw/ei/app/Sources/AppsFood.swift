@@ -113,6 +113,7 @@ struct Product: Codable { let name: String, emoji: String, unit: String, cat: In
 func chf(_ v: Double) -> String { String(format: "%0.2f", v) }
 
 final class FoodList: App {
+    override var gist: String? { let l = Food.list.filter { !$0.done }.map(\.name); return l.isEmpty ? "Es ist nichts mehr einzukaufen." : (l.count == 1 ? "Eine Sache: " : "\(l.count) Sachen: ") + l.prefix(8).joined(separator: ", ") + (l.count > 8 ? " und mehr." : ".") }
     var page = 0
     override func open() { Food.soon(egg) }
     override var wantsDouble: Bool { true }
@@ -170,6 +171,7 @@ final class FoodCats: App {
 final class FoodLetters: App {
     static let keys = ["ABC", "DEF", "GHI", "JKL", "MNO", "PQRS", "TUV", "WXYZ"]
     var typed: [Int] = []
+    override var gist: String? { typed.isEmpty ? "Tippe die ersten Buchstaben." : Self.hits(typed).first.map { "\($0.name). Einmal drücken legt es auf die Liste." } ?? "Kein Treffer." }
     static func hits(_ t: [Int]) -> [Product] { guard !t.isEmpty else { return [] }; let plain = { (n: String) in n.uppercased().replacingOccurrences(of: "Ä", with: "A").replacingOccurrences(of: "Ö", with: "O").replacingOccurrences(of: "Ü", with: "U").replacingOccurrences(of: "-", with: "") }
         return Food.all.filter { p in let n = Array(plain(p.name)); return n.count >= t.count && zip(n, t).allSatisfy { keys[$1].contains($0) } } }
     override func draw(_ s: Canvas) {
@@ -181,6 +183,7 @@ final class FoodLetters: App {
 }
 final class FoodDigits: App {
     var d = ""
+    override var gist: String? { d.isEmpty ? "Tippe die letzten fünf Ziffern des Strichcodes." : Self.hits(d).first.map { "\($0.name). Einmal drücken legt es auf die Liste." } ?? "Kein Treffer." }
     static func hits(_ d: String) -> [Product] { d.isEmpty ? [] : (Food.all + Food.catalog.filter { c in !Food.extra.contains { $0.code == c.code } }).filter { $0.code.suffix(5).hasPrefix(d) } }
     override func draw(_ s: Canvas) {
         for (i, k) in ["⌫", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "OK"].enumerated() { let a = CGFloat(i) * 30, num = k.first!.isNumber; s.sector(152, 231, a - 15, a + 15, k == "OK" ? C.food : num ? C.dark : C.key) { [self] in if k == "OK" { press() } else if k == "⌫" { _ = d.popLast() } else if d.count < 5 { d += k } }; let p = at(191, a); if k == "⌫" { s.text(p.x, p.y + 11, k, 32, font: .systemFont(ofSize: 32)) } else { s.text(p.x, p.y + (num ? 15 : 11), k, num ? 42 : 32) } }
@@ -262,6 +265,7 @@ extension Egg { func back(to t: App.Type) { while stack.count > 1, type(of: top)
     static func big(_ v: Double, _ dec: Int = 0) -> String { let f = NumberFormatter(); f.numberStyle = .decimal; f.groupingSeparator = "'"; f.decimalSeparator = "."; f.minimumFractionDigits = dec; f.maximumFractionDigits = dec; f.roundingMode = .down; return f.string(from: v as NSNumber)! }
 }
 final class BankMonth: App {
+    override var rush: Bool { true }                 // quick steps through the fields, and no amounts out loud by accident
     var sel = -1
     override func draw(_ s: Canvas) { let m = Bank.month(), sum = max(0.01, m.sums.reduce(0, +)); var a: CGFloat = 0
         for (i, c) in Bank.cats.enumerated() where m.sums[i] > 0 { let w = CGFloat(m.sums[i] / sum) * 360; if w > 2 { s.sector(i == sel ? 152 : 164, 230, a, a + w, c.3, gap: 4) { [self] in sel = sel == i ? -1 : i; egg.motor.buzz([0.03]) } }; if !c.1.isEmpty, w > 14 { let p = at(197, a + w / 2); s.emo(p.x, p.y, c.1, 34) }; a += w }
@@ -277,12 +281,14 @@ final class BankMonth: App {
 final class BankAsk: App {
     let i: Int; init(_ e: Egg, _ i: Int) { self.i = i; super.init(e) }
     override func more(_ i: Int?) -> More { More(title: "Banky", secret: true) }
-    override func open() { let m = Bank.month(); egg.sound.say("\(Int(m.sums[i])) Franken im \(m.name).") }
+    override var gist: String? { let m = Bank.month(); return "\(Int(m.sums[i])) Franken im \(m.name)." }
+    override func open() { egg.sound.say(gist!) }
     override func draw(_ s: Canvas) { let c = Bank.cats[i], m = Bank.month(); s.text(233, 96, "\(c.0) im \(m.name)?", 28, C.sub, 400, fit: 270); if !c.1.isEmpty { s.emo(233, 144, c.1, 44) }; s.text(233, 262, Bank.big(m.sums[i]), 100, fit: 400); s.text(233, 300, "Franken", 28, C.sub, 400); let n = m.counts[i]; if n > 0 { s.text(233, 350, n == 1 ? "1 Buchung" : "\(n) Buchungen", 28, C.bank, 500) }; if m.demo { s.text(233, 388, "Demo", 20, C.acc, 500) }; s.tabs(next: false) }
     override func heard(_ t: String) { egg.leave(); egg.top.heard(t) }
 }
 final class BankSubs: App {
     override func more(_ i: Int?) -> More { More(title: "Abos", secret: true) }
+    override var gist: String? { let n = Bank.tx.isEmpty ? 13 : l.count; return n == 1 ? "Ein Abo." : "\(n) Abos." }
     private lazy var l: [(String, String)] = Bank.tx.isEmpty ? Bank.demoSubs : Bank.subs().map { ($0.0, Bank.big($0.1, 2)) }
     var page = 0
     override func draw(_ s: Canvas) { let demo = Bank.tx.isEmpty, n = demo ? 13 : l.count; s.text(233, 78, n == 1 ? "1 Abo" : "\(n) Abos", 28, C.sub, 400); if l.isEmpty { s.para("Dafür braucht es Buchungen aus mindestens drei Monaten.", 30, C.sub, y: 200) }

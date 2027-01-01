@@ -1,0 +1,4073 @@
+1000;Lausanne 25;46.560;6.682
+1000;Lausanne 26;46.555;6.696
+1000;Lausanne 27;46.542;6.682
+1003;Lausanne;46.521;6.632
+1004;Lausanne;46.528;6.619
+1005;Lausanne;46.521;6.643
+1006;Lausanne;46.513;6.634
+1007;Lausanne;46.518;6.614
+1008;Prilly;46.537;6.605
+1008;Jouxtens-Mézery;46.550;6.595
+1009;Pully;46.513;6.661
+1010;Lausanne;46.537;6.652
+1011;Lausanne;46.525;6.644
+1012;Lausanne;46.526;6.655
+1015;Lausanne;46.520;6.567
+1018;Lausanne;46.535;6.630
+1020;Renens VD;46.538;6.589
+1022;Chavannes-près-Renens;46.532;6.575
+1023;Crissier;46.553;6.578
+1024;Ecublens VD;46.525;6.560
+1025;St-Sulpice VD;46.513;6.562
+1026;Denges;46.521;6.540
+1026;Echandens;46.536;6.542
+1027;Lonay;46.527;6.519
+1028;Préverenges;46.516;6.529
+1029;Villars-Ste-Croix;46.567;6.563
+1030;Bussigny;46.552;6.555
+1031;Mex VD;46.577;6.561
+1032;Romanel-sur-Lausanne;46.563;6.604
+1033;Cheseaux-sur-Lausanne;46.585;6.605
+1034;Boussens;46.603;6.584
+1035;Bournens;46.604;6.563
+1036;Sullens;46.592;6.567
+1037;Etagnières;46.600;6.613
+1038;Bercher;46.691;6.708
+1040;Echallens;46.641;6.635
+1040;Villars-le-Terroir;46.656;6.639
+1040;St-Barthélemy VD;46.636;6.602
+1041;Dommartin;46.649;6.701
+1041;Montaubion-Chardonney;46.646;6.712
+1041;Naz;46.658;6.696
+1041;Poliez-le-Grand;46.637;6.664
+1041;Poliez-Pittet;46.628;6.683
+1041;Bottens;46.616;6.661
+1042;Assens;46.613;6.624
+1042;Bioley-Orjulaz;46.620;6.597
+1042;Bettens;46.626;6.577
+1043;Sugnens;46.656;6.672
+1044;Fey;46.675;6.683
+1045;Ogens;46.711;6.724
+1046;Rueyres;46.694;6.695
+1047;Oppens;46.714;6.694
+1052;Le Mont-sur-Lausanne;46.554;6.634
+1053;Cugy VD;46.585;6.642
+1053;Bretigny-sur-Morrens;46.596;6.642
+1054;Morrens VD;46.591;6.627
+1055;Froideville;46.601;6.682
+1058;Villars-Tiercelin;46.626;6.705
+1059;Peney-le-Jorat;46.632;6.729
+1061;Villars-Mendraz;46.646;6.729
+1062;Sottens;46.656;6.742
+1063;Chapelle-sur-Moudon;46.670;6.736
+1063;Martherenges;46.661;6.753
+1063;Boulens;46.681;6.720
+1063;Peyres-Possens;46.661;6.707
+1066;Epalinges;46.549;6.668
+1068;Les Monts-de-Pully;46.537;6.690
+1070;Puidoux;46.498;6.777
+1071;Chexbres;46.482;6.779
+1071;Rivaz;46.476;6.779
+1071;St-Saphorin (Lavaux);46.476;6.795
+1072;Forel (Lavaux);46.536;6.763
+1073;Savigny;46.542;6.723
+1073;Mollie-Margot;46.555;6.747
+1076;Ferlens VD;46.588;6.786
+1077;Servion;46.573;6.782
+1078;Essertes;46.561;6.787
+1080;Les Cullayes;46.573;6.754
+1081;Montpreveyres;46.581;6.739
+1082;Corcelles-le-Jorat;46.606;6.739
+1083;Mézières VD;46.595;6.771
+1084;Carrouge VD;46.603;6.773
+1085;Vulliens;46.622;6.793
+1088;Ropraz;46.612;6.754
+1090;La Croix (Lutry);46.517;6.700
+1091;Grandvaux;46.500;6.720
+1091;Aran;46.503;6.713
+1091;Chenaux;46.495;6.729
+1092;Belmont-sur-Lausanne;46.522;6.682
+1093;La Conversion;46.514;6.686
+1094;Paudex;46.507;6.673
+1095;Lutry;46.506;6.688
+1096;Cully;46.489;6.728
+1096;Villette (Lavaux);46.494;6.709
+1097;Riex;46.495;6.737
+1098;Epesses;46.492;6.747
+1110;Morges;46.513;6.496
+1112;Echichens;46.528;6.498
+1113;St-Saphorin-sur-Morges;46.547;6.489
+1114;Colombier VD;46.556;6.473
+1115;Vullierens;46.574;6.483
+1116;Cottens VD;46.572;6.455
+1117;Grancy;46.592;6.464
+1121;Bremblens;46.546;6.517
+1122;Romanel-sur-Morges;46.556;6.510
+1123;Aclens;46.567;6.512
+1124;Gollion;46.585;6.509
+1125;Monnaz;46.528;6.480
+1126;Vaux-sur-Morges;46.536;6.464
+1127;Clarmont;46.547;6.450
+1128;Reverolle;46.541;6.438
+1131;Tolochenaz;46.503;6.477
+1132;Lully VD;46.505;6.463
+1134;Vufflens-le-Château;46.527;6.469
+1134;Chigny;46.517;6.479
+1135;Denens;46.518;6.455
+1136;Bussy-Chardonney;46.530;6.443
+1141;Sévery;46.575;6.439
+1142;Pampigny;46.580;6.427
+1143;Apples;46.553;6.431
+1144;Ballens;46.554;6.375
+1145;Bière;46.536;6.335
+1146;Mollens VD;46.577;6.362
+1147;Montricher;46.600;6.377
+1148;L'Isle;46.620;6.411
+1148;Mauraz;46.606;6.422
+1148;Villars-Bozon;46.606;6.407
+1148;Cuarnens;46.625;6.438
+1148;Mont-la-Ville;46.646;6.408
+1148;La Praz;46.667;6.427
+1148;Chavannes-le-Veyron;46.606;6.451
+1148;Moiry VD;46.649;6.454
+1148;La Coudre;46.638;6.403
+1149;Berolle;46.559;6.337
+1162;St-Prex;46.481;6.452
+1163;Etoy;46.484;6.417
+1164;Buchillon;46.470;6.419
+1165;Allaman;46.470;6.394
+1166;Perroy;46.468;6.361
+1167;Lussy-sur-Morges;46.503;6.450
+1168;Villars-sous-Yens;46.511;6.430
+1169;Yens;46.520;6.419
+1170;Aubonne;46.493;6.390
+1172;Bougy-Villars;46.480;6.355
+1173;Féchy;46.481;6.372
+1174;Montherod;46.500;6.365
+1174;Pizy;46.492;6.352
+1175;Lavigny;46.502;6.404
+1176;St-Livres;46.508;6.387
+1180;Rolle;46.458;6.335
+1180;Tartegnin;46.467;6.316
+1182;Gilly;46.458;6.298
+1183;Bursins;46.452;6.289
+1184;Luins;46.443;6.271
+1184;Vinzel;46.448;6.280
+1185;Mont-sur-Rolle;46.469;6.339
+1186;Essertines-sur-Rolle;46.491;6.317
+1187;St-Oyens;46.498;6.306
+1188;Gimel;46.511;6.307
+1188;St-George;46.514;6.263
+1189;Saubraz;46.514;6.330
+1195;Dully;46.431;6.299
+1195;Bursinel;46.440;6.307
+1196;Gland;46.421;6.270
+1197;Prangins;46.396;6.248
+1201;Genève;46.210;6.144
+1202;Genève;46.216;6.137
+1203;Genève;46.208;6.123
+1204;Genève;46.202;6.147
+1205;Genève;46.196;6.142
+1206;Genève;46.192;6.156
+1207;Genève;46.203;6.160
+1208;Genève;46.198;6.167
+1209;Genève;46.222;6.124
+1212;Grand-Lancy;46.179;6.119
+1213;Petit-Lancy;46.192;6.117
+1213;Onex;46.183;6.103
+1214;Vernier;46.213;6.080
+1215;Genève;46.235;6.111
+1216;Cointrin;46.224;6.106
+1217;Meyrin;46.230;6.077
+1218;Le Grand-Saconnex;46.230;6.119
+1219;Le Lignon;46.205;6.100
+1219;Aïre;46.199;6.099
+1219;Châtelaine;46.213;6.110
+1220;Les Avanchets;46.221;6.109
+1222;Vésenaz;46.242;6.203
+1223;Cologny;46.218;6.187
+1224;Chêne-Bougeries;46.200;6.186
+1225;Chêne-Bourg;46.197;6.198
+1226;Thônex;46.196;6.207
+1227;Carouge GE;46.183;6.141
+1227;Les Acacias;46.192;6.135
+1228;Plan-les-Ouates;46.168;6.119
+1231;Conches;46.187;6.176
+1232;Confignon;46.176;6.086
+1233;Bernex;46.172;6.072
+1234;Vessy;46.172;6.158
+1236;Cartigny;46.174;6.022
+1237;Avully;46.169;5.997
+1239;Collex;46.272;6.123
+1241;Puplinge;46.210;6.232
+1242;Satigny;46.215;6.039
+1243;Presinge;46.216;6.255
+1244;Choulex;46.225;6.222
+1245;Collonge-Bellerive;46.258;6.203
+1246;Corsier GE;46.263;6.221
+1247;Anières;46.279;6.227
+1248;Hermance;46.300;6.244
+1251;Gy;46.252;6.257
+1252;Meinier;46.244;6.232
+1253;Vandoeuvres;46.216;6.203
+1254;Jussy;46.234;6.263
+1255;Veyrier;46.167;6.178
+1256;Troinex;46.165;6.146
+1257;Bardonnex;46.147;6.122
+1258;Perly;46.156;6.091
+1260;Nyon;46.385;6.232
+1261;Marchissy;46.489;6.246
+1261;Le Vaud;46.477;6.237
+1261;Longirod;46.496;6.258
+1262;Eysins;46.381;6.207
+1263;Crassier;46.374;6.166
+1264;St-Cergue;46.448;6.155
+1265;La Cure;46.463;6.076
+1266;Duillier;46.410;6.236
+1267;Vich;46.428;6.251
+1267;Coinsins;46.425;6.234
+1268;Begnins;46.442;6.248
+1268;Burtigny;46.467;6.258
+1269;Bassins;46.468;6.229
+1270;Trélex;46.417;6.203
+1271;Givrins;46.431;6.200
+1272;Genolier;46.437;6.215
+1273;Arzier-Le Muids;46.456;6.210
+1274;Signy;46.390;6.199
+1274;Grens;46.394;6.191
+1275;Chéserex;46.400;6.173
+1276;Gingins;46.411;6.177
+1277;Borex;46.381;6.177
+1277;Arnex-sur-Nyon;46.375;6.192
+1278;La Rippe;46.384;6.151
+1279;Chavannes-de-Bogis;46.343;6.163
+1279;Bogis-Bossey;46.353;6.166
+1281;Russin;46.189;6.015
+1283;La Plaine;46.178;6.004
+1283;Dardagny;46.195;5.994
+1284;Chancy;46.150;5.973
+1285;Athenaz (Avusy);46.149;6.004
+1286;Soral;46.143;6.043
+1287;Laconnex;46.156;6.036
+1288;Aire-la-Ville;46.189;6.043
+1290;Versoix;46.284;6.160
+1290;Chavannes-des-Bois;46.316;6.133
+1291;Commugny;46.322;6.176
+1292;Chambésy;46.244;6.141
+1293;Bellevue;46.255;6.146
+1294;Genthod;46.265;6.151
+1295;Mies;46.303;6.171
+1295;Tannay;46.310;6.178
+1296;Coppet;46.322;6.190
+1297;Founex;46.333;6.193
+1298;Céligny;46.350;6.199
+1299;Crans VD;46.361;6.211
+1302;Vufflens-la-Ville;46.578;6.538
+1303;Penthaz;46.598;6.539
+1304;Cossonay-Ville;46.613;6.506
+1304;Dizy;46.635;6.496
+1304;Allens;46.600;6.509
+1304;Senarclens;46.599;6.489
+1305;Penthalaz;46.611;6.526
+1306;Daillens;46.621;6.549
+1307;Lussery-Villars;46.633;6.527
+1308;La Chaux (Cossonay);46.616;6.473
+1312;Eclépens;46.652;6.533
+1313;Ferreyres;46.659;6.485
+1315;La Sarraz;46.658;6.510
+1316;Chevilly;46.643;6.477
+1317;Orny;46.668;6.526
+1318;Pompaples;46.667;6.511
+1321;Arnex-sur-Orbe;46.693;6.519
+1322;Croy;46.694;6.477
+1323;Romainmôtier;46.694;6.464
+1324;Premier;46.705;6.445
+1325;Vaulion;46.688;6.387
+1326;Juriens;46.690;6.448
+1329;Bretonnières;46.713;6.473
+1337;Vallorbe;46.713;6.381
+1338;Ballaigues;46.730;6.414
+1341;L'Orient;46.602;6.239
+1342;Le Pont;46.670;6.337
+1343;Les Charbonnières;46.667;6.315
+1344;L'Abbaye;46.650;6.320
+1345;Le Lieu;46.646;6.277
+1345;Le Séchey;46.660;6.299
+1346;Les Bioux;46.620;6.270
+1347;Le Sentier;46.606;6.229
+1347;Le Solliat;46.618;6.233
+1348;Le Brassus;46.585;6.209
+1350;Orbe;46.725;6.533
+1352;Agiez;46.720;6.508
+1353;Bofflens;46.704;6.499
+1354;Montcherand;46.734;6.509
+1355;L'Abergement;46.754;6.488
+1355;Sergey;46.751;6.500
+1356;Les Clées;46.732;6.462
+1356;La Russille;46.736;6.479
+1357;Lignerolle;46.742;6.457
+1358;Valeyres-sous-Rances;46.753;6.524
+1372;Bavois;46.683;6.566
+1373;Chavornay;46.706;6.571
+1374;Corcelles-sur-Chavornay;46.703;6.600
+1375;Penthéréaz;46.683;6.604
+1376;Goumoens-la-Ville;46.659;6.605
+1376;Eclagnens;46.652;6.592
+1376;Goumoens-le-Jux;46.666;6.587
+1377;Oulens-sous-Echallens;46.643;6.578
+1400;Yverdon-les-Bains;46.778;6.640
+1400;Cheseaux-Noréaz;46.781;6.670
+1404;Cuarny;46.770;6.689
+1404;Villars-Epeney;46.782;6.697
+1405;Pomy;46.761;6.668
+1406;Cronay;46.757;6.697
+1407;Donneloye;46.745;6.716
+1407;Gossens;46.741;6.701
+1407;Mézery-près-Donneloye;46.749;6.727
+1407;Bioley-Magnoux;46.726;6.711
+1408;Prahins;46.735;6.740
+1409;Chanéaz;46.729;6.743
+1410;Thierrens;46.703;6.755
+1410;Correvon;46.716;6.738
+1410;Denezy;46.721;6.785
+1410;Prévondavaux;46.728;6.794
+1410;St-Cierges;46.689;6.735
+1412;Valeyres-sous-Ursins;46.745;6.655
+1412;Ursins;46.735;6.669
+1413;Orzens;46.724;6.683
+1415;Molondin;46.760;6.749
+1415;Démoret;46.747;6.757
+1416;Pailly;46.700;6.674
+1417;Essertines-sur-Yverdon;46.716;6.641
+1417;Epautheyres;46.739;6.643
+1418;Vuarrens;46.688;6.648
+1420;Fiez;46.828;6.624
+1421;Fontaines-sur-Grandson;46.835;6.619
+1421;Grandevent;46.839;6.606
+1422;Grandson;46.806;6.639
+1423;Villars-Burquin;46.847;6.628
+1423;Fontanezier;46.854;6.653
+1423;Romairon;46.851;6.642
+1423;Vaugondry;46.847;6.637
+1424;Champagne;46.832;6.657
+1425;Onnens VD;46.839;6.689
+1426;Concise;46.853;6.721
+1426;Corcelles-près-Concise;46.846;6.709
+1427;Bonvillars;46.838;6.671
+1428;Provence;46.892;6.720
+1428;Mutrux;46.883;6.727
+1429;Giez;46.812;6.617
+1430;Orges;46.809;6.588
+1431;Vugelles-La Mothe;46.823;6.574
+1431;Novalles;46.829;6.596
+1432;Belmont-sur-Yverdon;46.745;6.624
+1432;Gressy;46.751;6.639
+1433;Suchy;46.723;6.599
+1434;Ependes VD;46.744;6.608
+1435;Essert-Pittet;46.728;6.583
+1436;Treycovagnes;46.776;6.612
+1436;Chamblon;46.778;6.606
+1437;Suscévaz;46.765;6.580
+1438;Mathod;46.767;6.564
+1439;Rances;46.762;6.531
+1441;Valeyres-sous-Montagny;46.798;6.611
+1442;Montagny-près-Yverdon;46.792;6.614
+1443;Champvent;46.783;6.572
+1443;Essert-sous-Champvent;46.793;6.585
+1443;Villars-sous-Champvent;46.785;6.586
+1445;Vuiteboeuf;46.806;6.553
+1446;Baulmes;46.790;6.522
+1450;Ste-Croix;46.822;6.503
+1450;La Sagne (Ste-Croix);46.815;6.498
+1450;Le Château-de-Ste-Croix;46.819;6.531
+1452;Les Rasses;46.830;6.540
+1453;Bullet;46.832;6.554
+1453;Mauborget;46.856;6.616
+1454;L'Auberson;46.819;6.462
+1454;La Vraconnaz;46.841;6.484
+1462;Yvonand;46.799;6.744
+1463;Rovray;46.787;6.768
+1464;Chavannes-le-Chêne;46.777;6.779
+1464;Chêne-Pâquier;46.771;6.769
+1468;Cheyres;46.818;6.788
+1470;Estavayer-le-Lac;46.848;6.848
+1470;Lully FR;46.833;6.845
+1470;Seiry;46.814;6.832
+1470;Bollion;46.818;6.827
+1473;Font;46.837;6.822
+1473;Châtillon FR;46.832;6.831
+1474;Châbles FR;46.823;6.807
+1475;Autavaux;46.864;6.879
+1475;Forel FR;46.873;6.891
+1475;Montbrelloz;46.855;6.885
+1482;Cugy FR;46.814;6.890
+1483;Montet (Broye);46.816;6.869
+1483;Frasses;46.827;6.864
+1483;Vesin;46.809;6.872
+1484;Aumont;46.799;6.850
+1484;Granges-de-Vesin;46.811;6.842
+1485;Nuvilly;46.783;6.834
+1486;Vuissens;46.737;6.765
+1489;Murist;46.794;6.811
+1509;Vucherens;46.625;6.777
+1510;Moudon;46.670;6.797
+1510;Syens;46.646;6.780
+1512;Chavannes-sur-Moudon;46.657;6.810
+1513;Hermenches;46.641;6.759
+1513;Rossenges;46.653;6.776
+1514;Bussy-sur-Moudon;46.686;6.810
+1515;Villars-le-Comte;46.711;6.799
+1515;Neyruz-sur-Moudon;46.698;6.788
+1521;Curtilles;46.700;6.849
+1522;Lucens;46.708;6.837
+1522;Oulens-sur-Lucens;46.704;6.809
+1523;Granges-près-Marnand;46.762;6.887
+1524;Marnand;46.757;6.899
+1525;Henniez;46.742;6.883
+1525;Seigneux;46.728;6.876
+1526;Forel-sur-Lucens;46.728;6.822
+1526;Cremin;46.726;6.842
+1527;Villeneuve FR;46.747;6.869
+1528;Surpierre;46.746;6.859
+1528;Praratoud;46.736;6.846
+1529;Cheiry;46.751;6.837
+1530;Payerne;46.821;6.938
+1532;Fétigny;46.797;6.914
+1533;Ménières;46.783;6.881
+1534;Sassel;46.776;6.858
+1534;Chapelle (Broye);46.769;6.851
+1535;Combremont-le-Grand;46.762;6.819
+1536;Combremont-le-Petit;46.749;6.808
+1537;Champtauroz;46.760;6.789
+1538;Treytorrens (Payerne);46.772;6.800
+1541;Bussy FR;46.836;6.886
+1541;Morens FR;46.844;6.906
+1541;Sévaz;46.838;6.874
+1542;Rueyres-les-Prés;46.859;6.915
+1543;Grandcour;46.872;6.929
+1544;Gletterens;46.901;6.936
+1545;Chevroux;46.890;6.904
+1551;Vers-chez-Perrin;46.799;6.945
+1552;Trey;46.771;6.922
+1553;Châtonnaye;46.753;6.938
+1554;Sédeilles;46.748;6.933
+1554;Rossens VD;46.736;6.923
+1555;Villarzel;46.748;6.913
+1562;Corcelles-près-Payerne;46.831;6.961
+1563;Dompierre FR;46.852;6.990
+1564;Domdidier;46.865;7.015
+1565;Missy;46.879;6.969
+1565;Vallon;46.881;6.953
+1566;St-Aubin FR;46.891;6.981
+1566;Les Friques;46.903;6.989
+1567;Delley;46.912;6.968
+1568;Portalban;46.918;6.956
+1580;Avenches;46.881;7.041
+1580;Oleyres;46.854;7.038
+1580;Donatyre;46.876;7.058
+1583;Villarepos;46.884;7.077
+1584;Villars-le-Grand;46.906;6.990
+1585;Salavaux;46.917;7.026
+1585;Bellerive VD;46.924;7.025
+1585;Cotterd;46.924;7.030
+1586;Vallamand;46.929;7.039
+1587;Montmagny;46.926;7.010
+1587;Constantine;46.918;7.011
+1588;Cudrefin;46.954;7.022
+1589;Chabrey;46.926;6.980
+1595;Faoug;46.907;7.076
+1595;Clavaleyres;46.900;7.091
+1607;Palézieux;46.542;6.840
+1607;Palézieux-Village;46.553;6.832
+1607;Les Tavernes;46.552;6.811
+1607;Les Thioleyres;46.539;6.813
+1608;Oron-le-Châtel;46.575;6.841
+1608;Bussigny-sur-Oron;46.569;6.860
+1608;Chesalles-sur-Oron;46.576;6.853
+1608;Chapelle (Glâne);46.587;6.838
+1609;St-Martin FR;46.576;6.874
+1609;Besencens;46.586;6.867
+1609;Fiaugères;46.587;6.891
+1610;Oron-la-Ville;46.570;6.826
+1610;Châtillens;46.568;6.814
+1610;Vuibroye;46.571;6.806
+1611;Le Crêt-près-Semsales;46.606;6.916
+1612;Ecoteaux;46.547;6.861
+1613;Maracon;46.552;6.872
+1614;Granges (Veveyse);46.525;6.830
+1615;Bossonnens;46.526;6.851
+1616;Attalens;46.509;6.851
+1617;Remaufens;46.530;6.880
+1617;Tatroz;46.525;6.869
+1618;Châtel-St-Denis;46.527;6.904
+1619;Les Paccots;46.519;6.952
+1623;Semsales;46.573;6.930
+1624;La Verrerie;46.589;6.920
+1624;Grattavache;46.595;6.919
+1624;Progens;46.585;6.912
+1625;Sâles (Gruyère);46.633;6.970
+1625;Maules;46.638;6.991
+1626;Romanens;46.652;6.974
+1626;Rueyres-Treyfayes;46.649;6.956
+1627;Vaulruz;46.621;6.988
+1628;Vuadens;46.616;7.019
+1630;Bulle;46.621;7.057
+1632;Riaz;46.640;7.058
+1633;Marsens;46.656;7.059
+1633;Vuippens;46.660;7.077
+1634;La Roche FR;46.696;7.141
+1635;La Tour-de-Trême;46.609;7.059
+1636;Broc;46.605;7.101
+1637;Charmey (Gruyère);46.621;7.167
+1638;Morlon;46.625;7.083
+1642;Sorens;46.671;7.053
+1643;Gumefens;46.677;7.076
+1644;Avry-devant-Pont;46.687;7.087
+1645;Le Bry;46.701;7.085
+1646;Echarlens;46.647;7.075
+1647;Corbières;46.659;7.105
+1648;Hauteville;46.674;7.112
+1649;Pont-la-Ville;46.697;7.114
+1651;Villarvolard;46.645;7.109
+1652;Botterens;46.618;7.113
+1652;Villarbeney;46.629;7.111
+1653;Crésuz;46.621;7.142
+1653;Châtel-sur-Montsalvens;46.614;7.127
+1654;Cerniat FR;46.643;7.171
+1656;Jaun;46.610;7.283
+1656;Im Fang;46.599;7.238
+1657;Abländschen;46.573;7.289
+1658;Rossinière;46.467;7.083
+1658;La Tine;46.470;7.051
+1659;Rougemont;46.491;7.209
+1659;Flendruz;46.485;7.175
+1660;Château-d'Oex;46.475;7.136
+1660;Les Moulins;46.460;7.109
+1660;L'Etivaz;46.424;7.150
+1660;La Lécherette;46.425;7.104
+1661;Le Pâquier-Montbarry;46.594;7.055
+1663;Gruyères;46.583;7.082
+1663;Pringy;46.581;7.069
+1663;Epagny;46.592;7.085
+1663;Moléson-sur-Gruyères;46.566;7.037
+1665;Estavannens;46.564;7.103
+1666;Grandvillard;46.539;7.085
+1666;Villars-sous-Mont;46.540;7.069
+1667;Enney;46.565;7.081
+1669;Albeuve;46.516;7.055
+1669;Lessoc;46.506;7.063
+1669;Les Sciernes-d'Albeuve;46.496;7.036
+1669;Neirivue;46.526;7.059
+1669;Montbovon;46.484;7.036
+1670;Ursy;46.634;6.839
+1670;Bionnens;46.635;6.855
+1670;Esmonts;46.642;6.844
+1673;Promasens;46.602;6.824
+1673;Gillarens;46.589;6.828
+1673;Auboranges;46.583;6.804
+1673;Ecublens FR;46.608;6.810
+1673;Rue;46.622;6.824
+1674;Vuarmarens;46.644;6.829
+1674;Montet (Glâne);46.645;6.816
+1674;Morlens;46.653;6.836
+1675;Vauderens;46.623;6.850
+1675;Blessens;46.608;6.837
+1675;Mossel;46.612;6.858
+1676;Chavannes-les-Forts;46.652;6.896
+1677;Prez-vers-Siviriez;46.638;6.876
+1678;Siviriez;46.658;6.877
+1679;Villaraboud;46.661;6.911
+1680;Romont FR;46.694;6.913
+1680;Berlens;46.694;6.953
+1681;Billens;46.690;6.898
+1681;Hennens;46.683;6.884
+1682;Prévonloup;46.700;6.883
+1682;Lovatens;46.691;6.865
+1682;Dompierre VD;46.709;6.882
+1682;Villars-Bramard;46.719;6.899
+1682;Cerniaz VD;46.726;6.896
+1683;Brenles;46.671;6.854
+1683;Chesalles-sur-Moudon;46.675;6.834
+1683;Sarzens;46.682;6.849
+1684;Mézières FR;46.677;6.928
+1685;Villariaz;46.663;6.941
+1686;Grangettes-près-Romont;46.677;6.964
+1686;La Neirigue;46.684;6.955
+1687;Vuisternens-devant-Romont;46.651;6.929
+1687;La Magne;46.638;6.930
+1687;Estévenens;46.668;6.960
+1688;Sommentier;46.637;6.912
+1688;Lieffrens;46.636;6.901
+1689;Le Châtelard-près-Romont;46.678;6.985
+1690;Villaz-St-Pierre;46.720;6.958
+1690;Lussy FR;46.716;6.944
+1691;Villarimboud;46.740;6.963
+1692;Massonnens;46.698;6.975
+1694;Villarsiviriaux;46.698;7.012
+1694;Villargiroud;46.704;7.001
+1694;Orsonnens;46.715;6.995
+1694;Chavannes-sous-Orsonnens;46.726;6.990
+1695;Villarlod;46.702;7.024
+1695;Rueyres-St-Laurent;46.714;7.034
+1695;Estavayer-le-Gibloux;46.722;7.025
+1695;Villarsel-le-Gibloux;46.713;7.018
+1696;Vuisternens-en-Ogoz;46.706;7.054
+1697;La Joux FR;46.625;6.936
+1697;Les Ecasseys;46.621;6.905
+1699;Porsel;46.602;6.867
+1699;Pont (Veveyse);46.591;6.853
+1699;Bouloz;46.612;6.882
+1700;Fribourg;46.805;7.155
+1712;Tafers;46.815;7.219
+1713;St. Antoni;46.821;7.263
+1714;Heitenried;46.829;7.302
+1715;Alterswil FR;46.795;7.264
+1716;Plaffeien;46.735;7.290
+1716;Oberschrot;46.740;7.277
+1716;Schwarzsee;46.677;7.290
+1717;St. Ursen;46.789;7.217
+1718;Rechthalten;46.767;7.244
+1719;Brünisried;46.756;7.280
+1719;Zumholz;46.755;7.291
+1720;Corminboeuf;46.811;7.105
+1720;Chésopelloz;46.808;7.081
+1721;Misery;46.852;7.067
+1721;Cormérod;46.865;7.087
+1721;Courtion;46.857;7.071
+1721;Cournillens;46.858;7.101
+1722;Bourguillon;46.800;7.175
+1723;Marly;46.778;7.158
+1723;Villarsel-sur-Marly;46.762;7.169
+1723;Pierrafortscha;46.782;7.181
+1724;Le Mouret;46.750;7.178
+1724;Essert FR;46.737;7.164
+1724;Ferpicloz;46.747;7.166
+1724;Montévraz;46.738;7.175
+1724;Oberried FR;46.735;7.187
+1724;Senèdes;46.742;7.143
+1724;Zénauva;46.736;7.181
+1724;Bonnefontaine;46.741;7.198
+1725;Posieux;46.764;7.099
+1726;Farvagny-le-Grand;46.720;7.066
+1726;Farvagny-le-Petit;46.729;7.073
+1726;Grenilles;46.727;7.049
+1726;Posat;46.736;7.056
+1727;Corpataux;46.743;7.095
+1727;Magnedens;46.743;7.081
+1728;Rossens FR;46.720;7.103
+1730;Ecuvillens;46.756;7.083
+1731;Ependes FR;46.754;7.148
+1732;Arconciel;46.744;7.124
+1733;Treyvaux;46.728;7.137
+1734;Tentlingen;46.769;7.197
+1735;Giffers;46.760;7.212
+1736;St. Silvester;46.741;7.221
+1737;Plasselb;46.735;7.252
+1738;Sangernboden;46.723;7.353
+1740;Neyruz FR;46.767;7.065
+1741;Cottens FR;46.753;7.035
+1742;Autigny;46.738;7.021
+1744;Chénens;46.743;7.000
+1745;Lentigny;46.759;7.005
+1746;Prez-vers-Noréaz;46.783;7.013
+1747;Corserey;46.773;6.994
+1748;Torny-le-Grand;46.770;6.967
+1749;Middes;46.772;6.948
+1752;Villars-sur-Glâne;46.793;7.126
+1753;Matran;46.787;7.098
+1754;Corjolens;46.786;7.040
+1754;Avry-sur-Matran;46.787;7.069
+1756;Onnens FR;46.775;7.037
+1756;Lovens;46.772;7.022
+1757;Noréaz;46.802;7.028
+1762;Givisiez;46.813;7.131
+1763;Granges-Paccot;46.821;7.146
+1772;Grolley;46.832;7.064
+1772;Nierlet-les-Bois;46.821;7.055
+1772;Ponthaux;46.815;7.040
+1773;Léchelles;46.830;7.016
+1773;Chandon;46.840;7.044
+1773;Russy;46.842;7.002
+1774;Cousset;46.818;6.977
+1774;Montagny-les-Monts;46.808;6.987
+1775;Mannens;46.794;6.969
+1775;Grandsivaz;46.787;6.984
+1776;Montagny-la-Ville;46.818;6.995
+1782;Belfaux;46.821;7.102
+1782;Autafond;46.816;7.081
+1782;Lossy;46.834;7.109
+1782;La Corbaz;46.837;7.119
+1782;Cormagens;46.837;7.136
+1782;Formangueires;46.828;7.117
+1783;Pensier;46.844;7.137
+1783;Barberêche;46.861;7.156
+1784;Courtepin;46.863;7.126
+1784;Wallenried;46.873;7.115
+1785;Cressier FR;46.900;7.143
+1786;Sugiez;46.963;7.115
+1787;Môtier (Vully);46.947;7.081
+1787;Mur (Vully) FR;46.945;7.064
+1787;Mur (Vully) VD;46.944;7.059
+1788;Praz (Vully);46.954;7.100
+1789;Lugnorre;46.951;7.076
+1791;Courtaman;46.870;7.130
+1792;Cordast;46.875;7.152
+1792;Guschelmuth;46.882;7.140
+1793;Jeuss;46.903;7.165
+1794;Salvenach;46.913;7.151
+1795;Courlevon;46.891;7.111
+1796;Courgevaux;46.910;7.111
+1797;Münchenwiler;46.913;7.125
+1800;Vevey;46.463;6.848
+1801;Le Mont-Pèlerin;46.484;6.829
+1802;Corseaux;46.471;6.829
+1803;Chardonne;46.478;6.829
+1804;Corsier-sur-Vevey;46.472;6.844
+1805;Jongny;46.483;6.846
+1806;St-Légier-La Chiésaz;46.472;6.875
+1807;Blonay;46.467;6.895
+1808;Les Monts-de-Corsier;46.500;6.877
+1809;Fenil-sur-Corsier;46.484;6.865
+1814;La Tour-de-Peilz;46.455;6.866
+1815;Clarens;46.444;6.894
+1816;Chailly-Montreux;46.453;6.892
+1817;Brent;46.455;6.903
+1820;Montreux;46.435;6.913
+1820;Territet;46.425;6.926
+1820;Veytaux;46.418;6.931
+1822;Chernex;46.444;6.912
+1823;Glion;46.433;6.927
+1824;Caux;46.435;6.947
+1832;Chamby;46.454;6.912
+1832;Villard-sur-Chamby;46.465;6.931
+1833;Les Avants;46.457;6.943
+1844;Villeneuve VD;46.397;6.931
+1845;Noville;46.382;6.903
+1846;Chessel;46.350;6.894
+1847;Rennaz;46.377;6.920
+1852;Roche VD;46.360;6.930
+1853;Yvorne;46.332;6.957
+1854;Leysin;46.345;7.014
+1856;Corbeyrier;46.349;6.964
+1860;Aigle;46.316;6.965
+1862;Les Mosses;46.396;7.101
+1862;La Comballaz;46.373;7.081
+1863;Le Sépey;46.360;7.050
+1864;Vers-l'Eglise;46.357;7.122
+1865;Les Diablerets;46.351;7.161
+1866;La Forclaz VD;46.350;7.068
+1867;Ollon VD;46.293;6.995
+1867;St-Triphon;46.289;6.976
+1867;Panex;46.313;7.017
+1868;Collombey;46.273;6.948
+1869;Massongex;46.242;6.987
+1870;Monthey;46.254;6.952
+1871;Choëx;46.241;6.950
+1871;Les Giettes;46.227;6.960
+1872;Troistorrents;46.234;6.922
+1873;Val-d'Illiez;46.201;6.891
+1873;Champoussin;46.208;6.863
+1873;Les Crosets;46.187;6.839
+1874;Champéry;46.176;6.868
+1875;Morgins;46.240;6.861
+1880;Bex;46.249;7.014
+1880;Frenières-sur-Bex;46.261;7.068
+1880;Fenalet-sur-Bex;46.272;7.028
+1880;Les Plans-sur-Bex;46.257;7.092
+1880;Les Posses-sur-Bex;46.271;7.047
+1882;Gryon;46.282;7.078
+1884;Villars-sur-Ollon;46.299;7.059
+1884;Arveyes;46.290;7.062
+1884;Huémoz;46.291;7.026
+1885;Chesières;46.302;7.044
+1890;St-Maurice;46.206;7.006
+1890;Mex VS;46.186;6.997
+1891;Vérossaz;46.212;6.985
+1892;Lavey-Village;46.220;7.018
+1892;Lavey-les-Bains;46.205;7.017
+1892;Morcles;46.209;7.035
+1893;Muraz (Collombey);46.280;6.929
+1895;Vionnaz;46.311;6.902
+1896;Vouvry;46.337;6.889
+1896;Miex;46.339;6.863
+1897;Bouveret;46.383;6.861
+1897;Les Evouettes;46.362;6.876
+1898;St-Gingolph;46.388;6.813
+1899;Torgon;46.317;6.873
+1902;Evionnaz;46.174;7.023
+1903;Collonges;46.173;7.035
+1904;Vernayaz;46.136;7.041
+1905;Dorénaz;46.149;7.045
+1906;Charrat;46.124;7.133
+1907;Saxon;46.148;7.176
+1908;Riddes;46.171;7.222
+1911;Ovronnaz;46.198;7.173
+1912;Leytron;46.186;7.208
+1912;Produit (Leytron);46.187;7.194
+1912;Montagnon (Leytron);46.190;7.191
+1912;Dugny (Leytron);46.189;7.181
+1913;Saillon;46.170;7.186
+1914;Isérables;46.161;7.249
+1914;Auddes-sur-Riddes;46.152;7.243
+1918;La Tzoumaz;46.145;7.237
+1920;Martigny;46.103;7.075
+1921;Martigny-Croix;46.083;7.048
+1922;Salvan;46.120;7.020
+1922;Les Granges (Salvan);46.127;7.021
+1923;Les Marécottes;46.112;7.006
+1923;Le Trétien;46.102;6.999
+1925;Finhaut;46.082;6.975
+1925;Le Châtelard VS;46.059;6.957
+1926;Fully;46.141;7.120
+1927;Chemin;46.089;7.099
+1928;Ravoire;46.099;7.049
+1929;Trient;46.056;6.985
+1932;Bovernier;46.076;7.082
+1932;Les Valettes (Bovernier);46.075;7.073
+1933;Sembrancher;46.078;7.151
+1933;Vens (Sembrancher);46.087;7.128
+1933;Chamoille (Sembrancher);46.061;7.154
+1933;La Garde (Sembrancher);46.065;7.146
+1934;Le Châble VS;46.081;7.214
+1934;Bruson;46.065;7.213
+1936;Verbier;46.100;7.227
+1937;Orsières;46.029;7.144
+1938;Champex-Lac;46.030;7.113
+1941;Vollèges;46.086;7.168
+1941;Cries (Vollèges);46.091;7.177
+1942;Levron;46.099;7.163
+1943;Praz-de-Fort;45.988;7.123
+1944;La Fouly VS;45.942;7.103
+1945;Liddes;45.992;7.186
+1945;Fontaine Dessus (Liddes);46.006;7.173
+1945;Fontaine Dessous (Liddes);46.010;7.168
+1945;Dranse (Liddes);45.989;7.181
+1945;Chandonne (Liddes);46.004;7.180
+1945;Rive Haute (Liddes);46.007;7.171
+1945;Fornex (Liddes);46.009;7.164
+1945;Les Moulins VS (Liddes);46.005;7.168
+1945;Vichères (Liddes);45.996;7.166
+1945;Palasuit (Liddes);45.982;7.192
+1945;Chez Petit (Liddes);45.986;7.179
+1945;Petit Vichères (Liddes);45.988;7.158
+1946;Bourg-St-Pierre;45.950;7.209
+1947;Versegères;46.066;7.231
+1947;Champsec;46.057;7.242
+1948;Lourtier;46.052;7.264
+1948;Fionnay;46.031;7.309
+1948;Sarreyer;46.066;7.252
+1950;Sion;46.231;7.358
+1955;Chamoson;46.202;7.223
+1955;Mayens-de-Chamoson;46.205;7.186
+1955;Les Vérines (Chamoson);46.211;7.203
+1955;Némiaz (Chamoson);46.211;7.224
+1955;Grugnay (Chamoson);46.208;7.216
+1955;St-Pierre-de-Clages;46.192;7.237
+1957;Ardon;46.210;7.259
+1958;St-Léonard;46.254;7.422
+1958;Uvrier;46.249;7.414
+1961;Vernamiège;46.211;7.434
+1962;Pont-de-la-Morge (Sion);46.224;7.315
+1963;Vétroz;46.222;7.277
+1964;Conthey;46.227;7.304
+1965;Savièse;46.254;7.347
+1966;Fortunau (Ayent);46.291;7.417
+1966;Luc (Ayent);46.284;7.419
+1966;St-Romain (Ayent);46.283;7.412
+1966;Saxonne (Ayent);46.281;7.407
+1966;Villa (Ayent);46.276;7.415
+1966;La Place (Ayent);46.275;7.411
+1966;Botyre (Ayent);46.276;7.406
+1966;Blignou (Ayent);46.273;7.399
+1966;Argnou (Ayent);46.262;7.399
+1966;Signèse (Ayent);46.258;7.404
+1967;Bramois;46.232;7.402
+1968;Mase;46.196;7.436
+1969;St-Martin VS;46.173;7.443
+1969;Liez (St-Martin);46.163;7.452
+1969;Trogne (St-Martin);46.169;7.455
+1969;Suen (St-Martin);46.182;7.438
+1969;Eison (St-Martin);46.153;7.470
+1971;Grimisuat;46.259;7.385
+1971;Champlan (Grimisuat);46.247;7.373
+1972;Anzère;46.298;7.403
+1973;Nax;46.228;7.431
+1974;Arbaz;46.277;7.385
+1975;St-Séverin;46.239;7.306
+1976;Erde;46.251;7.293
+1976;Aven;46.241;7.269
+1976;Daillon;46.255;7.306
+1977;Icogne;46.293;7.439
+1978;Lens;46.282;7.448
+1981;Vex;46.211;7.398
+1982;Euseigne;46.170;7.419
+1983;Evolène;46.114;7.494
+1983;Lanna;46.120;7.469
+1984;Les Haudères;46.085;7.505
+1984;La Tour VS;46.098;7.506
+1985;La Sage;46.099;7.515
+1985;La Forclaz VS;46.085;7.524
+1985;Villa (Evolène);46.108;7.513
+1986;Arolla;46.033;7.482
+1987;Hérémence;46.166;7.395
+1988;Thyon;46.180;7.372
+1988;Les Collons;46.184;7.387
+1991;Salins;46.210;7.356
+1991;Arvillard (Salins);46.212;7.349
+1991;Pravidondaz (Salins);46.212;7.354
+1991;Turin (Salins);46.216;7.357
+1991;Misériez (Salins);46.208;7.347
+1992;Les Agettes;46.208;7.373
+1992;Les Mayens-de-Sion;46.201;7.388
+1992;La Vernaz (Les Agettes);46.210;7.373
+1992;Crête-à-l'Oeil (Les Agettes);46.212;7.371
+1993;Veysonnaz;46.195;7.337
+1993;Clèbes (Nendaz);46.187;7.344
+1994;Aproz (Nendaz);46.206;7.311
+1996;Basse-Nendaz;46.191;7.311
+1996;Fey (Nendaz);46.186;7.270
+1996;Bieudron (Nendaz);46.195;7.278
+1996;Condémines (Nendaz);46.177;7.256
+1996;Saclentse;46.176;7.318
+1996;Baar (Nendaz);46.204;7.327
+1996;Beuson (Nendaz);46.180;7.325
+1996;Brignon (Nendaz);46.191;7.326
+1997;Haute-Nendaz;46.179;7.291
+1997;Siviez (Nendaz);46.133;7.323
+1997;Sornard (Nendaz);46.188;7.303
+2000;Neuchâtel;46.994;6.927
+2012;Auvernier;46.977;6.878
+2013;Colombier NE;46.967;6.860
+2014;Bôle;46.967;6.840
+2015;Areuse;46.954;6.855
+2016;Cortaillod;46.945;6.848
+2017;Boudry;46.953;6.833
+2019;Rochefort;46.981;6.808
+2019;Chambrelien;46.972;6.815
+2022;Bevaix;46.930;6.814
+2023;Gorgier;46.906;6.778
+2024;St-Aubin-Sauges;46.892;6.770
+2025;Chez-le-Bart;46.906;6.790
+2027;Montalchez;46.900;6.744
+2027;Fresens;46.889;6.746
+2028;Vaumarcus;46.877;6.754
+2034;Peseux;46.988;6.892
+2035;Corcelles NE;46.985;6.874
+2036;Cormondrèche;46.981;6.867
+2037;Montmollin;46.993;6.846
+2037;Montezillon;46.987;6.836
+2042;Valangin;47.017;6.905
+2043;Boudevilliers;47.031;6.885
+2046;Fontaines NE;47.043;6.900
+2052;Fontainemelon;47.055;6.887
+2052;La Vue-des-Alpes;47.069;6.876
+2053;Cernier;47.059;6.901
+2054;Chézard-St-Martin;47.064;6.919
+2054;Les Vieux-Prés;47.087;6.937
+2056;Dombresson;47.072;6.956
+2057;Villiers;47.075;6.972
+2058;Le Pâquier NE;47.102;6.981
+2063;Vilars NE;47.032;6.928
+2063;Engollon;47.038;6.922
+2063;Fenin;47.025;6.922
+2063;Saules;47.038;6.939
+2065;Savagnier;47.050;6.954
+2067;Chaumont;47.028;6.958
+2068;Hauterive NE;47.013;6.972
+2072;St-Blaise;47.016;6.988
+2073;Enges;47.059;7.015
+2074;Marin-Epagnier;47.008;7.009
+2075;Thielle;47.022;7.030
+2075;Wavre;47.024;7.020
+2087;Cornaux NE;47.038;7.020
+2088;Cressier NE;47.050;7.035
+2103;Noiraigue;46.955;6.724
+2105;Travers;46.941;6.675
+2108;Couvet;46.925;6.632
+2112;Môtiers NE;46.910;6.612
+2113;Boveresse;46.917;6.600
+2114;Fleurier;46.902;6.583
+2115;Buttes;46.888;6.551
+2116;Mont-de-Buttes;46.884;6.517
+2117;La Côte-aux-Fées;46.866;6.489
+2123;St-Sulpice NE;46.910;6.563
+2124;Les Sagnettes;46.935;6.597
+2126;Les Verrières;46.906;6.479
+2127;Les Bayards;46.919;6.522
+2149;Champ-du-Moulin;46.960;6.773
+2149;Fretereules;46.962;6.766
+2149;Brot-Dessous;46.956;6.748
+2206;Les Geneveys-sur-Coffrane;47.015;6.851
+2207;Coffrane;47.009;6.861
+2208;Les Hauts-Geneveys;47.047;6.873
+2300;La Chaux-de-Fonds;47.101;6.826
+2300;La Cibourg;47.118;6.877
+2314;La Sagne NE;47.042;6.801
+2316;Les Ponts-de-Martel;46.997;6.730
+2316;Petit-Martel;47.011;6.755
+2318;Brot-Plamboz;46.980;6.750
+2322;Le Crêt-du-Locle;47.077;6.784
+2325;Les Planchettes;47.110;6.774
+2333;La Ferrière;47.141;6.899
+2333;La Cibourg;47.123;6.895
+2336;Les Bois;47.179;6.902
+2338;Les Emibois;47.232;6.989
+2338;Muriaux;47.246;6.979
+2340;Le Noirmont;47.223;6.955
+2345;Les Breuleux;47.211;7.002
+2345;Le Cerneux-Veusil;47.184;6.962
+2345;La Chaux-des-Breuleux;47.222;7.028
+2345;Le Peuchapatte;47.197;6.965
+2350;Saignelégier;47.257;6.996
+2353;Les Pommerats;47.272;6.985
+2354;Goumois;47.264;6.954
+2360;Le Bémont JU;47.263;7.022
+2362;Montfaucon;47.280;7.054
+2362;Montfavergier;47.309;7.090
+2363;Les Enfers;47.288;7.046
+2364;St-Brais;47.305;7.113
+2400;Le Locle;47.057;6.750
+2400;Le Prévoux;47.038;6.707
+2405;La Chaux-du-Milieu;47.013;6.705
+2406;La Brévine;46.981;6.605
+2406;Les Taillères;46.972;6.574
+2406;La Châtagne;46.983;6.638
+2406;Le Brouillet;46.961;6.545
+2414;Le Cerneux-Péquignot;47.016;6.663
+2416;Les Brenets;47.068;6.707
+2502;Biel/Bienne;47.142;7.248
+2503;Biel/Bienne;47.132;7.256
+2504;Biel/Bienne;47.149;7.274
+2505;Biel/Bienne;47.131;7.218
+2512;Tüscherz-Alfermée;47.117;7.198
+2513;Twann;47.099;7.162
+2514;Ligerz;47.089;7.140
+2515;Prêles;47.096;7.129
+2516;Lamboing;47.118;7.138
+2517;Diesse;47.113;7.117
+2518;Nods;47.115;7.080
+2520;La Neuveville;47.066;7.096
+2523;Lignières;47.084;7.063
+2525;Le Landeron;47.057;7.069
+2532;Magglingen/Macolin;47.141;7.213
+2533;Evilard;47.151;7.239
+2534;Orvin;47.160;7.215
+2534;Les Prés-d'Orvin;47.154;7.171
+2535;Frinvillier;47.169;7.257
+2536;Plagne;47.190;7.287
+2537;Vauffelin;47.188;7.299
+2538;Romont BE;47.190;7.340
+2540;Grenchen;47.194;7.394
+2542;Pieterlen;47.174;7.337
+2543;Lengnau BE;47.181;7.368
+2544;Bettlach;47.202;7.422
+2545;Selzach;47.205;7.453
+2552;Orpund;47.140;7.304
+2553;Safnern;47.150;7.323
+2554;Meinisberg;47.160;7.349
+2555;Brügg BE;47.125;7.275
+2556;Scheuren;47.133;7.318
+2556;Schwadernau;47.128;7.304
+2557;Studen BE;47.112;7.302
+2558;Aegerten;47.120;7.289
+2560;Nidau;47.124;7.242
+2562;Port;47.115;7.253
+2563;Ipsach;47.113;7.233
+2564;Bellmund;47.106;7.247
+2565;Jens;47.100;7.261
+2572;Sutz;47.100;7.216
+2572;Mörigen;47.084;7.212
+2575;Täuffelen;47.067;7.199
+2575;Gerolfingen;47.075;7.202
+2575;Hagneck;47.059;7.188
+2576;Lüscherz;47.046;7.152
+2577;Siselen BE;47.032;7.189
+2577;Finsterhennen;47.025;7.180
+2603;Péry;47.193;7.248
+2604;La Heutte;47.191;7.225
+2605;Sonceboz-Sombeval;47.196;7.173
+2606;Corgémont;47.194;7.142
+2607;Cortébert;47.190;7.107
+2608;Courtelary;47.179;7.071
+2608;Montagne-de-Courtelary;47.166;7.081
+2610;St-Imier;47.152;6.998
+2610;Mont-Soleil;47.159;6.989
+2610;Les Pontins;47.129;7.005
+2610;Mont-Crosin;47.196;7.056
+2612;Cormoret;47.173;7.053
+2613;Villeret;47.158;7.017
+2615;Sonvilier;47.139;6.965
+2615;Montagne-de-Sonvilier;47.123;6.958
+2616;Renan BE;47.123;6.923
+2616;La Cibourg;47.119;6.892
+2710;Tavannes;47.222;7.199
+2712;Le Fuet;47.244;7.182
+2713;Bellelay;47.263;7.165
+2714;Les Genevez JU;47.257;7.131
+2714;Le Prédame;47.254;7.103
+2715;Châtelat;47.272;7.194
+2715;Monible;47.278;7.201
+2716;Sornetan;47.274;7.218
+2717;Fornet-Dessous;47.280;7.174
+2717;Rebévelier;47.289;7.179
+2718;Lajoux JU;47.278;7.139
+2718;Fornet-Dessus;47.279;7.159
+2720;Tramelan;47.223;7.103
+2720;La Tanne;47.211;7.132
+2722;Les Reussilles;47.226;7.080
+2723;Mont-Tramelan;47.208;7.058
+2732;Reconvilier;47.235;7.224
+2732;Saicourt;47.244;7.206
+2732;Saules BE;47.248;7.219
+2732;Loveresse;47.241;7.237
+2733;Pontenet;47.241;7.255
+2735;Bévilard;47.239;7.284
+2735;Champoz;47.258;7.299
+2735;Malleray;47.239;7.271
+2736;Sorvilier;47.239;7.306
+2738;Court;47.241;7.338
+2740;Moutier;47.277;7.369
+2742;Perrefitte;47.276;7.342
+2743;Eschert;47.276;7.398
+2744;Belprahon;47.283;7.405
+2745;Grandval;47.283;7.424
+2746;Crémines;47.284;7.440
+2747;Corcelles BE;47.286;7.457
+2747;Seehof;47.306;7.525
+2748;Souboz;47.274;7.242
+2748;Les Ecorcheresses;47.280;7.274
+2762;Roches BE;47.302;7.379
+2800;Delémont;47.366;7.348
+2802;Develier;47.358;7.295
+2803;Bourrignon;47.396;7.247
+2805;Soyhières;47.393;7.372
+2806;Mettembert;47.398;7.322
+2807;Pleigne;47.408;7.291
+2807;Lucelle;47.422;7.242
+2812;Movelier;47.410;7.316
+2813;Ederswiler;47.426;7.334
+2814;Roggenburg;47.434;7.341
+2822;Courroux;47.360;7.377
+2823;Courcelon;47.362;7.392
+2824;Vicques;47.350;7.412
+2825;Courchapoix;47.349;7.454
+2826;Corban;47.347;7.476
+2827;Mervelier;47.344;7.500
+2827;Schelten;47.333;7.552
+2828;Montsevelier;47.361;7.507
+2829;Vermes;47.325;7.478
+2830;Courrendlin;47.339;7.373
+2830;Vellerat;47.320;7.370
+2832;Rebeuvelier;47.325;7.416
+2842;Rossemaison;47.346;7.345
+2843;Châtillon JU;47.328;7.344
+2852;Courtételle;47.341;7.318
+2853;Courfaivre;47.334;7.283
+2854;Bassecourt;47.338;7.243
+2855;Glovelier;47.335;7.203
+2856;Boécourt;47.350;7.214
+2857;Montavon;47.370;7.232
+2863;Undervelier;47.303;7.224
+2864;Soulce;47.304;7.270
+2873;Saulcy;47.303;7.156
+2882;St-Ursanne;47.365;7.156
+2883;Montmelon;47.352;7.173
+2884;Montenol;47.351;7.148
+2885;Epauvillers;47.335;7.115
+2886;Epiquerez;47.328;7.066
+2887;Soubey;47.309;7.046
+2888;Seleute;47.367;7.113
+2889;Ocourt;47.353;7.073
+2900;Porrentruy;47.416;7.074
+2902;Fontenais;47.403;7.081
+2903;Villars-sur-Fontenais;47.387;7.080
+2904;Bressaucourt;47.388;7.037
+2905;Courtedoux;47.408;7.041
+2906;Chevenez;47.393;7.000
+2907;Rocourt;47.390;6.957
+2908;Grandfontaine;47.393;6.937
+2912;Réclère;47.376;6.923
+2912;Roche-d'Or;47.366;6.958
+2914;Damvant;47.372;6.896
+2915;Bure;47.442;7.007
+2916;Fahy;47.419;6.949
+2922;Courchavon;47.440;7.053
+2923;Courtemaîche;47.458;7.048
+2924;Montignez;47.486;7.059
+2925;Buix;47.481;7.030
+2926;Boncourt;47.495;7.013
+2932;Coeuve;47.451;7.099
+2933;Damphreux;47.477;7.104
+2933;Lugnez;47.483;7.099
+2935;Beurnevésin;47.493;7.138
+2942;Alle;47.426;7.129
+2943;Vendlincourt;47.452;7.150
+2944;Bonfol;47.478;7.152
+2946;Miécourt;47.428;7.175
+2947;Charmoille;47.423;7.207
+2950;Courgenay;47.405;7.123
+2950;Courtemautruy;47.394;7.139
+2952;Cornol;47.407;7.163
+2953;Fregiécourt;47.412;7.198
+2953;Pleujouse;47.412;7.211
+2954;Asuel;47.399;7.205
+3004;Bern;46.972;7.446
+3005;Bern;46.941;7.449
+3006;Bern;46.943;7.468
+3007;Bern;46.940;7.432
+3008;Bern;46.942;7.418
+3010;Bern;46.948;7.424
+3011;Bern;46.948;7.448
+3012;Bern;46.955;7.432
+3013;Bern;46.955;7.451
+3014;Bern;46.962;7.454
+3015;Bern;46.939;7.480
+3018;Bern;46.941;7.391
+3019;Bern;46.935;7.351
+3020;Bern;46.941;7.337
+3027;Bern;46.949;7.388
+3032;Hinterkappelen;46.968;7.379
+3033;Wohlen b. Bern;46.974;7.358
+3034;Murzelen;46.979;7.316
+3035;Frieswil;46.995;7.286
+3036;Detligen;46.999;7.269
+3037;Herrenschwanden;46.975;7.417
+3038;Kirchlindach;47.001;7.417
+3042;Ortschwaben;46.995;7.399
+3043;Uettligen;46.987;7.383
+3044;Innerberg;46.995;7.309
+3045;Meikirch;47.009;7.366
+3046;Wahlendorf;47.006;7.337
+3047;Bremgarten b. Bern;46.976;7.435
+3048;Worblaufen;46.980;7.463
+3049;Säriswil;46.993;7.337
+3052;Zollikofen;46.997;7.452
+3053;Münchenbuchsee;47.021;7.448
+3053;Deisswil b. Münchenbuchsee;47.035;7.457
+3053;Diemerswil;47.018;7.426
+3053;Wiggiswil;47.030;7.469
+3053;Lätti;47.039;7.432
+3054;Schüpfen;47.041;7.376
+3063;Ittigen;46.977;7.482
+3065;Bolligen;46.976;7.498
+3066;Stettlen;46.959;7.526
+3067;Boll;46.955;7.546
+3068;Utzigen;46.960;7.568
+3072;Ostermundigen;46.956;7.490
+3073;Gümligen;46.934;7.505
+3074;Muri b. Bern;46.929;7.487
+3075;Rüfenacht BE;46.930;7.535
+3075;Vielbringen b. Worb;46.916;7.547
+3076;Worb;46.929;7.568
+3077;Enggistein;46.932;7.597
+3078;Richigen;46.918;7.582
+3082;Schlosswil;46.911;7.615
+3083;Trimstein;46.904;7.579
+3084;Wabern;46.929;7.455
+3086;Zimmerwald;46.880;7.473
+3086;Englisberg;46.897;7.464
+3087;Niedermuhlern;46.858;7.462
+3088;Rüeggisberg;46.823;7.439
+3088;Oberbütschel;46.840;7.456
+3089;Hinterfultigen;46.838;7.408
+3095;Spiegel b. Bern;46.926;7.434
+3096;Oberbalm;46.866;7.406
+3097;Liebefeld;46.930;7.418
+3098;Köniz;46.923;7.415
+3098;Schliern b. Köniz;46.910;7.415
+3099;Rüti b. Riggisberg;46.784;7.459
+3110;Münsingen;46.874;7.559
+3111;Tägertschi;46.876;7.584
+3112;Allmendingen b. Bern;46.916;7.521
+3113;Rubigen;46.898;7.544
+3114;Wichtrach;46.844;7.574
+3115;Gerzensee;46.841;7.544
+3116;Kirchdorf BE;46.820;7.548
+3116;Mühledorf BE;46.829;7.538
+3116;Noflen BE;46.806;7.545
+3122;Kehrsatz;46.912;7.469
+3123;Belp;46.892;7.502
+3124;Belpberg;46.867;7.525
+3125;Toffen;46.860;7.493
+3126;Kaufdorf;46.838;7.498
+3126;Gelterfingen;46.841;7.519
+3127;Mühlethurnen;46.815;7.510
+3127;Lohnstorf;46.808;7.509
+3128;Kirchenthurnen;46.823;7.503
+3128;Rümligen;46.829;7.495
+3132;Riggisberg;46.810;7.477
+3144;Gasel;46.898;7.402
+3145;Niederscherli;46.884;7.391
+3147;Mittelhäusern;46.875;7.368
+3148;Lanzenhäusern;46.844;7.358
+3150;Schwarzenburg;46.818;7.342
+3152;Mamishaus;46.816;7.376
+3153;Rüschegg Gambach;46.777;7.379
+3154;Rüschegg Heubach;46.780;7.405
+3155;Helgisried-Rohrbach;46.812;7.422
+3156;Riffenmatt;46.766;7.346
+3157;Milken;46.795;7.362
+3158;Guggisberg;46.761;7.320
+3159;Riedstätt;46.786;7.326
+3172;Niederwangen b. Bern;46.926;7.376
+3173;Oberwangen b. Bern;46.914;7.359
+3174;Thörishaus;46.899;7.355
+3175;Flamatt;46.890;7.319
+3176;Neuenegg;46.896;7.306
+3177;Laupen BE;46.906;7.240
+3178;Bösingen;46.894;7.231
+3179;Kriechenwil;46.911;7.222
+3182;Ueberstorf;46.869;7.321
+3183;Albligen;46.852;7.319
+3184;Wünnewil;46.872;7.276
+3185;Schmitten FR;46.854;7.248
+3186;Düdingen;46.848;7.192
+3202;Frauenkappelen;46.954;7.337
+3203;Mühleberg;46.960;7.268
+3204;Rosshäusern;46.936;7.285
+3205;Gümmenen;46.944;7.255
+3206;Rizenbach;46.944;7.227
+3206;Ferenbalm;46.956;7.215
+3206;Wallenbuch;46.929;7.224
+3206;Biberen;46.940;7.212
+3206;Gammen;46.921;7.227
+3207;Wileroltigen;46.971;7.239
+3207;Golaten;46.987;7.240
+3208;Gurbrü;46.964;7.216
+3210;Kerzers;46.974;7.199
+3212;Gurmels;46.892;7.175
+3212;Kleingurmels;46.885;7.184
+3213;Liebistorf;46.907;7.192
+3213;Kleinbösingen;46.890;7.197
+3214;Ulmiz;46.933;7.199
+3215;Gempenach;46.941;7.196
+3215;Büchslen;46.945;7.180
+3215;Lurtigen;46.929;7.172
+3216;Ried b. Kerzers;46.957;7.186
+3216;Agriswil;46.954;7.198
+3225;Müntschemier;46.996;7.144
+3226;Treiten;47.009;7.161
+3232;Ins;47.005;7.105
+3233;Tschugg;47.026;7.076
+3234;Vinelz;47.033;7.112
+3235;Erlach;47.042;7.097
+3236;Gampelen;47.012;7.056
+3237;Brüttelen;47.022;7.147
+3238;Gals;47.026;7.047
+3250;Lyss;47.074;7.307
+3251;Wengi b. Büren;47.085;7.392
+3251;Ruppoldsried;47.087;7.425
+3252;Worben;47.102;7.296
+3253;Schnottwil;47.111;7.391
+3254;Messen;47.092;7.446
+3254;Balm b. Messen;47.104;7.431
+3255;Rapperswil BE;47.065;7.407
+3256;Dieterswil;47.054;7.428
+3256;Bangerten b. Dieterswil;47.056;7.447
+3256;Seewil;47.048;7.408
+3257;Grossaffoltern;47.067;7.360
+3257;Ammerzwil BE;47.071;7.342
+3262;Suberg;47.058;7.339
+3263;Büetigen;47.105;7.341
+3264;Diessbach b. Büren;47.108;7.361
+3266;Wiler b. Seedorf;47.048;7.319
+3267;Seedorf BE;47.032;7.315
+3268;Lobsigen;47.024;7.296
+3270;Aarberg;47.045;7.276
+3271;Radelfingen b. Aarberg;47.022;7.274
+3272;Walperswil;47.060;7.229
+3272;Epsach;47.069;7.218
+3273;Kappelen;47.061;7.267
+3274;Hermrigen;47.082;7.244
+3274;Bühl b. Aarberg;47.070;7.244
+3274;Merzligen;47.089;7.249
+3280;Murten;46.926;7.120
+3280;Meyriez;46.923;7.107
+3280;Greng;46.914;7.090
+3282;Bargen BE;47.039;7.262
+3283;Kallnach;47.021;7.235
+3283;Niederried b. Kallnach;47.011;7.248
+3284;Fräschels;46.997;7.208
+3285;Galmiz;46.949;7.157
+3286;Muntelier;46.937;7.128
+3292;Busswil BE;47.100;7.324
+3293;Dotzigen;47.119;7.341
+3294;Büren an der Aare;47.140;7.373
+3294;Meienried;47.139;7.339
+3295;Rüti b. Büren;47.151;7.406
+3296;Arch;47.166;7.429
+3297;Leuzigen;47.175;7.457
+3298;Oberwil b. Büren;47.129;7.407
+3302;Moosseedorf;47.014;7.484
+3303;Jegenstorf;47.051;7.506
+3303;Münchringen;47.045;7.521
+3303;Zuzwil BE;47.052;7.471
+3303;Ballmoos;47.041;7.473
+3305;Iffwil;47.064;7.479
+3305;Scheunen;47.069;7.457
+3306;Etzelkofen;47.086;7.478
+3307;Brunnenthal;47.087;7.468
+3308;Grafenried;47.078;7.509
+3309;Kernenried;47.072;7.549
+3309;Zauggenried;47.074;7.541
+3312;Fraubrunnen;47.086;7.526
+3313;Büren zum Hof;47.095;7.514
+3314;Schalunen;47.111;7.527
+3315;Bätterkinden;47.131;7.538
+3315;Kräiligen;47.147;7.533
+3317;Limpach;47.109;7.495
+3317;Mülchi;47.101;7.478
+3322;Urtenen-Schönbühl;47.022;7.500
+3322;Mattstetten;47.030;7.513
+3323;Bäriswil BE;47.020;7.528
+3324;Hindelbank;47.045;7.541
+3324;Mötschwil;47.049;7.568
+3325;Hettiswil b. Hindelbank;47.031;7.556
+3326;Krauchthal;47.008;7.562
+3360;Herzogenbuchsee;47.189;7.706
+3362;Niederönz;47.186;7.691
+3363;Oberönz;47.181;7.694
+3365;Grasswil;47.144;7.670
+3365;Seeberg;47.156;7.666
+3366;Bettenhausen;47.173;7.713
+3366;Bollodingen;47.168;7.711
+3367;Thörigen;47.174;7.728
+3367;Ochlenberg;47.154;7.742
+3368;Bleienbach;47.184;7.756
+3372;Wanzwil;47.200;7.692
+3373;Röthenbach Herzogenbuchsee;47.204;7.682
+3373;Heimenhausen;47.209;7.699
+3374;Wangenried;47.219;7.656
+3375;Inkwil;47.199;7.672
+3376;Graben;47.220;7.722
+3376;Berken;47.225;7.709
+3377;Walliswil b. Wangen;47.230;7.682
+3380;Wangen an der Aare;47.233;7.652
+3380;Walliswil b. Niederbipp;47.236;7.691
+3400;Burgdorf;47.057;7.620
+3412;Heimiswil;47.059;7.660
+3413;Kaltacker;47.076;7.670
+3414;Oberburg;47.034;7.623
+3415;Hasle b. Burgdorf;47.015;7.649
+3415;Schafhausen im Emmental;46.993;7.651
+3415;Rüegsauschachen;47.018;7.660
+3416;Affoltern im Emmental;47.066;7.731
+3417;Rüegsau;47.025;7.673
+3418;Rüegsbach;47.041;7.697
+3419;Biembach im Emmental;46.999;7.625
+3421;Lyssach;47.067;7.581
+3421;Rüti b. Lyssach;47.056;7.581
+3422;Kirchberg BE;47.086;7.586
+3422;Rüdtligen;47.091;7.565
+3422;Alchenflüh;47.084;7.578
+3423;Ersigen;47.094;7.601
+3424;Niederösch;47.118;7.614
+3424;Oberösch;47.108;7.610
+3425;Koppigen;47.132;7.604
+3425;Willadingen;47.145;7.613
+3426;Aefligen;47.095;7.557
+3427;Utzenstorf;47.130;7.555
+3428;Wiler b. Utzenstorf;47.152;7.557
+3429;Höchstetten;47.143;7.633
+3429;Hellsau;47.146;7.648
+3432;Lützelflüh-Goldbach;47.006;7.688
+3433;Schwanden im Emmental;46.981;7.698
+3434;Obergoldbach;46.960;7.668
+3434;Landiswil;46.955;7.687
+3435;Ramsei;46.998;7.709
+3436;Zollbrück;46.969;7.752
+3437;Rüderswil;46.984;7.721
+3438;Lauperswil;46.962;7.737
+3439;Ranflüh;46.991;7.744
+3452;Grünenmatt;47.010;7.725
+3453;Heimisbach;47.011;7.775
+3454;Sumiswald;47.032;7.750
+3455;Grünen;47.024;7.740
+3456;Trachselwald;47.017;7.741
+3457;Wasen im Emmental;47.042;7.803
+3462;Weier im Emmental;47.062;7.750
+3463;Häusernmoos im Emmental;47.078;7.746
+3464;Schmidigen-Mühleweg;47.094;7.747
+3465;Dürrenroth;47.086;7.789
+3472;Wynigen;47.104;7.674
+3472;Rumendingen;47.105;7.643
+3473;Alchenstorf;47.124;7.637
+3474;Rüedisbach;47.120;7.699
+3475;Riedtwil;47.142;7.696
+3475;Hermiswil;47.153;7.698
+3476;Oschwand;47.143;7.721
+3503;Gysenstein;46.893;7.592
+3504;Niederhünigen;46.877;7.639
+3504;Oberhünigen;46.879;7.659
+3506;Grosshöchstetten;46.906;7.638
+3507;Biglen;46.927;7.627
+3508;Arni BE;46.936;7.657
+3510;Konolfingen;46.881;7.621
+3510;Freimettigen;46.868;7.628
+3510;Häutligen;46.858;7.604
+3512;Walkringen;46.946;7.616
+3513;Bigenthal;46.970;7.629
+3531;Oberthal;46.918;7.679
+3532;Zäziwil;46.900;7.661
+3532;Mirchel;46.894;7.648
+3533;Bowil;46.896;7.698
+3534;Signau;46.917;7.728
+3535;Schüpbach;46.928;7.741
+3536;Aeschau;46.904;7.774
+3537;Eggiwil;46.871;7.797
+3538;Röthenbach im Emmental;46.861;7.739
+3543;Emmenmatt;46.947;7.740
+3550;Langnau im Emmental;46.941;7.786
+3551;Oberfrittenbach;46.969;7.792
+3552;Bärau;46.933;7.813
+3553;Gohl;46.966;7.816
+3555;Trubschachen;46.921;7.842
+3556;Trub;46.951;7.875
+3557;Fankhaus (Trub);46.972;7.918
+3600;Thun;46.755;7.626
+3603;Thun;46.766;7.600
+3604;Thun;46.741;7.620
+3608;Thun;46.742;7.595
+3612;Steffisburg;46.779;7.633
+3613;Steffisburg;46.770;7.617
+3614;Unterlangenegg;46.796;7.693
+3615;Heimenschwand;46.822;7.692
+3616;Schwarzenegg;46.797;7.729
+3617;Fahrni b. Thun;46.796;7.654
+3618;Süderen;46.824;7.765
+3619;Eriz;46.789;7.778
+3622;Homberg b. Thun;46.776;7.679
+3623;Teuffenthal b. Thun;46.771;7.714
+3623;Horrenbach;46.778;7.745
+3623;Buchen BE;46.780;7.706
+3624;Goldiwil (Thun);46.763;7.665
+3624;Schwendibach;46.772;7.662
+3625;Heiligenschwendi;46.750;7.675
+3626;Hünibach;46.746;7.649
+3627;Heimberg;46.790;7.604
+3628;Uttigen;46.794;7.577
+3629;Kiesen;46.819;7.581
+3629;Oppligen;46.820;7.597
+3629;Jaberg;46.818;7.568
+3631;Höfen b. Thun;46.722;7.564
+3632;Niederstocken;46.709;7.580
+3632;Oberstocken;46.717;7.556
+3633;Amsoldingen;46.728;7.583
+3634;Thierachern;46.755;7.577
+3635;Uebeschi;46.739;7.552
+3636;Längenbühl;46.758;7.538
+3636;Forst b. Längenbühl;46.762;7.525
+3638;Blumenstein;46.740;7.520
+3638;Pohlern;46.726;7.533
+3645;Gwatt (Thun);46.728;7.622
+3645;Zwieselberg;46.708;7.618
+3646;Einigen;46.710;7.642
+3647;Reutigen;46.695;7.621
+3652;Hilterfingen;46.738;7.659
+3653;Oberhofen am Thunersee;46.732;7.671
+3654;Gunten;46.715;7.700
+3655;Sigriswil;46.716;7.719
+3656;Tschingel ob Gunten;46.724;7.705
+3656;Aeschlen ob Gunten;46.720;7.698
+3656;Ringoldswil;46.733;7.693
+3657;Schwanden (Sigriswil);46.740;7.724
+3658;Merligen;46.700;7.737
+3661;Uetendorf;46.774;7.581
+3662;Seftigen;46.789;7.540
+3663;Gurzelen;46.778;7.537
+3664;Burgistein;46.791;7.505
+3665;Wattenwil;46.766;7.506
+3671;Brenzikofen;46.815;7.615
+3671;Herbligen;46.827;7.609
+3672;Oberdiessbach;46.840;7.620
+3672;Aeschlen b. Oberdiessbach;46.836;7.646
+3673;Linden;46.848;7.685
+3674;Bleiken b. Oberdiessbach;46.816;7.638
+3700;Spiez;46.686;7.677
+3702;Hondrich;46.673;7.684
+3703;Aeschi b. Spiez;46.655;7.700
+3703;Aeschiried;46.645;7.724
+3704;Krattigen;46.660;7.728
+3705;Faulensee;46.676;7.702
+3706;Leissigen;46.654;7.775
+3707;Därligen;46.661;7.806
+3711;Emdthal;46.654;7.684
+3711;Mülenen;46.641;7.692
+3713;Reichenbach im Kandertal;46.621;7.690
+3714;Frutigen;46.585;7.647
+3714;Wengi b. Frutigen;46.609;7.662
+3715;Adelboden;46.491;7.563
+3716;Kandergrund;46.556;7.661
+3717;Blausee-Mitholz;46.525;7.673
+3718;Kandersteg;46.494;7.674
+3722;Scharnachtal;46.617;7.701
+3723;Kiental;46.578;7.733
+3724;Ried (Frutigen);46.562;7.607
+3725;Achseten;46.528;7.594
+3752;Wimmis;46.677;7.641
+3753;Oey;46.655;7.582
+3754;Diemtigen;46.649;7.565
+3755;Horboden;46.622;7.565
+3756;Zwischenflüh;46.608;7.513
+3757;Schwenden im Diemtigtal;46.573;7.487
+3758;Latterbach;46.665;7.582
+3762;Erlenbach im Simmental;46.662;7.545
+3763;Därstetten;46.660;7.499
+3764;Weissenburg;46.658;7.482
+3765;Oberwil im Simmental;46.654;7.437
+3766;Boltigen;46.613;7.375
+3770;Zweisimmen;46.558;7.376
+3771;Blankenburg;46.543;7.389
+3772;St. Stephan;46.510;7.394
+3773;Matten (St. Stephan);46.500;7.431
+3775;Lenk im Simmental;46.455;7.445
+3776;Oeschseite;46.529;7.344
+3777;Saanenmöser;46.516;7.308
+3778;Schönried;46.504;7.289
+3780;Gstaad;46.472;7.288
+3781;Turbach;46.476;7.334
+3782;Lauenen b. Gstaad;46.421;7.327
+3783;Grund b. Gstaad;46.447;7.274
+3784;Feutersoey;46.412;7.271
+3785;Gsteig b. Gstaad;46.386;7.267
+3792;Saanen;46.489;7.262
+3800;Interlaken;46.685;7.860
+3800;Unterseen;46.685;7.843
+3800;Matten b. Interlaken;46.680;7.866
+3800;Sundlauenen;46.687;7.795
+3801;Jungfraujoch;46.547;7.983
+3803;Beatenberg;46.697;7.797
+3804;Habkern;46.728;7.863
+3805;Goldswil b. Interlaken;46.696;7.878
+3806;Bönigen b. Interlaken;46.686;7.896
+3807;Iseltwald;46.708;7.966
+3812;Wilderswil;46.664;7.864
+3813;Saxeten;46.636;7.832
+3814;Gsteigwiler;46.655;7.874
+3815;Zweilütschinen;46.631;7.904
+3815;Gündlischwand;46.635;7.913
+3816;Lütschental;46.639;7.954
+3816;Burglauenen;46.635;7.974
+3818;Grindelwald;46.626;8.031
+3822;Lauterbrunnen;46.595;7.909
+3822;Isenfluh;46.620;7.889
+3823;Wengen;46.605;7.921
+3823;Kleine Scheidegg;46.585;7.960
+3823;Eigergletscher;46.575;7.974
+3824;Stechelberg;46.551;7.905
+3825;Mürren;46.560;7.892
+3826;Gimmelwald;46.548;7.887
+3852;Ringgenberg BE;46.703;7.896
+3853;Niederried b. Interlaken;46.718;7.930
+3854;Oberried am Brienzersee;46.737;7.961
+3855;Brienz BE;46.705;8.031
+3855;Axalp;46.722;8.038
+3855;Schwanden b. Brienz;46.758;8.055
+3856;Brienzwiler;46.752;8.101
+3857;Unterbach BE;46.739;8.118
+3858;Hofstetten b. Brienz;46.754;8.076
+3860;Meiringen;46.729;8.181
+3860;Rosenlaui;46.680;8.154
+3860;Schattenhalb;46.714;8.191
+3860;Brünig;46.757;8.136
+3862;Innertkirchen;46.704;8.235
+3863;Gadmen;46.729;8.331
+3864;Guttannen;46.656;8.287
+3900;Brig;46.316;7.993
+3900;Gamsen;46.305;7.954
+3900;Brigerbad;46.300;7.921
+3901;Rothwald;46.279;8.046
+3902;Glis;46.311;7.981
+3903;Mund;46.316;7.936
+3903;Birgisch;46.320;7.963
+3904;Naters;46.327;7.993
+3905;Saas-Almagell;46.095;7.958
+3906;Saas-Fee;46.110;7.928
+3907;Simplon Dorf;46.198;8.054
+3907;Simplon Hospiz;46.245;8.023
+3907;Gabi (Simplon);46.184;8.074
+3907;Gondo;46.180;8.122
+3908;Saas-Balen;46.150;7.929
+3910;Saas-Grund;46.127;7.938
+3911;Ried-Brig;46.314;8.016
+3912;Termen;46.327;8.022
+3913;Rosswald;46.305;8.043
+3914;Blatten b. Naters;46.361;7.981
+3914;Belalp;46.372;7.975
+3916;Ferden;46.393;7.757
+3917;Kippel;46.400;7.771
+3917;Goppenstein;46.367;7.755
+3918;Wiler (Lötschen);46.408;7.781
+3919;Blatten (Lötschen);46.422;7.817
+3920;Zermatt;46.019;7.749
+3922;Stalden VS;46.234;7.870
+3922;Kalpetran;46.214;7.838
+3922;Eisten;46.197;7.899
+3923;Törbel;46.238;7.851
+3924;St. Niklaus VS;46.179;7.810
+3925;Grächen;46.196;7.838
+3926;Embd;46.217;7.829
+3927;Herbriggen;46.135;7.793
+3928;Randa;46.099;7.783
+3929;Täsch;46.068;7.779
+3930;Visp;46.293;7.881
+3930;Eyholz;46.294;7.910
+3931;Lalden;46.300;7.901
+3932;Visperterminen;46.262;7.898
+3933;Staldenried;46.228;7.889
+3934;Zeneggen;46.272;7.865
+3935;Bürchen;46.277;7.823
+3937;Baltschieder;46.307;7.864
+3938;Ausserberg;46.314;7.851
+3939;Eggerberg;46.308;7.883
+3940;Steg VS;46.314;7.749
+3942;Raron;46.308;7.801
+3942;Niedergesteln;46.313;7.784
+3942;St. German;46.313;7.821
+3943;Eischoll;46.292;7.777
+3944;Unterbäch VS;46.283;7.797
+3945;Gampel;46.318;7.737
+3945;Niedergampel;46.313;7.711
+3946;Turtmann;46.302;7.703
+3946;Gruben;46.214;7.700
+3947;Ergisch;46.291;7.719
+3948;Unterems;46.291;7.695
+3948;Oberems;46.282;7.690
+3949;Hohtenn;46.320;7.759
+3951;Agarn;46.295;7.666
+3952;Susten;46.304;7.645
+3953;Leuk Stadt;46.319;7.636
+3953;Inden;46.344;7.618
+3953;Varen;46.319;7.607
+3954;Leukerbad;46.380;7.628
+3955;Albinen;46.341;7.633
+3956;Guttet-Feschel;46.325;7.670
+3957;Erschmatt;46.322;7.692
+3957;Bratsch;46.322;7.708
+3960;Sierre;46.292;7.532
+3960;Corin-de-la-Crête;46.285;7.504
+3960;Loc;46.293;7.511
+3960;Niouc;46.272;7.552
+3960;Muraz (Sierre);46.298;7.529
+3961;Vissoie;46.215;7.583
+3961;St-Luc;46.221;7.597
+3961;Chandolin;46.252;7.593
+3961;Ayer;46.180;7.602
+3961;Zinal;46.136;7.628
+3961;Grimentz;46.181;7.575
+3961;Mission;46.191;7.593
+3961;St-Jean VS;46.197;7.583
+3963;Crans-Montana;46.311;7.484
+3963;Montana;46.298;7.489
+3963;Aminona;46.334;7.532
+3963;Crans VS;46.302;7.458
+3965;Chippis;46.280;7.540
+3966;Chalais;46.266;7.512
+3966;Réchy;46.262;7.495
+3967;Vercorin;46.256;7.530
+3968;Veyras;46.303;7.537
+3970;Salgesch;46.311;7.571
+3971;Chermignon;46.289;7.475
+3971;Chermignon-d'en-Bas;46.283;7.483
+3971;Ollon VS;46.274;7.479
+3972;Miège;46.312;7.547
+3973;Venthône;46.307;7.528
+3974;Mollens VS;46.313;7.520
+3975;Randogne;46.310;7.503
+3976;Noës;46.280;7.505
+3976;Champzabé;46.279;7.498
+3977;Granges VS;46.262;7.467
+3978;Flanthey;46.269;7.452
+3979;Grône;46.250;7.466
+3982;Bitsch;46.338;8.013
+3983;Mörel;46.357;8.045
+3983;Bister;46.363;8.067
+3983;Filet;46.361;8.054
+3983;Goppisberg;46.372;8.050
+3983;Greich;46.367;8.039
+3984;Fiesch;46.403;8.133
+3984;Fieschertal;46.425;8.143
+3985;Münster VS;46.487;8.264
+3985;Geschinen;46.496;8.283
+3986;Ried-Mörel;46.357;8.031
+3987;Riederalp;46.379;8.034
+3988;Ulrichen;46.506;8.308
+3988;Obergesteln;46.515;8.325
+3989;Biel VS;46.456;8.217
+3989;Ritzingen;46.458;8.223
+3989;Selkingen;46.453;8.213
+3989;Niederwald;46.435;8.191
+3989;Blitzingen;46.444;8.202
+3991;Betten;46.378;8.069
+3992;Bettmeralp;46.389;8.063
+3993;Grengiols;46.373;8.099
+3994;Lax;46.389;8.116
+3994;Martisberg;46.387;8.100
+3995;Ernen;46.396;8.142
+3995;Ausserbinn;46.382;8.150
+3995;Mühlebach (Goms);46.409;8.159
+3995;Steinhaus;46.423;8.179
+3996;Binn;46.365;8.192
+3997;Bellwald;46.428;8.160
+3998;Reckingen VS;46.470;8.244
+3998;Gluringen;46.464;8.233
+3999;Oberwald;46.533;8.354
+4001;Basel;47.556;7.589
+4031;Basel;47.562;7.583
+4051;Basel;47.555;7.585
+4052;Basel;47.551;7.607
+4053;Basel;47.542;7.594
+4054;Basel;47.550;7.567
+4055;Basel;47.560;7.570
+4056;Basel;47.567;7.575
+4057;Basel;47.570;7.592
+4058;Basel;47.565;7.608
+4059;Basel;47.533;7.593
+4101;Bruderholz;47.528;7.582
+4102;Binningen;47.538;7.568
+4103;Bottmingen;47.523;7.572
+4104;Oberwil BL;47.516;7.557
+4105;Biel-Benken BL;47.507;7.523
+4106;Therwil;47.499;7.557
+4107;Ettingen;47.482;7.547
+4108;Witterswil;47.486;7.524
+4112;Bättwil;47.490;7.511
+4112;Flüh;47.484;7.498
+4114;Hofstetten SO;47.477;7.515
+4115;Mariastein;47.477;7.487
+4116;Metzerlen;47.464;7.467
+4117;Burg im Leimental;47.458;7.440
+4118;Rodersdorf;47.482;7.458
+4123;Allschwil;47.552;7.546
+4124;Schönenbuch;47.538;7.503
+4125;Riehen;47.578;7.648
+4126;Bettingen;47.570;7.666
+4127;Birsfelden;47.552;7.627
+4132;Muttenz;47.528;7.641
+4133;Pratteln;47.520;7.695
+4142;Münchenstein;47.519;7.611
+4143;Dornach;47.480;7.617
+4144;Arlesheim;47.496;7.618
+4145;Gempen;47.475;7.661
+4146;Hochwald;47.455;7.644
+4147;Aesch BL;47.471;7.596
+4148;Pfeffingen;47.459;7.590
+4153;Reinach BL;47.498;7.594
+4202;Duggingen;47.453;7.607
+4203;Grellingen;47.441;7.587
+4204;Himmelried;47.422;7.592
+4206;Seewen SO;47.435;7.659
+4207;Bretzwil;47.399;7.651
+4208;Nunningen;47.395;7.619
+4222;Zwingen;47.437;7.532
+4223;Blauen;47.450;7.519
+4224;Nenzlingen;47.447;7.561
+4225;Brislach;47.420;7.542
+4226;Breitenbach;47.407;7.547
+4227;Büsserach;47.394;7.542
+4228;Erschwil;47.374;7.542
+4229;Beinwil SO;47.360;7.598
+4232;Fehren;47.396;7.580
+4233;Meltingen;47.387;7.590
+4234;Zullwil;47.391;7.601
+4242;Laufen;47.421;7.501
+4243;Dittingen;47.438;7.501
+4244;Röschenz;47.425;7.476
+4245;Kleinlützel;47.424;7.417
+4246;Wahlen b. Laufen;47.401;7.515
+4247;Grindel;47.381;7.503
+4252;Bärschwil;47.386;7.472
+4253;Liesberg;47.397;7.427
+4254;Liesberg Dorf;47.404;7.431
+4302;Augst BL;47.534;7.718
+4303;Kaiseraugst;47.538;7.728
+4304;Giebenach;47.523;7.743
+4305;Olsberg;47.522;7.784
+4310;Rheinfelden;47.552;7.792
+4312;Magden;47.528;7.813
+4313;Möhlin;47.561;7.843
+4314;Zeiningen;47.543;7.872
+4315;Zuzgen;47.526;7.899
+4316;Hellikon;47.509;7.923
+4317;Wegenstetten;47.498;7.931
+4322;Mumpf;47.547;7.915
+4323;Wallbach;47.559;7.902
+4324;Obermumpf;47.532;7.935
+4325;Schupfart;47.514;7.965
+4332;Stein AG;47.544;7.953
+4333;Münchwilen AG;47.539;7.965
+4334;Sisseln AG;47.552;7.991
+4402;Frenkendorf;47.504;7.713
+4410;Liestal;47.484;7.735
+4411;Seltisberg;47.461;7.719
+4412;Nuglar;47.471;7.693
+4413;Büren SO;47.450;7.672
+4414;Füllinsdorf;47.506;7.730
+4415;Lausen;47.473;7.760
+4416;Bubendorf;47.450;7.738
+4417;Ziefen;47.432;7.706
+4418;Reigoldswil;47.398;7.690
+4419;Lupsingen;47.447;7.693
+4421;St. Pantaleon;47.461;7.691
+4422;Arisdorf;47.511;7.766
+4423;Hersberg;47.493;7.783
+4424;Arboldswil;47.415;7.717
+4425;Titterten;47.402;7.716
+4426;Lauwil;47.389;7.676
+4431;Bennwil;47.404;7.781
+4432;Lampenberg;47.426;7.759
+4433;Ramlinsburg;47.450;7.764
+4434;Hölstein;47.423;7.771
+4435;Niederdorf;47.407;7.752
+4436;Oberdorf BL;47.393;7.752
+4436;Liedertswil;47.391;7.719
+4437;Waldenburg;47.381;7.747
+4438;Langenbruck;47.350;7.769
+4441;Thürnen;47.456;7.829
+4442;Diepflingen;47.447;7.838
+4443;Wittinsburg;47.425;7.841
+4444;Rümlingen;47.425;7.849
+4445;Häfelfingen;47.415;7.865
+4446;Buckten;47.410;7.844
+4447;Känerkinden;47.412;7.836
+4448;Läufelfingen;47.395;7.856
+4450;Sissach;47.466;7.810
+4451;Wintersingen;47.495;7.826
+4452;Itingen;47.468;7.786
+4453;Nusshof;47.492;7.805
+4455;Zunzgen;47.452;7.806
+4456;Tenniken;47.437;7.812
+4457;Diegten;47.410;7.810
+4458;Eptingen;47.384;7.817
+4460;Gelterkinden;47.464;7.855
+4461;Böckten;47.465;7.836
+4462;Rickenbach BL;47.484;7.851
+4463;Buus;47.506;7.864
+4464;Maisprach;47.525;7.846
+4465;Hemmiken;47.488;7.891
+4466;Ormalingen;47.471;7.874
+4467;Rothenfluh;47.462;7.914
+4468;Kienberg;47.441;7.967
+4469;Anwil;47.451;7.940
+4492;Tecknau;47.450;7.884
+4493;Wenslingen;47.441;7.908
+4494;Oltingen;47.433;7.934
+4495;Zeglingen;47.417;7.907
+4496;Kilchberg BL;47.426;7.898
+4497;Rünenberg;47.434;7.883
+4500;Solothurn;47.210;7.532
+4512;Bellach;47.214;7.499
+4513;Langendorf;47.222;7.514
+4514;Lommiswil;47.225;7.471
+4515;Oberdorf SO;47.231;7.504
+4515;Weissenstein b. Solothurn;47.250;7.501
+4522;Rüttenen;47.232;7.530
+4523;Niederwil SO;47.250;7.573
+4524;Günsberg;47.257;7.577
+4524;Balmberg;47.267;7.561
+4524;Oberbalmberg;47.264;7.539
+4525;Balm b. Günsberg;47.252;7.556
+4528;Zuchwil;47.206;7.558
+4532;Feldbrunnen;47.220;7.556
+4533;Riedholz;47.233;7.567
+4534;Flumenthal;47.236;7.600
+4535;Hubersdorf;47.245;7.588
+4535;Kammersrohr;47.256;7.594
+4536;Attiswil;47.248;7.611
+4537;Wiedlisbach;47.251;7.647
+4538;Oberbipp;47.260;7.662
+4539;Rumisberg;47.266;7.642
+4539;Farnern;47.267;7.621
+4542;Luterbach;47.215;7.584
+4543;Deitingen;47.215;7.620
+4552;Derendingen;47.196;7.588
+4553;Subingen;47.195;7.614
+4554;Etziken;47.188;7.646
+4554;Hüniken;47.185;7.637
+4556;Aeschi SO;47.179;7.662
+4556;Bolken;47.192;7.664
+4556;Burgäschi;47.173;7.671
+4556;Steinhof SO;47.162;7.687
+4557;Horriwil;47.183;7.621
+4558;Hersiwil;47.166;7.635
+4558;Heinrichswil;47.158;7.637
+4558;Winistorf;47.158;7.649
+4562;Biberist;47.183;7.560
+4563;Gerlafingen;47.170;7.573
+4564;Obergerlafingen;47.161;7.584
+4564;Zielebach;47.158;7.576
+4565;Recherswil;47.160;7.595
+4566;Kriegstetten;47.176;7.598
+4566;Halten;47.169;7.607
+4566;Oekingen;47.179;7.605
+4571;Lüterkofen;47.163;7.512
+4571;Ichertswil;47.158;7.499
+4573;Lohn-Ammannsegg;47.171;7.528
+4574;Nennigkofen;47.186;7.494
+4574;Lüsslingen;47.190;7.502
+4576;Tscheppach;47.145;7.479
+4577;Hessigkofen;47.141;7.466
+4578;Bibern SO;47.146;7.456
+4579;Gossliwil;47.137;7.434
+4581;Küttigkofen;47.150;7.514
+4582;Brügglen;47.143;7.497
+4583;Mühledorf SO;47.136;7.476
+4583;Aetigkofen;47.125;7.466
+4584;Lüterswil;47.120;7.440
+4584;Gächliwil;47.129;7.448
+4585;Biezwil;47.114;7.417
+4586;Kyburg-Buchegg;47.142;7.510
+4587;Aetingen;47.132;7.505
+4588;Unterramsern;47.120;7.483
+4588;Brittern;47.121;7.491
+4588;Oberramsern;47.115;7.463
+4600;Olten;47.349;7.906
+4612;Wangen b. Olten;47.344;7.871
+4613;Rickenbach SO;47.342;7.854
+4614;Hägendorf;47.336;7.841
+4615;Allerheiligenberg;47.352;7.816
+4616;Kappel SO;47.323;7.849
+4617;Gunzgen;47.315;7.831
+4618;Boningen;47.307;7.855
+4622;Egerkingen;47.322;7.796
+4623;Neuendorf;47.299;7.796
+4624;Härkingen;47.306;7.818
+4625;Oberbuchsiten;47.310;7.768
+4626;Niederbuchsiten;47.296;7.774
+4628;Wolfwil;47.269;7.797
+4629;Fulenbach;47.274;7.833
+4632;Trimbach;47.364;7.900
+4633;Hauenstein;47.376;7.866
+4634;Wisen SO;47.394;7.885
+4652;Winznau;47.365;7.932
+4653;Obergösgen;47.365;7.952
+4654;Lostorf;47.384;7.946
+4655;Stüsslingen;47.392;7.970
+4655;Rohr b. Olten;47.411;7.954
+4656;Starrkirch-Wil;47.349;7.927
+4657;Dulliken;47.351;7.942
+4658;Däniken SO;47.353;7.983
+4663;Aarburg;47.321;7.904
+4665;Oftringen;47.309;7.931
+4702;Oensingen;47.290;7.717
+4703;Kestenholz;47.281;7.755
+4704;Niederbipp;47.270;7.693
+4704;Wolfisberg;47.274;7.662
+4710;Balsthal;47.315;7.694
+4712;Laupersdorf;47.313;7.655
+4713;Matzendorf;47.306;7.629
+4714;Aedermannsdorf;47.306;7.609
+4715;Herbetswil;47.297;7.592
+4716;Welschenrohr;47.281;7.526
+4716;Gänsbrunnen;47.264;7.476
+4717;Mümliswil;47.343;7.703
+4718;Holderbank SO;47.333;7.753
+4719;Ramiswil;47.349;7.658
+4800;Zofingen;47.286;7.946
+4802;Strengelbach;47.281;7.929
+4803;Vordemwald;47.275;7.901
+4805;Brittnau;47.262;7.945
+4806;Wikon;47.265;7.964
+4812;Mühlethal;47.302;7.976
+4813;Uerkheim;47.304;8.021
+4814;Bottenwil;47.286;8.006
+4852;Rothrist;47.303;7.885
+4853;Murgenthal;47.269;7.838
+4853;Riken AG;47.274;7.851
+4856;Glashütten;47.259;7.840
+4900;Langenthal;47.212;7.785
+4911;Schwarzhäusern;47.252;7.767
+4912;Aarwangen;47.237;7.775
+4913;Bannwil;47.240;7.735
+4914;Roggwil BE;47.241;7.821
+4915;St. Urban;47.229;7.844
+4916;Untersteckholz;47.206;7.844
+4917;Melchnau;47.181;7.851
+4917;Busswil b. Melchnau;47.185;7.830
+4919;Reisiswil;47.164;7.843
+4922;Bützberg;47.216;7.746
+4922;Thunstetten;47.203;7.757
+4923;Wynau;47.258;7.817
+4924;Obersteckholz;47.200;7.823
+4932;Lotzwil;47.191;7.791
+4932;Gutenburg;47.181;7.796
+4933;Rütschelen;47.175;7.775
+4934;Madiswil;47.165;7.802
+4935;Leimiswil;47.152;7.767
+4936;Kleindietwil;47.144;7.791
+4937;Ursenbach;47.136;7.772
+4938;Rohrbach;47.136;7.816
+4938;Rohrbachgraben;47.117;7.802
+4942;Walterswil BE;47.110;7.776
+4943;Oeschenbach;47.110;7.748
+4944;Auswil;47.136;7.833
+4950;Huttwil;47.114;7.848
+4952;Eriswil;47.078;7.853
+4953;Schwarzenbach (Huttwil);47.104;7.829
+4954;Wyssachen;47.077;7.824
+4955;Gondiswil;47.143;7.871
+5000;Aarau;47.390;8.048
+5004;Aarau;47.401;8.061
+5012;Schönenwerd;47.373;8.006
+5012;Wöschnau;47.385;8.027
+5012;Eppenberg;47.376;8.024
+5013;Niedergösgen;47.373;7.991
+5014;Gretzenbach;47.358;7.998
+5015;Erlinsbach SO;47.398;8.005
+5017;Barmelweid;47.422;7.972
+5018;Erlinsbach;47.404;8.012
+5022;Rombach;47.405;8.048
+5023;Biberstein;47.415;8.083
+5024;Küttigen;47.414;8.049
+5025;Asp;47.443;8.050
+5026;Densbüren;47.455;8.056
+5027;Herznach;47.473;8.051
+5028;Ueken;47.484;8.050
+5032;Aarau Rohr;47.401;8.081
+5033;Buchs AG;47.390;8.075
+5034;Suhr;47.377;8.074
+5035;Unterentfelden;47.369;8.043
+5036;Oberentfelden;47.357;8.044
+5037;Muhen;47.336;8.056
+5040;Schöftland;47.306;8.051
+5042;Hirschthal;47.320;8.056
+5043;Holziken;47.321;8.039
+5044;Schlossrued;47.291;8.089
+5046;Schmiedrued;47.271;8.104
+5046;Walde AG;47.259;8.112
+5053;Staffelbach;47.283;8.044
+5053;Wittwil;47.291;8.038
+5054;Kirchleerau;47.276;8.065
+5054;Moosleerau;47.268;8.064
+5056;Attelwil;47.260;8.043
+5057;Reitnau;47.252;8.042
+5058;Wiliberg;47.268;8.016
+5062;Oberhof;47.449;8.007
+5063;Wölflinswil;47.461;7.998
+5064;Wittnau;47.481;7.976
+5070;Frick;47.507;8.021
+5072;Oeschgen;47.520;8.017
+5073;Gipf-Oberfrick;47.498;8.003
+5074;Eiken;47.535;7.988
+5075;Hornussen;47.500;8.062
+5076;Bözen;47.496;8.084
+5077;Elfingen;47.507;8.099
+5078;Effingen;47.489;8.104
+5079;Zeihen;47.475;8.086
+5080;Laufenburg;47.559;8.060
+5082;Kaisten;47.541;8.046
+5083;Ittenthal;47.519;8.058
+5084;Rheinsulz;47.555;8.089
+5085;Sulz AG;47.535;8.096
+5102;Rupperswil;47.401;8.128
+5103;Wildegg;47.415;8.165
+5103;Möriken AG;47.415;8.183
+5105;Auenstein;47.417;8.137
+5106;Veltheim AG;47.436;8.148
+5107;Schinznach Dorf;47.447;8.142
+5108;Oberflachs;47.442;8.129
+5112;Thalheim AG;47.438;8.102
+5113;Holderbank AG;47.428;8.169
+5116;Schinznach Bad;47.450;8.169
+5200;Brugg AG;47.485;8.208
+5210;Windisch;47.477;8.218
+5212;Hausen AG;47.462;8.212
+5213;Villnachern;47.471;8.161
+5222;Umiken;47.483;8.190
+5223;Riniken;47.491;8.187
+5225;Bözberg;47.489;8.159
+5233;Stilli;47.518;8.231
+5234;Villigen;47.525;8.217
+5235;Rüfenach AG;47.508;8.214
+5236;Remigen;47.516;8.190
+5237;Mönthal;47.518;8.144
+5242;Birr;47.435;8.203
+5242;Lupfig;47.441;8.200
+5243;Mülligen;47.457;8.239
+5244;Birrhard;47.435;8.245
+5245;Habsburg;47.463;8.187
+5246;Scherz;47.447;8.185
+5272;Gansingen;47.542;8.135
+5273;Oberhofen AG;47.554;8.132
+5274;Mettau;47.565;8.128
+5275;Etzgen;47.571;8.111
+5276;Wil AG;47.561;8.152
+5277;Hottwil;47.548;8.162
+5300;Turgi;47.491;8.254
+5301;Siggenthal Station;47.518;8.242
+5303;Würenlingen;47.531;8.254
+5304;Endingen;47.537;8.291
+5305;Unterendingen;47.547;8.291
+5306;Tegerfelden;47.561;8.287
+5312;Döttingen;47.569;8.260
+5313;Klingnau;47.582;8.252
+5314;Kleindöttingen;47.570;8.245
+5315;Böttstein;47.555;8.222
+5316;Leuggern;47.584;8.219
+5317;Hettenschwil;47.575;8.199
+5318;Mandach;47.547;8.186
+5322;Koblenz;47.608;8.242
+5323;Rietheim;47.600;8.279
+5324;Full-Reuenthal;47.614;8.204
+5325;Leibstadt;47.591;8.174
+5326;Schwaderloch;47.586;8.144
+5330;Bad Zurzach;47.587;8.294
+5332;Rekingen AG;47.571;8.320
+5333;Baldingen;47.555;8.316
+5334;Böbikon;47.554;8.333
+5400;Baden;47.474;8.300
+5404;Baden;47.456;8.278
+5405;Dättwil AG;47.455;8.284
+5406;Rütihof;47.438;8.268
+5408;Ennetbaden;47.481;8.320
+5412;Gebenstorf;47.480;8.241
+5412;Vogelsang AG;47.494;8.240
+5413;Birmenstorf AG;47.461;8.251
+5415;Nussbaumen AG;47.489;8.293
+5415;Hertenstein AG;47.487;8.312
+5415;Rieden AG;47.484;8.303
+5416;Kirchdorf AG;47.496;8.276
+5417;Untersiggenthal;47.499;8.258
+5420;Ehrendingen;47.498;8.344
+5423;Freienwil;47.503;8.327
+5425;Schneisingen;47.519;8.363
+5426;Lengnau AG;47.523;8.328
+5430;Wettingen;47.466;8.326
+5432;Neuenhof;47.449;8.327
+5436;Würenlos;47.441;8.363
+5442;Fislisbach;47.438;8.290
+5443;Niederrohrdorf;47.425;8.304
+5444;Künten;47.389;8.330
+5445;Eggenwil;47.369;8.341
+5452;Oberrohrdorf;47.421;8.315
+5453;Remetschwil;47.410;8.325
+5454;Bellikon;47.390;8.346
+5462;Siglistorf;47.545;8.380
+5463;Wislikofen;47.556;8.366
+5464;Rümikon AG;47.566;8.375
+5465;Mellikon;47.567;8.351
+5466;Kaiserstuhl AG;47.568;8.418
+5467;Fisibach;47.563;8.408
+5502;Hunzenschwil;47.386;8.125
+5503;Schafisheim;47.378;8.143
+5504;Othmarsingen;47.402;8.215
+5505;Brunegg;47.419;8.217
+5506;Mägenwil;47.412;8.236
+5507;Mellingen;47.418;8.274
+5512;Wohlenschwil;47.414;8.258
+5522;Tägerig;47.404;8.279
+5524;Niederwil AG;47.377;8.296
+5524;Nesselnbach;47.389;8.292
+5525;Fischbach-Göslikon;47.370;8.308
+5600;Lenzburg;47.388;8.176
+5600;Ammerswil AG;47.370;8.205
+5603;Staufen;47.383;8.167
+5604;Hendschiken;47.387;8.219
+5605;Dottikon;47.379;8.240
+5606;Dintikon;47.364;8.227
+5607;Hägglingen;47.389;8.253
+5608;Stetten AG;47.401;8.308
+5610;Wohlen AG;47.350;8.278
+5611;Anglikon;47.365;8.264
+5612;Villmergen;47.348;8.247
+5613;Hilfikon;47.333;8.247
+5614;Sarmenstorf;47.311;8.250
+5615;Fahrwangen;47.295;8.242
+5616;Meisterschwanden;47.295;8.229
+5617;Tennwil;47.306;8.222
+5618;Bettwil;47.289;8.267
+5619;Büttikon AG;47.328;8.270
+5619;Uezwil;47.317;8.275
+5620;Bremgarten AG;47.350;8.342
+5621;Zufikon;47.350;8.356
+5622;Waltenschwil;47.335;8.301
+5623;Boswil;47.300;8.314
+5624;Bünzen;47.311;8.326
+5624;Waldhäusern AG;47.327;8.315
+5625;Kallern;47.311;8.293
+5626;Hermetschwil-Staffeln;47.331;8.341
+5627;Besenbüren;47.313;8.344
+5628;Aristau;47.289;8.362
+5630;Muri AG;47.272;8.340
+5632;Buttwil;47.268;8.311
+5634;Merenschwand;47.260;8.376
+5636;Benzenschwil;47.248;8.366
+5637;Beinwil (Freiamt);47.229;8.342
+5637;Geltwil;47.249;8.326
+5642;Mühlau;47.230;8.389
+5643;Sins;47.194;8.392
+5643;Alikon;47.198;8.359
+5643;Meienberg;47.198;8.376
+5644;Auw;47.211;8.365
+5645;Aettenschwil;47.184;8.372
+5645;Fenkrieden;47.160;8.371
+5646;Abtwil AG;47.175;8.355
+5647;Oberrüti;47.166;8.397
+5702;Niederlenz;47.402;8.174
+5703;Seon;47.348;8.160
+5704;Egliswil;47.349;8.187
+5705;Hallwil;47.328;8.176
+5706;Boniswil;47.315;8.187
+5707;Seengen;47.326;8.208
+5708;Birrwil;47.290;8.197
+5712;Beinwil am See;47.266;8.203
+5722;Gränichen;47.361;8.099
+5723;Teufenthal AG;47.329;8.119
+5724;Dürrenäsch;47.321;8.157
+5725;Leutwil;47.309;8.173
+5726;Unterkulm;47.312;8.112
+5727;Oberkulm;47.301;8.121
+5728;Gontenschwil;47.270;8.145
+5732;Zetzwil;47.287;8.151
+5733;Leimbach AG;47.273;8.169
+5734;Reinach AG;47.256;8.183
+5735;Pfeffikon LU;47.248;8.176
+5736;Burg AG;47.236;8.180
+5737;Menziken;47.240;8.190
+5742;Kölliken;47.335;8.022
+5745;Safenwil;47.322;7.982
+5746;Walterswil SO;47.326;7.968
+6003;Luzern;47.048;8.301
+6004;Luzern;47.057;8.304
+6005;Luzern;47.040;8.313
+6005;St. Niklausen LU;47.029;8.334
+6006;Luzern;47.058;8.328
+6010;Kriens;47.032;8.282
+6010;Pilatus Kulm;46.979;8.255
+6012;Obernau;47.032;8.252
+6013;Eigenthal;47.006;8.218
+6014;Luzern;47.053;8.263
+6015;Luzern;47.064;8.278
+6016;Hellbühl;47.072;8.199
+6017;Ruswil;47.085;8.123
+6018;Buttisholz;47.114;8.093
+6019;Sigigen;47.061;8.136
+6020;Emmenbrücke;47.078;8.271
+6022;Grosswangen;47.133;8.049
+6023;Rothenburg;47.098;8.269
+6024;Hildisrieden;47.150;8.226
+6025;Neudorf;47.178;8.209
+6026;Rain;47.129;8.253
+6027;Römerswil LU;47.170;8.247
+6028;Herlisberg;47.194;8.235
+6030;Ebikon;47.080;8.342
+6032;Emmen;47.085;8.299
+6033;Buchrain;47.097;8.351
+6034;Inwil;47.124;8.352
+6035;Perlen;47.107;8.358
+6036;Dierikon;47.095;8.368
+6037;Root;47.113;8.389
+6038;Gisikon;47.125;8.400
+6038;Honau;47.131;8.406
+6039;Root D4;47.104;8.374
+6042;Dietwil;47.148;8.392
+6043;Adligenswil;47.070;8.365
+6044;Udligenswil;47.090;8.400
+6045;Meggen;47.048;8.372
+6047;Kastanienbaum;47.010;8.336
+6048;Horw;47.019;8.312
+6052;Hergiswil NW;46.989;8.308
+6053;Alpnachstad;46.966;8.288
+6055;Alpnach Dorf;46.937;8.263
+6056;Kägiswil;46.920;8.258
+6060;Sarnen;46.896;8.246
+6060;Ramersberg;46.900;8.231
+6062;Wilen (Sarnen);46.874;8.211
+6063;Stalden (Sarnen);46.885;8.196
+6064;Kerns;46.903;8.281
+6066;St. Niklausen OW;46.878;8.284
+6067;Melchtal;46.832;8.293
+6068;Melchsee-Frutt;46.776;8.273
+6072;Sachseln;46.865;8.235
+6073;Flüeli-Ranft;46.873;8.261
+6074;Giswil;46.843;8.168
+6078;Lungern;46.785;8.157
+6078;Bürglen OW;46.813;8.168
+6083;Hasliberg Hohfluh;46.750;8.176
+6084;Hasliberg Wasserwendi;46.749;8.203
+6085;Hasliberg Goldern;46.739;8.199
+6086;Hasliberg Reuti;46.730;8.216
+6102;Malters;47.038;8.180
+6103;Schwarzenberg LU;47.015;8.177
+6105;Schachen LU;47.035;8.139
+6106;Werthenstein;47.058;8.101
+6110;Wolhusen;47.062;8.074
+6110;Fontannen b. Wolhusen;47.025;7.994
+6112;Doppleschwand;47.018;8.054
+6113;Romoos;47.008;8.016
+6114;Steinhuserberg;47.046;8.046
+6122;Menznau;47.083;8.039
+6123;Geiss;47.092;8.059
+6125;Menzberg;47.041;8.001
+6126;Daiwil;47.091;8.013
+6130;Willisau;47.118;7.991
+6132;Rohrmatt;47.095;7.982
+6133;Hergiswil b. Willisau;47.074;7.954
+6142;Gettnau;47.140;7.970
+6143;Ohmstal;47.159;7.956
+6144;Zell LU;47.138;7.928
+6145;Fischbach LU;47.152;7.908
+6146;Grossdietwil;47.170;7.887
+6147;Altbüron;47.183;7.882
+6152;Hüswil;47.127;7.907
+6153;Ufhusen;47.113;7.895
+6154;Hofstatt;47.084;7.907
+6156;Luthern;47.059;7.915
+6156;Luthern Bad;47.032;7.925
+6162;Entlebuch;46.994;8.067
+6162;Rengg;47.001;8.100
+6162;Finsterwald b. Entlebuch;46.969;8.114
+6163;Ebnet;47.021;8.078
+6166;Hasle LU;46.975;8.051
+6167;Bramboden;46.981;7.983
+6170;Schüpfheim;46.952;8.016
+6173;Flühli LU;46.883;8.017
+6174;Sörenberg;46.823;8.032
+6182;Escholzmatt;46.918;7.942
+6192;Wiggen;46.891;7.914
+6196;Marbach LU;46.860;7.899
+6197;Schangnau;46.820;7.876
+6203;Sempach Station;47.116;8.196
+6204;Sempach;47.133;8.194
+6205;Eich;47.156;8.168
+6206;Neuenkirch;47.100;8.204
+6207;Nottwil;47.134;8.135
+6208;Oberkirch LU;47.159;8.113
+6210;Sursee;47.172;8.109
+6211;Buchs LU;47.201;8.036
+6212;St. Erhard;47.184;8.073
+6212;Kaltbach;47.184;8.059
+6213;Knutwil;47.199;8.073
+6214;Schenkon;47.179;8.135
+6215;Beromünster;47.206;8.194
+6215;Schwarzenbach LU;47.233;8.211
+6216;Mauensee;47.167;8.070
+6217;Kottwil;47.163;8.043
+6218;Ettiswil;47.150;8.019
+6221;Rickenbach LU;47.222;8.154
+6222;Gunzwil;47.203;8.178
+6231;Schlierbach;47.226;8.113
+6232;Geuensee;47.198;8.109
+6233;Büron;47.212;8.095
+6234;Triengen;47.236;8.078
+6234;Kulmerau;47.254;8.087
+6235;Winikon;47.236;8.047
+6236;Wilihof;47.221;8.063
+6242;Wauwil;47.186;8.024
+6243;Egolzwil;47.185;8.007
+6244;Nebikon;47.192;7.979
+6245;Ebersecken;47.182;7.939
+6246;Altishofen;47.202;7.965
+6247;Schötz;47.171;7.986
+6248;Alberswil;47.151;8.001
+6252;Dagmersellen;47.215;7.987
+6253;Uffikon;47.212;8.020
+6260;Reiden;47.244;7.974
+6260;Reidermoos;47.253;7.991
+6260;Hintermoos;47.267;8.006
+6260;Mehlsecken;47.246;7.959
+6262;Langnau b. Reiden;47.229;7.961
+6263;Richenthal;47.213;7.940
+6264;Pfaffnau;47.230;7.899
+6265;Roggliswil;47.213;7.885
+6274;Eschenbach LU;47.131;8.320
+6275;Ballwil;47.152;8.323
+6276;Hohenrain;47.180;8.318
+6277;Kleinwangen;47.195;8.296
+6277;Lieli LU;47.208;8.299
+6280;Hochdorf;47.167;8.293
+6280;Urswil;47.152;8.291
+6283;Baldegg;47.185;8.281
+6284;Gelfingen;47.214;8.268
+6284;Sulz LU;47.221;8.284
+6285;Hitzkirch;47.224;8.262
+6285;Retschwil;47.197;8.245
+6286;Altwis;47.238;8.252
+6287;Aesch LU;47.257;8.240
+6288;Schongau;47.269;8.269
+6289;Müswangen;47.238;8.289
+6289;Hämikon;47.237;8.276
+6294;Ermensee;47.227;8.242
+6295;Mosen;47.244;8.226
+6300;Zug;47.171;8.517
+6300;Zugerberg;47.149;8.534
+6312;Steinhausen;47.196;8.486
+6313;Menzingen;47.176;8.595
+6313;Edlibach;47.180;8.571
+6313;Finstersee;47.166;8.628
+6314;Unterägeri;47.136;8.581
+6314;Neuägeri;47.149;8.562
+6315;Oberägeri;47.137;8.613
+6315;Alosen;47.140;8.635
+6315;Morgarten;47.110;8.650
+6317;Oberwil b. Zug;47.144;8.508
+6318;Walchwil;47.102;8.516
+6319;Allenwinden;47.166;8.554
+6330;Cham;47.185;8.459
+6331;Hünenberg;47.177;8.424
+6332;Hagendorn;47.204;8.434
+6333;Hünenberg See;47.174;8.447
+6340;Baar;47.195;8.527
+6340;Sihlbrugg;47.219;8.574
+6343;Rotkreuz;47.141;8.430
+6343;Buonas;47.141;8.455
+6343;Risch;47.129;8.462
+6343;Holzhäusern ZG;47.153;8.440
+6344;Meierskappel;47.122;8.441
+6345;Neuheim;47.203;8.577
+6353;Weggis;47.033;8.434
+6354;Vitznau;47.013;8.483
+6356;Rigi Kaltbad;47.045;8.467
+6362;Stansstad;46.976;8.340
+6363;Obbürgen;46.984;8.363
+6363;Fürigen;46.982;8.352
+6363;Bürgenstock;46.997;8.384
+6365;Kehrsiten;47.001;8.371
+6370;Stans;46.961;8.364
+6370;Oberdorf NW;46.957;8.384
+6372;Ennetmoos;46.946;8.320
+6373;Ennetbürgen;46.986;8.412
+6374;Buochs;46.974;8.421
+6375;Beckenried;46.966;8.470
+6376;Emmetten;46.955;8.514
+6377;Seelisberg;46.971;8.581
+6382;Büren NW;46.940;8.398
+6383;Dallenwil;46.928;8.389
+6383;Niederrickenbach;46.927;8.428
+6383;Wiesenberg;46.918;8.355
+6383;Wirzweli;46.913;8.364
+6386;Wolfenschiessen;46.907;8.397
+6387;Oberrickenbach;46.886;8.422
+6388;Grafenort;46.876;8.381
+6390;Engelberg;46.821;8.409
+6402;Merlischachen;47.067;8.410
+6403;Küssnacht am Rigi;47.082;8.438
+6404;Greppen;47.055;8.431
+6405;Immensee;47.095;8.462
+6410;Goldau;47.049;8.550
+6410;Rigi Klösterli;47.045;8.486
+6410;Rigi Staffel;47.052;8.474
+6410;Rigi Kulm;47.055;8.486
+6410;Rigi Scheidegg;47.026;8.520
+6414;Oberarth;47.056;8.539
+6415;Arth;47.065;8.526
+6416;Steinerberg;47.056;8.586
+6417;Sattel;47.077;8.636
+6418;Rothenthurm;47.103;8.675
+6422;Steinen;47.050;8.611
+6423;Seewen SZ;47.029;8.634
+6424;Lauerz;47.032;8.584
+6430;Schwyz;47.024;8.654
+6432;Rickenbach b. Schwyz;47.013;8.674
+6433;Stoos SZ;46.978;8.665
+6434;Illgau;46.992;8.729
+6436;Muotathal;46.974;8.766
+6436;Bisisthal;46.937;8.840
+6436;Ried (Muotathal);46.987;8.709
+6438;Ibach;47.012;8.645
+6440;Brunnen;47.000;8.607
+6441;Rütli;46.970;8.593
+6442;Gersau;46.996;8.525
+6443;Morschach;46.982;8.620
+6452;Sisikon;46.948;8.623
+6452;Riemenstalden;46.948;8.668
+6454;Flüelen;46.919;8.647
+6460;Altdorf UR;46.879;8.640
+6461;Isenthal;46.905;8.545
+6462;Seedorf UR;46.883;8.612
+6463;Bürglen UR;46.878;8.673
+6464;Spiringen;46.877;8.732
+6465;Unterschächen;46.865;8.778
+6466;Bauen;46.931;8.577
+6467;Schattdorf;46.863;8.651
+6468;Attinghausen;46.862;8.627
+6469;Haldi b. Schattdorf;46.856;8.681
+6472;Erstfeld;46.823;8.647
+6473;Silenen;46.792;8.671
+6474;Amsteg;46.772;8.670
+6475;Bristen;46.769;8.710
+6476;Intschi;46.763;8.645
+6482;Gurtnellen;46.738;8.626
+6484;Wassen UR;46.704;8.600
+6485;Meien;46.729;8.547
+6487;Göschenen;46.667;8.582
+6490;Andermatt;46.636;8.596
+6491;Realp;46.594;8.497
+6493;Hospental;46.620;8.566
+6500;Bellinzona;46.194;9.025
+6503;Bellinzona;46.208;9.020
+6512;Giubiasco;46.174;9.012
+6513;Monte Carasso;46.189;8.998
+6514;Sementina;46.183;8.991
+6515;Gudo;46.175;8.944
+6516;Cugnasco;46.176;8.918
+6517;Arbedo;46.214;9.046
+6518;Gorduno;46.219;9.028
+6523;Preonzo;46.263;9.000
+6524;Moleno;46.268;8.991
+6525;Gnosca;46.233;9.021
+6526;Prosito;46.282;8.981
+6527;Lodrino;46.300;8.980
+6528;Camorino;46.163;9.004
+6532;Castione;46.226;9.046
+6533;Lumino;46.231;9.066
+6534;S. Vittore;46.239;9.105
+6535;Roveredo GR;46.235;9.127
+6537;Grono;46.248;9.148
+6538;Verdabbio;46.268;9.158
+6540;Castaneda;46.258;9.140
+6541;Sta. Maria in Calanca;46.264;9.142
+6542;Buseno;46.270;9.104
+6543;Arvigo;46.301;9.112
+6544;Braggio;46.302;9.124
+6545;Selma;46.320;9.117
+6546;Cauco;46.334;9.122
+6548;Rossa;46.377;9.125
+6548;Augio;46.365;9.127
+6548;Sta. Domenica;46.351;9.122
+6549;Laura;46.213;9.102
+6556;Leggia;46.262;9.164
+6557;Cama;46.274;9.171
+6558;Lostallo;46.317;9.199
+6562;Soazza;46.363;9.221
+6563;Mesocco;46.399;9.233
+6565;S. Bernardino;46.458;9.195
+6571;Indemini;46.095;8.829
+6572;Quartino;46.153;8.897
+6573;Magadino;46.146;8.861
+6574;Vira (Gambarogno);46.141;8.842
+6575;S. Nazzaro;46.134;8.807
+6575;Vairano;46.131;8.810
+6576;Gerra (Gambarogno);46.123;8.789
+6577;Ranzo;46.113;8.773
+6578;Caviano;46.106;8.765
+6579;Piazzogna;46.135;8.824
+6582;Pianezzo;46.171;9.033
+6583;S. Antonio (Val Morobbia);46.170;9.066
+6584;Carena;46.169;9.090
+6592;S. Antonino;46.155;8.979
+6593;Cadenazzo;46.151;8.949
+6594;Contone;46.150;8.926
+6595;Riazzino;46.179;8.889
+6596;Gordola;46.181;8.865
+6597;Agarone;46.179;8.907
+6598;Tenero;46.179;8.850
+6599;Robasacco;46.142;8.946
+6600;Locarno;46.168;8.793
+6600;Muralto;46.174;8.805
+6600;Solduno;46.170;8.777
+6605;Locarno;46.177;8.784
+6612;Ascona;46.156;8.773
+6613;Porto Ronco;46.141;8.726
+6614;Brissago;46.118;8.705
+6614;Isole di Brissago;46.132;8.736
+6616;Losone;46.169;8.760
+6618;Arcegno;46.162;8.742
+6622;Ronco sopra Ascona;46.146;8.727
+6631;Corippo;46.236;8.838
+6632;Vogorno;46.223;8.861
+6633;Lavertezzo;46.263;8.845
+6634;Brione (Verzasca);46.295;8.789
+6635;Gerra (Verzasca);46.319;8.801
+6636;Frasco;46.340;8.802
+6637;Sonogno;46.351;8.782
+6644;Orselina;46.179;8.798
+6645;Brione sopra Minusio;46.186;8.818
+6646;Contra;46.188;8.840
+6647;Mergoscia;46.210;8.843
+6648;Minusio;46.178;8.818
+6652;Tegna;46.186;8.744
+6653;Verscio;46.185;8.731
+6654;Cavigliano;46.185;8.720
+6655;Intragna;46.176;8.689
+6655;Verdasio;46.171;8.642
+6655;Rasa;46.155;8.657
+6656;Golino;46.179;8.712
+6657;Palagnedra;46.154;8.634
+6658;Borgnone;46.162;8.615
+6659;Camedo;46.155;8.609
+6659;Moneto;46.148;8.617
+6661;Loco;46.205;8.674
+6661;Auressio;46.201;8.686
+6661;Berzona;46.203;8.661
+6661;Mosogno;46.199;8.639
+6661;Russo;46.203;8.621
+6661;Comologno;46.205;8.576
+6661;Spruga;46.201;8.564
+6661;Crana;46.204;8.609
+6661;Vergeletto;46.231;8.587
+6661;Gresso;46.226;8.617
+6670;Avegno;46.205;8.747
+6672;Gordevio;46.226;8.746
+6673;Maggia;46.249;8.709
+6674;Someo;46.290;8.658
+6674;Riveo;46.293;8.626
+6675;Cevio;46.313;8.603
+6676;Bignasco;46.339;8.611
+6677;Aurigeno;46.232;8.721
+6677;Moghegno;46.240;8.703
+6678;Giumaglio;46.277;8.681
+6678;Lodano;46.258;8.680
+6678;Coglio;46.268;8.690
+6682;Linescio;46.309;8.583
+6683;Cerentino;46.307;8.545
+6683;Niva (Vallemaggia);46.291;8.531
+6684;Campo (Vallemaggia);46.289;8.505
+6684;Cimalmotto;46.283;8.484
+6685;Bosco/Gurin;46.317;8.490
+6690;Cavergno;46.359;8.584
+6690;S. Carlo (Val Bavona);46.414;8.523
+6692;Menzonio;46.362;8.642
+6692;Brontallo;46.356;8.628
+6693;Broglio;46.380;8.659
+6694;Prato-Sornico;46.394;8.663
+6695;Peccia;46.407;8.646
+6695;Piano di Peccia;46.414;8.614
+6696;Fusio;46.439;8.662
+6702;Claro;46.255;9.025
+6703;Osogna;46.311;8.988
+6705;Cresciano;46.285;9.005
+6707;Iragna;46.330;8.964
+6710;Biasca;46.361;8.971
+6713;Malvaglia;46.413;8.994
+6714;Semione;46.406;8.968
+6715;Dongio;46.439;8.954
+6716;Acquarossa;46.456;8.937
+6716;Leontica;46.457;8.921
+6716;Lottigna;46.469;8.943
+6717;Dangio;46.495;8.953
+6717;Torre;46.488;8.953
+6718;Olivone;46.529;8.930
+6718;Camperio;46.524;8.907
+6719;Aquila;46.505;8.945
+6720;Campo (Blenio);46.557;8.931
+6720;Ghirone;46.566;8.943
+6721;Ludiano;46.420;8.968
+6721;Motto (Blenio);46.431;8.970
+6722;Corzoneso;46.446;8.937
+6723;Prugiasco;46.466;8.914
+6723;Castro;46.471;8.928
+6723;Marolta;46.478;8.920
+6724;Ponto Valentino;46.482;8.932
+6724;Largario;46.494;8.940
+6742;Pollegio;46.365;8.947
+6743;Bodio TI;46.379;8.913
+6744;Personico;46.368;8.918
+6745;Giornico;46.402;8.875
+6746;Lavorgo;46.441;8.841
+6746;Calonico;46.451;8.842
+6746;Nivo;46.436;8.843
+6747;Chironico;46.422;8.837
+6748;Anzonico;46.431;8.863
+6749;Sobrio;46.401;8.902
+6749;Cavagnago;46.414;8.884
+6760;Faido;46.479;8.799
+6760;Molare;46.487;8.830
+6760;Calpiogna;46.486;8.805
+6760;Campello;46.490;8.816
+6760;Carì;46.494;8.820
+6760;Rossura;46.474;8.829
+6763;Osco;46.495;8.776
+6763;Mairengo;46.489;8.790
+6764;Chiggiogna;46.468;8.821
+6772;Rodi-Fiesso;46.491;8.738
+6773;Prato (Leventina);46.483;8.755
+6774;Dalpe;46.476;8.776
+6775;Ambrì;46.509;8.696
+6776;Piotta;46.518;8.678
+6777;Quinto;46.511;8.719
+6780;Airolo;46.528;8.614
+6781;Villa Bedretto;46.511;8.525
+6781;Bedretto;46.501;8.508
+6802;Rivera;46.121;8.921
+6803;Camignolo;46.106;8.936
+6804;Bironico;46.115;8.935
+6805;Mezzovico;46.092;8.919
+6806;Sigirino;46.081;8.915
+6807;Taverne;46.064;8.928
+6808;Torricella;46.065;8.922
+6809;Medeglia;46.118;8.962
+6810;Isone;46.129;8.986
+6814;Lamone;46.044;8.932
+6814;Cadempino;46.035;8.935
+6815;Melide;45.953;8.945
+6816;Bissone;45.952;8.966
+6817;Maroggia;45.935;8.971
+6818;Melano;45.923;8.985
+6821;Rovio;45.934;8.986
+6822;Arogno;45.958;8.986
+6823;Pugerna;45.985;8.984
+6825;Capolago;45.904;8.980
+6826;Riva San Vitale;45.903;8.971
+6827;Brusino Arsizio;45.923;8.937
+6828;Balerna;45.847;9.006
+6830;Chiasso;45.835;9.027
+6832;Pedrinate;45.826;9.013
+6832;Seseglio;45.827;8.999
+6833;Vacallo;45.846;9.034
+6834;Morbio Inferiore;45.850;9.020
+6835;Morbio Superiore;45.860;9.024
+6837;Caneggio;45.872;9.031
+6837;Bruzella;45.882;9.038
+6838;Muggio;45.906;9.041
+6838;Cabbio;45.896;9.046
+6839;Sagno;45.857;9.039
+6850;Mendrisio;45.871;8.984
+6852;Genestrerio;45.854;8.961
+6853;Ligornetto;45.862;8.952
+6854;S. Pietro;45.858;8.938
+6855;Stabio;45.851;8.938
+6862;Rancate;45.871;8.969
+6863;Besazio;45.872;8.952
+6864;Arzo;45.875;8.941
+6865;Tremona;45.880;8.957
+6866;Meride;45.891;8.953
+6867;Serpiano;45.912;8.930
+6872;Salorino;45.876;8.994
+6873;Corteglia;45.861;8.995
+6874;Castel San Pietro;45.862;9.007
+6875;Monte;45.881;9.027
+6875;Casima;45.891;9.037
+6875;Campora;45.874;9.024
+6877;Coldrerio;45.855;8.988
+6883;Novazzano;45.842;8.980
+6900;Lugano;46.009;8.952
+6900;Massagno;46.013;8.944
+6900;Paradiso;45.989;8.945
+6912;Pazzallo;45.984;8.941
+6913;Carabbia;45.972;8.937
+6914;Carona;45.957;8.937
+6915;Pambio-Noranco;45.985;8.931
+6916;Grancia;45.968;8.928
+6917;Barbengo;45.961;8.917
+6918;Figino;45.954;8.910
+6919;Carabietta;45.969;8.900
+6921;Vico Morcote;45.931;8.924
+6922;Morcote;45.927;8.912
+6924;Sorengo;46.001;8.936
+6925;Gentilino;45.992;8.931
+6926;Montagnola;45.983;8.917
+6927;Agra;45.970;8.914
+6928;Manno;46.036;8.919
+6929;Gravesano;46.041;8.919
+6930;Bedano;46.051;8.920
+6932;Breganzona;46.007;8.929
+6933;Muzzano;45.997;8.919
+6934;Bioggio;46.015;8.908
+6935;Bosco Luganese;46.026;8.909
+6936;Cademario;46.021;8.894
+6937;Breno;46.033;8.871
+6938;Vezio;46.045;8.883
+6938;Fescoggia;46.040;8.877
+6939;Mugena;46.048;8.890
+6939;Arosio;46.048;8.902
+6942;Savosa;46.019;8.945
+6943;Vezia;46.024;8.937
+6944;Cureglia;46.037;8.945
+6945;Origlio;46.052;8.947
+6946;Ponte Capriasca;46.061;8.948
+6947;Vaglio;46.061;8.957
+6948;Porza;46.028;8.954
+6949;Comano;46.036;8.955
+6950;Tesserete;46.069;8.968
+6951;Insone;46.086;9.030
+6951;Scareglia;46.090;9.036
+6951;Colla;46.093;9.055
+6951;Bogno;46.090;9.063
+6951;Cozzo;46.097;9.062
+6951;Signôra;46.093;9.047
+6952;Canobbio;46.035;8.966
+6953;Lugaggia;46.059;8.972
+6954;Sala Capriasca;46.067;8.956
+6954;Bigorio;46.072;8.956
+6955;Cagiallo;46.067;8.973
+6955;Oggio;46.072;8.987
+6956;Lopagno;46.069;8.978
+6957;Roveredo TI;46.074;8.983
+6958;Bidogno;46.079;8.999
+6958;Corticiasca;46.087;9.016
+6959;Maglio di Colla;46.087;9.043
+6959;Certara;46.084;9.060
+6959;Curtina;46.082;9.024
+6959;Cimadera;46.079;9.046
+6959;Piandera Paese;46.083;9.040
+6960;Odogno;46.089;8.970
+6962;Viganello;46.013;8.970
+6963;Pregassona;46.022;8.973
+6963;Cureggia;46.021;8.983
+6964;Davesco-Soragno;46.035;8.980
+6965;Cadro;46.046;8.986
+6966;Villa Luganese;46.053;8.994
+6967;Dino;46.053;8.983
+6968;Sonvico;46.060;8.995
+6974;Aldesago;46.008;8.979
+6976;Castagnola;46.002;8.980
+6977;Ruvigliana;46.005;8.977
+6978;Gandria;46.006;9.003
+6979;Brè sopra Lugano;46.012;8.997
+6980;Castelrotto;45.995;8.838
+6981;Bedigliora;46.003;8.842
+6981;Bombinasco;46.014;8.834
+6981;Banco;46.010;8.844
+6981;Beride di Bedigliora;46.002;8.834
+6982;Agno;46.001;8.900
+6983;Magliaso;45.982;8.890
+6984;Pura;45.984;8.871
+6986;Novaggio;46.010;8.856
+6986;Miglieglia;46.025;8.858
+6986;Curio;46.003;8.862
+6987;Caslano;45.973;8.879
+6988;Ponte Tresa;45.970;8.859
+6989;Purasca;45.979;8.850
+6990;Cassina d'Agno;45.992;8.892
+6991;Neggio;45.988;8.880
+6992;Vernate;45.994;8.886
+6992;Cimo;46.004;8.892
+6993;Iseo;46.005;8.881
+6994;Aranno;46.017;8.871
+6995;Madonna del Piano;45.988;8.835
+6997;Sessa;46.001;8.818
+6998;Monteggio;45.994;8.808
+6999;Astano;46.012;8.816
+7000;Chur;46.856;9.529
+7012;Felsberg;46.846;9.475
+7013;Domat/Ems;46.833;9.451
+7014;Trin;46.829;9.359
+7015;Tamins;46.830;9.408
+7016;Trin Mulin;46.833;9.339
+7017;Flims Dorf;46.837;9.286
+7018;Flims Waldhaus;46.830;9.289
+7019;Fidaz;46.840;9.308
+7023;Haldenstein;46.878;9.525
+7026;Maladers;46.838;9.563
+7027;Castiel;46.840;9.605
+7027;Lüen;46.835;9.614
+7027;Calfreisen;46.842;9.595
+7028;St. Peter;46.837;9.651
+7028;Pagig;46.839;9.640
+7029;Peist;46.834;9.676
+7031;Laax GR;46.809;9.265
+7032;Laax GR 2;46.824;9.259
+7050;Arosa;46.780;9.677
+7056;Molinis;46.826;9.653
+7057;Langwies;46.824;9.724
+7058;Litzirüti;46.799;9.702
+7062;Passugg;46.826;9.551
+7063;Praden;46.825;9.582
+7064;Tschiertschen;46.815;9.605
+7074;Malix;46.817;9.526
+7075;Churwalden;46.782;9.543
+7076;Parpan;46.765;9.563
+7077;Valbella;46.750;9.551
+7078;Lenzerheide/Lai;46.726;9.555
+7082;Vaz/Obervaz;46.697;9.531
+7083;Lantsch/Lenz;46.686;9.563
+7084;Brienz/Brinzauls GR;46.670;9.590
+7104;Versam;46.788;9.334
+7106;Tenna;46.748;9.338
+7107;Safien Platz;46.695;9.315
+7109;Thalkirch;46.655;9.284
+7110;Peiden;46.720;9.197
+7111;Pitasch;46.731;9.221
+7112;Duvin;46.715;9.214
+7113;Camuns;46.703;9.197
+7114;Uors (Lumnezia);46.701;9.184
+7115;Surcasti;46.697;9.177
+7116;Tersnaus;46.692;9.185
+7116;St. Martin (Lugnez);46.663;9.192
+7122;Valendas;46.785;9.286
+7126;Castrisch;46.776;9.231
+7127;Sevgein;46.764;9.221
+7128;Riein;46.748;9.236
+7130;Ilanz;46.773;9.203
+7130;Schnaus;46.777;9.179
+7132;Vals;46.615;9.177
+7134;Obersaxen;46.750;9.107
+7137;Flond;46.768;9.165
+7138;Surcuolm;46.759;9.142
+7141;Luven;46.758;9.197
+7142;Cumbel;46.725;9.191
+7143;Morissen;46.729;9.180
+7144;Vella;46.718;9.172
+7145;Degen;46.708;9.169
+7146;Vattiz;46.708;9.157
+7147;Vignogn;46.700;9.156
+7148;Lumbrein;46.683;9.136
+7149;Vrin;46.653;9.095
+7151;Schluein;46.787;9.228
+7152;Sagogn;46.792;9.256
+7153;Falera;46.802;9.231
+7154;Ruschein;46.785;9.191
+7155;Ladir;46.791;9.202
+7156;Rueun;46.780;9.148
+7156;Pigniu;46.810;9.116
+7157;Siat;46.791;9.161
+7158;Waltensburg/Vuorz;46.777;9.109
+7159;Andiast;46.787;9.112
+7162;Tavanasa;46.756;9.066
+7163;Danis;46.755;9.055
+7164;Dardin;46.757;9.042
+7165;Breil/Brigels;46.770;9.062
+7166;Trun;46.743;8.986
+7167;Zignau;46.740;9.006
+7168;Schlans;46.754;9.015
+7172;Rabius;46.735;8.959
+7173;Surrein;46.713;8.948
+7174;S. Benedetg;46.735;8.939
+7175;Sumvitg;46.729;8.935
+7176;Cumpadials;46.720;8.920
+7180;Disentis/Mustér;46.704;8.852
+7182;Cavardiras;46.707;8.885
+7183;Mumpé Medel;46.686;8.842
+7184;Curaglia;46.673;8.858
+7185;Platta;46.645;8.847
+7186;Segnas;46.692;8.829
+7187;Camischolas;46.680;8.764
+7188;Sedrun;46.680;8.778
+7189;Rueras;46.671;8.739
+7202;Says;46.904;9.580
+7203;Trimmis;46.901;9.562
+7204;Untervaz;46.928;9.538
+7205;Zizers;46.935;9.566
+7206;Igis;46.947;9.574
+7208;Malans GR;46.982;9.574
+7212;Seewis Dorf;46.992;9.631
+7212;Seewis-Pardisla;46.979;9.636
+7212;Seewis-Schmitten;46.981;9.643
+7213;Valzeina;46.945;9.608
+7214;Grüsch;46.975;9.645
+7215;Fanas;46.987;9.667
+7220;Schiers;46.972;9.688
+7222;Lunden;46.951;9.711
+7223;Buchen im Prättigau;46.941;9.719
+7224;Putz;46.926;9.743
+7226;Stels;46.966;9.730
+7226;Fajauna;46.969;9.699
+7228;Schuders;46.994;9.739
+7228;Pusserein;46.985;9.710
+7231;Pragg-Jenaz;46.938;9.705
+7232;Furna;46.936;9.670
+7233;Jenaz;46.928;9.715
+7235;Fideris;46.912;9.742
+7240;Küblis;46.916;9.780
+7241;Conters im Prättigau;46.902;9.797
+7242;Luzein;46.921;9.764
+7243;Pany;46.931;9.764
+7244;Gadenstätt;46.943;9.794
+7245;Ascharina;46.958;9.809
+7246;St. Antönien;46.973;9.829
+7247;Saas im Prättigau;46.911;9.812
+7249;Serneus;46.892;9.840
+7250;Klosters;46.868;9.890
+7252;Klosters Dorf;46.885;9.872
+7260;Davos Dorf;46.806;9.847
+7265;Davos Wolfgang;46.835;9.860
+7270;Davos Platz;46.794;9.822
+7272;Davos Clavadel;46.758;9.829
+7276;Davos Frauenkirch;46.765;9.792
+7277;Davos Glaris;46.745;9.782
+7278;Davos Monstein;46.712;9.773
+7302;Landquart;46.963;9.564
+7303;Mastrils;46.967;9.544
+7304;Maienfeld;47.007;9.533
+7306;Fläsch;47.027;9.513
+7307;Jenins;47.001;9.558
+7310;Bad Ragaz;47.007;9.501
+7312;Pfäfers;46.990;9.501
+7313;St. Margrethenberg;46.978;9.510
+7314;Vadura;46.957;9.486
+7315;Vättis;46.911;9.440
+7317;Valens;46.971;9.479
+7317;Vasön;46.953;9.475
+7320;Sargans;47.049;9.440
+7323;Wangs;47.030;9.432
+7324;Vilters;47.026;9.452
+7325;Schwendi im Weisstannental;47.011;9.364
+7326;Weisstannen;46.990;9.335
+7402;Bonaduz;46.811;9.397
+7403;Rhäzüns;46.799;9.397
+7404;Feldis/Veulden;46.795;9.433
+7405;Rothenbrunnen;46.768;9.427
+7407;Trans;46.762;9.466
+7408;Cazis;46.727;9.429
+7411;Sils im Domleschg;46.703;9.455
+7412;Scharans;46.717;9.459
+7413;Fürstenaubruck;46.714;9.451
+7414;Fürstenau;46.721;9.449
+7415;Rodels;46.737;9.444
+7415;Pratval;46.732;9.446
+7416;Almens;46.737;9.456
+7417;Paspels;46.749;9.444
+7418;Tumegl/Tomils;46.762;9.443
+7419;Scheid;46.782;9.450
+7421;Summaprada;46.714;9.432
+7422;Tartar;46.719;9.419
+7423;Sarn;46.721;9.404
+7423;Portein;46.713;9.390
+7424;Präz;46.741;9.404
+7424;Dalin;46.735;9.404
+7425;Masein;46.701;9.429
+7426;Flerden;46.702;9.407
+7427;Urmein;46.697;9.391
+7428;Tschappina;46.689;9.376
+7430;Thusis;46.697;9.438
+7430;Rongellen;46.675;9.446
+7431;Mutten;46.678;9.500
+7431;Obermutten;46.673;9.487
+7432;Zillis;46.638;9.448
+7433;Donat;46.630;9.428
+7433;Lohn GR;46.652;9.426
+7433;Mathon;46.638;9.411
+7433;Wergenstein;46.626;9.398
+7434;Sufers;46.572;9.367
+7435;Splügen;46.552;9.323
+7436;Medels im Rheinwald;46.548;9.294
+7437;Nufenen;46.541;9.244
+7438;Hinterrhein;46.532;9.197
+7440;Andeer;46.601;9.425
+7442;Clugin;46.616;9.424
+7443;Pignia;46.613;9.438
+7444;Ausserferrera;46.559;9.444
+7445;Innerferrera;46.520;9.447
+7447;Avers;46.465;9.517
+7448;Juf;46.445;9.580
+7450;Tiefencastel;46.662;9.575
+7451;Alvaschein;46.675;9.551
+7452;Cunter;46.608;9.592
+7453;Tinizong;46.583;9.624
+7454;Rona;46.560;9.625
+7455;Mulegns;46.525;9.616
+7456;Sur;46.524;9.637
+7456;Marmorera;46.503;9.670
+7457;Bivio;46.467;9.651
+7458;Mon;46.651;9.561
+7459;Stierva;46.663;9.539
+7460;Savognin;46.597;9.598
+7462;Salouf;46.626;9.574
+7463;Riom;46.609;9.582
+7464;Parsonz;46.596;9.569
+7472;Surava;46.666;9.616
+7473;Alvaneu Bad;46.670;9.649
+7477;Filisur;46.672;9.686
+7482;Bergün/Bravuogn;46.629;9.751
+7482;Preda;46.590;9.771
+7482;Stugl/Stuls;46.653;9.732
+7484;Latsch;46.635;9.751
+7492;Alvaneu Dorf;46.679;9.646
+7493;Schmitten (Albula);46.687;9.673
+7494;Davos Wiesen;46.705;9.713
+7500;St. Moritz;46.486;9.834
+7502;Bever;46.552;9.889
+7503;Samedan;46.534;9.872
+7504;Pontresina;46.493;9.902
+7505;Celerina/Schlarigna;46.512;9.858
+7512;Champfèr;46.477;9.811
+7513;Silvaplana;46.460;9.795
+7513;Silvaplana-Surlej;46.458;9.811
+7514;Sils/Segl Maria;46.432;9.765
+7514;Fex;46.414;9.765
+7515;Sils/Segl Baselgia;46.433;9.757
+7516;Maloja;46.404;9.698
+7517;Plaun da Lej;46.423;9.718
+7522;La Punt Chamues-ch;46.576;9.928
+7523;Madulain;46.588;9.940
+7524;Zuoz;46.601;9.958
+7525;S-chanf;46.613;9.986
+7526;Cinuos-chel;46.641;10.023
+7526;Chapella;46.635;10.004
+7527;Brail;46.655;10.033
+7530;Zernez;46.700;10.093
+7532;Tschierv;46.628;10.336
+7533;Fuldera;46.610;10.370
+7534;Lü;46.620;10.374
+7535;Valchava;46.601;10.406
+7536;Sta. Maria Val Müstair;46.603;10.424
+7537;Müstair;46.626;10.447
+7542;Susch;46.750;10.078
+7543;Lavin;46.767;10.111
+7545;Guarda;46.775;10.153
+7546;Ardez;46.776;10.200
+7550;Scuol;46.797;10.300
+7551;Ftan;46.794;10.248
+7552;Vulpera;46.787;10.287
+7553;Tarasp;46.779;10.261
+7554;Sent;46.817;10.339
+7556;Ramosch;46.834;10.382
+7557;Vnà;46.843;10.363
+7558;Strada;46.864;10.435
+7559;Tschlin;46.870;10.425
+7560;Martina;46.888;10.461
+7562;Samnaun-Compatsch;46.960;10.399
+7563;Samnaun Dorf;46.949;10.365
+7602;Casaccia;46.388;9.665
+7603;Vicosoprano;46.353;9.624
+7604;Borgonovo;46.348;9.604
+7605;Stampa;46.344;9.583
+7606;Promontogno;46.338;9.556
+7606;Bondo;46.333;9.553
+7608;Castasegna;46.334;9.517
+7610;Soglio;46.342;9.539
+7710;Ospizio Bernina;46.409;10.044
+7710;Alp Grüm;46.374;10.033
+7741;S. Carlo (Poschiavo);46.345;10.064
+7742;Poschiavo;46.325;10.057
+7742;Sfazù;46.391;10.100
+7742;La Rösa;46.402;10.066
+7743;Brusio;46.262;10.123
+7743;Miralago;46.273;10.101
+7744;Campocologno;46.233;10.142
+7745;Li Curt;46.311;10.064
+7746;Le Prese;46.296;10.079
+7747;Viano;46.253;10.144
+7748;Campascio;46.244;10.128
+8001;Zürich;47.372;8.542
+8002;Zürich;47.361;8.530
+8003;Zürich;47.372;8.517
+8004;Zürich;47.377;8.523
+8005;Zürich;47.386;8.526
+8006;Zürich;47.387;8.545
+8008;Zürich;47.357;8.559
+8032;Zürich;47.367;8.562
+8037;Zürich;47.394;8.527
+8038;Zürich;47.341;8.530
+8041;Zürich;47.332;8.516
+8044;Zürich;47.380;8.560
+8044;Gockhausen;47.383;8.598
+8045;Zürich;47.358;8.513
+8046;Zürich;47.417;8.514
+8047;Zürich;47.375;8.490
+8048;Zürich;47.387;8.484
+8049;Zürich;47.403;8.496
+8050;Zürich;47.410;8.553
+8051;Zürich;47.404;8.580
+8052;Zürich;47.424;8.545
+8053;Zürich;47.359;8.590
+8055;Zürich;47.367;8.506
+8057;Zürich;47.400;8.542
+8064;Zürich;47.397;8.488
+8102;Oberengstringen;47.409;8.463
+8103;Unterengstringen;47.413;8.450
+8104;Weiningen ZH;47.419;8.436
+8105;Regensdorf;47.432;8.467
+8105;Watt;47.445;8.478
+8106;Adlikon b. Regensdorf;47.451;8.465
+8107;Buchs ZH;47.457;8.438
+8108;Dällikon;47.439;8.441
+8109;Kloster Fahr;47.408;8.439
+8112;Otelfingen;47.460;8.389
+8113;Boppelsen;47.471;8.403
+8114;Dänikon ZH;47.446;8.408
+8115;Hüttikon;47.445;8.387
+8117;Fällanden;47.372;8.639
+8118;Pfaffhausen;47.365;8.624
+8121;Benglen;47.360;8.635
+8122;Binz;47.358;8.626
+8123;Ebmatingen;47.351;8.640
+8124;Maur;47.339;8.670
+8125;Zollikerberg;47.346;8.600
+8126;Zumikon;47.332;8.622
+8127;Forch;47.328;8.655
+8132;Egg b. Zürich;47.298;8.690
+8132;Hinteregg;47.308;8.683
+8133;Esslingen;47.288;8.711
+8134;Adliswil;47.313;8.526
+8135;Langnau am Albis;47.286;8.536
+8135;Sihlbrugg Station;47.240;8.577
+8135;Sihlwald;47.269;8.557
+8136;Gattikon;47.284;8.549
+8142;Uitikon Waldegg;47.368;8.459
+8143;Stallikon;47.334;8.487
+8143;Uetliberg;47.350;8.490
+8152;Glattbrugg;47.432;8.564
+8152;Opfikon;47.428;8.577
+8152;Glattpark (Opfikon);47.422;8.562
+8153;Rümlang;47.450;8.530
+8154;Oberglatt ZH;47.476;8.517
+8155;Niederhasli;47.481;8.489
+8155;Nassenwil;47.465;8.470
+8156;Oberhasli;47.468;8.501
+8157;Dielsdorf;47.480;8.453
+8158;Regensberg;47.482;8.438
+8162;Steinmaur;47.496;8.451
+8162;Sünikon;47.490;8.437
+8164;Bachs;47.525;8.437
+8165;Schöfflisdorf;47.501;8.417
+8165;Oberweningen;47.502;8.406
+8165;Schleinikon;47.499;8.395
+8166;Niederweningen;47.507;8.376
+8172;Niederglatt ZH;47.493;8.500
+8173;Neerach;47.510;8.472
+8174;Stadel b. Niederglatt;47.529;8.465
+8175;Windlach;47.542;8.470
+8180;Bülach;47.520;8.541
+8181;Höri;47.507;8.506
+8182;Hochfelden;47.522;8.516
+8184;Bachenbülach;47.504;8.548
+8185;Winkel;47.488;8.557
+8187;Weiach;47.557;8.436
+8192;Glattfelden;47.558;8.503
+8192;Zweidlen;47.570;8.472
+8193;Eglisau;47.576;8.523
+8194;Hüntwangen;47.596;8.493
+8195;Wasterkingen;47.590;8.471
+8196;Wil ZH;47.605;8.506
+8197;Rafz;47.613;8.539
+8200;Schaffhausen;47.704;8.635
+8203;Schaffhausen;47.697;8.656
+8207;Schaffhausen;47.723;8.660
+8208;Schaffhausen;47.712;8.636
+8212;Neuhausen am Rheinfall;47.684;8.615
+8212;Nohl;47.670;8.607
+8213;Neunkirch;47.688;8.499
+8214;Gächlingen;47.704;8.499
+8215;Hallau;47.697;8.458
+8216;Oberhallau;47.706;8.477
+8217;Wilchingen;47.670;8.467
+8218;Osterfingen;47.662;8.487
+8219;Trasadingen;47.668;8.431
+8222;Beringen;47.698;8.580
+8223;Guntmadingen;47.686;8.558
+8224;Löhningen;47.702;8.552
+8225;Siblingen;47.715;8.522
+8226;Schleitheim;47.749;8.484
+8228;Beggingen;47.766;8.536
+8231;Hemmental;47.734;8.584
+8232;Merishausen;47.760;8.609
+8233;Bargen SH;47.792;8.609
+8234;Stetten SH;47.739;8.661
+8235;Lohn SH;47.755;8.671
+8236;Büttenhardt;47.756;8.653
+8236;Opfertshofen SH;47.776;8.661
+8239;Dörflingen;47.708;8.722
+8240;Thayngen;47.749;8.708
+8241;Barzheim;47.760;8.721
+8242;Bibern SH;47.773;8.678
+8242;Hofen SH;47.783;8.676
+8243;Altdorf SH;47.785;8.659
+8245;Feuerthalen;47.690;8.645
+8246;Langwiesen;47.685;8.661
+8247;Flurlingen;47.685;8.629
+8248;Uhwiesen;47.671;8.635
+8252;Schlatt TG;47.663;8.700
+8253;Diessenhofen;47.687;8.751
+8253;Willisdorf;47.681;8.736
+8254;Basadingen;47.669;8.747
+8255;Schlattingen;47.665;8.770
+8259;Kaltenbach;47.651;8.840
+8259;Etzwilen;47.660;8.818
+8259;Rheinklingen;47.673;8.809
+8259;Wagenhausen;47.660;8.847
+8260;Stein am Rhein;47.660;8.858
+8261;Hemishofen;47.677;8.832
+8262;Ramsen;47.707;8.814
+8263;Buch SH;47.717;8.783
+8264;Eschenz;47.648;8.872
+8265;Mammern;47.644;8.915
+8266;Steckborn;47.663;8.982
+8267;Berlingen;47.673;9.024
+8268;Mannenbach-Salenstein;47.673;9.051
+8268;Salenstein;47.670;9.058
+8269;Fruthwilen;47.662;9.067
+8272;Ermatingen;47.670;9.082
+8273;Triboltingen;47.661;9.108
+8274;Tägerwilen;47.655;9.133
+8274;Gottlieben;47.664;9.133
+8280;Kreuzlingen;47.645;9.174
+8302;Kloten;47.454;8.584
+8303;Bassersdorf;47.443;8.630
+8304;Wallisellen;47.416;8.595
+8305;Dietlikon;47.422;8.617
+8306;Brüttisellen;47.423;8.631
+8307;Effretikon;47.427;8.690
+8307;Ottikon b. Kemptthal;47.435;8.718
+8308;Illnau;47.409;8.722
+8308;Agasul;47.425;8.742
+8309;Nürensdorf;47.455;8.643
+8310;Kemptthal;47.449;8.704
+8310;Grafstal;47.444;8.700
+8311;Brütten;47.473;8.676
+8312;Winterberg ZH;47.455;8.695
+8314;Kyburg;47.454;8.743
+8315;Lindau;47.443;8.674
+8317;Tagelswangen;47.431;8.672
+8320;Fehraltorf;47.388;8.754
+8322;Madetswil;47.412;8.792
+8322;Gündisau;47.399;8.808
+8330;Pfäffikon ZH;47.368;8.786
+8331;Auslikon;47.345;8.808
+8332;Russikon;47.395;8.775
+8332;Rumlikon;47.408;8.761
+8335;Hittnau;47.366;8.826
+8340;Hinwil;47.300;8.846
+8342;Wernetshausen;47.297;8.866
+8344;Bäretswil;47.337;8.858
+8345;Adetswil;47.339;8.842
+8352;Elsau;47.501;8.801
+8352;Ricketwil (Winterthur);47.487;8.800
+8353;Elgg;47.494;8.867
+8354;Hofstetten ZH;47.471;8.858
+8354;Dickbuch;47.496;8.831
+8355;Aadorf;47.491;8.903
+8356;Ettenhausen TG;47.480;8.899
+8357;Guntershausen b. Aadorf;47.475;8.918
+8360;Eschlikon TG;47.464;8.968
+8360;Wallenwil;47.458;8.956
+8362;Balterswil;47.455;8.936
+8363;Bichelsee;47.449;8.922
+8370;Sirnach;47.463;8.995
+8371;Busswil TG;47.453;9.014
+8372;Wiezikon b. Sirnach;47.450;8.985
+8374;Dussnang;47.431;8.957
+8374;Oberwangen TG;47.430;8.973
+8376;Fischingen;47.415;8.969
+8376;Au TG;47.396;8.949
+8400;Winterthur;47.501;8.726
+8404;Winterthur;47.509;8.756
+8404;Reutlingen (Winterthur);47.528;8.751
+8404;Stadel (Winterthur);47.535;8.763
+8405;Winterthur;47.482;8.768
+8406;Winterthur;47.488;8.705
+8408;Winterthur;47.509;8.693
+8409;Winterthur;47.506;8.775
+8412;Aesch (Neftenbach);47.542;8.679
+8412;Riet (Neftenbach);47.537;8.688
+8412;Hünikon (Neftenbach);47.552;8.668
+8413;Neftenbach;47.526;8.666
+8414;Buch am Irchel;47.551;8.621
+8415;Berg am Irchel;47.570;8.596
+8415;Gräslikon;47.557;8.606
+8416;Flaach;47.576;8.607
+8418;Schlatt ZH;47.474;8.821
+8421;Dättlikon;47.525;8.623
+8422;Pfungen;47.515;8.643
+8424;Embrach;47.507;8.595
+8425;Oberembrach;47.489;8.624
+8426;Lufingen;47.485;8.593
+8427;Freienstein;47.532;8.585
+8427;Rorbas;47.532;8.575
+8428;Teufen ZH;47.550;8.568
+8442;Hettlingen;47.547;8.708
+8444;Henggart;47.564;8.682
+8447;Dachsen;47.666;8.617
+8450;Andelfingen;47.593;8.677
+8451;Kleinandelfingen;47.600;8.685
+8452;Adlikon b. Andelfingen;47.577;8.705
+8453;Alten;47.599;8.646
+8454;Buchberg;47.573;8.561
+8455;Rüdlingen;47.580;8.569
+8457;Humlikon;47.576;8.670
+8458;Dorf;47.572;8.647
+8459;Volken;47.575;8.626
+8460;Marthalen;47.628;8.651
+8461;Oerlingen;47.625;8.676
+8462;Rheinau;47.641;8.603
+8463;Benken ZH;47.654;8.654
+8464;Ellikon am Rhein;47.605;8.598
+8465;Rudolfingen;47.640;8.674
+8465;Wildensbuch;47.652;8.676
+8466;Trüllikon;47.638;8.691
+8467;Truttikon;47.630;8.727
+8468;Waltalingen;47.622;8.778
+8468;Guntalingen;47.634;8.769
+8471;Rutschwil (Dägerlen);47.557;8.731
+8471;Dägerlen;47.561;8.722
+8471;Oberwil (Dägerlen);47.573;8.716
+8471;Berg (Dägerlen);47.564;8.733
+8471;Bänk (Dägerlen);47.548;8.739
+8472;Seuzach;47.535;8.734
+8472;Unterohringen;47.535;8.714
+8472;Oberohringen;47.527;8.713
+8474;Dinhard;47.559;8.765
+8475;Ossingen;47.612;8.726
+8476;Unterstammheim;47.639;8.790
+8477;Oberstammheim;47.633;8.798
+8478;Thalheim an der Thur;47.581;8.747
+8479;Altikon;47.573;8.782
+8482;Sennhof (Winterthur);47.468;8.758
+8483;Kollbrunn;47.458;8.779
+8484;Weisslingen;47.431;8.767
+8484;Neschwil;47.429;8.789
+8484;Theilingen;47.421;8.768
+8486;Rikon im Tösstal;47.446;8.797
+8487;Zell ZH;47.445;8.821
+8487;Rämismühle;47.441;8.819
+8488;Turbenthal;47.439;8.849
+8489;Wildberg;47.426;8.817
+8489;Schalchen;47.407;8.827
+8489;Ehrikon;47.419;8.810
+8492;Wila;47.418;8.847
+8493;Saland;47.388;8.857
+8494;Bauma;47.368;8.879
+8495;Schmidrüti;47.414;8.904
+8496;Steg im Tösstal;47.351;8.938
+8497;Fischenthal;47.333;8.923
+8498;Gibswil;47.313;8.913
+8499;Sternenberg;47.389;8.912
+8500;Frauenfeld;47.556;8.898
+8500;Gerlikon;47.538;8.878
+8505;Pfyn;47.596;8.955
+8505;Dettighofen;47.617;8.951
+8506;Lanzenneunforn;47.624;8.937
+8507;Hörhausen;47.636;8.969
+8508;Homburg;47.629;8.997
+8512;Thundorf;47.547;8.963
+8512;Lustdorf;47.551;8.988
+8512;Wetzikon TG;47.538;9.001
+8514;Amlikon-Bissegg;47.563;9.045
+8522;Häuslenen;47.527;8.903
+8522;Aawangen;47.513;8.900
+8523;Hagenbuch ZH;47.519;8.883
+8524;Uesslingen;47.582;8.830
+8524;Buch b. Frauenfeld;47.597;8.841
+8525;Niederneunforn;47.596;8.783
+8525;Wilen b. Neunforn;47.601;8.797
+8526;Oberneunforn;47.606;8.768
+8532;Warth;47.584;8.876
+8532;Weiningen TG;47.588;8.887
+8535;Herdern;47.606;8.910
+8536;Hüttwilen;47.609;8.871
+8537;Nussbaumen TG;47.626;8.829
+8537;Uerschhausen;47.608;8.817
+8542;Wiesendangen;47.523;8.788
+8543;Bertschikon;47.526;8.831
+8543;Gundetswil;47.540;8.823
+8543;Kefikon ZH;47.548;8.831
+8544;Attikon;47.536;8.797
+8545;Rickenbach ZH;47.552;8.796
+8545;Rickenbach Sulz;47.540;8.789
+8546;Islikon;47.545;8.844
+8546;Kefikon TG;47.549;8.834
+8546;Menzengrüt;47.549;8.821
+8547;Gachnang;47.540;8.852
+8548;Ellikon an der Thur;47.563;8.826
+8552;Felben-Wellhausen;47.577;8.943
+8553;Harenwilen;47.571;9.001
+8553;Mettendorf TG;47.578;8.970
+8553;Hüttlingen;47.578;8.979
+8553;Eschikofen;47.581;9.006
+8554;Müllheim-Wigoltingen;47.589;9.014
+8554;Bonau;47.584;9.036
+8555;Müllheim Dorf;47.602;9.002
+8556;Wigoltingen;47.598;9.032
+8556;Engwang;47.601;9.053
+8556;Illhart;47.619;9.039
+8556;Lamperswil TG;47.612;9.038
+8558;Raperswilen;47.636;9.048
+8560;Märstetten;47.590;9.067
+8561;Ottoberg;47.586;9.085
+8564;Hefenhausen;47.617;9.065
+8564;Engwilen;47.618;9.095
+8564;Sonterswil;47.621;9.079
+8564;Wäldi;47.634;9.094
+8564;Lipperswil;47.616;9.056
+8564;Wagerswil;47.608;9.064
+8564;Hattenhausen;47.624;9.067
+8564;Gunterswilen;47.636;9.077
+8565;Hugelshofen;47.599;9.116
+8566;Neuwilen;47.621;9.135
+8566;Dotnacht;47.597;9.144
+8566;Ellighausen;47.613;9.136
+8566;Lippoldswilen;47.611;9.113
+8570;Weinfelden;47.566;9.110
+8572;Berg TG;47.579;9.169
+8572;Andhausen;47.579;9.178
+8572;Graltshausen;47.597;9.181
+8572;Guntershausen b. Berg;47.573;9.188
+8573;Siegershausen;47.611;9.168
+8573;Alterswilen;47.610;9.155
+8573;Altishausen;47.601;9.171
+8574;Illighausen;47.604;9.207
+8574;Oberhofen TG;47.618;9.194
+8574;Lengwil;47.625;9.194
+8574;Dettighofen (Lengwil);47.620;9.202
+8575;Bürglen TG;47.551;9.153
+8575;Istighofen;47.540;9.147
+8576;Mauren TG;47.566;9.156
+8577;Schönholzerswilen;47.516;9.140
+8580;Amriswil;47.547;9.297
+8580;Sommeri;47.569;9.286
+8580;Hagenwil b. Amriswil;47.529;9.308
+8580;Hefenhofen;47.559;9.314
+8580;Biessenhofen;47.546;9.260
+8581;Schocherswil;47.538;9.268
+8582;Dozwil;47.576;9.319
+8583;Sulgen;47.540;9.187
+8583;Götighofen;47.536;9.216
+8583;Donzhausen;47.554;9.197
+8584;Leimbach TG;47.561;9.187
+8584;Opfershofen TG;47.562;9.175
+8585;Mattwil;47.578;9.207
+8585;Happerswil;47.578;9.224
+8585;Langrickenbach;47.586;9.246
+8585;Zuben;47.607;9.237
+8585;Schönenbaumgarten;47.614;9.231
+8585;Herrenhof;47.597;9.245
+8585;Birwinken;47.582;9.199
+8585;Klarsreuti;47.587;9.213
+8586;Erlen;47.550;9.228
+8586;Andwil TG;47.565;9.215
+8586;Kümmertshausen;47.566;9.242
+8586;Riedt b. Erlen;47.545;9.215
+8586;Buchackern;47.539;9.232
+8586;Engishofen;47.557;9.251
+8586;Ennetaach;47.550;9.217
+8586;Buch b. Kümmertshausen;47.571;9.236
+8587;Oberaach;47.557;9.268
+8588;Zihlschlacht;47.521;9.257
+8589;Sitterdorf;47.505;9.247
+8590;Romanshorn;47.566;9.369
+8592;Uttwil;47.583;9.343
+8593;Kesswil;47.593;9.320
+8594;Güttingen;47.605;9.290
+8595;Altnau;47.613;9.261
+8596;Scherzingen;47.631;9.226
+8596;Münsterlingen;47.632;9.234
+8597;Landschlacht;47.627;9.247
+8598;Bottighofen;47.637;9.208
+8599;Salmsach;47.554;9.369
+8600;Dübendorf;47.397;8.621
+8602;Wangen b. Dübendorf;47.411;8.646
+8603;Schwerzenbach;47.382;8.656
+8604;Volketswil;47.390;8.680
+8605;Gutenswil;47.385;8.717
+8606;Nänikon;47.370;8.691
+8606;Greifensee;47.367;8.681
+8607;Aathal-Seegräben;47.336;8.766
+8608;Bubikon;47.269;8.818
+8610;Uster;47.349;8.718
+8614;Bertschikon (Gossau ZH);47.322;8.758
+8614;Sulzbach;47.328;8.745
+8615;Wermatswil;47.363;8.742
+8615;Freudwil;47.375;8.733
+8616;Riedikon;47.332;8.713
+8617;Mönchaltorf;47.310;8.721
+8618;Oetwil am See;47.272;8.723
+8620;Wetzikon ZH;47.325;8.793
+8623;Wetzikon ZH;47.332;8.815
+8624;Grüt (Gossau ZH);47.310;8.784
+8625;Gossau ZH;47.305;8.760
+8626;Ottikon (Gossau ZH);47.293;8.786
+8627;Grüningen;47.281;8.763
+8630;Rüti ZH;47.256;8.855
+8632;Tann;47.267;8.850
+8633;Wolfhausen;47.257;8.799
+8634;Hombrechtikon;47.251;8.771
+8635;Dürnten;47.278;8.855
+8636;Wald ZH;47.278;8.914
+8637;Laupen ZH;47.265;8.930
+8638;Goldingen;47.270;8.967
+8640;Rapperswil SG;47.228;8.823
+8640;Hurden;47.213;8.797
+8645;Jona;47.234;8.833
+8646;Wagen;47.234;8.884
+8700;Küsnacht ZH;47.320;8.588
+8702;Zollikon;47.341;8.575
+8703;Erlenbach ZH;47.303;8.599
+8704;Herrliberg;47.290;8.615
+8706;Meilen;47.273;8.645
+8707;Uetikon am See;47.267;8.681
+8708;Männedorf;47.256;8.696
+8712;Stäfa;47.243;8.727
+8713;Uerikon;47.237;8.755
+8714;Feldbach;47.242;8.789
+8715;Bollingen;47.220;8.891
+8716;Schmerikon;47.227;8.946
+8717;Benken SG;47.195;9.006
+8718;Schänis;47.160;9.049
+8722;Kaltbrunn;47.214;9.026
+8723;Rufi;47.182;9.053
+8723;Maseltrangen;47.193;9.056
+8725;Ernetschwil;47.238;9.000
+8725;Gebertingen;47.254;9.006
+8726;Ricken SG;47.260;9.036
+8727;Walde SG;47.271;9.016
+8730;Uznach;47.226;8.984
+8732;Neuhaus SG;47.244;8.943
+8733;Eschenbach SG;47.242;8.921
+8734;Ermenswil;47.246;8.885
+8735;St. Gallenkappel;47.246;8.967
+8735;Rüeterswil;47.263;8.986
+8737;Gommiswald;47.233;9.023
+8738;Uetliburg SG;47.237;9.033
+8739;Rieden SG;47.223;9.051
+8750;Glarus;47.042;9.065
+8750;Riedern;47.049;9.051
+8750;Klöntal;47.021;8.940
+8751;Urnerboden;46.892;8.908
+8752;Näfels;47.098;9.059
+8753;Mollis;47.093;9.075
+8754;Netstal;47.062;9.056
+8755;Ennenda;47.036;9.078
+8756;Mitlödi;47.011;9.080
+8757;Filzbach;47.120;9.129
+8758;Obstalden;47.115;9.155
+8762;Schwanden GL;46.994;9.071
+8762;Schwändi b. Schwanden;47.007;9.067
+8762;Sool;47.000;9.087
+8765;Engi;46.983;9.153
+8766;Matt;46.961;9.176
+8767;Elm;46.919;9.164
+8772;Nidfurn;46.986;9.055
+8773;Haslen GL;46.980;9.059
+8774;Leuggelbach;46.977;9.045
+8775;Luchsingen;46.967;9.035
+8775;Hätzingen;46.961;9.037
+8777;Diesbach GL;46.951;9.031
+8777;Betschwanden;46.946;9.027
+8782;Rüti GL;46.936;9.015
+8783;Linthal;46.914;8.995
+8784;Braunwald;46.943;8.998
+8800;Thalwil;47.293;8.562
+8802;Kilchberg ZH;47.324;8.544
+8803;Rüschlikon;47.307;8.553
+8804;Au ZH;47.243;8.647
+8805;Richterswil;47.207;8.699
+8806;Bäch SZ;47.205;8.735
+8807;Freienbach;47.205;8.756
+8808;Pfäffikon SZ;47.200;8.777
+8810;Horgen;47.255;8.601
+8815;Horgenberg;47.247;8.586
+8816;Hirzel;47.216;8.608
+8820;Wädenswil;47.226;8.668
+8824;Schönenberg ZH;47.195;8.645
+8825;Hütten;47.176;8.664
+8832;Wollerau;47.195;8.713
+8832;Wilen b. Wollerau;47.197;8.734
+8833;Samstagern;47.194;8.680
+8834;Schindellegi;47.178;8.714
+8835;Feusisberg;47.186;8.747
+8836;Bennau;47.149;8.726
+8840;Einsiedeln;47.130;8.746
+8840;Trachslau;47.103;8.727
+8841;Gross;47.115;8.773
+8842;Unteriberg;47.059;8.803
+8843;Oberiberg;47.040;8.779
+8844;Euthal;47.096;8.815
+8845;Studen SZ;47.070;8.843
+8846;Willerzell;47.131;8.797
+8847;Egg SZ;47.160;8.778
+8849;Alpthal;47.056;8.709
+8852;Altendorf;47.189;8.826
+8853;Lachen SZ;47.192;8.855
+8854;Siebnen;47.174;8.904
+8854;Galgenen;47.177;8.873
+8855;Wangen SZ;47.193;8.892
+8856;Tuggen;47.202;8.942
+8857;Vorderthal;47.126;8.898
+8858;Innerthal;47.055;8.921
+8862;Schübelbach;47.174;8.929
+8863;Buttikon SZ;47.174;8.951
+8864;Reichenburg;47.169;8.980
+8865;Bilten;47.150;9.023
+8866;Ziegelbrücke;47.134;9.060
+8867;Niederurnen;47.126;9.054
+8868;Oberurnen;47.115;9.060
+8872;Weesen;47.136;9.098
+8873;Amden;47.149;9.153
+8874;Mühlehorn;47.114;9.176
+8877;Murg;47.111;9.213
+8878;Quinten;47.130;9.217
+8880;Walenstadt;47.124;9.315
+8881;Walenstadtberg;47.138;9.285
+8881;Tscherlach;47.119;9.336
+8882;Unterterzen;47.112;9.250
+8883;Quarten;47.107;9.239
+8884;Oberterzen;47.100;9.259
+8885;Mols;47.112;9.281
+8886;Mädris-Vermol;47.046;9.380
+8887;Mels;47.046;9.421
+8888;Heiligkreuz (Mels);47.058;9.414
+8889;Plons;47.058;9.395
+8890;Flums;47.093;9.343
+8892;Berschis;47.107;9.345
+8893;Flums Hochwiese;47.085;9.369
+8894;Flumserberg Saxli;47.073;9.352
+8895;Flumserberg Portels;47.079;9.334
+8896;Flumserberg Bergheim;47.094;9.314
+8897;Flumserberg Tannenheim;47.087;9.303
+8898;Flumserberg Tannenbodenalp;47.094;9.282
+8902;Urdorf;47.387;8.425
+8903;Birmensdorf ZH;47.355;8.443
+8904;Aesch ZH;47.337;8.440
+8905;Islisberg;47.323;8.439
+8905;Arni AG;47.318;8.422
+8906;Bonstetten;47.320;8.470
+8907;Wettswil;47.335;8.476
+8908;Hedingen;47.298;8.448
+8909;Zwillikon;47.288;8.435
+8910;Affoltern am Albis;47.278;8.453
+8911;Rifferswil;47.244;8.496
+8912;Obfelden;47.264;8.423
+8913;Ottenbach;47.281;8.406
+8914;Aeugst am Albis;47.268;8.486
+8914;Aeugstertal;47.283;8.487
+8915;Hausen am Albis;47.245;8.532
+8916;Jonen;47.297;8.394
+8917;Oberlunkhofen;47.312;8.393
+8918;Unterlunkhofen;47.322;8.381
+8919;Rottenschwil;47.314;8.363
+8925;Ebertswil;47.227;8.550
+8926;Kappel am Albis;47.228;8.529
+8926;Hauptikon;47.231;8.496
+8926;Uerzlikon;47.222;8.498
+8932;Mettmenstetten;47.246;8.464
+8933;Maschwanden;47.235;8.427
+8934;Knonau;47.223;8.462
+8942;Oberrieden;47.276;8.577
+8951;Fahrweid;47.409;8.415
+8952;Schlieren;47.398;8.446
+8953;Dietikon;47.402;8.399
+8954;Geroldswil;47.423;8.410
+8955;Oetwil an der Limmat;47.429;8.397
+8956;Killwangen;47.432;8.350
+8957;Spreitenbach;47.419;8.367
+8962;Bergdietikon;47.393;8.385
+8964;Rudolfstetten;47.368;8.379
+8965;Berikon;47.354;8.370
+8966;Oberwil-Lieli;47.339;8.393
+8967;Widen;47.367;8.359
+9000;St. Gallen;47.423;9.373
+9008;St. Gallen;47.439;9.390
+9010;St. Gallen;47.439;9.377
+9011;St. Gallen;47.417;9.392
+9012;St. Gallen;47.409;9.364
+9014;St. Gallen;47.407;9.334
+9015;St. Gallen;47.405;9.307
+9016;St. Gallen;47.440;9.410
+9030;Abtwil SG;47.424;9.321
+9030;St. Josefen;47.425;9.336
+9032;Engelburg;47.441;9.346
+9033;Untereggen;47.452;9.449
+9034;Eggersriet;47.442;9.469
+9035;Grub AR;47.445;9.508
+9036;Grub SG;47.454;9.512
+9037;Speicherschwendi;47.426;9.439
+9038;Rehetobel;47.427;9.482
+9042;Speicher;47.412;9.443
+9043;Trogen;47.405;9.465
+9044;Wald AR;47.415;9.496
+9050;Appenzell;47.331;9.406
+9050;Appenzell Eggerstanden;47.333;9.466
+9050;Appenzell Enggenhütten;47.351;9.361
+9050;Appenzell Meistersrüte;47.348;9.429
+9050;Appenzell Steinegg;47.322;9.436
+9050;Appenzell Schlatt;47.355;9.397
+9052;Niederteufen;47.392;9.366
+9053;Teufen AR;47.390;9.391
+9054;Haslen AI;47.368;9.373
+9055;Bühler;47.375;9.420
+9056;Gais;47.363;9.456
+9057;Weissbad;47.302;9.427
+9057;Schwende;47.299;9.435
+9057;Wasserauen;47.269;9.403
+9058;Brülisau;47.300;9.462
+9062;Lustmühle;47.398;9.357
+9063;Stein AR;47.374;9.343
+9064;Hundwil;47.358;9.318
+9100;Herisau;47.386;9.280
+9103;Schwellbrunn;47.351;9.243
+9104;Waldstatt;47.357;9.284
+9105;Schönengrund;47.329;9.221
+9107;Urnäsch;47.312;9.276
+9108;Gonten;47.328;9.345
+9108;Gontenbad;47.332;9.371
+9108;Jakobsbad;47.316;9.328
+9112;Schachen b. Herisau;47.382;9.241
+9113;Degersheim;47.374;9.199
+9114;Hoffeld;47.359;9.172
+9115;Dicken;47.337;9.192
+9116;Wolfertswil;47.395;9.181
+9122;Mogelsberg;47.361;9.136
+9122;Ebersol;47.347;9.149
+9123;Nassen;47.376;9.142
+9125;Brunnadern;47.331;9.137
+9126;Necker;47.347;9.129
+9127;St. Peterzell;47.320;9.177
+9200;Gossau SG;47.415;9.253
+9203;Niederwil SG;47.437;9.199
+9204;Andwil SG;47.439;9.273
+9205;Waldkirch;47.467;9.286
+9212;Arnegg;47.442;9.256
+9213;Hauptwil;47.481;9.252
+9214;Kradolf;47.526;9.200
+9215;Schönenberg an der Thur;47.521;9.198
+9215;Buhwil;47.527;9.163
+9216;Heldswil;47.528;9.224
+9216;Hohentannen;47.509;9.224
+9217;Neukirch an der Thur;47.511;9.174
+9220;Bischofszell;47.494;9.241
+9223;Schweizersholz;47.501;9.193
+9223;Halden;47.504;9.208
+9225;Wilen (Gottshaus);47.492;9.282
+9225;St. Pelagiberg;47.488;9.302
+9230;Flawil;47.414;9.184
+9231;Egg (Flawil);47.392;9.223
+9240;Uzwil;47.437;9.133
+9240;Niederglatt SG;47.429;9.159
+9242;Oberuzwil;47.430;9.125
+9243;Jonschwil;47.424;9.088
+9244;Niederuzwil;47.446;9.141
+9245;Oberbüren;47.451;9.161
+9245;Sonnental;47.459;9.137
+9246;Niederbüren;47.464;9.207
+9247;Henau;47.454;9.116
+9248;Bichwil;47.420;9.135
+9249;Algetshausen;47.447;9.108
+9249;Niederstetten;47.451;9.084
+9249;Oberstetten;47.449;9.090
+9300;Wittenbach;47.461;9.387
+9304;Bernhardzell;47.469;9.340
+9305;Berg SG;47.487;9.408
+9306;Freidorf TG;47.486;9.395
+9308;Lömmenschwil;47.497;9.351
+9312;Häggenschwil;47.493;9.343
+9313;Muolen;47.519;9.326
+9314;Steinebrunn;47.534;9.346
+9315;Neukirch (Egnach);47.529;9.372
+9315;Winden;47.510;9.365
+9320;Arbon;47.513;9.425
+9320;Frasnacht;47.527;9.406
+9320;Stachen;47.508;9.410
+9322;Egnach;47.544;9.380
+9323;Steinach;47.500;9.438
+9325;Roggwil TG;47.503;9.399
+9326;Horn;47.493;9.461
+9327;Tübach;47.485;9.452
+9400;Rorschach;47.476;9.493
+9402;Mörschwil;47.467;9.424
+9403;Goldach;47.476;9.470
+9404;Rorschacherberg;47.471;9.505
+9405;Wienacht-Tobel;47.466;9.536
+9410;Heiden;47.443;9.533
+9411;Reute AR;47.413;9.574
+9411;Schachen b. Reute;47.425;9.560
+9413;Oberegg;47.422;9.552
+9422;Staad SG;47.479;9.541
+9423;Altenrhein;47.491;9.555
+9424;Rheineck;47.467;9.585
+9425;Thal;47.469;9.568
+9426;Lutzenberg;47.460;9.576
+9427;Wolfhalden;47.453;9.557
+9428;Walzenhausen;47.446;9.604
+9430;St. Margrethen SG;47.451;9.636
+9434;Au SG;47.432;9.635
+9435;Heerbrugg;47.414;9.629
+9436;Balgach;47.405;9.606
+9437;Marbach SG;47.392;9.568
+9442;Berneck;47.425;9.614
+9442;Büriswilen;47.434;9.606
+9443;Widnau;47.405;9.638
+9444;Diepoldsau;47.385;9.657
+9445;Rebstein;47.399;9.585
+9450;Altstätten SG;47.377;9.545
+9450;Lüchingen;47.387;9.554
+9451;Kriessern;47.365;9.609
+9452;Hinterforst;47.362;9.531
+9453;Eichberg;47.343;9.525
+9462;Montlingen;47.334;9.586
+9463;Oberriet SG;47.320;9.563
+9464;Rüthi (Rheintal);47.291;9.538
+9464;Lienz;47.278;9.517
+9465;Salez;47.237;9.499
+9466;Sennwald;47.261;9.501
+9467;Frümsen;47.244;9.471
+9468;Sax;47.230;9.454
+9469;Haag (Rheintal);47.212;9.492
+9470;Buchs SG;47.161;9.476
+9470;Werdenberg;47.171;9.461
+9472;Grabs;47.181;9.446
+9472;Grabserberg;47.180;9.409
+9473;Gams;47.206;9.441
+9475;Sevelen;47.123;9.487
+9476;Weite;47.092;9.496
+9476;Fontnas;47.090;9.489
+9477;Trübbach;47.073;9.480
+9478;Azmoos;47.080;9.475
+9479;Oberschan;47.099;9.474
+9479;Malans SG;47.091;9.477
+9479;Gretschins;47.097;9.486
+9485;Nendeln;47.197;9.543
+9486;Schaanwald;47.212;9.562
+9487;Gamprin-Bendern;47.220;9.511
+9488;Schellenberg;47.230;9.544
+9490;Vaduz;47.143;9.518
+9491;Ruggell;47.239;9.526
+9492;Eschen;47.212;9.522
+9493;Mauren FL;47.219;9.544
+9494;Schaan;47.166;9.512
+9495;Triesen;47.109;9.528
+9496;Balzers;47.065;9.503
+9497;Triesenberg;47.119;9.548
+9498;Planken;47.185;9.545
+9500;Wil SG;47.466;9.048
+9502;Braunau;47.503;9.070
+9503;Stehrenberg;47.523;9.090
+9503;Lanterswil;47.521;9.097
+9504;Friltschen;47.538;9.085
+9506;Lommis;47.517;8.994
+9507;Stettfurt;47.525;8.954
+9508;Weingarten-Kalthäusern;47.525;8.983
+9512;Rossrüti;47.477;9.063
+9514;Wuppenau;47.496;9.105
+9515;Hosenruck;47.491;9.128
+9517;Mettlen;47.532;9.123
+9523;Züberwangen;47.466;9.092
+9524;Zuzwil SG;47.475;9.110
+9525;Lenggenwil;47.475;9.148
+9526;Zuckenriet;47.485;9.161
+9527;Niederhelfenschwil;47.476;9.186
+9532;Rickenbach b. Wil;47.449;9.049
+9533;Kirchberg SG;47.413;9.040
+9533;Dietschwil;47.422;9.016
+9534;Gähwil;47.395;9.003
+9535;Wilen b. Wil;47.452;9.035
+9536;Schwarzenbach SG;47.441;9.075
+9542;Münchwilen TG;47.478;8.995
+9543;St. Margarethen TG;47.487;9.002
+9545;Wängi;47.500;8.958
+9546;Tuttwil;47.482;8.945
+9547;Wittenwil;47.503;8.922
+9548;Matzingen;47.520;8.931
+9552;Bronschhofen;47.478;9.034
+9553;Bettwiesen;47.497;9.024
+9554;Tägerschen;47.508;9.029
+9555;Tobel;47.515;9.033
+9556;Affeltrangen;47.527;9.032
+9556;Zezikon;47.536;9.020
+9562;Märwil;47.533;9.073
+9562;Buch b. Märwil;47.538;9.056
+9565;Bussnang;47.558;9.081
+9565;Oberbussnang;47.549;9.088
+9565;Oppikon;47.550;9.057
+9565;Schmidshof;47.546;9.055
+9565;Rothenhausen;47.549;9.103
+9573;Littenheid;47.441;9.009
+9601;Lütisburg Station;47.379;9.067
+9602;Bazenheid;47.412;9.065
+9602;Müselbach;47.390;9.042
+9604;Lütisburg;47.397;9.089
+9604;Oberrindal;47.405;9.133
+9604;Unterrindal;47.408;9.090
+9606;Bütschwil;47.360;9.072
+9607;Mosnang;47.362;9.045
+9608;Ganterschwil;47.379;9.092
+9612;Dreien;47.363;9.011
+9613;Mühlrüti;47.370;8.987
+9614;Libingen;47.328;9.022
+9615;Dietfurt;47.342;9.078
+9620;Lichtensteig;47.327;9.087
+9621;Oberhelfenschwil;47.354;9.109
+9622;Krinau;47.318;9.053
+9630;Wattwil;47.299;9.089
+9631;Ulisbach;47.285;9.105
+9633;Hemberg;47.298;9.174
+9633;Bächli (Hemberg);47.305;9.200
+9642;Ebnat-Kappel;47.262;9.128
+9643;Krummenau;47.248;9.172
+9650;Nesslau;47.223;9.196
+9651;Ennetbühl;47.245;9.222
+9652;Neu St. Johann;47.233;9.193
+9655;Stein SG;47.200;9.226
+9656;Alt St. Johann;47.190;9.273
+9657;Unterwasser;47.199;9.311
+9658;Wildhaus;47.202;9.344

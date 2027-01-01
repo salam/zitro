@@ -1,0 +1,1146 @@
+[
+ {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": "Tags durchsuchen"
+  },
+  "description": "Durchsucht verfügbare Tags im Open-Data-Katalog.\n\n    Tags helfen, thematisch verwandte Datensätze zu finden.\n    Z.B. 'volksschule', 'kindergarten', 'schulweg' für Bildungsdaten.\n\n    Returns:\n        Liste passender Tags\n    ",
+  "inputSchema": {
+   "type": "object",
+   "$defs": {
+    "TagSearchInput": {
+     "additionalProperties": false,
+     "description": "Input für Tag-Suche.",
+     "properties": {
+      "query": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Suchbegriff für Tags, z.B. 'schul', 'verkehr', 'wohn'",
+       "title": "Query"
+      },
+      "limit": {
+       "default": 30,
+       "description": "Maximale Anzahl Tags",
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     "title": "TagSearchInput",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "params": {
+     "$ref": "#/$defs/TagSearchInput"
+    }
+   },
+   "required": [
+    "params"
+   ],
+   "title": "zurich_list_tagsArguments"
+  },
+  "name": "zurich_list_tags",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "zurich_list_tagsOutput",
+   "type": "object"
+  }
+ },
+ {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": false,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": "Aktuelle Wetterdaten Zürich"
+  },
+  "description": "Liefert stündlich aktualisierte Wetterdaten der UGZ-Messstationen Zürich.\n\n    Datenquelle: Umwelt- und Gesundheitsschutz Stadt Zürich (UGZ).\n    Messstationen: Stampfenbachstrasse, Schimmelstrasse, Rosengartenstrasse,\n    Heubeeribüel.\n\n    Returns:\n        Aktuelle Temperatur, Luftfeuchte, Luftdruck, Regendauer je Station\n    ",
+  "inputSchema": {
+   "type": "object",
+   "$defs": {
+    "WeatherLiveInput": {
+     "additionalProperties": false,
+     "description": "Input für Live-Wetterdaten.",
+     "properties": {
+      "station": {
+       "anyOf": [
+        {
+         "enum": [
+          "Zch_Heubeeribüel",
+          "Zch_Rosengartenstrasse",
+          "Zch_Schimmelstrasse",
+          "Zch_Stampfenbachstrasse"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Messstation filtern. Verfügbar: Zch_Heubeeribüel, Zch_Rosengartenstrasse, Zch_Schimmelstrasse, Zch_Stampfenbachstrasse. Leer = alle Stationen.",
+       "title": "Station"
+      },
+      "parameter": {
+       "anyOf": [
+        {
+         "enum": [
+          "Hr",
+          "RainDur",
+          "StrGlo",
+          "T",
+          "WD",
+          "WVs",
+          "WVv",
+          "p"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Messparameter filtern: 'T' (Temperatur °C), 'Hr' (Luftfeuchte %), 'p' (Luftdruck hPa), 'RainDur' (Regendauer min), 'StrGlo' (Globalstrahlung W/m²), 'WD' (Windrichtung °), 'WVs'/'WVv' (Windgeschwindigkeit m/s). Leer = alle.",
+       "title": "Parameter"
+      },
+      "limit": {
+       "default": 20,
+       "description": "Anzahl Messwerte (max. 100)",
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      },
+      "format": {
+       "default": "markdown",
+       "description": "Ausgabeformat: 'markdown' (Standard, lesbar) oder 'json' (maschinenlesbar).",
+       "enum": [
+        "markdown",
+        "json"
+       ],
+       "title": "Format",
+       "type": "string"
+      }
+     },
+     "title": "WeatherLiveInput",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "params": {
+     "$ref": "#/$defs/WeatherLiveInput"
+    }
+   },
+   "required": [
+    "params"
+   ],
+   "title": "zurich_weather_liveArguments"
+  },
+  "name": "zurich_weather_live",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "zurich_weather_liveOutput",
+   "type": "object"
+  }
+ },
+ {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": "Datensätze suchen"
+  },
+  "description": "Durchsucht den Open-Data-Katalog der Stadt Zürich nach Datensätzen.\n\n    Nutzt die CKAN-Suchmaschine (Solr) für Volltextsuche über Titel,\n    Beschreibung, Tags und Metadaten aller 900+ Datensätze.\n\n    Returns:\n        Strukturiertes ``SearchResult`` (JSON, IDs maschinenlesbar zum\n        Verketten mit ``zurich_get_dataset``) plus lesbares Markdown.\n    ",
+  "inputSchema": {
+   "type": "object",
+   "$defs": {
+    "SearchDatasetsInput": {
+     "additionalProperties": false,
+     "description": "Input für die Datensatz-Suche.",
+     "properties": {
+      "query": {
+       "description": "Suchbegriff(e), z.B. 'Schule', 'Verkehr', 'Bevölkerung'. Unterstützt Solr-Syntax: AND, OR, NOT, Wildcards (*), Fuzzy (~).",
+       "maxLength": 500,
+       "minLength": 1,
+       "title": "Query",
+       "type": "string"
+      },
+      "rows": {
+       "default": 10,
+       "description": "Anzahl Ergebnisse (max. 50)",
+       "maximum": 50,
+       "minimum": 1,
+       "title": "Rows",
+       "type": "integer"
+      },
+      "offset": {
+       "default": 0,
+       "description": "Offset für Paginierung",
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      },
+      "sort": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Sortierung, z.B. 'metadata_modified desc', 'title asc', 'score desc'",
+       "title": "Sort"
+      },
+      "filter_group": {
+       "anyOf": [
+        {
+         "enum": [
+          "arbeit-und-erwerb",
+          "basiskarten",
+          "bauen-und-wohnen",
+          "bevolkerung",
+          "bildung",
+          "energie",
+          "finanzen",
+          "freizeit",
+          "gesundheit",
+          "kriminalitat",
+          "kultur",
+          "mobilitat",
+          "politik",
+          "preise",
+          "soziales",
+          "tourismus",
+          "umwelt",
+          "verwaltung",
+          "volkswirtschaft"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Nach Kategorie filtern. Verfügbar: arbeit-und-erwerb, basiskarten, bauen-und-wohnen, bevolkerung, bildung, energie, finanzen, freizeit, gesundheit, kriminalitat, kultur, mobilitat, politik, preise, soziales, tourismus, umwelt, verwaltung, volkswirtschaft",
+       "title": "Filter Group"
+      }
+     },
+     "required": [
+      "query"
+     ],
+     "title": "SearchDatasetsInput",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "params": {
+     "$ref": "#/$defs/SearchDatasetsInput"
+    }
+   },
+   "required": [
+    "params"
+   ],
+   "title": "zurich_search_datasetsArguments"
+  },
+  "name": "zurich_search_datasets",
+  "outputSchema": {
+   "$defs": {
+    "DatasetSummary": {
+     "description": "Compact, machine-readable view of a CKAN dataset.",
+     "properties": {
+      "id": {
+       "description": "CKAN dataset name/slug — use as dataset_id in zurich_get_dataset",
+       "title": "Id",
+       "type": "string"
+      },
+      "title": {
+       "title": "Title",
+       "type": "string"
+      },
+      "author": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Author"
+      },
+      "license": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "License"
+      },
+      "num_resources": {
+       "default": 0,
+       "title": "Num Resources",
+       "type": "integer"
+      },
+      "modified": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Last modified date (YYYY-MM-DD)",
+       "title": "Modified"
+      },
+      "update_interval": {
+       "items": {
+        "type": "string"
+       },
+       "title": "Update Interval",
+       "type": "array"
+      },
+      "groups": {
+       "items": {
+        "type": "string"
+       },
+       "title": "Groups",
+       "type": "array"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "title": "Tags",
+       "type": "array"
+      },
+      "resources": {
+       "items": {
+        "$ref": "#/$defs/ResourceInfo"
+       },
+       "title": "Resources",
+       "type": "array"
+      },
+      "notes": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Notes"
+      },
+      "url": {
+       "title": "Url",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "title",
+      "url"
+     ],
+     "title": "DatasetSummary",
+     "type": "object"
+    },
+    "ResourceInfo": {
+     "description": "A single downloadable resource of a dataset.",
+     "properties": {
+      "id": {
+       "description": "Resource UUID — use as resource_id for DataStore queries",
+       "title": "Id",
+       "type": "string"
+      },
+      "name": {
+       "title": "Name",
+       "type": "string"
+      },
+      "format": {
+       "title": "Format",
+       "type": "string"
+      },
+      "datastore_active": {
+       "default": false,
+       "description": "True if the resource is queryable via the CKAN DataStore API",
+       "title": "Datastore Active",
+       "type": "boolean"
+      },
+      "url": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Url"
+      }
+     },
+     "required": [
+      "id",
+      "name",
+      "format"
+     ],
+     "title": "ResourceInfo",
+     "type": "object"
+    }
+   },
+   "description": "Result of a dataset search.",
+   "properties": {
+    "query": {
+     "title": "Query",
+     "type": "string"
+    },
+    "total": {
+     "default": 0,
+     "title": "Total",
+     "type": "integer"
+    },
+    "count": {
+     "default": 0,
+     "description": "Number of datasets in this page",
+     "title": "Count",
+     "type": "integer"
+    },
+    "offset": {
+     "default": 0,
+     "title": "Offset",
+     "type": "integer"
+    },
+    "next_offset": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Offset for the next page, or null if exhausted",
+     "title": "Next Offset"
+    },
+    "datasets": {
+     "items": {
+      "$ref": "#/$defs/DatasetSummary"
+     },
+     "title": "Datasets",
+     "type": "array"
+    },
+    "error": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Error"
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "title": "SearchResult",
+   "type": "object"
+  }
+ },
+ {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": "Datensatz-Details abrufen"
+  },
+  "description": "Ruft vollständige Metadaten und Ressourcen eines Datensatzes ab.\n\n    Gibt Titel, Beschreibung, Autor, Lizenz, Aktualisierungsintervall,\n    alle verfügbaren Dateiformate und Download-URLs zurück.\n\n    Returns:\n        Strukturiertes ``GetDatasetResult`` (JSON mit Ressourcen-IDs zum\n        Verketten mit ``zurich_datastore_query``) plus lesbares Markdown.\n    ",
+  "inputSchema": {
+   "type": "object",
+   "$defs": {
+    "GetDatasetInput": {
+     "additionalProperties": false,
+     "description": "Input für Datensatz-Details.",
+     "properties": {
+      "dataset_id": {
+       "description": "ID oder Name des Datensatzes, z.B. 'geo_schulanlagen' oder 'ssd_schulferien'",
+       "minLength": 1,
+       "title": "Dataset Id",
+       "type": "string"
+      }
+     },
+     "required": [
+      "dataset_id"
+     ],
+     "title": "GetDatasetInput",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "params": {
+     "$ref": "#/$defs/GetDatasetInput"
+    }
+   },
+   "required": [
+    "params"
+   ],
+   "title": "zurich_get_datasetArguments"
+  },
+  "name": "zurich_get_dataset",
+  "outputSchema": {
+   "$defs": {
+    "DatasetSummary": {
+     "description": "Compact, machine-readable view of a CKAN dataset.",
+     "properties": {
+      "id": {
+       "description": "CKAN dataset name/slug — use as dataset_id in zurich_get_dataset",
+       "title": "Id",
+       "type": "string"
+      },
+      "title": {
+       "title": "Title",
+       "type": "string"
+      },
+      "author": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Author"
+      },
+      "license": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "License"
+      },
+      "num_resources": {
+       "default": 0,
+       "title": "Num Resources",
+       "type": "integer"
+      },
+      "modified": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Last modified date (YYYY-MM-DD)",
+       "title": "Modified"
+      },
+      "update_interval": {
+       "items": {
+        "type": "string"
+       },
+       "title": "Update Interval",
+       "type": "array"
+      },
+      "groups": {
+       "items": {
+        "type": "string"
+       },
+       "title": "Groups",
+       "type": "array"
+      },
+      "tags": {
+       "items": {
+        "type": "string"
+       },
+       "title": "Tags",
+       "type": "array"
+      },
+      "resources": {
+       "items": {
+        "$ref": "#/$defs/ResourceInfo"
+       },
+       "title": "Resources",
+       "type": "array"
+      },
+      "notes": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Notes"
+      },
+      "url": {
+       "title": "Url",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "title",
+      "url"
+     ],
+     "title": "DatasetSummary",
+     "type": "object"
+    },
+    "ResourceInfo": {
+     "description": "A single downloadable resource of a dataset.",
+     "properties": {
+      "id": {
+       "description": "Resource UUID — use as resource_id for DataStore queries",
+       "title": "Id",
+       "type": "string"
+      },
+      "name": {
+       "title": "Name",
+       "type": "string"
+      },
+      "format": {
+       "title": "Format",
+       "type": "string"
+      },
+      "datastore_active": {
+       "default": false,
+       "description": "True if the resource is queryable via the CKAN DataStore API",
+       "title": "Datastore Active",
+       "type": "boolean"
+      },
+      "url": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Url"
+      }
+     },
+     "required": [
+      "id",
+      "name",
+      "format"
+     ],
+     "title": "ResourceInfo",
+     "type": "object"
+    }
+   },
+   "description": "Full metadata for a single dataset.",
+   "properties": {
+    "dataset": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/DatasetSummary"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "extras": {
+     "additionalProperties": {
+      "type": "string"
+     },
+     "title": "Extras",
+     "type": "object"
+    },
+    "error": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Error"
+    }
+   },
+   "title": "GetDatasetResult",
+   "type": "object"
+  }
+ },
+ {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": "Datenkategorien auflisten"
+  },
+  "description": "Listet alle Datenkategorien (Gruppen) im Katalog auf oder zeigt Details einer Kategorie.\n\n    Die Stadt Zürich organisiert ihre Datensätze in 19 thematische Kategorien\n    wie Bildung, Bevölkerung, Mobilität, Umwelt etc.\n\n    Returns:\n        Markdown-Liste der Kategorien mit Datensatz-Anzahl\n    ",
+  "inputSchema": {
+   "type": "object",
+   "$defs": {
+    "ListGroupInput": {
+     "additionalProperties": false,
+     "description": "Input für Gruppen-/Kategorie-Details.",
+     "properties": {
+      "group_id": {
+       "anyOf": [
+        {
+         "enum": [
+          "arbeit-und-erwerb",
+          "basiskarten",
+          "bauen-und-wohnen",
+          "bevolkerung",
+          "bildung",
+          "energie",
+          "finanzen",
+          "freizeit",
+          "gesundheit",
+          "kriminalitat",
+          "kultur",
+          "mobilitat",
+          "politik",
+          "preise",
+          "soziales",
+          "tourismus",
+          "umwelt",
+          "verwaltung",
+          "volkswirtschaft"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Gruppen-ID für Details. Verfügbar: arbeit-und-erwerb, basiskarten, bauen-und-wohnen, bevolkerung, bildung, energie, finanzen, freizeit, gesundheit, kriminalitat, kultur, mobilitat, politik, preise, soziales, tourismus, umwelt, verwaltung, volkswirtschaft. Wenn leer, werden alle Kategorien aufgelistet.",
+       "title": "Group Id"
+      }
+     },
+     "title": "ListGroupInput",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "params": {
+     "$ref": "#/$defs/ListGroupInput"
+    }
+   },
+   "required": [
+    "params"
+   ],
+   "title": "zurich_list_categoriesArguments"
+  },
+  "name": "zurich_list_categories",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "zurich_list_categoriesOutput",
+   "type": "object"
+  }
+ },
+ {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": "Datensätze analysieren"
+  },
+  "description": "Analysiert Datensätze umfassend: Relevanz, Aktualität und Datenstruktur.\n\n    Kombiniert Suche mit Analyse der Update-Frequenz und Feld-Schemas.\n    Besonders nützlich um herauszufinden, welche Daten verfügbar sind\n    und wie aktuell/vollständig sie sind.\n\n    Returns:\n        Strukturiertes ``AnalysisResult`` (JSON mit Feldern, Ressourcen-IDs\n        und DataStore-Zählungen) plus lesbarer Markdown-Report.\n    ",
+  "inputSchema": {
+   "type": "object",
+   "$defs": {
+    "AnalyzeDatasetInput": {
+     "additionalProperties": false,
+     "description": "Input für Datensatz-Analyse.",
+     "properties": {
+      "query": {
+       "description": "Suchbegriff für die Analyse, z.B. 'Schule', 'Verkehr', 'Wohnen'",
+       "minLength": 1,
+       "title": "Query",
+       "type": "string"
+      },
+      "max_datasets": {
+       "default": 5,
+       "description": "Maximale Anzahl zu analysierender Datensätze",
+       "maximum": 20,
+       "minimum": 1,
+       "title": "Max Datasets",
+       "type": "integer"
+      },
+      "include_structure": {
+       "default": true,
+       "description": "Datenstruktur (Felder) einschliessen",
+       "title": "Include Structure",
+       "type": "boolean"
+      },
+      "include_freshness": {
+       "default": true,
+       "description": "Aktualitäts-Analyse einschliessen",
+       "title": "Include Freshness",
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "query"
+     ],
+     "title": "AnalyzeDatasetInput",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "params": {
+     "$ref": "#/$defs/AnalyzeDatasetInput"
+    }
+   },
+   "required": [
+    "params"
+   ],
+   "title": "zurich_analyze_datasetsArguments"
+  },
+  "name": "zurich_analyze_datasets",
+  "outputSchema": {
+   "$defs": {
+    "DatasetAnalysis": {
+     "description": "Per-dataset slice of an analysis run.",
+     "properties": {
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "title": {
+       "title": "Title",
+       "type": "string"
+      },
+      "formats": {
+       "items": {
+        "type": "string"
+       },
+       "title": "Formats",
+       "type": "array"
+      },
+      "resources": {
+       "items": {
+        "$ref": "#/$defs/ResourceInfo"
+       },
+       "title": "Resources",
+       "type": "array"
+      },
+      "modified": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Modified"
+      },
+      "update_interval": {
+       "items": {
+        "type": "string"
+       },
+       "title": "Update Interval",
+       "type": "array"
+      },
+      "datastore_records": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Datastore Records"
+      },
+      "fields": {
+       "anyOf": [
+        {
+         "items": {
+          "$ref": "#/$defs/FieldInfo"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Fields"
+      },
+      "url": {
+       "title": "Url",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "title",
+      "url"
+     ],
+     "title": "DatasetAnalysis",
+     "type": "object"
+    },
+    "FieldInfo": {
+     "description": "A DataStore field (column) definition.",
+     "properties": {
+      "id": {
+       "title": "Id",
+       "type": "string"
+      },
+      "type": {
+       "title": "Type",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "type"
+     ],
+     "title": "FieldInfo",
+     "type": "object"
+    },
+    "ResourceInfo": {
+     "description": "A single downloadable resource of a dataset.",
+     "properties": {
+      "id": {
+       "description": "Resource UUID — use as resource_id for DataStore queries",
+       "title": "Id",
+       "type": "string"
+      },
+      "name": {
+       "title": "Name",
+       "type": "string"
+      },
+      "format": {
+       "title": "Format",
+       "type": "string"
+      },
+      "datastore_active": {
+       "default": false,
+       "description": "True if the resource is queryable via the CKAN DataStore API",
+       "title": "Datastore Active",
+       "type": "boolean"
+      },
+      "url": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "title": "Url"
+      }
+     },
+     "required": [
+      "id",
+      "name",
+      "format"
+     ],
+     "title": "ResourceInfo",
+     "type": "object"
+    }
+   },
+   "description": "Result of an analysis run across several datasets.",
+   "properties": {
+    "query": {
+     "title": "Query",
+     "type": "string"
+    },
+    "total": {
+     "default": 0,
+     "title": "Total",
+     "type": "integer"
+    },
+    "analyzed": {
+     "default": 0,
+     "title": "Analyzed",
+     "type": "integer"
+    },
+    "datasets": {
+     "items": {
+      "$ref": "#/$defs/DatasetAnalysis"
+     },
+     "title": "Datasets",
+     "type": "array"
+    },
+    "error": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Error"
+    }
+   },
+   "required": [
+    "query"
+   ],
+   "title": "AnalysisResult",
+   "type": "object"
+  }
+ },
+ {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": "Katalog-Statistiken"
+  },
+  "description": "Gibt einen Überblick über den gesamten Open-Data-Katalog der Stadt Zürich.\n\n    Zeigt Gesamtzahl der Datensätze, Verteilung nach Kategorien,\n    häufigste Formate und Tags.\n\n    Returns:\n        Statistik-Übersicht des Katalogs\n    ",
+  "inputSchema": {
+   "type": "object",
+   "properties": {},
+   "title": "zurich_catalog_statsArguments"
+  },
+  "name": "zurich_catalog_stats",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "zurich_catalog_statsOutput",
+   "type": "object"
+  }
+ },
+ {
+  "annotations": {
+   "destructiveHint": false,
+   "idempotentHint": true,
+   "openWorldHint": true,
+   "readOnlyHint": true,
+   "title": "Schulrelevante Daten finden"
+  },
+  "description": "Findet Datensätze, die für das Schulamt und die Volksschule relevant sind.\n\n    Durchsucht gezielt nach Schulanlagen, Bildungsdaten, Kreisschulbehörden,\n    Schülerstatistiken, Schulwegen und verwandten Themen.\n    Nutzt eine kuratierte Kombination von Suchbegriffen.\n\n    Returns:\n        Markdown-Liste schulrelevanter Datensätze\n    ",
+  "inputSchema": {
+   "type": "object",
+   "$defs": {
+    "FindSchoolDataInput": {
+     "additionalProperties": false,
+     "description": "Input für schulspezifische Datensuche.",
+     "properties": {
+      "topic": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Spezifisches Schulthema, z.B. 'Schulanlagen', 'Ferien', 'Kreisschulbehörde', 'Musikschule', 'Schüler', 'Kindergarten'. Wenn leer, werden alle schulrelevanten Datensätze gesucht.",
+       "title": "Topic"
+      }
+     },
+     "title": "FindSchoolDataInput",
+     "type": "object"
+    }
+   },
+   "properties": {
+    "params": {
+     "$ref": "#/$defs/FindSchoolDataInput"
+    }
+   },
+   "required": [
+    "params"
+   ],
+   "title": "zurich_find_school_dataArguments"
+  },
+  "name": "zurich_find_school_data",
+  "outputSchema": {
+   "properties": {
+    "result": {
+     "title": "Result",
+     "type": "string"
+    }
+   },
+   "required": [
+    "result"
+   ],
+   "title": "zurich_find_school_dataOutput",
+   "type": "object"
+  }
+ }
+]

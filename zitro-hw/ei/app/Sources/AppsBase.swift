@@ -6,14 +6,17 @@ import MapKit
 
 @MainActor enum Catalog {
     static let all: [Entry] = [
-        Entry(id: "calls", name: "Anrufe", emoji: "📞", group: "Alltag", words: ["anrufe", "telefon", "anruf"]) { Contacts($0) },
+        Entry(id: "calls", name: "Anrufe", emoji: "📞", group: "Alltag", words: ["anrufe", "telefon", "anruf", "funkgerät", "funk", "walkie-talkie"]) { Contacts($0) },
+        Entry(id: "chat", name: "Chat", emoji: "💬", group: "Alltag", words: ["chat", "messenger", "sms", "rcs"]) { Messenger($0) },
+        Entry(id: "mail", name: "Mail", emoji: "✉️", group: "Alltag", words: ["mail", "mails", "e-mail", "e-mails", "posteingang"]) { Mail($0) },
         Entry(id: "weather", name: "Wetter", emoji: "🌤️", group: "Alltag", words: ["wetter", "regnet", "temperatur"]) { Weather($0) },
         Entry(id: "calendar", name: "Kalender", emoji: "📅", group: "Alltag", words: ["kalender", "termine", "termin"]) { Agenda($0) },
         Entry(id: "tasks", name: "Aufgaben", emoji: "✅", group: "Alltag", words: ["aufgaben", "todo"]) { Tasks($0) },
-        Entry(id: "timer", name: "Timer", emoji: "⏱️", group: "Alltag", words: ["timer"]) { TimerApp($0) },
+        Entry(id: "timer", name: "Timer", emoji: "⏳", group: "Alltag", words: ["timer"]) { TimerApp($0) },
+        Entry(id: "stopwatch", name: "Stoppuhr", emoji: "⏱️", group: "Alltag", words: ["stoppuhr", "stoppen"]) { Stopwatch($0) },
         Entry(id: "alarm", name: "Wecker", emoji: "⏰", group: "Alltag", words: ["wecker"]) { AlarmApp($0) },
         Entry(id: "reminder", name: "Erinnern", emoji: "🔔", group: "Alltag", words: ["erinnerungen", "erinnerung"]) { Reminder($0) },
-        Entry(id: "food", name: "Einkauf", emoji: "🛒", group: "Alltag", words: ["einkauf", "einkaufsliste", "foodally", "food ally"]) { FoodList($0) },
+        Entry(id: "food", name: "Einkauf", emoji: "app-foodally", group: "Alltag", words: ["einkauf", "einkaufsliste", "foodally", "food ally"]) { FoodList($0) },
         Entry(id: "tenor", name: "Tenor", emoji: "📰", group: "Lesen", words: ["nachrichten", "news", "tenor"]) { TenorWheel($0) },
         Entry(id: "web", name: "Web", emoji: "🌐", group: "Lesen", words: ["web", "internet", "browser"]) { WebStart($0) },
         Entry(id: "book", name: "Buch", emoji: "📚", group: "Lesen", words: ["buch", "lesen"]) { Reader($0) },
@@ -21,11 +24,13 @@ import MapKit
         Entry(id: "podcast", name: "Podcast", emoji: "🎙️", group: "Hören", words: ["podcast"]) { Podcast($0) },
         Entry(id: "radio", name: "Radio", emoji: "📻", group: "Hören", words: ["radio"]) { Radio($0) },
         Entry(id: "music", name: "Musik", emoji: "🎵", group: "Hören", words: ["musik", "spotify"]) { Remote($0) },
+        Entry(id: "speakers", name: "Boxen", emoji: "🔈", group: "Hören", words: ["boxen", "sonos", "lautsprecher"]) { Speakers($0) },
         Entry(id: "volume", name: "Lauter", emoji: "🔊", group: "Hören", words: ["lautstärke", "lauter", "leiser"]) { Volume($0) },
         Entry(id: "noise", name: "Rauschen", emoji: "🌧️", group: "Hören", words: ["rauschen", "regen geräusch", "einschlafen"]) { Noise($0) },
         Entry(id: "memo", name: "Memo", emoji: "🎤", group: "Notizen", words: ["memo", "aufnahme", "sprachnotiz"]) { Memo($0) },
         Entry(id: "sketch", name: "Skizze", emoji: "✏️", group: "Notizen", words: ["skizze", "zeichnen", "notizen"]) { Sketch($0) },
-        Entry(id: "mati", name: "MATI", emoji: "🧩", group: "Notizen", words: ["mati", "marti", "board"]) { MatiBoard($0) },
+        Entry(id: "mati", name: "MATI", emoji: "app-mati", group: "Notizen", words: ["mati", "marti", "board"]) { MatiBoard($0) },
+        Entry(id: "talks", name: "Gespräche", emoji: "💭", group: "Notizen", words: ["gespräche", "gesprächsverlauf"]) { Talks($0) },
         Entry(id: "calc", name: "Rechner", emoji: "🧮", group: "Werkzeug", words: ["rechner", "taschenrechner"]) { Calc($0) },
         Entry(id: "metronome", name: "Metronom", emoji: "🥁", group: "Werkzeug", words: ["metronom"]) { Metronome($0) },
         Entry(id: "tuner", name: "Stimmen", emoji: "🎸", group: "Werkzeug", words: ["stimmgerät", "gitarre"]) { Tuner($0) },
@@ -34,15 +39,19 @@ import MapKit
         Entry(id: "departures", name: "Abfahrt", emoji: "🚉", group: "Unterwegs", words: ["abfahrten", "abfahrt", "zug", "tram", "bus", "bahnhof"]) { Departures($0) },
         Entry(id: "directions", name: "Weg", emoji: "🧭", group: "Unterwegs", words: ["weg", "wegweiser", "navigation"]) { Directions($0) },
         Entry(id: "where", name: "Ort", emoji: "📍", group: "Unterwegs", words: ["standort", "ortung", "position"]) { Where($0) },
-        Entry(id: "ride", name: "Taxi", emoji: "🚕", group: "Unterwegs", words: ["taxi", "uber"]) { Ride($0) },
+        Entry(id: "tour", name: "Ausflug", emoji: "🏰", group: "Unterwegs", words: ["ausflug", "ausflüge", "sehenswürdigkeiten", "reiseführer", "sightseeing"]) { Tour($0) },
+        Entry(id: "events", name: "Anlässe", emoji: "🎪", group: "Unterwegs", words: ["anlässe", "anlass", "events", "event", "veranstaltungen"]) { Events($0) },
+        Entry(id: "ride", name: "Taxi", emoji: "🚕", group: "Unterwegs", words: ["taxi", "uber"]) { Taxi($0) },
         Entry(id: "hotspot", name: "Hotspot", emoji: "📶", group: "Unterwegs", words: ["hotspot"]) { Hotspot($0) },
         Entry(id: "bank", name: "Banky", emoji: "🦉", group: "Mehr", words: ["banky", "geld", "ausgaben"]) { BankMonth($0) },
+        Entry(id: "mcp", name: "MCP", emoji: "🔌", group: "Werkzeug", words: ["mcp", "dienste", "dienst"]) { McpApp($0) },
+        Entry(id: "pay", name: "Bezahlen", emoji: "💳", group: "Mehr", words: ["bezahlen", "portemonnaie", "kreditkarte", "quittung", "quittungen"]) { Wallet($0) },
         Entry(id: "shop", name: "Verkäuferlis", emoji: "🧁", group: "Mehr", words: ["verkäuferlis"]) { ShopGame($0) },
         Entry(id: "chess", name: "Schach", emoji: "♟️", group: "Mehr", words: ["schach"]) { Chess($0) },
     ]
     /// Nothing behind these but a drawing: the study list still shows them, the menu does not.
-    static let studyOnly: Set<String> = ["ride", "hotspot"]
-    static func allowed(_ e: Entry, _ g: Guardian) -> Bool { !g.on || !((e.id == "bank" && g.money) || (e.id == "auth" && g.money) || (e.id == "calls" && g.calls)) }
+    static let studyOnly: Set<String> = ["hotspot"]
+    static func allowed(_ e: Entry, _ g: Guardian) -> Bool { !g.on || !((e.id == "bank" && g.money) || (e.id == "auth" && g.money) || (e.id == "pay" && g.money) || (e.id == "mail" && g.money) || ((e.id == "calls" || e.id == "chat") && g.calls) || e.id == "talks") }
 }
 
 extension Egg {
@@ -50,12 +59,21 @@ extension Egg {
     private func may(_ id: String) -> Bool { let ok = Catalog.all.first { $0.id == id }.map { Catalog.allowed($0, guardian) } ?? true; if !ok { note("Gesperrt") }; return ok }
     func command(_ text: String) {
         let t = text.lowercased(), w = Words.list(t); func has(_ s: String...) -> Bool { s.contains { t.contains($0) } }
-        if let p = Shop.wish(text) { let a = ShopGame(self); open(a, id: "shop"); a.choose(p.place, p.sells); return }
+        if Messenger.takes(text) { guard may("chat") else { return }; let a = Messenger(self); open(a, id: "chat"); a.heard(text); return }          // first: what is dictated may contain the words of any other program
+        if let p = Shop.wish(text) { let a = ShopGame(self); open(a, id: "shop"); a.choose(p.place, p.sells, Shop.extras(text)); return }
+        if Talks.takes(text) { guard may("talks") else { return }; let a = Talks(self); open(a, id: "talks"); a.heard(text); return }
         if has("wo bin ich", "wo sind wir", "wo bist du") { open("where"); return }
         if let g = Body.wish(text) { let a = Where(self); open(a, id: "where"); a.zoom.fly(g); return }
         if has("erinner"), Words.when(text) != nil { let a = Reminder(self); open(a, id: "reminder"); a.heard(text); return }
         if has("weck"), Words.time(t) != nil { let a = AlarmApp(self); open(a, id: "alarm"); a.heard(text); return }
         if has("timer", "stell"), Words.duration(t) != nil { let a = TimerApp(self); open(a, id: "timer"); a.heard(text); return }
+        if Stopwatch.takes(text) { let a = Stopwatch(self); open(a, id: "stopwatch"); a.heard(text); return }
+        if Tour.takes(text) { let a = Tour(self); open(a, id: "tour"); a.heard(text); return }        // before the events: a museum is a place, its exhibition an event
+        if Events.takes(text) { let a = Events(self); open(a, id: "events"); a.heard(text); return }
+        if Mail.takes(text) { guard may("mail") else { return }; let a = Mail(self); open(a, id: "mail"); a.heard(text); return }
+        if McpApp.takes(text) { let a = McpApp(self); open(a, id: "mcp"); a.heard(text); return }
+        if Taxi.takes(text) { let a = Taxi(self); open(a, id: "ride"); a.heard(text); return }
+        if Speakers.takes(text) { let a = Speakers(self); open(a, id: "speakers"); a.heard(text); return }
         if let s = Words.sum(text) { open(CalcVoice(self, s), id: "calc"); return }
         if world(text, t) { return }
         if has("was kostet", "preis von", "preis für"), let q = t.firstMatch(of: /(?:was kostet|preis von|preis für) (?:die |der |das |ein |eine |einen )?(.+)/).map({ String($0.1).trimmingCharacters(in: .punctuationCharacters) }) { let p = Food.match(q).first ?? Product(name: q.prefix(1).uppercased() + q.dropFirst(), emoji: Food.emoji(q), unit: "", cat: 7, code: "", base: 0); open(FoodPrice(self, p), id: "food"); return }
@@ -67,11 +85,11 @@ extension Egg {
         if has("nachrichten", "news", "tenor"), TenorWheel.aloud(t + " ") { let a = TenorWheel(self); open(a, id: "tenor"); if let k = TenorFeed.editions.firstIndex(where: { $0.words.contains { t.contains($0) } }) { TenorFeed.which = k }; a.listen(); return }
         if w.count <= 5, let e = Catalog.all.first(where: { $0.words.contains { k in w.contains(k) || (k.contains(" ") && t.contains(k)) } }) { open(e.id); return }
         if has("wie ist das wetter", "wie wird das wetter", "regnet es", "wie warm", "wie kalt") { open("weather"); return }
-        let a = Answer(self, text); open(a, id: "ask")
+        let a = Answer(self, text, about: hasAI ? Egg.foreign(base.knows) : ""); open(a, id: "ask")
     }
     /// Phrases that a public source answers better than an AI.
     private func world(_ text: String, _ t: String) -> Bool {
-        if t.contains("wetter") || t.contains("regnet es"), let p = Weather.place(text) { open(Weather(self, in: p), id: "weather"); return true }
+        if Weather.takes(text) { open(Weather(self, said: text), id: "weather"); return true }
         if let m = Money.said(text) { open(Money(self, m.0, m.1, m.2), id: "calc"); return true }
         if t.contains("schulferien") || t.contains("feiertag") || t.firstMatch(of: /wann (?:sind|beginnen) .*ferien/) != nil { let h = Holidays(self); h.school = !t.contains("feiertag"); h.pick(text); open(h, id: "calendar"); return true }
         if let m = text.firstMatch(of: /(?i)(?:wie komme ich|verbindung|zug|fahrt|bus|weg)\b(?:.*?\bvon\s+(.+?))?\s+(?:nach|bis|zum|zur)\s+(.+)/) { let d = Directions(self); open(d, id: "directions"); d.heard("\(m.1.map { "von \($0) " } ?? "")nach \(m.2)"); return true }
@@ -138,10 +156,13 @@ final class Launcher: App {
 
 final class Answer: App {
     var q: String, a = "", about = "", page = 0, pic: UIImage?, pics: [UIImage] = []; private var pages = 1
+    /// False: what this is about, as somebody's mail, must not go along with later questions about something else, and nobody hears the answer once this is closed.
+    var keeps = true
     init(_ e: Egg, _ q: String, about: String = "", answer: String = "") { self.q = q; self.about = about; a = answer; super.init(e) }
     override var fps: Double { a.isEmpty ? 12 : 4 }
     override func open() { if a.isEmpty { load() } }
-    private func load() { let q = q, before = egg.before(egg.spoke ?? Date()); run { [self] in a = ""; page = 0; let t = try await egg.ask(q, about: about, pics: pics, before: before); if egg.hasAI { egg.remember(about.isEmpty ? q : "\(about.prefix(1500))\n\nFrage: \(q)", t) }; guard q == self.q else { return }; a = t; egg.motor.buzz([0.06]); egg.tell(t) } }
+    override var gist: String? { a.isEmpty ? "Ich denke noch nach." : a }
+    private func load() { let q = q, before = egg.before(egg.spoke ?? Date()), keep = TalkBook.open(egg) ? q : nil; run { [self] in a = ""; page = 0; let t = try await egg.ask(q, about: about, pics: pics, before: before); if egg.hasAI, keeps { egg.remember(about.isEmpty ? q : "\(Egg.short(about))\n\nFrage: \(q)", t, keep: keep) }; guard q == self.q, keeps || egg.keeps(self) else { return }; a = t; egg.motor.buzz([0.06]); egg.tell(t) } }
     override func draw(_ s: Canvas) {
         let top: CGFloat = pic == nil ? 104 : 184
         if let pic { s.dot(233, 89, 55, C.paper); s.cg.saveGState(); s.cg.addEllipse(in: CGRect(x: 178, y: 34, width: 110, height: 110)); s.cg.clip(); s.image(pic, CGRect(x: 178, y: 34, width: 110, height: 110)); s.cg.restoreGState() }
@@ -160,55 +181,7 @@ final class Answer: App {
     override func close() { egg.sound.stopTalk() }
 }
 
-// ---------------------------------------------------------------- weather, calendar, tasks
-final class Weather: App {
-    struct Data: Codable { var town = "Zürich", now = 6, code = 2, hours: [String] = ["12", "15", "18", "21"], temps = [7, 8, 5, 3], days: [[Int]] = [], at = Date.distantPast; var rain: [Int]? }
-    var d: Data?, detail = false
-    /// A place that was said; nil: here.
-    private var place: String?
-    init(_ e: Egg, in p: String? = nil) { place = p; super.init(e) }
-    override func open() { if place == nil { d = d ?? Store.get("weather", nil as Data?) }; if Egg.testing { return }; if d == nil || -d!.at.timeIntervalSinceNow > 900 { load() } }
-    private func load() {
-        run { [self] in
-            var l = CLLocation(), town: String?; let want = place
-            if let want { let j = try await egg.net.json("https://geocoding-api.open-meteo.com/v1/search?count=1&language=de&name=\(want.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "")", asText: 200); guard let r = (j["results"] as? [[String: Any]])?.first, let a = r["latitude"] as? Double, let o = r["longitude"] as? Double else { place = nil; if d == nil { load() }; throw EggError.empty }; l = CLLocation(latitude: a, longitude: o); town = r["name"] as? String } else { l = await egg.place.here() }
-            let la = (l.coordinate.latitude * 100).rounded() / 100, lo = (l.coordinate.longitude * 100).rounded() / 100
-            let j = try await egg.net.json("https://api.open-meteo.com/v1/forecast?latitude=\(la)&longitude=\(lo)&current=temperature_2m,weather_code&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_min,temperature_2m_max&timezone=auto&forecast_days=5")
-            var n = Data(); let c = j["current"] as? [String: Any], h = (j["hourly"] as? [String: Any])?["temperature_2m"] as? [Double] ?? [], y = j["daily"] as? [String: Any]
-            n.now = Int((c?["temperature_2m"] as? Double ?? 0).rounded()); n.code = c?["weather_code"] as? Int ?? 0; let hr = Int((c?["time"] as? String ?? "").dropFirst(11).prefix(2)) ?? Calendar.current.component(.hour, from: Date()), wet = (j["hourly"] as? [String: Any])?["precipitation_probability"] as? [Int] ?? []; n.rain = (1...4).map { hr + $0 * 3 }.map { i in i < wet.count ? wet[max(0, i - 2)...i].max() ?? 0 : 0 }
-            n.hours = []; n.temps = []; for k in 1...4 { let i = hr + k * 3; if i < h.count { n.hours.append(String(format: "%02d", i % 24)); n.temps.append(Int(h[i].rounded())) } }
-            let lo5 = y?["temperature_2m_min"] as? [Double] ?? [], hi5 = y?["temperature_2m_max"] as? [Double] ?? [], c5 = y?["weather_code"] as? [Int] ?? []
-            n.days = zip(zip(lo5, hi5), c5).map { [Int($0.0.rounded()), Int($0.1.rounded()), $1] }; n.at = Date()
-            if let town { n.town = town } else { n.town = await Weather.town(l) }; guard want == place else { return }; d = n; if want == nil { Store.set("weather", n) }
-        }
-    }
-    static func town(_ l: CLLocation) async -> String { (try? await MKReverseGeocodingRequest(location: l)?.mapItems.first?.addressRepresentations?.cityName) ?? "Hier" }
-    static func icon(_ c: Int) -> String { switch c { case 0: "☀️"; case 1: "🌤️"; case 2: "⛅"; case 3: "☁️"; case 45, 48: "🌫️"; case 51...57: "🌦️"; case 61...67, 80...82: "🌧️"; case 71...77, 85, 86: "🌨️"; default: "⛈️" } }
-    static func word(_ c: Int) -> String { switch c { case 0: "klar"; case 1, 2: "teils sonnig"; case 3: "bewölkt"; case 45, 48: "Nebel"; case 51...57: "Niesel"; case 61...67, 80...82: "Regen"; case 71...77, 85, 86: "Schnee"; default: "Gewitter" } }
-    override func draw(_ s: Canvas) {
-        guard let d else { s.text(233, 240, "Wetter kommt …", 32, C.sub, 400); s.tabs(); return }
-        s.text(233, 88, d.town, 28, C.sub, 400)
-        if detail {
-            for (i, x) in d.days.prefix(4).enumerated() { let y = 150 + CGFloat(i) * 64, day = Calendar.current.date(byAdding: .day, value: i, to: d.at)!; s.text(72, y + 11, i == 0 ? "Heute" : String(dayText(day).prefix(i == 1 ? 6 : 2)), 32, C.white, 500, .left, fit: 110); s.emo(226, y, Weather.icon(x[2]), 44); s.text(320, y + 11, "\(x[0])°", 32, C.sub, 400, .right); s.text(400, y + 11, "\(x[1])°", 32, C.white, 600, .right) }
-        } else {
-            s.emo(160, 176, Weather.icon(d.code), 110); s.text(318, 222, "\(d.now)°", 100)
-            for (i, h) in d.hours.enumerated() { let x = 233 + (CGFloat(i) - 1.5) * 78; s.text(x, 294, h, 24, C.sub, 400); s.text(x, 334, "\(d.temps[i])°", 34, C.white, 500); if let r = d.rain, i < r.count, r[i] >= 20 { s.text(x, 364, "\(r[i]) %", 21, C.blue, 500) } }
-            if -d.at.timeIntervalSinceNow > 3600 { s.text(233, 396, "Stand \(clockText(d.at))", 22, C.acc, 400) }
-        }
-        s.tabs()
-    }
-    override func next() { detail.toggle() }
-    override func swipe(_ dx: Int, _ dy: Int) { detail.toggle() }
-    override func more(_ i: Int?) -> More { More(title: d?.town ?? "Wetter", acts: [Act("🔄", "Neu laden") { [self] in load() }, Act("📅", detail ? "Heute" : "Nächste Tage") { [self] in detail.toggle() }] + (place == nil ? [] : [Act("📍", "Hier") { [self] in place = nil; load() }]), text: d.map(speech)) }
-    private func speech(_ d: Data) -> String {
-        var t = "In \(d.town) sind es \(d.now) Grad, \(Weather.word(d.code))."; if let r = d.rain, let i = r.firstIndex(where: { $0 >= 40 }), i < d.hours.count { t += " Bis \(Int(d.hours[i]) ?? 0) Uhr kommt mit \(r[i]) Prozent Regen oder Schnee." } else if d.rain != nil { t += " Es bleibt voraussichtlich trocken." }
-        if d.days.count > 1 { t += " Morgen \(d.days[1][0]) bis \(d.days[1][1]) Grad, \(Weather.word(d.days[1][2]))." }; return t }
-    override func press() { if let d { egg.sound.say(speech(d)) } }
-    /// The place in "Wetter in Basel", or nil.
-    static func place(_ t: String) -> String? { t.firstMatch(of: /(?i)\b(?:in|für|von)\s+(?:der\s+|dem\s+)?([\p{L}][\p{L}\-. ]+)/).map { String($0.1).replacingOccurrences(of: "(?i) (heute|morgen|aus|jetzt|gerade).*$", with: "", options: .regularExpression).trimmingCharacters(in: CharacterSet(charactersIn: " .?!")) } }
-    override func heard(_ t: String) { let l = t.lowercased(); if l.contains("morgen") || l.contains("tage") || l.contains("woche") { detail = true }; if let p = Self.place(t) { place = p; load() } else if Words.list(t).count <= 2, !["heute", "morgen", "woche", "hier", "wetter"].contains(where: { l.contains($0) }) { place = t; load() } else if l.contains("hier") { place = nil; load() } else if !detail { egg.command(t) } }
-}
-
+// ---------------------------------------------------------------- calendar, tasks
 final class Agenda: App {
     static let db = EKEventStore(); var rows: [(Date, String, Bool)] = [], page = 0, demo = false, problem = ""
     static func next() -> (Date, String)? {
@@ -246,6 +219,7 @@ final class Agenda: App {
 struct Item: Codable, Equatable { var t: String, done = false }
 final class Tasks: App {
     var list: [Item] = Store.get("tasks", []), page = 0, demo = false
+    override var gist: String? { let l = list.filter { !$0.done }.map(\.t); return l.isEmpty ? "Alles erledigt." : (l.count == 1 ? "Eine Aufgabe: " : "\(l.count) Aufgaben: ") + l.prefix(4).joined(separator: ", ") + (l.count > 4 ? " und mehr." : ".") }
     private func save() { if !demo { Store.set("tasks", list) } }
     override func draw(_ s: Canvas) {
         s.text(233, 78, "Aufgaben", 26, C.sub, 400); let first = list.firstIndex { !$0.done }
@@ -274,6 +248,7 @@ final class TimerApp: App {
     override var fps: Double { 4 }
     override var awake: Bool { !running.isEmpty }
     private var running: [Due] { demo.map { [$0] } ?? egg.clock.list.filter { $0.kind == .timer }.sorted { $0.date < $1.date } }
+    override var gist: String? { let r = running; guard which < r.count else { return "\(mins == 1 ? "Eine Minute" : "\(mins) Minuten"). Einmal drücken startet den Timer." }; return "\(r[which].title): noch \(Words.lasts(r[which].date.timeIntervalSinceNow))." }
     func start(_ secs: Double, _ title: String) { egg.clock.allow(); egg.clock.list.append(Due(kind: .timer, title: title, date: Date().addingTimeInterval(secs), length: secs)); egg.motor.buzz([0.05]); which = 0 }
     override func draw(_ s: Canvas) {
         let r = running
@@ -306,6 +281,9 @@ final class TimerApp: App {
 final class AlarmApp: App {
     var i = 0, demo: Due?, edit = false
     private var all: [Due] { demo.map { [$0] } ?? egg.clock.list.filter { $0.kind == .alarm } }
+    override var gist: String? {
+        guard i < all.count else { return all.isEmpty ? "Kein Wecker gestellt." : "Hier kommt ein neuer Wecker hin." }; let d = all[i], n = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"], w = d.days.sorted()
+        return "Wecker um \(clockText(d.date)) Uhr, \(d.on ? "an" : "aus")" + (w.isEmpty ? "." : ", jeden \(w == [1, 2, 3, 4, 5] ? "Werktag" : w.count == 7 ? "Tag" : w.map { n[$0 - 1] }.joined(separator: ", ")).") }
     private func change(_ f: (inout Due) -> Void) { if demo != nil { f(&demo!); return }; let a = all; guard i < a.count, let k = egg.clock.list.firstIndex(where: { $0.id == a[i].id }) else { return }; f(&egg.clock.list[k]); let c = Calendar.current.dateComponents([.hour, .minute], from: egg.clock.list[k].date); egg.clock.list[k].date = Clock.next(c.hour!, c.minute!, days: egg.clock.list[k].days) }
     func add(_ h: Int, _ m: Int, _ days: [Int]) { egg.clock.allow(); egg.clock.list.append(Due(kind: .alarm, title: "Wecker", date: Clock.next(h, m, days: days), days: days)); i = all.count - 1; edit = false }
     override func draw(_ s: Canvas) {
@@ -435,17 +413,6 @@ final class Directions: App {
             guard let route = try await MKDirections(request: d).calculate().routes.first else { throw EggError.empty }
             steps = route.steps.filter { $0.distance > 0 }.map { let c = $0.polyline.points()[$0.polyline.pointCount - 1].coordinate; return ($0.instructions.isEmpty ? "geradeaus" : $0.instructions, CLLocation(latitude: c.latitude, longitude: c.longitude)) }; k = 0; goal = to.name ?? q; egg.note(goal) }
     }
-}
-
-final class Ride: App {
-    var began: Date?; override var awake: Bool { began != nil }
-    override func draw(_ s: Canvas) {
-        guard let began else { s.emo(233, 130, "🚕", 90); s.text(233, 236, "Taxi hierher?", 44); s.text(233, 284, "Demo, es kommt keines", 26, C.acc, 500); s.pill(233, 344, 200, 56, "Bestellen", C.btn) { [self] in press() }; s.tabs(next: false); return }
-        let left = max(0, 240 + began.timeIntervalSinceNow); s.ring(1 - left / 600); s.emo(233, 104, "🚕", 76); s.text(233, 214, left < 1 ? "Da!" : "\(Int((left / 60).rounded(.up))) min", 76); s.text(233, 264, "Weisser Kombi", 32, C.white, 500)
-        s.rect(140, 288, 326, 334, C.white, 8); s.text(233, 323, "ZH 000 000", 30, C.ink, 600); s.text(233, 376, "Demo", 24, C.acc, 500); s.tabs(next: false, back: .cancel)
-    }
-    override func press() { if began == nil { began = Date(); egg.motor.buzz() } }
-    override func back() -> Bool { if began != nil { began = nil; return true }; return false }
 }
 
 final class Hotspot: App {

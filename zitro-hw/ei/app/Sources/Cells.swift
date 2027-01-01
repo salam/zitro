@@ -93,6 +93,8 @@ struct Plan { let image: UIImage, at: CGPoint, lat: Double, lon: Double, metres:
 final class Where: App {
     var fix: Fix?, street = "", town = "", stops: [String] = [], page = 0, busy = false, demo = false
     private(set) lazy var zoom = Zoom(egg)
+    /// A neighbouring antenna: violet, which the map has nowhere.
+    static let mast = rgb(142, 52, 178)
     var plan: Plan? { zoom.shots.last }
     private var worn = false, grab = 0, from = CGPoint.zero, last = CGPoint.zero, apart = 1.0, slid = false, lastTap = (Date.distantPast, CGPoint.zero)
     override var fps: Double { page == 0 && zoom.moving ? 30 : busy || zoom.loading ? 6 : 1 }
@@ -126,7 +128,11 @@ final class Where: App {
     private func chart(_ s: Canvas) {
         let g = zoom.gaze, away = zoom.away, top: CGFloat = egg.worn ? 60 : 322, box = CGRect(x: 75, y: top, width: 316, height: 82); let me = fix.flatMap { g.screen($0.lat, $0.lon) }; zoom.draw(s, taken: [box] + (me.map { [CGRect(x: $0.x - 13, y: $0.y - 4, width: 26, height: 17)] } ?? []))
         if let f = fix, zoom.cam.body == .earth, g.r > 110, zoom.cam.z < Zoom.leaves, let o = g.screen(f.lat, f.lon) {
-            let r = f.radius / g.metres; if r > 15, r < 900 { s.dot(o, r, C.btn.withAlphaComponent(0.20)); s.arc(r, 0, 360, C.btn, 3, centre: o) }; s.dot(o, 13, C.white); s.dot(o, 9, C.btn)
+            let r = f.radius / g.metres
+            if r > 15, r < 900 { s.dot(o, r, C.btn.withAlphaComponent(0.20)); s.arc(r, 0, 360, C.btn, 3, centre: o) }
+            // the antennas the place was worked out from: small, and gone before they melt into one spot
+            if r > 12 { for (i, c) in f.cells.enumerated().reversed() { guard let p = g.screen(c.mast.lat, c.mast.lon), hypot(p.x - 233, p.y - 233) < 240 else { continue }; s.dot(p, i == 0 ? 11 : 8.5, C.white); if i == 0 { s.dot(p, 9.5, C.ink) }; s.dot(p, i == 0 ? 7 : 6, i == 0 ? C.acc : Self.mast) } }
+            s.dot(o, 13, C.white); s.dot(o, 9, C.btn)
         }
         func sign(_ a: String, _ b: String) { s.rect(box.minX, box.minY, box.maxX, box.maxY, UIColor(white: 0, alpha: 0.78), 24); s.text(233, top + 34, a, 30, C.white, 600, fit: 290); s.text(233, top + 68, b, 26, C.acc, 600, fit: 280) }
         if !away, let f = fix { let t = Self.ago(f.at); sign(address.isEmpty ? "Hier" : address, (street.isEmpty ? "" : town + "  ") + (f.rough ? "grob " : "") + "± \(Self.far(f.radius))" + (t.isEmpty ? "" : ", \(t)")) }

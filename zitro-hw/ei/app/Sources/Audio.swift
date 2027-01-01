@@ -9,7 +9,7 @@ struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
 /// Microphone and loudspeaker of the egg. The microphone only has power while A is held or the slide is on; nothing else in the app can open it.
 @MainActor final class Sound: NSObject {
     unowned let egg: Egg
-    var volume: Float = Store.get("vol", 0.7) { didSet { volume = min(1, max(0, volume)); Store.set("vol", volume); player?.volume = volume; tone.volume = volume; bed.volume = volume; mouth.volume = volume; drive.v = volume } }
+    var volume: Float = Store.get("vol", 0.7) { didSet { volume = min(1, max(0, volume)); Store.set("vol", volume); player?.volume = volume; tone.volume = volume; bed.volume = volume; mouth.volume = volume; pace.volume = volume; tock.volume = volume; radio?.volume = volume; drive.v = volume } }
     /// The volume, readable from the sound thread.
     final class Drive: @unchecked Sendable { var v: Float = 0.7 }
     let drive = Drive()
@@ -24,31 +24,33 @@ struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
     // ---- microphone
     private let ear = AVAudioEngine()
     private var request: SFSpeechAudioBufferRecognitionRequest?, task: SFSpeechRecognitionTask?, file: AVAudioFile?
-    private(set) var listening = false, words = "", level: Float = 0, levels: [Float] = [], began = Date(), pitch: Double = 0, taken = false
+    private(set) var listening = false, words = "", level: Float = 0, levels: [Float] = [], times: [Date] = [], began = Date(), pitch: Double = 0, taken = false
     var clip: URL { FileManager.default.temporaryDirectory.appendingPathComponent("clip.caf") }
     var problem: String?
     /// What the program on top listens for; set anew each time the microphone opens.
     var tongue = "de", hints: [String] = []
+    /// A call: it gets the sound piece by piece; nothing is recognised and no file is written.
+    var live: ((AVAudioPCMBuffer) -> Void)?
     /// Everything the recognition thinks it could have been, the likeliest first.
     private(set) var guesses: [String] = []
 
     func openMic() {
         guard !listening, !Egg.testing else { listening = true; began = Date(); return }
-        listening = true; began = Date(); words = ""; guesses = []; levels = []; pitch = 0; problem = nil; taken = false; hush()
+        listening = true; began = Date(); words = ""; guesses = []; levels = []; times = []; pitch = 0; problem = nil; taken = false; hush()
         Task {
             guard await AVAudioApplication.requestRecordPermission() else { problem = "Mikrofon nicht erlaubt"; return }
-            let speech = await withCheckedContinuation { c in SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0 == .authorized) } }
+            let live = live, speech = live != nil ? false : await withCheckedContinuation { c in SFSpeechRecognizer.requestAuthorization { c.resume(returning: $0 == .authorized) } }
             guard listening else { return }                        // the button was let go in the meantime
             session(record: true)
             let inp = ear.inputNode, f = inp.outputFormat(forBus: 0); guard f.sampleRate > 0 else { problem = "Kein Mikrofon"; return }
-            let r = SFSpeechAudioBufferRecognitionRequest(); if speech { recognise(r) } else { problem = "Spracherkennung nicht erlaubt" }
-            try? FileManager.default.removeItem(at: clip); let out = try? AVAudioFile(forWriting: clip, settings: f.settings); file = out
+            let r = SFSpeechAudioBufferRecognitionRequest(); if speech { recognise(r) } else if live == nil { problem = "Spracherkennung nicht erlaubt" }
+            try? FileManager.default.removeItem(at: clip); let out = live == nil ? try? AVAudioFile(forWriting: clip, settings: f.settings) : nil; file = out
             inp.removeTap(onBus: 0)
-            inp.installTap(onBus: 0, bufferSize: 2048, format: f) { [weak self] b, _ in
-                r.append(b); try? out?.write(from: b)
+            inp.installTap(onBus: 0, bufferSize: live == nil ? 2048 : 1024, format: f) { [weak self] b, when in
+                let at = Date().addingTimeInterval(AVAudioTime.seconds(forHostTime: when.hostTime) - AVAudioTime.seconds(forHostTime: mach_absolute_time())); if let live { live(b) } else { r.append(b); try? out?.write(from: b) }
                 guard let x = b.floatChannelData?[0] else { return }; let n = Int(b.frameLength); var e: Float = 0; for i in 0..<n { e += x[i] * x[i] }
-                let l = sqrt(e / Float(max(1, n))), hz = l > 0.004 ? Sound.pitch(x, n, f.sampleRate) : 0
-                Task { @MainActor in guard let self else { return }; self.taken = true; self.level = l; self.levels.append(l); if hz > 0 { self.pitch = hz }; if self.levels.count > 2000 { self.levels.removeFirst(500) } }
+                let l = sqrt(e / Float(max(1, n))), hz = l > 0.004 && live == nil ? Sound.pitch(x, n, f.sampleRate) : 0
+                Task { @MainActor in guard let self else { return }; self.taken = true; self.level = l; self.levels.append(l); self.times.append(at); if hz > 0 { self.pitch = hz }; if self.levels.count > 2000 { self.levels.removeFirst(500); self.times.removeFirst(500) } }
             }
             do { ear.prepare(); try ear.start() } catch { problem = "Mikrofon belegt"; closeMic() }
         }
@@ -76,6 +78,13 @@ struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
         task?.finish(); task = nil; session(record: false)
         try await egg.net.server(up: Int(secs * 3000), down: 400, think: 0.4)
         return words.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+    /// When the first word began, to about a tenth of a second; nil: the recording does not tell.
+    var wordAt: Date? { Self.onset(levels).flatMap { $0 < times.count ? times[$0] : nil } }
+    /// The first of two loud pieces in a row, compared with the quietest fifth of the recording. One loud piece alone is the button.
+    nonisolated static func onset(_ l: [Float]) -> Int? {
+        guard l.count > 3, let top = l.max() else { return nil }; let floor = l.sorted()[l.count / 5], over = floor + (top - floor) * 0.15
+        guard top > 0.004, top > floor * 4 else { return nil }; return (0..<l.count - 1).first { l[$0] > over && l[$0 + 1] > over }
     }
     /// A call needs the sound, not the words.
     func drop() { task?.cancel(); task = nil }
@@ -105,17 +114,22 @@ struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
     }
     /// For the people in the shop game: British voices, without the robots. iOS brings only a man; until a British woman is downloaded, the Irish or the Australian one speaks for women.
     private static let english = AVSpeechSynthesisVoice.speechVoices().filter { ["en-GB", "en-IE", "en-AU"].contains($0.language) && !$0.identifier.contains("eloquence") && $0.voiceTraits.isEmpty }
-    static func voice(_ who: Speaker) -> AVSpeechSynthesisVoice? {
+    private static let german = AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix("de") && !$0.identifier.contains("eloquence") && $0.voiceTraits.isEmpty }
+    /// In German a man or a woman, if iOS has both; nil: the egg's own voice, and only the pitch differs.
+    static func voice(_ who: Speaker, _ lang: String = "en") -> AVSpeechSynthesisVoice? {
+        if lang == "de" { return german.filter { $0.gender == (who.woman ? .female : .male) }.max { ($0.quality.rawValue, $0.language == "de-CH" ? 1 : 0) < ($1.quality.rawValue, $1.language == "de-CH" ? 1 : 0) } }
         for (land, any) in [("en-GB", false), ("en-IE", false), ("en-AU", false), ("en-GB", true)] { if let v = english.filter({ $0.language == land && (any || $0.gender == (who.woman ? .female : .male)) }).max(by: { $0.quality.rawValue < $1.quality.rawValue }) { return v } }; return nil
     }
-    /// False: nothing will be heard.
-    @discardableResult func say(_ t: String, lang: String = "de", who: Speaker? = nil, range: ((NSRange) -> Void)? = nil, quiet: (() -> Void)? = nil, then: (() -> Void)? = nil) -> Bool {
-        stopTalk(); guard !Egg.testing, !egg.silent, !t.isEmpty, ready() else { return false }
-        self.quiet = quiet; speaking = true; turn += 1; let me = turn, u = AVSpeechUtterance(string: t); u.voice = who.flatMap(Self.voice) ?? Self.best(lang) ?? Self.best("de"); words1 = []; if let who { u.pitchMultiplier = who.pitch; u.rate = AVSpeechUtteranceDefaultSpeechRate * who.rate }
+    /// False: nothing will be heard. `at`: the voice is computed now and begins at that moment.
+    /// The last text that was to be read aloud, for the tests, where nothing sounds.
+    private(set) var last = ""
+    @discardableResult func say(_ t: String, lang: String = "de", who: Speaker? = nil, at: Date? = nil, range: ((NSRange) -> Void)? = nil, quiet: (() -> Void)? = nil, then: (() -> Void)? = nil) -> Bool {
+        stopTalk(); last = t; guard !Egg.testing, !egg.silent, !t.isEmpty, ready() else { return false }
+        self.quiet = quiet; speaking = true; turn += 1; let me = turn, u = AVSpeechUtterance(string: t); u.voice = who.flatMap { Self.voice($0, lang) } ?? Self.best(lang) ?? Self.best("de"); words1 = []; if let who { u.pitchMultiplier = who.pitch; u.rate = AVSpeechUtteranceDefaultSpeechRate * who.rate }
         let box = Mouth(drive.v); mouth.volume = volume
         voice.write(u, toBufferCallback: { b in
             guard let p = b as? AVAudioPCMBuffer else { return }; let end = p.frameLength == 0, o = end ? nil : box.pass(p), last = box.sum
-            Task { @MainActor [weak self] in guard let self, self.turn == me else { return }; if let o { self.hand(o) } else if end { self.finish(me, last, then) } }
+            Task { @MainActor [weak self] in guard let self, self.turn == me else { return }; if let o { self.hand(o, at) } else if end { self.finish(me, last, then) } }
         }, toMarkerCallback: { l in let rate = box.rate, bytes = box.bytes; let w = l.filter { $0.mark == .word }.map { (at: Double($0.byteSampleOffset) / bytes / rate, range: $0.textRange) }; Task { @MainActor [weak self] in guard let self, self.turn == me else { return }; self.words1 += w } })
         if let range { Task { [weak self] in var i = 0; while let self, self.turn == me, self.speaking { while i < self.words1.count, self.words1[i].at <= self.spokenFor { range(self.words1[i].range); i += 1 }; try? await Task.sleep(for: .milliseconds(40)) } } }
         return true
@@ -123,7 +137,7 @@ struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
     private final class Mouth: @unchecked Sendable { let d: Float; var speaker: EggSpeaker?, rate = 22050.0, bytes = 4.0, sum = 0.0; init(_ d: Float) { self.d = d }
         func pass(_ b: AVAudioPCMBuffer) -> AVAudioPCMBuffer? { rate = b.format.sampleRate; bytes = Double(b.format.streamDescription.pointee.mBytesPerFrame); if speaker == nil { speaker = EggSpeaker(rate: rate) }; sum += Double(b.frameLength) / rate; return EggSpeaker.buffer(b, drive: d, with: speaker) } }
     private var spokenFor: Double { guard let t = mouth.lastRenderTime, let p = mouth.playerTime(forNodeTime: t) else { return 0 }; return Double(p.sampleTime) / p.sampleRate }
-    private func hand(_ b: AVAudioPCMBuffer) { if mouth.outputFormat(forBus: 0).sampleRate != b.format.sampleRate || !mouthWired { out.disconnectNodeOutput(mouth); out.connect(mouth, to: out.mainMixerNode, format: b.format); mouthWired = true }; mouth.scheduleBuffer(b); if !mouth.isPlaying { mouth.play() } }
+    private func hand(_ b: AVAudioPCMBuffer, _ at: Date?) { if mouth.outputFormat(forBus: 0).sampleRate != b.format.sampleRate || !mouthWired { out.disconnectNodeOutput(mouth); out.connect(mouth, to: out.mainMixerNode, format: b.format); mouthWired = true }; mouth.scheduleBuffer(b); if !mouth.isPlaying { mouth.play(at: at.flatMap { $0.timeIntervalSinceNow > 0.02 ? moment($0) : nil }) } }
     private var mouthWired = false
     private func finish(_ me: Int, _ secs: Double, _ then: (() -> Void)?) { Task { while turn == me, spokenFor < secs { try? await Task.sleep(for: .milliseconds(60)); if !out.isRunning { break } }; guard turn == me else { return }; speaking = false; turn += 1; mouth.stop(); then?() } }
     func stopTalk() { turn += 1; speaking = false; if voice.isSpeaking { voice.stopSpeaking(at: .immediate) }; if mouth.engine != nil { mouth.stop() } }
@@ -159,8 +173,8 @@ struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
     private let out = AVAudioEngine(), tone = AVAudioPlayerNode(), bed = AVAudioMixerNode(); private var hiss: AVAudioSourceNode?, wired = false
     private let fmt = AVAudioFormat(standardFormatWithSampleRate: 44100, channels: 1)!
     private func ready() -> Bool {
-        guard !Egg.testing else { return false }; session(record: false)
-        if !wired { out.attach(tone); out.attach(bed); out.attach(mouth); out.connect(tone, to: out.mainMixerNode, format: fmt); out.connect(bed, to: out.mainMixerNode, format: fmt); wired = true }
+        guard !Egg.testing else { return false }; session(record: radio != nil)                     // in a call the microphone may open at any moment: changing over each time would swallow the first word
+        if !wired { out.attach(tone); out.attach(bed); out.attach(mouth); for n in [pace, tock] { out.attach(n); out.connect(n, to: out.mainMixerNode, format: fmt) }; out.connect(tone, to: out.mainMixerNode, format: fmt); out.connect(bed, to: out.mainMixerNode, format: fmt); wired = true }
         tone.volume = volume; bed.volume = volume
         if !out.isRunning { try? out.start() }; return out.isRunning
     }
@@ -169,13 +183,13 @@ struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
         for i in 0..<n { b.floatChannelData![0][i] = Float(f(Double(i) / 44100)) }; return EggSpeaker.buffer(b, drive: volume, loop: loop) ?? b
     }
     /// A bar of four beats as one loop, so the beat cannot drift. Returns when the first beat sounds.
-    func beat(_ bpm: Int) { guard ready() else { return }; let g = 60 / Double(bpm); tone.stop(); tone.scheduleBuffer(buffer(g * 4) { t in let k = Int(t / g), u = t - Double(k) * g; return u < 0.04 ? sin(2 * .pi * (k == 0 ? 1760 : 1175) * u) * exp(-u * 90) * 0.9 : 0 }, at: nil, options: .loops); tone.play() }
+    func beat(_ bpm: Int) { guard ready() else { return }; let g = 60 / Double(bpm); shot += 1; tone.stop(); tone.scheduleBuffer(buffer(g * 4) { t in let k = Int(t / g), u = t - Double(k) * g; return u < 0.04 ? sin(2 * .pi * (k == 0 ? 1760 : 1175) * u) * exp(-u * 90) * 0.9 : 0 }, at: nil, options: .loops); tone.play() }
     /// Position inside the bar, 0 to 4, taken from the sound itself.
     func beatAt(_ bpm: Int) -> Double? { guard tone.isPlaying, let t = tone.lastRenderTime, let p = tone.playerTime(forNodeTime: t), p.sampleTime >= 0 else { return nil }; return (Double(p.sampleTime) / 44100 / (60 / Double(bpm))).truncatingRemainder(dividingBy: 4) }
     func alarm() {
         guard ready() else { return }
         let notes: [Double] = [880, 1108, 1318]
-        tone.stop()
+        shot += 1; tone.stop()
         tone.scheduleBuffer(buffer(1.2) { t in
             guard t < 0.75 else { return 0 }
             let hz: Double = notes[min(2, Int(t / 0.25))], fade: Double = 1 - (t / 0.25).truncatingRemainder(dividingBy: 1) * 0.7
@@ -184,13 +198,40 @@ struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
         tone.play()
     }
     /// A plucked string, to tune by ear.
-    func note(_ hz: Double) { guard ready() else { return }; stopTone(); tone.scheduleBuffer(buffer(2.5, loop: false) { t in
-        var v: Double = 0; for k in 1...5 { let n = Double(k); v += sin(2 * Double.pi * hz * n * t) / n }; let fade: Double = exp(-t * 1.4) * min(1, t / 0.005); return v * 0.25 * fade }); tone.play() }
-    func blip(_ hz: Double = 1200) { guard ready(), !tone.isPlaying else { return }; tone.scheduleBuffer(buffer(0.08, loop: false) { sin(2 * .pi * hz * $0) * 0.3 * max(0, 1 - $0 / 0.05) }) ; tone.play() }
-    func stopTone() { guard wired else { return }; tone.stop() }
+    func note(_ hz: Double) { guard ready() else { return }; stopTone(); once(buffer(2.5, loop: false) { t in
+        var v: Double = 0; for k in 1...5 { let n = Double(k); v += sin(2 * Double.pi * hz * n * t) / n }; let fade: Double = exp(-t * 1.4) * min(1, t / 0.005); return v * 0.25 * fade }) }
+    func blip(_ hz: Double = 1200) { guard ready(), !tone.isPlaying else { return }; once(buffer(0.08, loop: false) { sin(2 * .pi * hz * $0) * 0.3 * max(0, 1 - $0 / 0.05) }) }
+    /// A sound that ends by itself. The player has to be stopped afterwards: otherwise it counts as playing for ever, and the next short sound stays away.
+    private var shot = 0
+    private func once(_ b: AVAudioPCMBuffer) { shot += 1; let n = shot; tone.scheduleBuffer(b, at: nil, completionCallbackType: .dataPlayedBack) { _ in Task { @MainActor in if n == self.shot { self.tone.stop() } } }; tone.play() }
+    // ---- the stopwatch's sounds, each heard at an exact moment; on nodes of their own, so a blip or an alarm does not move them
+    private let pace = AVAudioPlayerNode(), tock = AVAudioPlayerNode()
+    /// Seconds after zero, pitch and length of the last tones, for the tests, where nothing sounds.
+    private(set) var cue: [(Double, Double, Double)] = []
+    /// A moment on the clock of the sound hardware, so much earlier that it is heard in time.
+    private func moment(_ d: Date) -> AVAudioTime { AVAudioTime(hostTime: mach_absolute_time() + AVAudioTime.hostTime(forSeconds: max(0.005, d.timeIntervalSinceNow - AVAudioSession.sharedInstance().outputLatency))) }
+    /// Short tones in one piece, so the distances between them are exact. Without `zero` at once; with it, tones that are already too late are left out instead of moving the others.
+    func pips(_ all: [(Double, Double, Double)], zero: Date? = nil) {
+        cue = all; guard ready() else { return }; let l = zero.map { z in all.filter { z.addingTimeInterval($0.0).timeIntervalSinceNow > 0.1 } } ?? all; guard let a = l.first, let z = l.last else { return }; pace.stop(); pace.volume = volume
+        let b = buffer(z.0 + z.2 + 0.05 - a.0, loop: false) { t in guard let p = l.last(where: { $0.0 - a.0 <= t }) else { return 0 }; let u = t - p.0 + a.0; return u < p.2 ? sin(2 * .pi * p.1 * u) * 0.5 * min(1, u / 0.003, (p.2 - u) / 0.01) : 0 }
+        pace.scheduleBuffer(b); pace.play(at: zero.map { moment($0.addingTimeInterval(a.0)) }); lead = a.0
+    }
+    private(set) var lead = 0.0                     // the first tone that was still in time, seconds after zero
+    /// A quiet tick every second, the first one at `first`.
+    func tick(from first: Date) { guard ready() else { return }; tock.stop(); tock.volume = volume; tock.scheduleBuffer(buffer(1) { $0 < 0.02 ? sin(2 * .pi * 2600 * $0) * exp(-$0 * 350) * 0.35 : 0 }, at: nil, options: .loops); tock.play(at: moment(first)) }
+    var ticking: Bool { out.isRunning && tock.isPlaying }
+    /// Seconds since the first tick, and since the zero of the tones, taken from the sound itself: to check how exact they are.
+    var tickedFor: Double? { Self.played(tock) }
+    var pacedFor: Double? { Self.played(pace).map { $0 + lead } }
+    private static func played(_ n: AVAudioPlayerNode) -> Double? { guard n.engine != nil, n.isPlaying, let t = n.lastRenderTime, t.isHostTimeValid, let p = n.playerTime(forNodeTime: t) else { return nil }; return Double(p.sampleTime) / p.sampleRate + AVAudioTime.seconds(forHostTime: mach_absolute_time()) - AVAudioTime.seconds(forHostTime: t.hostTime) }
+    func stopTicks() { if tock.engine != nil { tock.stop() } }
+    func stopPips() { if pace.engine != nil { pace.stop() } }
+    /// Sound can come at any time, also when the iPhone is locked: iOS lets the app live only while its sound engine runs.
+    func stayReady() { if !out.isRunning { _ = ready() } }
+    func stopTone() { guard wired else { return }; shot += 1; tone.stop() }
     func play(file u: URL, then: (() -> Void)? = nil) {
         guard ready(), let f = try? AVAudioFile(forReading: u), f.length > 0, let raw = AVAudioPCMBuffer(pcmFormat: f.processingFormat, frameCapacity: AVAudioFrameCount(f.length)), (try? f.read(into: raw)) != nil, let b = EggSpeaker.buffer(raw, drive: volume) else { then?(); return }
-        out.disconnectNodeOutput(tone); out.connect(tone, to: out.mainMixerNode, format: b.format); tone.stop()
+        out.disconnectNodeOutput(tone); out.connect(tone, to: out.mainMixerNode, format: b.format); shot += 1; tone.stop()
         tone.scheduleBuffer(b, at: nil, completionCallbackType: .dataPlayedBack) { _ in Task { @MainActor in self.out.disconnectNodeOutput(self.tone); self.out.connect(self.tone, to: self.out.mainMixerNode, format: self.fmt); then?() } }
         tone.play()
     }
@@ -216,9 +257,18 @@ struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
         hiss = n; out.attach(n); out.connect(n, to: bed, format: fmt)
     }
     func stopBed() { bedKind = -1; if let h = hiss { out.disconnectNodeOutput(h); out.detach(h); hiss = nil } }
+    // ---- the other voice in a call, already as the egg's speaker sounds
+    private var radio: AVAudioSourceNode?
+    /// `fill` runs on the sound thread. Called again it only makes sure that the sound still runs: iOS stops it when the microphone opens or closes.
+    func startVoice(_ fill: @escaping (UnsafeMutablePointer<Float>, Int) -> Void) {
+        if radio != nil, out.isRunning || listening { return }; guard !Egg.testing, let f = AVAudioFormat(standardFormatWithSampleRate: FunkCoder.rate, channels: 1) else { return }; let old = radio
+        let n = old ?? AVAudioSourceNode(format: f) { _, _, count, list in fill(UnsafeMutableAudioBufferListPointer(list)[0].mData!.assumingMemoryBound(to: Float.self), Int(count)); return noErr }
+        radio = n; if old == nil { out.attach(n); out.connect(n, to: out.mainMixerNode, format: f); n.volume = volume }; _ = ready()
+    }
+    func stopVoice() { if let n = radio { radio = nil; out.disconnectNodeOutput(n); out.detach(n) } }
     /// Everything the loudspeaker does ends when the microphone opens.
-    func hush() { stopTalk(); stopTone(); if playing { pause() }; stopBed() }
-    var loud: Bool { speaking || playing || bedKind >= 0 || (wired && tone.isPlaying) }
+    func hush() { stopTalk(); stopTone(); stopTicks(); stopPips(); if playing { pause() }; stopBed() }
+    var loud: Bool { speaking || playing || bedKind >= 0 || radio != nil || (wired && tone.isPlaying) }
 }
 
 /// AVPlayer loads by itself and would ignore the egg's slow link. So it only talks to this small server on the phone,

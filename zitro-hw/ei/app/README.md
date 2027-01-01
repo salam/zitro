@@ -19,15 +19,17 @@ Schieber unten links: Mikrofon bleibt an. Nach einer Pause weckt der erste Druck
 Beim Zeichnen wechseln die Seitenknöpfe die Farbe.
 Aus dem Schwarz weckt jeder der drei Knöpfe; dieser Druck macht sonst nichts.
 
+**Zweimal kurz auf A** liest vor, was auf dem Bildschirm steht: lange Seiten fasst die KI in höchstens zwei Sätzen zusammen, kurze liest das Ei ohne KI. Aus dem Schwarz weckt der erste Klick, der zweite liest. Der einfache Klick wirkt darum 0,3 s später, ausser wo A Ton, Zeit oder ein Spiel steuert (Radio, Podcast, Stoppuhr, Verkäuferlis, Anruf …); dort gibt es keinen Doppelklick. Spricht das Ei, hält ein Klick auf A zuerst nur die Stimme an. 2FA-Codes und die drei Wörter eines Boards liest es nie vor. Der linke Knopf hat absichtlich keinen Doppelklick: Zweimal heisst dort «zurück, zurück», und jeder Schritt zurück würde sonst 0,3 s langsamer.
+
 Ansicht: «Vorne», «Hinten» oder «Am Hals». Auf dem Tisch dreht auch ein Finger neben dem Gehäuse. Am Hals sieht man das Ei von oben über einem Strickpulli, wie man es selbst trägt: Es steht auf dem Kopf, darum dreht sich das Bild. «Weiter» ist der Knopf, der dann rechts unten liegt, «zurück» der links unten, sprechen geht oben.
 
-Um das Ei herum: Netz wählen (Balken oben links), Originalgrösse, Daumen hoch oder runter, Tagebuch (mit CSV-Export), alle 88 Bilder der Studie.
+Um das Ei herum: Netz wählen (Balken oben links), Originalgrösse, Daumen hoch oder runter, Tagebuch (mit CSV-Export), alle Bilder der Studie.
 Zahnrad › «Daten holen und verbinden»: Importe, Preise, MATI-Board.
 
 ## Was echt ist
 
 - Wetter (Open-Meteo), Abfahrten und Verbindungen (transport.opendata.ch), Wikipedia, Websites, Wechselkurse (frankfurter.dev), Feiertage und Schulferien aller Kantone (openholidaysapi.org)
-- Fragen an die KI (Apple Intelligence oder eigener Schlüssel). Die letzten vier Fragen mit Antwort gehen als Zusammenhang mit, auch die zu Skizzen, Boards, Nachrichten und zum Bildschirm (dort mit dem Text, um den es ging, Bilder nicht nochmals). Bedingung: nie mehr als 90 Sekunden Pause zwischen dem Ende einer Antwort und der nächsten Frage; das Vorlesen zählt nicht zur Pause. Der Verlauf liegt nur im Arbeitsspeicher und wird beim Umschalten des Kinderschutzes gelöscht.
+- Fragen an die KI (Apple Intelligence oder eigener Schlüssel). Die letzten vier Fragen mit Antwort gehen als Zusammenhang mit, auch die zu Skizzen, Boards, Nachrichten und zum Bildschirm (dort mit dem Text, um den es ging, Bilder nicht nochmals). Bedingung: nie mehr als 90 Sekunden Pause zwischen dem Ende einer Antwort und der nächsten Frage; das Vorlesen zählt nicht zur Pause. Dieser Verlauf liegt nur im Arbeitsspeicher und wird beim Umschalten des Kinderschutzes gelöscht; länger behalten nur die «Gespräche», wenn sie eingeschaltet sind.
 - Tenor.news: sechs Ausgaben zum Lesen, dazu die Aufnahme (`…/api/audio.php`). Gibt es keine, liest das Ei selbst; mit Kinderfilter immer.
 - Podcasts (Apple-Verzeichnis, OPML), Radio (SRG, radio-browser.info), Hörbücher (LibriVox), Bücher (Gutenberg, EPUB, TXT)
 - Ladenpreise von FoodAlly (Migros, Coop, Lidl, Aldi, Denner), ohne Schlüssel, 100 Fragen am Tag und Adresse. Aktionen mit Schlüssel: im Zahnrad eintragen oder `FOODALLY_KEY=…` einfügen; er liegt im Schlüsselbund. Dazu Open Prices und Open Food Facts (ODbL).
@@ -35,7 +37,7 @@ Zahnrad › «Daten holen und verbinden»: Importe, Preise, MATI-Board.
 - MATI: Board anlegen, per QR-Code einladen, Notizen schreiben, ergänzen, abhaken, färben, verschieben, löschen und zurückholen, Skizzen anheften, Notizblock, Neues seit dem letzten Mal, Fragen zum Board. Live-Video geht nicht, nur Standbilder. MATI vergisst ein Board, wenn es niemand offen hat; das Ei behält eine Kopie.
 - Skizzen: Die KI sieht sie (Fragen dazu) und macht daraus Foto, Aquarell, Comic, Symbol, Knete oder Bauplan (`Sources/Atelier.swift`, OpenAI `images/edits`). Braucht den KI-Schlüssel und kostet pro Bild.
 - Kalender, Erinnerungen, Kontakte, Musik-App, Wecker (auch bei geschlossener App), Tickets
-- 2FA-Codes: hinter einer eigenen PIN (4 Ziffern, wird beim ersten Öffnen festgelegt). Die Liste zeigt nur Namen; antippen oder «Code für GitHub» zeigt einen Code. Sperrt sich beim Verlassen, beim dunklen Bildschirm und beim App-Wechsel; nach 5 falschen PINs Wartezeit. PIN vergessen heisst: Konten löschen und neu einrichten. Import: QR-Code (Kamera des iPhones oder Bild), `otpauth://`, Google Authenticator («Konten übertragen»), 2FAS und Aegis ohne Passwort. Authy hat keinen Export. Steam und Zähler-Codes (HOTP) gehen nicht.
+- 2FA-Codes: hinter einer eigenen PIN (4 Ziffern, wird beim ersten Öffnen festgelegt). Die Liste zeigt nur Namen; antippen oder «Code für GitHub» zeigt einen Code. Sperrt sich beim Verlassen, beim dunklen Bildschirm und beim App-Wechsel; nach 5 falschen PINs Wartezeit. PIN vergessen heisst: Konten löschen und neu einrichten; auch der Zahlungsschlüssel, das Postfach und die behaltenen Gespräche sind dann weg. Import: QR-Code (Kamera des iPhones oder Bild), `otpauth://`, Google Authenticator («Konten übertragen»), 2FAS und Aegis ohne Passwort. Authy hat keinen Export. Steam und Zähler-Codes (HOTP) gehen nicht.
 
 - Antennenstandorte des BAKOM (geo.admin.ch) für die Ortung
 
@@ -51,6 +53,8 @@ Englisch üben an der Theke, wie auf dem Stick ([docs/features/shop.md](../../..
 - Gehört wird mit der Spracherkennung von iOS auf Englisch, nur während einer Runde. Gemessen im Simulator mit Computerstimmen: 8 von 10 Bestellungen einer britischen Stimme richtig, keine von 3 einer deutschen. Mit Kindern nicht getestet.
 - iOS bringt nur eine britische Männerstimme mit. Für Frauen und Kinder spricht die irische oder australische, bis in den iOS-Einstellungen eine britische Frauenstimme geladen ist.
 
+Englisch ohne Geld bleibt der Normalfall. Am Anfang oder per Stimme wählbar: Deutsch (Brötli, Gipfeli, Rüebli) und Geld. «Mit Franken» zählt ganze Franken, «Mit Rappen» geht in 10-Rappen-Schritten bis 20 Franken. Beim Verkaufen gibt das Kind Rückgeld, beim Einkaufen legt es den Betrag hin. Stimmt er nicht, sagt das Ei, wie viel fehlt oder zu viel ist. Die Preise sind erfunden, Münzen und Noten selbst gezeichnet.
+
 ## Karte, Weltkugel und Planeten
 
 «Wo bin ich?» lässt sich in einem Zug zoomen: Strasse, Schweiz, Europa, Weltkugel, Mond, Sonnensystem, und dort in jeden Planeten hinein.
@@ -63,14 +67,76 @@ Englisch üben an der Theke, wie auf dem Stick ([docs/features/shop.md](../../..
 - **Quellen:** Natural Earth (gemeinfrei), NASA Blue Marble (gemeinfrei), Solar System Scope (CC BY 4.0, Nennung nötig, auch auf dem Gerät), siehe `Resources/atlas/SOURCES.txt`. `tools/atlas_data.py` baut alles neu. Umstrittene Gebiete innerhalb eines Landes bekommen wie auf dem Stick keinen Namen.
 - **Daten:** Jeder neue Ausschnitt der Strassenkarte ist eine Anfrage (30 bis 110 KB); der Server erlaubt 600 am Tag.
 
+## Wetter
+
+Elf Seiten: Übersicht, Tage, Regen, Wind, UV, Sonne und Mond, Wolken und Sicht, Luftdruck und Feuchte, Luft und Pollen, Messstation, Orte. Einen Tag antippen zeigt dessen Regen, Wind, UV, Sonne und Wolken.
+
+- **Fragen:** «Woher kommt der Wind?», «Regnet es morgen in Basel?», «Wann geht die Sonne unter?» beantwortet das Ei ohne KI. Anderes geht mit allen Werten an die KI.
+- **Orte:** «Füge Bern hinzu» oder «Neuer Ort» antippen; lange drücken löscht. Der zuletzt gewählte Ort bleibt.
+- **Gemessen oder berechnet:** Die Vorhersage rechnet Open-Meteo. Wind, Feuchte und Druck von jetzt kommen von der nächsten Station von MeteoSchweiz, wenn sie nah genug ist.
+- **Quellen (CC BY 4.0):** Open-Meteo (gratis nur nicht kommerziell), MeteoSchweiz, Copernicus CAMS.
+
+## Stoppuhr
+
+Klassisches Zifferblatt. Vorne: Start und Stopp, rechts: Runde oder auf null, links: zurück (die Uhr läuft weiter). Es zählt der Moment, in dem der Knopf hinuntergeht, beim Sprechen der erste Laut. Wischen: Runden (schnellste und langsamste markiert) und Ansagen.
+
+- **Nur mit Ohr und Stimme:** «Start», «Stopp», «Runde», «Zurücksetzen», «Zeit?», «In 3 Sekunden starten», «Ansage jede Minute», «Ticken an», «Welche Runde war die schnellste?». Ohne KI.
+- **Ansagen:** alle 10 s, 30 s, 1 oder 5 min, auch in anderen Programmen und bei dunklem Ei. Bei gesperrtem iPhone nicht geprüft.
+
+## Ausflug
+
+Fünf Sehenswürdigkeiten, die mit dem Auto bald erreichbar sind, mit Distanz und Fahrzeit, danach alle auf der Karte und einzeln mit Bild und Text. Neun Interessen lassen sich kombinieren, auch per Stimme («Zeig mir Burgen in der Nähe», «das zweite», «fahr mich hin»). Auf Wunsch sagt das Ei Neues einmal an; Zeit und Seite nennt es nur mit GPS. «≈» heisst geschätzt. «Hinfahren» braucht das iPhone.
+
+- **Quellen:** (auch hinter dem kleinen i im Bild) Wikipedia und Wikivoyage (CC BY-SA 4.0), Wikidata (CC0), Bilder von Wikimedia Commons mit Urheber und Lizenz, Fahrzeiten von Apple. Wikitravel sperrt Abfragen durch Programme.
+
+## Taxi und Boxen
+
+- **Taxi:** «Ruf ein Taxi» oder «Taxi in Bern» zeigt Firmen und Taxistände aus OpenStreetMap (ODbL). Knopf A öffnet die Telefon-App, iOS fragt vor dem Wählen nach. Gewählt werden nur gewöhnliche Nummern der Schweiz und der Nachbarländer. Viele Firmen fehlen im Verzeichnis. Die Adresse zum Vorlesen ist aus Funkzellen geschätzt. Das echte Ei hat nur Daten, keine Telefonie: Dort braucht es dafür einen anderen Weg.
+- **Boxen:** steuert Sonos-Boxen im gleichen WLAN ohne Konto: Lautstärke am Ring, Pause, Titel, Raum. Lauter geht es höchstens in Zehnerschritten. In der Sonos-App muss UPnP eingeschaltet sein; Sonos rät aus Sicherheitsgründen, es auszuschalten. Nur mit einer nachgebauten Box geprüft.
+
+## Gespräche
+
+Im Normalfall aus. Eingeschaltet bleiben Fragen und Antworten höchstens 30 Tage (500 Fragen) in einer geschützten Datei, hinter derselben PIN wie die Codes. Nach Tagen blättern, lesen, vorlesen, «Weiterreden». «Was hast du gestern gesagt?» sucht ohne KI; Denkfragen gehen mit den passenden Stellen an die KI. Nie behalten: Kinderschutz, Codes, PINs, Zahlungen, Bank, Boards, Chats, Mails, MCP-Dienste. Beim Ausschalten fragt das Ei, ob es löschen soll.
+
+## Anlässe
+
+Das Ei fragt, was dich interessiert, wann und wie weit weg, und zeigt dann, was läuft. Oder du fragst: «Gibt es am Wochenende etwas für Kinder?» In den Kalender kommt ein Anlass nur, wenn du es willst. Tickets kaufst du beim Verkäufer; das Ei speichert keine Karte. Ohne eigenen Eventfrog-Schlüssel kennt es vor allem Konzerte.
+
+- **Quellen:** PETZI (keine ausdrückliche Lizenz, nur Fakten), Kultur Dietikon, Konzerte Bern, Bewegungsmelder und bird's eye (OLE, CC BY-SA 4.0), St. Jakob über data.bs.ch (CC BY 4.0), OpenAgenda (Licence Ouverte 1.0), Postleitzahlen von swisstopo.
+
+## Mail
+
+Liest ein Postfach über IMAP (TLS, Port 993): Text, Bilder, PDF und Wallet-Tickets. Es sendet, löscht und markiert nichts. Adresse und App-Passwort kommen ins Zahnrad unter «Mail»; das Passwort liegt im Schlüsselbund, Mails nur im Arbeitsspeicher. Das Postfach öffnet sich erst mit der PIN der 2FA-Codes und schliesst sich beim Verlassen, beim dunklen Bildschirm und beim App-Wechsel. Bilder aus dem Netz lädt es nie, Links zeigen zuerst ihr Ziel. Die KI bekommt eine Mail nur bei Fragen dazu. Microsoft-Konten gehen nicht. «Geld und Codes sperren» sperrt auch Mail.
+
+## Chat
+
+Alle Chats in einer Liste, der neuste zuoberst, mit einem Zeichen je Dienst und einem Filter. Echt gehen Matrix (jeder Server mit Passwort-Anmeldung) und XMPP (Gespräche zu zweit; der Server braucht WebSocket und ein Archiv). Anmelden kannst du dich in den Einstellungen unter «Chat-Konten». Ohne Konto zeigt Chat erfundene Leute, überall mit DEMO angeschrieben; mit dem ersten Konto verschwinden sie. WhatsApp, Signal oder Telegram gehen nur über eine Brücke auf einem eigenen Matrix-Server, die du in den Einstellungen einmal bestätigst. Die Brücke liest alles mit, und WhatsApp und Telegram sperren Konten, die ihnen auffallen. Verschlüsselte Chats kann das Ei nicht lesen, und es schreibt dort nichts. «Übers iPhone» füllt die Nachrichten-App aus; Empfänger wählen und abschicken musst du dort. Gesendet wird nur mit dem grünen Feld, und der Entwurf nennt Dienst und Empfänger. «Schreib Nora auf Matrix …» wählt den Dienst, sonst gilt der Chat, in dem du zuletzt geschrieben hast. «Lies die neuen Nachrichten» liest alle Dienste vor. Das Ei liest nur mit, solange Chat offen ist. Nachrichten bleiben höchstens 30 Tage und 60 je Chat, Schlüssel nur im Schlüsselbund. «Anrufe und Chat sperren» sperrt alle Dienste. Eine eigene RCS-App erlaubt Apple nur in der EU, nicht in der Schweiz. Mit echten Konten noch nicht geprüft.
+
+**Plan für das echte Ei:** zuerst SMS über das Modem mit eigener Nummer (`AT+CMGS` und `AT+QCMGS` senden, `AT+CNMI` meldet neue), als weiterer `ChatCarrier` in `Sources/Chat.swift`. RCS kann das Modem laut Handbuch nicht selbst; es bräuchte ein eigenes Programm und die Zulassung durch den Anbieter.
+
+## Funkgerät
+
+Zwei iPhones mit dieser App sprechen im selben WLAN miteinander: halten zum Sprechen, loslassen zum Hören. Einmal koppeln: auf beiden «Anrufe», Name, «Koppeln», sechs Ziffern vergleichen. Die App muss auf beiden offen und das iPhone entsperrt sein, sonst klingelt nichts. Verschlüsselt, ohne Server, nichts wird aufgenommen. Gäste-WLANs trennen Geräte oft, dort geht es nicht. Das simulierte Netz bremst diese Anrufe nicht, nur «Kein Netz» sperrt sie. Ohne Kopplung gibt es den Testanruf mit dem eigenen Echo. Solange die App offen und jemand gekoppelt ist (oder gerade gekoppelt wird), können andere im WLAN sehen, dass hier ein Ei ist, und den Gerätenamen des iPhones; wen du gekoppelt hast, sehen sie nicht. Das echte Ei bräuchte über 4G einen Server, der Klingeln und verschlüsselte Sprache weiterreicht. Mit zwei echten iPhones noch nicht geprüft.
+
+## MCP
+
+Verbindet das Ei mit MCP-Diensten im Netz. Dienst per QR-Code oder Adresse in den App-Einstellungen unter «MCP-Dienste» hinzufügen (oder einen der vier Vorschläge nehmen), dann Werkzeuge, Inhalte und Vorlagen durchsehen, Felder einzeln ausfüllen und das Ergebnis lesen oder hören. Vor jedem Aufruf zeigt das Ei Dienst, Werkzeug und Angaben; nur bei vertrauten Diensten startet direkt, was laut Dienst nur liest. Löschendes fragt zweimal. Lokale Dienste (stdio) gehen nicht. «Nur ausgewählte Websites» im Kinderschutz sperrt MCP ganz. Die Anmeldung mit `web/mcp-client.json` geht erst, wenn die Datei unter zitro.spot/egg/ liegt; bis dahin muss der Login-Server das Ei selbst aufnehmen oder du trägst eine Client-ID ein. Testdienst: `tools/mcp_test_server.py`.
+
+## Bezahlen (Testversion)
+
+Zahlen mit PIN und ohne Telefon, nur im Testmodus von Stripe und mit erfundenen Angeboten: höchstens 50 Franken pro Kauf und 100 pro Tag. Es fliesst kein echtes Geld. Ablauf, Schutz und Einrichtung stehen in `docs/EGG_PAY.md`.
+
+## Symbole
+
+Statt Emojis zeichnet `Canvas.icon` eigene Bilder aus `Resources/icons` (Papierschnitt mit Gouache). Der Dateiname ist der Unicode-Wert, `icon-twins.json` nennt Varianten, die dasselbe Bild nutzen. Fehlt ein Bild, erscheint das Emoji. Einkauf und MATI tragen die Zeichen von foodally.org und mati.sala.ch.
+
 ## Was simuliert ist
 
-- **Ortung aus Funkzellen:** «Wo bin ich?», Wetter und Haltestellen nehmen ohne GPS den Ort aus Funkzellen. iOS zeigt Apps die echten Zellen nicht. Die App rechnet darum aus dem Ort des iPhones und den echten Antennen, was das Modem hören würde (`Sources/Cells.swift`), und schätzt daraus den Ort wie später ein Server. Der Kreis fasst den wahren Ort in etwa drei bis vier von fünf Fällen. Gerechnet, nicht gemessen: Mitte rund 100 m daneben in Zürich, 500 m in Aarau, 2 km in den Bergen. Die Karte zeigt das geschätzte Zentrum, den Kreis und die nächste Adresse («nahe …», sobald der Kreis grösser als 50 m ist). Die Karte zeichnet zitro.spot wie für das echte Gerät, im Stil der Landeskarte ([docs/EGG_LOCATION.md](../../../docs/EGG_LOCATION.md)); dafür braucht die App einen Schlüssel (`EGG_KEY=…` einfügen, er liegt im Schlüsselbund) und schickt den angezeigten Ort an zitro.spot, gespeichert wird er dort nicht. Ohne Schlüssel, im Ausland oder wenn der Server schweigt, springt Apples Karte ein. Die Adresse kommt von Apple. Der Server kann auch WLAN-Ortung, die iOS Apps nicht erlaubt. Ausserhalb der Schweiz ein 2-km-Raster. Für das echte Gerät braucht es ein Verzeichnis mit Zellnummern (zum Beispiel OpenCelliD), das BAKOM nennt keine.
+- **Ortung aus Funkzellen:** «Wo bin ich?», Wetter und Haltestellen nehmen ohne GPS den Ort aus Funkzellen. iOS zeigt Apps die echten Zellen nicht. Die App rechnet darum aus dem Ort des iPhones und den echten Antennen, was das Modem hören würde (`Sources/Cells.swift`), und schätzt daraus den Ort wie später ein Server. Der Kreis fasst den wahren Ort in etwa drei bis vier von fünf Fällen. Gerechnet, nicht gemessen: Mitte rund 100 m daneben in Zürich, 500 m in Aarau, 2 km in den Bergen. Die Karte zeigt das geschätzte Zentrum, den Kreis und die nächste Adresse («nahe …», sobald der Kreis grösser als 50 m ist). Kleine Punkte sind die Antennen, aus denen der Ort geschätzt ist, gelb die eigene Zelle, violett die Nachbarn; wer weiter weg steht, erscheint beim Herauszoomen. Die Karte zeichnet zitro.spot wie für das echte Gerät, im Stil der Landeskarte ([docs/EGG_LOCATION.md](../../../docs/EGG_LOCATION.md)); dafür braucht die App einen Schlüssel (`EGG_KEY=…` einfügen, er liegt im Schlüsselbund) und schickt den angezeigten Ort an zitro.spot, gespeichert wird er dort nicht. Ohne Schlüssel, im Ausland oder wenn der Server schweigt, springt Apples Karte ein. Die Adresse kommt von Apple. Der Server kann auch WLAN-Ortung, die iOS Apps nicht erlaubt. Ausserhalb der Schweiz ein 2-km-Raster. Für das echte Gerät braucht es ein Verzeichnis mit Zellnummern (zum Beispiel OpenCelliD), das BAKOM nennt keine.
 - **Netz:** 4G 80 KB/s und 75 ms, 4G schwach 15 KB/s und 350 ms (Studie). WLAN 400 KB/s ist eine Annahme. Alles teilt sich eine Leitung.
-- **Anrufe:** Testanruf mit dem eigenen Echo und der Verzögerung des Netzes.
 - **Akku:** ein Modell, keine Messung. **Vibration:** Anlauf und Auslauf nachgeahmt.
 - **Lautsprecher:** Sprache, Töne, Radio und Aufnahmen laufen durch ein Modell des vorgesehenen Lautsprechers (mono, 200 bis 5000 Hz, Resonanz 650 Hz, Begrenzung). Es folgt dem Datenblatt; Gehäuse, Tisch und Hand fehlen. Die Musik-App lässt sich nicht verändern. Schalter im Zahnrad.
-- **Taxi und Hotspot:** nur noch in der Studienliste. **MATI-Demo-Board:** als Demo markiert.
+- **Hotspot:** nur in der Studienliste, iOS lässt Apps ihn nicht einschalten. **MATI-Demo-Board:** als Demo markiert.
 - Banky hat keine öffentliche Schnittstelle; die App benutzt nur dessen Stichwortliste.
 
 ## Bauen und prüfen

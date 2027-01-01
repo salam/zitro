@@ -3,6 +3,7 @@ import MediaPlayer
 
 /// Podcast, audiobook and radio share the ring, the big button and the background.
 class Playing: App {
+    override var rush: Bool { true }
     override var fps: Double { 4 }
     override var awake: Bool { false }
     var title = "", sub = "", demoAt: (CGFloat, String)?
@@ -78,6 +79,7 @@ final class AudioBook: Playing {
 
 struct Station: Codable, Equatable { var name: String, sub: String, url: String, kbps: Int }
 final class Radio: App {
+    override var rush: Bool { true }
     private static let srg = [("Radio 1", "SRF", "drs1"), ("Radio 2", "SRF Kultur", "drs2"), ("Radio 3", "SRF", "drs3"), ("Radio 4", "SRF News", "drs4news"), ("Virus", "SRF", "drsvirus"), ("Swiss Pop", "RSP", "rsp"), ("Swiss Classic", "RSC", "rsc_de"), ("Swiss Jazz", "RSJ", "rsj")].map { Station(name: $0.0, sub: $0.1, url: "https://stream.srg-ssr.ch/m/\($0.2)/mp3_128", kbps: 128) }
     /// Stations found by voice, kept in front of the fixed ones.
     static var found: [Station] = Store.get("stations", []) { didSet { Store.set("stations", found) } }
@@ -119,6 +121,7 @@ final class Radio: App {
 
 /// Controls the phone's Music app, as the egg would over Bluetooth. No voice control, because of Spotify's rules.
 final class Remote: App {
+    override var rush: Bool { true }
     var demo = false; private var allowed = false; private var pl: MPMusicPlayerController { .systemMusicPlayer }
     override var fps: Double { 2 }
     override func open() { if demo || Egg.testing { return }; Task { allowed = await MPMediaLibrary.requestAuthorization() == .authorized; egg.dirty = true } }
@@ -140,6 +143,7 @@ final class Remote: App {
 final class Volume: App {
     var demo = false
     private var v: Float { demo ? 0.35 : egg.sound.volume }
+    override var gist: String? { "Lautstärke \(Int((v * 100).rounded()))." }
     override func draw(_ s: Canvas) {
         s.arc(211, 225, 495, C.dark, 26); s.arc(211, 225, 225 + 270 * CGFloat(v), C.acc, 26); s.text(233, 142, demo ? "Wohnzimmer" : "Ei", 30, C.sub, 400); s.text(233, 270, "\(Int((v * 100).rounded()))", 130); s.text(233, 322, "Lautstärke", 28, C.sub, 400)
         for (x, t, d) in [(110.0, "−", -0.05), (356.0, "+", 0.05)] { s.text(x, 268, t, 64, C.white, 400); s.hit(x, 250, 50) { [self] in egg.sound.volume += Float(d); egg.sound.blip(900) } }
@@ -153,6 +157,7 @@ final class Volume: App {
 }
 
 final class Noise: App {
+    override var rush: Bool { true }
     var kind = -1, until: Date?, mins: Int = Store.get("noiseMin", 30), demo = false
     override var fps: Double { 1 }
     override func open() { if !demo { kind = egg.sound.bedKind } }
@@ -170,6 +175,7 @@ final class Noise: App {
 }
 
 final class Metronome: App, Lit {
+    override var rush: Bool { true }
     var bpm: Int = Store.get("bpm", 96), on = false
     override var fps: Double { on ? 30 : 6 }
     override var awake: Bool { on }
@@ -208,6 +214,7 @@ final class Tuner: App {
 }
 
 final class Memo: App {
+    override var rush: Bool { true }
     struct Rec: Codable, Identifiable { var id = UUID(); var at = Date(); var secs: Double, text: String }
     static var dir: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
     var list: [Rec] = Store.get("memos", []), i = -1, demo = false, playing = false

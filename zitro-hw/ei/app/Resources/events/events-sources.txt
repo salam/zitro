@@ -1,0 +1,2 @@
+events-plz.csv: Amtliches Ortschaftenverzeichnis, swisstopo (open government data, the source must be named), reduced to postcode, place and
+coordinates with tools/events_places.py.

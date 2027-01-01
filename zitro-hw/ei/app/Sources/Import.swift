@@ -116,7 +116,7 @@ enum Statement {
         return try take(Data(contentsOf: u), u.deletingPathExtension().lastPathComponent)
     }
     static func take(_ d: Data, _ name: String) throws -> String {
-        if d.starts(with: Array("PK".utf8)) { guard let z = Zip(d) else { throw Bad("Das Archiv lässt sich nicht lesen.") }; if let p = z.files["pass.json"] { return try wallet(p) }; return try epub(z, name) }
+        if d.starts(with: Array("PK".utf8)) { guard let z = Zip(d) else { throw Bad("Das Archiv lässt sich nicht lesen.") }; if let p = z.files["pass.json"] { return try ticket(pass(p)) }; return try epub(z, name) }
         if d.starts(with: Array("%PDF".utf8)) { guard let p = PDFDocument(data: d) else { throw Bad("Das PDF lässt sich nicht lesen.") }
             for i in 0..<min(6, p.pageCount) { let g = p.page(at: i)!, b = g.bounds(for: .mediaBox).size, k = 2200 / max(b.width, b.height, 1); if let c = g.thumbnail(of: CGSize(width: b.width * k, height: b.height * k), for: .mediaBox).cgImage, let r = try codes(c, name) { return r } }; throw Bad("Im PDF ist kein Ticketcode. Bankauszüge bitte als camt.053, MT940 oder CSV.") }
         if let c = UIImage(data: d)?.cgImage { if let r = try codes(c, name) { return r }; throw Bad("Im Bild ist kein Code.") }
@@ -235,13 +235,14 @@ enum Statement {
         for (a, b) in [("&nbsp;", " "), ("&auml;", "ä"), ("&ouml;", "ö"), ("&uuml;", "ü"), ("&Auml;", "Ä"), ("&Ouml;", "Ö"), ("&Uuml;", "Ü"), ("&szlig;", "ß"), ("&quot;", "\""), ("&laquo;", "«"), ("&raquo;", "»"), ("&ndash;", "–"), ("&mdash;", "–"), ("&hellip;", "…"), ("&lt;", "<"), ("&gt;", ">"), ("&amp;", "&")] { t = t.replacingOccurrences(of: a, with: b) }
         return t.components(separatedBy: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }.joined(separator: "\n")
     }
-    private static func wallet(_ d: Data) throws -> String {
+    /// The ticket in a Wallet file, without keeping it.
+    static func pass(_ d: Data) throws -> Pass {
         guard let j = try JSONSerialization.jsonObject(with: d) as? [String: Any], let b = (j["barcodes"] as? [[String: Any]])?.first ?? j["barcode"] as? [String: Any], let m = b["message"] as? String, let f = b["format"] as? String else { throw Bad("Im Ticket ist kein Code.") }
         let kind = f.contains("Aztec") ? "aztec" : f.contains("PDF417") ? "pdf417" : f.contains("128") ? "code128" : "qr", raw = m.data(using: (b["messageEncoding"] as? String ?? "").contains("8859") ? .isoLatin1 : .utf8)
         var when = ""; if let r = j["relevantDate"] as? String, let t = ISO8601DateFormatter().date(from: r) { when = "\(dayText(t)), \(clockText(t))" }
-        return try ticket(Pass(title: j["description"] as? String ?? j["organizationName"] as? String ?? "Ticket", note: when, code: m, kind: kind, raw: raw))
+        return Pass(title: j["description"] as? String ?? j["organizationName"] as? String ?? "Ticket", note: when, code: m, kind: kind, raw: raw)
     }
-    private static func ticket(_ p: Pass) throws -> String {
+    static func ticket(_ p: Pass) throws -> String {
         // Only what a scanner reads back unchanged is accepted.
         guard let im = Ticket.picture(p), let back = scan(im).first, back.code == p.code || back.raw == p.raw else { throw Bad("Diesen Code kann das Ei nicht sicher zeigen.") }
         Store.set("passes", [p] + Store.get("passes", [Pass]())); return "Ticket «\(p.title)»"

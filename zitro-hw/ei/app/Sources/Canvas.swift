@@ -30,6 +30,12 @@ final class Canvas {
     private(set) var hits: [Hit] = [], marks: [(CGPath, Int)] = []
     /// What the picture says, in the order it was drawn: for reading aloud, asking and pinning.
     private(set) var said: [String] = []; var quiet = false
+    #if DEBUG
+    /// Where each text stands, so that a test can tap it by its words.
+    private(set) var spots: [(String, CGPoint)] = []
+    #endif
+    /// What of it is worth saying: words, times and amounts, but no single keys and signs.
+    var spoken: [String] { said.filter { $0.contains(where: \.isLetter) && ($0.count > 1) || $0.count > 2 && $0.contains(where: \.isNumber) } }
     private static var fonts: [String: UIFont] = [:]
 
     init() {
@@ -40,6 +46,9 @@ final class Canvas {
 
     func frame(_ draw: (Canvas) -> Void) {
         hits = []; marks = []; said = []; quiet = false
+        #if DEBUG
+        spots = []
+        #endif
         UIGraphicsPushContext(cg); cg.saveGState()
         fill(CGRect(x: 0, y: 0, width: 466, height: 466), C.black)
         draw(self)
@@ -116,6 +125,9 @@ final class Canvas {
     /// Text with its baseline at y. `fit`: greatest width; the text shrinks to 70 % at most and is then cut.
     func text(_ x: CGFloat, _ y: CGFloat, _ t: String, _ px: CGFloat, _ c: UIColor = C.white, _ w: CGFloat = 600, _ a: Anchor = .mid, fit: CGFloat? = nil, font custom: UIFont? = nil, edge: CGFloat = 0, rim: UIColor = C.ink) {
         if !quiet, custom == nil, !t.isEmpty { said.append(t) }
+        #if DEBUG
+        spots.append((t, CGPoint(x: a == .left ? x + 12 : a == .mid ? x : x - 12, y: y - px * 0.35)))
+        #endif
         var t = t, px = px, wd = custom.map { (t as NSString).size(withAttributes: [.font: $0]).width } ?? Self.width(t, px, w)
         if let fit, wd > fit {
             px *= max(0.7, fit / wd * 0.995); wd = Self.width(t, px, w)     // a hair smaller, or rounding would cut the text
@@ -134,6 +146,7 @@ final class Canvas {
     }()
     /// Emoji, drawn once and kept as a picture.
     func emo(_ x: CGFloat, _ y: CGFloat, _ e: String, _ px: CGFloat, dim: Bool = false) {
+        if let n = Self.icon(e) { pic(n, x, y, px * 1.08, dim: dim); return }
         let k = "\(e)\(px)"
         let im = Self.emojis[k] ?? {
             let t = NSAttributedString(string: e, attributes: [.font: UIFont(name: "AppleColorEmoji", size: px * 0.86) ?? .systemFont(ofSize: px * 0.86)]), z = t.size(), f = UIGraphicsImageRendererFormat(); f.scale = 1; f.opaque = false
@@ -142,6 +155,14 @@ final class Canvas {
         }()
         im.draw(at: CGPoint(x: x - im.size.width / 2, y: y - im.size.height / 2), blendMode: .normal, alpha: dim ? 0.35 : 1)
     }
+    /// Our own cut-paper picture for an emoji, or the icon of a service by its name, as in «app-mati», or a picture that no emoji has, as in «x-cave» (Resources/icons, named after its code points), also for its variants in skin tone and gender; nil: none drawn yet, and the emoji itself is shown.
+    static func icon(_ e: String) -> String? {
+        if let n = icons[e] { return n.isEmpty ? nil : n }; if e.hasPrefix("app-") || e.hasPrefix("x-") { icons[e] = e; return e }; let u = e.unicodeScalars.filter { $0.value != 0xFE0F }, plain = u.filter { !(0x1F3FB...0x1F3FF).contains($0.value) }
+        func name(_ l: some Sequence<Unicode.Scalar>) -> String { l.map { String($0.value, radix: 16) }.joined(separator: "-") }
+        let n = [name(u), twins[name(u)], name(plain), twins[name(plain)]].compactMap { $0 }.first { Bundle.main.url(forResource: $0, withExtension: "png") != nil } ?? ""; icons[e] = n; return n.isEmpty ? nil : n
+    }
+    private static var icons: [String: String] = [:]
+    private static let twins: [String: String] = Bundle.main.url(forResource: "icon-twins", withExtension: "json").flatMap { try? Data(contentsOf: $0) }.flatMap { try? JSONDecoder().decode([String: String].self, from: $0) } ?? [:]
     private static var pics: [String: UIImage] = [:]
     /// A picture of the app by its name, its longer side `px` wide, scaled once and kept.
     func pic(_ n: String, _ x: CGFloat, _ y: CGFloat, _ px: CGFloat, dim: Bool = false) {
@@ -168,6 +189,7 @@ final class Canvas {
     /// Centred paragraph in the circle; returns the baseline below the last line.
     @discardableResult func para(_ t: String, _ px: CGFloat, _ c: UIColor = C.white, _ w: CGFloat = 400, y: CGFloat, margin: CGFloat = 34, lh: CGFloat? = nil, until: CGFloat = 400) -> CGFloat {
         let lh = lh ?? px * 1.3, all = Self.wrap(t, px, w, y: y, margin: margin, lh: lh), shown = all.filter { $0.1 <= until }; var last = y
+        let n = said.count; defer { if said.count > n { said.replaceSubrange(n..., with: [t]) } }                 // whole, not line by line, for reading aloud
         for (i, l) in shown.enumerated() { text(233, l.1, i == shown.count - 1 && shown.count < all.count ? l.0 + " …" : l.0, px, c, w, fit: i == shown.count - 1 ? 440 : nil); last = l.1 }
         return last + lh
     }

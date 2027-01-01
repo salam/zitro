@@ -25,6 +25,12 @@ import XCTest
         }
         egg.home()
     }
+    /// Every page of the menu, as the wearer finds it.
+    func testMenu() throws {
+        guard let out = ProcessInfo.processInfo.environment["SHOTS"] else { throw XCTSkip("kein Ordner") }
+        Vault.folder = "test"; let b = UserDefaults(suiteName: "test")!; b.removePersistentDomain(forName: "test"); Store.box = b; Egg.testing = false; defer { Egg.testing = true }; let egg = Egg(); egg.menu()
+        for i in 0..<12 { guard let m = egg.top as? Launcher, i == 0 || m.page > 0 else { break }; egg.dirty = true; try UIImage(cgImage: egg.render()!).pngData()!.write(to: URL(fileURLWithPath: String(format: "%@/menu-%02d.png", out, i))); m.next() }
+    }
     /// The place from cell towers with live data, and the screens as the wearer sees them on the neck: one sheet each.
     func testPlaceAndNeck() async throws {
         guard let out = ProcessInfo.processInfo.environment["SHOTS"] else { throw XCTSkip("kein Ordner") }

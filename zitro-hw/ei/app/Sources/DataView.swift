@@ -19,6 +19,7 @@ struct DataView: View {
     @State private var word = ""
     @State private var name = Store.get("matiName", "")
     @State private var food = Secret.get("foodallyKey") ?? ""
+    @State private var frog = Secret.get("eventfrogKey") ?? ""
     @State private var clear = false
     var body: some View { Form {
         Section { Button { files = true } label: { Label("Datei holen", systemImage: "folder") }; PhotosPicker(selection: $photo, matching: .images) { Label("Bild mit Code holen", systemImage: "qrcode") }
@@ -32,6 +33,7 @@ struct DataView: View {
             Button("Verbinden") { let c = board.lowercased().trimmingCharacters(in: .whitespaces).split { " -/".contains($0) }.suffix(3).joined(separator: "-"); Mati.origin = url; Mati.me = name.trimmingCharacters(in: .whitespaces); if !word.isEmpty { Secret.set(Mati.key(c, url), word); word = "" }; MatiLive.shared?.stop(); MatiLive.shared = nil; Mati.go(c, egg); board = c; result = ""; egg.state += 1 }.disabled(board.isEmpty); if !Mati.join.isEmpty { if let u = URL(string: "\(Mati.origin)/r/\(Mati.join)") { ShareLink("Board teilen", item: u) }; Button("Board schliessen") { Mati.join = ""; _ = MatiLive.now(egg); board = ""; egg.state += 1 } }
             ForEach(Mati.boards.filter { $0.code != Mati.join || $0.origin != Mati.origin }, id: \.key) { b in Button(b.code) { board = b.code; url = b.origin; Mati.go(b.code, at: b.origin, egg); egg.state += 1 }.swipeActions { Button("Vergessen", role: .destructive) { Mati.forget(b.code, at: b.origin); egg.state += 1 } } }
         } header: { Text("MATI-Board") } footer: { Text("Drei Wörter eines Boards, oder oben dessen QR-Code scannen. Ein neues Board legst du auf dem Ei an. MATI vergisst ein Board, wenn es niemand offen hat; das Ei behält eine Kopie der Notizen.") }
+        Section { SecureField("Eventfrog-Schlüssel", text: $frog).onSubmit { Secret.set("eventfrogKey", frog.isEmpty ? nil : frog.trimmingCharacters(in: .whitespaces)); egg.state += 1 } } header: { Text("Anlässe") } footer: { Text("Ohne Schlüssel kennt das Ei vor allem Konzerte und Clubs. Mit einem eigenen, kostenlosen Schlüssel aus deinem Eventfrog-Konto kommen Anlässe aller Art dazu.") }
         Section("Bank") { LabeledContent("Buchungen", value: "\(Bank.tx.count)"); if !Bank.tx.isEmpty { Button("Buchungen löschen", role: .destructive) { clear = true } } }
     }.navigationTitle("Daten").navigationBarTitleDisplayMode(.inline)
         .fileImporter(isPresented: $files, allowedContentTypes: [.item], allowsMultipleSelection: true) { r in done { try r.get().map { try Importer.take($0) }.joined(separator: ", ") } }
@@ -53,7 +55,8 @@ struct People: UIViewControllerRepresentable {
 
 /// Reads QR codes with the camera of the iPhone; the egg has none. It stays open, so that several accounts go in one after the other.
 struct Scanner: View {
-    let changed: () -> Void
+    let changed: () -> Void, take: @MainActor (String) throws -> String
+    init(take: @escaping @MainActor (String) throws -> String = { try Importer.take(text: $0) }, changed: @escaping () -> Void) { self.take = take; self.changed = changed }
     @State private var on = false
     @State private var text = ""
     @State private var bad = false
@@ -62,7 +65,7 @@ struct Scanner: View {
         if DataScannerViewController.isSupported {
             Button { Task { if await AVCaptureDevice.requestAccess(for: .video) { text = ""; on = true } else { denied = true } } } label: { Label("QR-Code scannen", systemImage: "qrcode.viewfinder") }
                 .alert("Die Kamera ist gesperrt. Erlaube sie in den iOS-Einstellungen unter «Zitro Ei».", isPresented: $denied) { Button("OK") {} }
-                .sheet(isPresented: $on) { NavigationStack { Lens(failed: { text = "Die Kamera startet nicht. Nimm «Bild mit Code holen» oder tippe den Schlüssel ein."; bad = true }) { s in do { text = try Importer.take(text: s); bad = false } catch { text = error.localizedDescription; bad = true }; changed() }.ignoresSafeArea()
+                .sheet(isPresented: $on) { NavigationStack { Lens(failed: { text = "Die Kamera startet nicht. Nimm «Bild mit Code holen» oder tippe den Schlüssel ein."; bad = true }) { s in do { text = try take(s); bad = false } catch { text = error.localizedDescription; bad = true }; changed() }.ignoresSafeArea()
                     .overlay(alignment: .bottom) { Text(text.isEmpty ? "Halte die Kamera auf den QR-Code." : text).foregroundStyle(bad ? .red : .primary).padding().background(.regularMaterial, in: .capsule).padding(.bottom, 30) }
                     .navigationTitle("QR-Code").navigationBarTitleDisplayMode(.inline).toolbar { Button("Fertig") { on = false } } } }
         }

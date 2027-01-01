@@ -26,7 +26,9 @@ enum Codes {
 
     // ---- the PIN: four digits, its own, not the one of the child protection
     static var hasPin: Bool { Secret.get("codesPin") != nil }
-    static func setPin(_ p: String) -> Bool { guard isPin(p) else { return false }; Secret.set("codesPin", p); tries = 0; return Secret.get("codesPin") == p }
+    /// A mailbox without a PIN (from before it had one): whoever finds the egg could choose it and read the mails. So the first one takes the password of the mailbox, in the settings.
+    @MainActor static var mayChoose: Bool { hasPin || MailAccount.now == nil }
+    @MainActor static func setPin(_ p: String, mail: String? = nil) -> Bool { guard isPin(p), mayChoose || mail != nil && mail == Secret.get(MailAccount.key) else { return false }; Secret.set("codesPin", p); tries = 0; return Secret.get("codesPin") == p }
     static func isPin(_ p: String) -> Bool { p.count == 4 && p.allSatisfy { "0123456789".contains($0) } }
     private static var tries: Int { get { Store.get("codesTries", 0) } set { Store.set("codesTries", newValue) } }
     /// Seconds until the next try. After five wrong ones 30 s, then twice as long each time, up to an hour; closing the app does not help.
@@ -35,8 +37,8 @@ enum Codes {
         guard wait == 0, let k = Secret.get("codesPin") else { return false }; if p == k { tries = 0; return true }
         tries += 1; if tries >= 5 { Store.set("codesUntil", Date().addingTimeInterval(min(3600, 30 * pow(2, Double(min(tries, 20) - 5))))) }; return false
     }
-    /// The only way out when the PIN is forgotten: the accounts go with it.
-    static func reset() { all.forEach(remove); Secret.set("codesPin", nil); tries = 0; version += 1 }
+    /// The only way out when the PIN is forgotten: the accounts go with it, and the key for paying, the mailbox and the kept talks too, or a thief would simply choose a new PIN.
+    @MainActor static func reset() { all.forEach(remove); Pay.forget(); MailBox.remove(); TalkBook.wipe(); TalkBook.on = false; Secret.set("codesPin", nil); tries = 0; version += 1 }
 
     private static let letters = Array("ABCDEFGHIJKLMNOPQRSTUVWXYZ234567")
     static func base32(_ s: String) -> Data? {
@@ -69,8 +71,8 @@ enum Codes {
 final class Auth: App {
     private static let per = 4
     var demo = false
-    private(set) var page = 0, big: UUID?, unlocked = false, typed = "", wrong = false
-    private var first: String?, only: [UUID]?, seen = -1, rows: [Token] = []
+    private(set) var page = 0, big: UUID?, unlocked = false
+    private var only: [UUID]?, seen = -1, rows: [Token] = []
     override var fps: Double { 2 }
     private func load() { if seen != Codes.version { seen = Codes.version; rows = Codes.all; if !rows.contains(where: { $0.id == big }) { big = nil } } }
     private var shown: [Token] { rows.filter { only?.contains($0.id) ?? true } }
@@ -104,23 +106,10 @@ final class Auth: App {
     }
 
     // ---- PIN
-    private func pad(_ s: Canvas) {
-        let w: CGFloat = 360 / 11, wait = Codes.hasPin ? Codes.wait : 0
-        for (i, k) in ["⌫", "1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].enumerated() {
-            let a = CGFloat(i) * w, p = at(191, a), del = i == 0; s.sector(152, 231, a - w / 2, a + w / 2, del ? C.key : C.dark) { [weak self] in self?.type(k) }
-            if del { s.text(p.x, p.y + 11, k, 32, font: .systemFont(ofSize: 32)) } else { s.text(p.x, p.y + 15, k, 42, wait > 0 ? C.grey : C.white) }
-        }
-        s.text(233, 176, !Codes.hasPin ? first == nil ? "Neue PIN" : "Nochmals" : "PIN", 34, C.white, 500)
-        for i in 0..<4 { s.dot(233 + (CGFloat(i) - 1.5) * 42, 232, 12, i < typed.count ? C.white : C.key) }
-        s.text(233, 292, wait > 0 ? "Warte \(wait) s" : wrong ? Codes.hasPin ? "Falsche PIN" : "Nicht gleich" : !Codes.hasPin ? "4 Ziffern" : "", 26, wait > 0 || wrong ? C.red : C.sub, 400)
-    }
-    func type(_ k: String) {
-        guard !unlocked else { return }; if k == "⌫" { _ = typed.popLast(); return }
-        guard !Codes.hasPin || Codes.wait == 0, typed.count < 4 else { return }; typed += k; wrong = false; egg.motor.buzz([0.03]); guard typed.count == 4 else { return }; let p = typed; typed = ""
-        if Codes.hasPin { unlocked = Codes.opens(p); wrong = !unlocked } else if let f = first { first = nil; unlocked = f == p && Codes.setPin(p); wrong = !unlocked } else { first = p }
-        if wrong { egg.motor.buzz([0.2]) }
-    }
-    override func lock() { unlocked = false; typed = ""; first = nil; wrong = false; big = nil; only = nil; page = 0; egg.dirty = true }
+    private let pin = PinPad()
+    private func pad(_ s: Canvas) { s.text(233, 176, pin.title, 34, C.white, 500); pin.draw(s) { [weak self] in self?.type($0) } }
+    func type(_ k: String) { if !unlocked, pin.type(k, egg.motor) { unlocked = true } }
+    override func lock() { unlocked = false; pin.clear(); big = nil; only = nil; page = 0; egg.dirty = true }
     override func close() { lock() }
 
     private func step(_ d: Int) { guard !demo, unlocked, big == nil else { return }; load(); page = (page + d + pages) % pages }

@@ -31,6 +31,8 @@ class MatiApp: App { override func heard(_ t: String) { Mati.heard(t, egg) }; ov
 final class MatiBoard: MatiApp {
     private lazy var start = MatiStart(egg)
     private var none: Bool { !Mati.isDemo(egg) && Mati.join.isEmpty }
+    /// Never the three words: who hears them can join.
+    override var gist: String? { if Mati.isDemo(egg) { return "Ein Board zum Ausprobieren, mit \(Mati.who.count) Teilnehmern." }; guard let l = MatiLive.now(egg) else { return start.gist }; let p = l.peers.map(\.name).filter { $0 != Mati.me }; return (p.isEmpty ? "Du bist allein am Board." : "Am Board: \(p.joined(separator: ", ")).") + (l.ready ? " \(l.items.count) Dinge, \(l.new.count) neu." : "") }
     override func back() -> Bool { if Mati.demo, Mati.join.isEmpty, egg.openIsReal { Mati.demo = false; return true }; return false }
     override func more(_ i: Int?) -> More { none ? start.more(i) : Mati.isDemo(egg) ? More(title: "Demo") : MatiLiveBoard(egg).more(nil) }
     private func live(_ s: Canvas, _ l: MatiLive) {
@@ -74,6 +76,7 @@ final class MatiNote: MatiApp {
     let t: String, c: Int, spot: CGPoint?; init(_ e: Egg, _ t: String, at p: CGPoint? = nil) { self.t = t.prefix(1).uppercased() + t.dropFirst(); c = Mati.notes.count % 3; spot = p; super.init(e) }
     override func draw(_ s: Canvas) { Mati.postit(s, t, Mati.paper[c]); s.text(233, 344, "Ans Board heften?", 28, C.mati, 500); s.pill(233, 382, 110, 46, "Ja", C.green, 26) { [self] in press() }; s.tabs(next: false, back: .cancel) }
     override func press() { let e = egg, x = t, p = spot; e.leave(); Mati.pin(x, e, at: p) }
+    override var gist: String? { "\(t). Einmal drücken heftet es ans Board." }
     override func heard(_ t: String) { egg.leave(); egg.open(MatiNote(egg, t, at: spot)) }
 }
 /// Looks things up in Wikipedia, so that the card can always name its source.
@@ -84,6 +87,7 @@ final class MatiFind: MatiApp {
         fact = x; from = "Wikipedia: \(t)"; egg.motor.buzz([0.06]) } }
     override func draw(_ s: Canvas) { s.rect(76, 92, 390, 316, C.tile, 16); s.emo(116, 126, "🔎", 34); s.text(144, 137, fact.isEmpty ? "sucht …" : "Fund", 28, C.grey, 600, .left); let l = Canvas.wrap(fact.isEmpty ? q : fact, 26, y: 176, lh: 31, column: 286)
         for (i, x) in l.prefix(4).enumerated() { s.text(233, 176 + CGFloat(i) * 31, i == 3 && l.count > 4 ? x.0 + " …" : x.0, 26, C.ink, 500, fit: 296) }; s.text(233, 304, from.isEmpty ? "" : "Quelle: \(from)", 20, C.grey, 500, fit: 290); if !fact.isEmpty { s.text(233, 350, "Ans Board heften?", 28, C.mati, 500); s.pill(233, 386, 110, 44, "Ja", C.green, 26) { [self] in press() } }; s.tabs(next: false, back: .cancel) }
+    override var gist: String? { fact.isEmpty ? "Ich suche noch." : "\(fact). Quelle: \(from). Einmal drücken heftet es ans Board." }
     override func press() { if !fact.isEmpty { let e = egg, x = String(fact.prefix(110)) + " (\(from))"; e.leave(); Mati.pin(x, e) } }
 }
 final class MatiShare: MatiApp {
@@ -134,19 +138,24 @@ final class MatiZoom: MatiApp {
 final class Contacts: App {
     static let start = ["Papa", "Oma", "Mama", "Lea", "Götti"]
     var l: [String] = Store.get("people", Contacts.start), sel = 2; private var from = CGPoint.zero, base = 0
-    override func open() { sel = min(sel, l.count - 1) }
-    override func draw(_ s: Canvas) { s.text(233, 62, "Anrufen", 24, C.sub, 400); for (i, n) in l.enumerated() { let d = i - sel, y = 233 + CGFloat(d) * 60; guard abs(d) < 3 else { continue }; if d == 0 { s.rect(90, y - 28, 376, y + 28, C.acc, 28); s.text(233, y + 12, n, 34, C.ink, 500, fit: 260) } else { s.text(233, y + 10, n, 29, mix(C.black, C.white, abs(d) == 1 ? 0.75 : 0.4), 400, fit: 250) }; s.hit(CGRect(x: 90, y: y - 30, width: 286, height: 60), id: i) { [self] in if d == 0 { press() } else { sel = i } } }; s.tabs() }
+    /// A paired one stays in the ring, also when the settings no longer name them.
+    override func open() { l = Store.get("people", Contacts.start); for p in egg.funk.book.all where !l.contains(where: { $0.caseInsensitiveCompare(p.name) == .orderedSame }) { l.append(p.name) }; sel = max(0, min(sel, l.count - 1)) }
+    private func peer(_ i: Int) -> FunkPeer? { i >= 0 && i < l.count ? egg.funk.book.named(l[i]) : nil }
+    override var gist: String? { sel >= 0 && sel < l.count ? "\(l[sel]). \(peer(sel).map { egg.funk.here($0) ? "Ist da. Einmal drücken ruft an." : "Nicht im selben WLAN oder die App ist zu." } ?? "Noch nicht gekoppelt.")" : "Keine Kontakte." }
+    override func draw(_ s: Canvas) { let p = peer(sel); s.text(233, 62, egg.funk.book.all.isEmpty ? "Anrufen" : p.map { egg.funk.here($0) ? "ist da" : "nicht da" } ?? "nicht gekoppelt", 24, p.map(egg.funk.here) == true ? C.green : C.sub, p == nil ? 400 : 600); for (i, n) in l.enumerated() { let d = i - sel, y = 233 + CGFloat(d) * 60; guard abs(d) < 3 else { continue }; if d == 0 { s.rect(90, y - 28, 376, y + 28, C.acc, 28); s.text(233, y + 12, n, 34, C.ink, 500, fit: 260) } else { s.text(233, y + 10, n, 29, mix(C.black, C.white, abs(d) == 1 ? 0.75 : 0.4), 400, fit: 250) }; if let q = peer(i) { s.dot(d == 0 ? 108 : 78 + CGFloat(abs(d)) * 12, y, 6, egg.funk.here(q) ? C.green : C.grey) }; s.hit(CGRect(x: 90, y: y - 30, width: 286, height: 60), id: i) { [self] in if d == 0 { press() } else { sel = i } } }; s.tabs() }
     override func drag(_ d: Drag) -> Bool { switch d { case .began(let p): from = p; base = sel; case .moved(let p): let n = max(0, min(l.count - 1, base + Int(((from.y - p.y) / 45).rounded()))); if n != sel { sel = n; egg.motor.buzz([0.03]) }; case .ended(let p): if hypot(p.x - from.x, p.y - from.y) < 16 { egg.tap(p) } }; return true }
     override func drop() { sel = base }
-    override func more(_ i: Int?) -> More { let k = i ?? sel; guard k < l.count else { return More(common: false) }; return More(title: l[k], acts: [Act("📞", "Anrufen") { [self] in sel = k; press() }, Act("🔔", "Klingeln lassen") { [self] in sel = k; next() }, Act("⬆️", "Nach oben") { [self] in l.insert(l.remove(at: k), at: 0); sel = 0; Store.set("people", l) }], common: false) }
-    override func press() { if sel < l.count { egg.open(Call(egg, l[sel])) } }
-    /// Right button: lets someone ring, to try the other direction.
-    override func next() { let n = l[sel]; egg.note("\(n) ruft in 8 s an"); let e = egg; Task { try? await Task.sleep(for: .seconds(8)); if !(e.top is Call) { e.wake(); let c = Call(e, n); c.state = .incoming; e.open(c, id: "calls") } } }
+    override func more(_ i: Int?) -> More { let k = i ?? sel; guard k < l.count else { return More(common: false) }; let p = peer(k); return More(title: l[k], acts: [Act(p == nil ? "🔗" : "📞", p == nil ? "Koppeln" : "Anrufen") { [self] in sel = k; if p != nil { press() } else { egg.open(FunkPairing(egg, l[k]), id: "calls") } }, Act("🎙️", "Testanruf") { [self] in sel = k; egg.open(Call(egg, l[k]), id: "calls") }, Act("🔔", "Testklingeln") { [self] in sel = k; next() }] + (p.map { q in [Act("🗑️", "Entkoppeln") { [self] in egg.funk.book.remove(q); egg.note("\(q.name) kann nicht mehr anrufen") }] } ?? []) + [Act("⬆️", "Nach oben") { [self] in l.insert(l.remove(at: k), at: 0); sel = 0; Store.set("people", l) }], common: false) }
+    /// Only someone paired can really be called. For the others a page says so, and offers the test call.
+    override func press() { guard sel >= 0, sel < l.count else { return }; if let p = peer(sel) { if egg.net.mode == .off { egg.note("Kein Netz"); return }; egg.open(FunkCall(egg, egg.funk.call(p))) } else { egg.open(FunkStart(egg, l[sel])) } }
+    /// Right button: a test call the other way round, which says that it is one.
+    override func next() { let n = l[sel]; egg.note("Testanruf in 8 s"); let e = egg; Task { try? await Task.sleep(for: .seconds(8)); if !(e.top is Call), e.funk.talk == nil { e.wake(); let c = Call(e, n); c.state = .incoming; e.open(c, id: "calls") } } }
     override func heard(_ t: String) { let q = t.lowercased(); if let i = l.firstIndex(where: { q.contains($0.lowercased()) }) { sel = i; press() } else { egg.note("Kenne ich nicht") } }
 }
 
-/// The other person is an echo: you hear your own words, late by the delay of the way there and back.
+/// The test call, without anyone at the other end. The other person is an echo: you hear your own words, late by the delay of the way there and back.
 final class Call: App, Lit {
+    override var rush: Bool { true }
     enum State { case dialing, incoming, talk, add, board, end }
     let who: String; var state = State.dialing, began = Date(), spot: CGPoint?, note = "", pinned = 0, hears = false, demo = false; private var ring = Date.distantPast, sent = Date()
     init(_ e: Egg, _ w: String) { who = w; super.init(e) }
@@ -162,8 +171,8 @@ final class Call: App, Lit {
     override func draw(_ s: Canvas) {
         let live = egg.listening || demo
         switch state {
-        case .dialing: s.text(233, 215, who, 66, fit: 380); s.text(233, 262, "wird angerufen …", 30, C.sub, 400); s.tabs(next: false, menu: false, back: .cancel, a: false)
-        case .incoming: s.ring(1, C.green, inset: 4, width: 14); s.text(233, 130, "Anruf", 30, C.sub, 400); s.text(233, 230, who, 72, fit: 380); s.text(233, 300, "Knopf drücken", 30, C.white, 400); s.text(233, 338, "zum Annehmen", 30, C.white, 400); s.tabs(next: false, menu: false, back: .cancel)
+        case .dialing: s.text(233, 215, who, 66, fit: 380); s.text(233, 262, demo ? "wird angerufen …" : "Testanruf …", 30, C.sub, 400); s.tabs(next: false, menu: false, back: .cancel, a: false)
+        case .incoming: s.ring(1, C.green, inset: 4, width: 14); s.text(233, 130, demo ? "Anruf" : "Testanruf", 30, C.sub, 400); s.text(233, 230, who, 72, fit: 380); s.text(233, 300, "Knopf drücken", 30, C.white, 400); s.text(233, 338, "zum Annehmen", 30, C.white, 400); s.tabs(next: false, menu: false, back: .cancel)
         case .talk: s.ring(1, C.green, inset: 4, width: 6); s.text(233, 92, time, 28, C.sub, 400); s.text(233, 215, who, 66, fit: 380); s.text(233, 262, live ? "hört dich" : hears ? "spricht" : "Halten zum Sprechen", 30, live ? C.green : hears ? C.acc : C.sub, 500)
             if demo { for (i, h) in ([14, 30, 46, 62, 40, 54, 26, 38, 16] as [CGFloat]).enumerated() { let x = 233 + CGFloat(i - 4) * 18; s.rect(x - 5, 325 - h / 2, x + 5, 325 + h / 2, C.btn, 5) } } else if live || hears { egg.bars(s, 233, 325, live ? C.btn : C.acc) } else { s.text(233, 330, "Testanruf: du hörst dein Echo", 23, C.sub, 400) }; s.tabs(menu: false, back: .cancel, live: live)
         case .add: s.ring(1, C.green, inset: 4, width: 6); s.text(233, 82, "\(who)  \(time)", 28, C.green, 500, fit: 260); s.text(233, 138, "Board dazu?", 38); s.rect(66, 164, 400, 262, C.felt, 22); s.text(233, 206, Mati.code.joined(separator: " "), 32, C.mati); s.text(233, 242, "zuletzt benutzt", 25, C.sub, 400); s.hit(CGRect(x: 66, y: 164, width: 334, height: 98)) { [self] in state = .board; Task { try? await egg.net.pay(25_000) } }

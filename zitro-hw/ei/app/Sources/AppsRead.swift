@@ -39,6 +39,7 @@ class Scroller: App {
                       then: { [weak self] in guard let self else { return }; let more = a + 60 < self.lines.count; self.lit = -1; if more { self.y = CGFloat(a + 60) * self.lh; self.aloud() } else { self.ended() } })
     }
     override func press() { aloud() }
+    override func hush() { egg.sound.stopTalk(); lit = -1 }
     override func close() { egg.sound.stopTalk(); lit = -1 }
 }
 

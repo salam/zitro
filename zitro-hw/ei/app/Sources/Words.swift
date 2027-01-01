@@ -2,6 +2,8 @@ import Foundation
 
 /// Understands the few German phrases that need no AI: durations, times of day, sums.
 enum Words {
+    /// A length of time as one says it.
+    static func lasts(_ t: Double) -> String { let s = max(0, Int(t.rounded())), l = [(s / 3600, "Stunde", "Stunden"), (s / 60 % 60, "Minute", "Minuten"), (s >= 3600 ? 0 : s % 60, "Sekunde", "Sekunden")].filter { $0.0 > 0 }; return l.isEmpty ? "0 Sekunden" : l.map { $0.0 == 1 ? "eine \($0.1)" : "\($0.0) \($0.2)" }.joined(separator: " ") }
     static let small: [String: Double] = ["null": 0, "ein": 1, "eins": 1, "eine": 1, "einer": 1, "einem": 1, "einen": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6, "sieben": 7, "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12,
         "fünfzehn": 15, "zwanzig": 20, "dreissig": 30, "dreißig": 30, "vierzig": 40, "fünfundvierzig": 45, "fünfzig": 50, "sechzig": 60, "neunzig": 90]
     static func number(_ w: String) -> Double? { small[w] ?? Double(w.replacingOccurrences(of: ",", with: ".")) }

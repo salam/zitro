@@ -66,7 +66,7 @@ final class TenorWheel: App {
     }
     override func next() { if page + 1 < pages { page += 1; sel = 0 } else { turn(1) } }
     override func more(_ k: Int?) -> More {
-        let turned = Act("🌍", "Andere Ausgabe") { [self] in turn(1) }; guard let k, k < l.count else { return More(title: TenorFeed.name, acts: [Act("🔊", "Alles vorlesen") { [self] in sel = 0; page = 0; press() }, turned], common: false) }; let t = l[k]
+        let turned = Act("🌍", "Andere Ausgabe") { [self] in turn(1) }; guard let k, k < l.count else { return More(title: TenorFeed.name, acts: [Act("🔊", "Alles vorlesen") { [self] in sel = 0; page = 0; press() }, turned], text: l.map { "\($0.name): \($0.text)" }.joined(separator: "\n"), common: false) }; let t = l[k]
         return More(title: t.name, acts: [Act("📖", "Lesen") { [egg] in egg.open(TenorStory(egg, k)) }, Act("🔗", "Quelle") { [egg] in let a = TenorStory(egg, k); egg.open(a); a.source() }], text: t.text) }
     /// Another edition of Tenor.news.
     func turn(_ d: Int) { let n = TenorFeed.editions.count; TenorFeed.which = (TenorFeed.which + d + n) % n; page = 0; sel = 0; egg.note(TenorFeed.name); if !Egg.testing { load() } }
@@ -91,7 +91,7 @@ final class TenorStory: App {
         for (k, x) in all.dropFirst(page * per).prefix(per).enumerated() { let y = 128 + CGFloat(k) * 40, on = page * per + k == lit; if on { s.rect(48, y - 30, 418, y + 10, C.acc, 12) }; s.text(233, y, x.0, 30, on ? C.ink : C.white, 400) }; if page == pages - 1 { s.text(233, 128 + CGFloat(all.count - page * per) * 40 + 8, t.from, 24, C.acc, 500, fit: 280) }; s.tabs() }
     override func next() { hush(); if page + 1 < pages { page += 1 } else { i = (i + 1) % max(1, l.count); page = 0 } }
     override func swipe(_ dx: Int, _ dy: Int) { if dx + dy < 0 { next() } else { hush(); page = 0; i = (i + l.count - 1) % max(1, l.count) } }
-    private func hush() { egg.sound.stopTalk(); lit = -1 }
+    override func hush() { egg.sound.stopTalk(); lit = -1 }
     /// Reads this topic with the spoken line marked, then goes on with the next one.
     override func press() { if egg.sound.speaking { hush() } else { read() } }
     private func read() {
@@ -107,6 +107,7 @@ final class TenorStory: App {
 }
 /// The whole issue to listen to, also with a dark screen: the recording of Tenor.news, or, if there is none, the voice of the egg.
 final class TenorListen: App {
+    override var rush: Bool { true }
     enum Way { case look, tape, voice }
     var i = 0, on = true, way = Way.look; private var l: [Topic] { TenorFeed.shown(egg.guardian) }; private var job: Task<Void, Never>?, tapeStamp = ""
     override var fps: Double { way == .look ? 10 : 4 }

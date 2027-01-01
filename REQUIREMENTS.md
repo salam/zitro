@@ -104,6 +104,7 @@ Decided by Matthias on 2026-12-15. Pure logic in `button_scheme.h` (host tests: 
 - Infomaniak: `https://api.infomaniak.com/2/ai/{product}/openai/v1/chat/completions`, `max_tokens`
 - Custom: `{customUrl}/chat/completions`, `max_tokens`
 - Anthropic: Messages API, `x-api-key`, `anthropic-version: 2026-10-21`, `max_tokens` >= 2048 (thinking is always on), `output_config.effort: low`, no sampling parameters; server-side refusal fallback (`fallbacks: "default"` + beta header) on Opus 5.x / Sonnet 5.5 / Fable 5.x; `refusal` stop reason shows a friendly message
+- Answers are plain text without Markdown, symbols or emojis, but with real umlauts and accents ("Löwe", not "Loewe"): the fonts cover U+0020-U+05FF. The prompt asks for straight quotes and simple hyphens, because typographic ones lie outside that range
 - Responses are parsed with ArduinoJson (text blocks concatenated for Anthropic); the answer JSON may be wrapped in text or code fences
 - Errors: 401/403 "API key rejected", 429 "Too many requests", 402 or Zitro 429 "Zitro quota reached"
 - On screen, "API key rejected" adds the way to fix it: "KI-Schlüssel abgelehnt. B halten, dann Einstellungen." / "API key rejected. Hold B, then choose Settings." (2026-12-15; was "Triple-press the side button for settings.")

@@ -329,6 +329,9 @@ Decided by Matthias on 2026-12-15. Pure logic in `button_scheme.h` (host tests: 
 - Settings form with all configurable parameters
 - Real-time loading of current settings via `/settings` endpoint
 - Settings save via `/savesettings` endpoint
+  - Provider, keys and AI texts are checked before anything is stored: one refused field stores nothing and answers 400 `{"error":"provider|text|key","field":"<key>"}`. A value the flash didn't take answers 500 `{"error":"storage"}`. Never "OK" for a value that wasn't stored, and never the value itself in an answer or on serial
+  - The outcome shows in the page, below the save button (`showStatus`), never through `alert()` or `confirm()`: the sign-in window phones open for the "zitro" WiFi can swallow both. With a WiFi network stored, a "Restart now" button follows
+  - A stored key shows as a tick with its last 4 characters below its field
 - Settings are read from Preferences on use; only adding a WiFi network restarts the device
 - Validates input ranges against `settingsRegistry` (clamped to min/max, enum values checked)
 - Tabs: WiFi, AI (provider + keys + models), Settings; zitro.spot visual style (paper #f4efe6, ink #2b2721, citrus #f2b705), offline-safe fonts

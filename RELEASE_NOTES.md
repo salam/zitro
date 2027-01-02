@@ -1,5 +1,11 @@
 # Release Notes
 
+## Fri 1 Jan, 2027
+
+- **See that your settings are saved**: the setup page now tells you right below the button whether saving worked, also in the window your phone opens by itself.
+- **Your AI key, confirmed**: a green tick and the last 4 characters show which key is on your Zitro. If a key looks wrong, the page says so and names the field.
+- **Start asking right away**: tap "Restart now" after saving and Zitro leaves the setup page.
+
 ## Thu 31 Dec, 2026
 
 - **Install Zitro 1.5 is ready**: plug in your Plus2 or StickS3 and install again, with the Mac installer or on zitro.spot/install.html. You get the full spoken answers and the safer connection. Your WiFi and settings stay.

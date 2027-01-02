@@ -35,6 +35,7 @@ import MapKit
         Entry(id: "metronome", name: "Metronom", emoji: "🥁", group: "Werkzeug", words: ["metronom"]) { Metronome($0) },
         Entry(id: "tuner", name: "Stimmen", emoji: "🎸", group: "Werkzeug", words: ["stimmgerät", "gitarre"]) { Tuner($0) },
         Entry(id: "auth", name: "Codes", emoji: "🔑", group: "Werkzeug", words: ["codes", "code", "authenticator", "authy", "2fa", "zwei faktor"]) { Auth($0) },
+        Entry(id: "card", name: "Speicher", emoji: "🗂️", group: "Werkzeug", words: ["speicherkarte", "speicher", "microsd", "sd karte"]) { CardApp($0) },
         Entry(id: "ticket", name: "Tickets", emoji: "🎟️", group: "Unterwegs", words: ["tickets", "ticket", "billett"]) { Ticket($0) },
         Entry(id: "departures", name: "Abfahrt", emoji: "🚉", group: "Unterwegs", words: ["abfahrten", "abfahrt", "zug", "tram", "bus", "bahnhof"]) { Departures($0) },
         Entry(id: "directions", name: "Weg", emoji: "🧭", group: "Unterwegs", words: ["weg", "wegweiser", "navigation"]) { Directions($0) },

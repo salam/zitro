@@ -67,7 +67,7 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
 
 @MainActor final class Egg: ObservableObject {
     static var testing = false
-    let net = Net(), motor = Motor(), place = Place(), clock = Clock(), diary = Diary(), canvas = Canvas()
+    let net = Net(), card = Card(), motor = Motor(), place = Place(), clock = Clock(), diary = Diary(), canvas = Canvas()
     private(set) lazy var sound = Sound(self)
     private(set) lazy var watch = Watch(self)       // the stopwatch runs on, whatever is open
     lazy var funk = Funk(self)                      // the walkie-talkie: can ring, whatever is open
@@ -90,7 +90,7 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
     private var touched = Date(), sleptAt = Date(), drawn = Date.distantPast, message = "", messageUntil = Date.distantPast, dues = Date.distantPast
     private var aTimer: Task<Void, Never>?, bTimer: Task<Void, Never>?, cTimer: Task<Void, Never>?, click: (App, Task<Void, Never>)?, twice = false, heardTask: Task<Void, Never>?, swallow = false
 
-    init() { EggSpeaker.on = Store.get("eggSpeaker", true); stack = [Home(self)]; place.net = net; TalkBook.prune() }
+    init() { EggSpeaker.on = Store.get("eggSpeaker", true); stack = [Home(self)]; place.net = net; card.net = net; TalkBook.prune() }
     /// Hanging on the neck: the wearer sees the case upside down, so the picture turns round, and the marks move to where the buttons are now.
     var worn: Bool { get { canvas.worn } set { if newValue != worn { canvas.worn = newValue; dirty = true } } }
 
@@ -193,13 +193,16 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
 
     // ---- battery: a model, not a measurement
     private(set) var charge: Double = Store.get("mAh", 480), draw = 0.0, last = Date()
-    var charging = false
+    var charging = false { didSet { dirty = true; state += 1 } }
     private func battery() {
         let dt = min(5, -last.timeIntervalSinceNow); last = Date()
-        draw = (asleep ? 2 : 75) + (net.mode == .off || asleep ? 0 : net.mode == .wifi ? 25 : 20) + (net.busy ? (net.mode == .wifi ? 100 : 260) : 0) + (sound.loud ? 40 + 120 * Double(sound.volume) : 0) + (motor.until > Date() ? 80 : 0) + (lamp != nil ? 25 : 0)
-        charge = min(480, max(1, charge + (charging ? 240 : -draw) * dt / 3600)); if Int(last.timeIntervalSince1970) % 20 == 0 { Store.set("mAh", charge) }
+        draw = (asleep ? 2 : 75) + (net.mode == .off || asleep ? 0 : net.mode == .wifi ? 25 : 20) + (net.busy ? (net.mode == .wifi ? 100 : 260) : 0) + card.draw + (sound.loud ? 40 + 120 * Double(sound.volume) : 0) + (motor.until > Date() ? 80 : 0) + (lamp != nil ? 25 : 0)
+        charge = min(480, max(0, charge + (charging ? 240 : -draw) * dt / 3600)); if Int(last.timeIntervalSince1970) % 20 == 0 { Store.set("mAh", charge) }
     }
-    func fillUp() { charge = 480; Store.set("mAh", charge); state += 1 }
+    /// Set by hand on the phone around the egg, to see how it behaves with little charge.
+    func fill(_ percent: Double) { charge = 480 * max(0, min(100, percent)) / 100; Store.set("mAh", charge); dirty = true; state += 1 }
+    /// Hours until empty (or full) if everything went on as in this moment.
+    var hours: Double? { let i = charging ? 240 : draw; return i > 0 ? (charging ? 480 - charge : charge) / i : nil }
     var percent: Int { Int((charge / 480 * 100).rounded()) }
 
     // ---- the three buttons and the slide

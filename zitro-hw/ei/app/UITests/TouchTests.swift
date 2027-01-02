@@ -17,6 +17,14 @@ import XCTest
         a.terminate(); a.launchArguments = ["-real", "YES", "-app", "food"]; a.launch(); now("FoodList", "Einkaufen")
         right.tap(); now("FoodBasket", "rechts klicken"); left.tap(); now("FoodList", "zurück"); at(a, 0, -18).tap(); now("FoodAdd", "Knopf A"); at(a, 0, 18).tap(); now("FoodUsual", "Glas oben"); shot("4-glas")
     }
+    /// The battery above the egg can be set by hand, and the card pulled in the settings.
+    func testBatteryAndCard() {
+        let a = XCUIApplication(); a.launchArguments = ["-real", "YES", "-app", "card"]; a.launch(); allow()
+        func battery(_ n: Int) -> XCUIElement { a.buttons["Akku \(n) Prozent"] }; let any = a.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Akku '")).firstMatch
+        XCTAssertTrue(any.waitForExistence(timeout: 5)); any.tap(); XCTAssertTrue(a.buttons["10 %"].waitForExistence(timeout: 4)); a.buttons["10 %"].tap(); shot("5-akku"); a.switches["Am Kabel"].switches.firstMatch.tap(); XCTAssertTrue(a.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS '240 mA' OR value CONTAINS '240 mA'")).firstMatch.waitForExistence(timeout: 3), "lädt nicht"); shot("5-akku-kabel"); a.switches["Am Kabel"].switches.firstMatch.tap()
+        at(a, 0, -40).tap(); XCTAssertTrue(battery(10).waitForExistence(timeout: 4)); shot("5-akku-zehn"); battery(10).tap(); a.buttons["100 %"].tap(); at(a, 0, -40).tap(); XCTAssertTrue(battery(100).waitForExistence(timeout: 4))
+        a.buttons["Einstellungen"].firstMatch.tap(); let s = a.switches["Karte eingesteckt"]; for _ in 0..<4 where !s.isHittable { a.swipeUp(velocity: .slow) }; shot("6-karte"); s.switches.firstMatch.tap(); XCTAssertEqual(s.value as? String, "0"); s.switches.firstMatch.tap(); XCTAssertEqual(s.value as? String, "1")
+    }
     /// A real finger that stays on the glass opens the wheel; a tap on its middle closes it.
     func testLongTouchOnTheGlass() {
         let a = XCUIApplication(); a.launchArguments = ["-real", "YES", "-app", "calc"]; a.launch(); allow(); let e = a.descendants(matching: .any)["egg"]

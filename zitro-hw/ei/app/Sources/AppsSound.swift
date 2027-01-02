@@ -215,8 +215,9 @@ final class Tuner: App {
 
 final class Memo: App {
     override var rush: Bool { true }
-    struct Rec: Codable, Identifiable { var id = UUID(); var at = Date(); var secs: Double, text: String }
+    struct Rec: Codable, Identifiable { var id = UUID(); var at = Date(); var secs: Double, text: String; var mute: Bool? }        // mute: no card was in, only the words are kept
     static var dir: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
+    static func url(_ id: UUID) -> URL { dir.appendingPathComponent("\(id).caf") }
     var list: [Rec] = Store.get("memos", []), i = -1, demo = false, playing = false
     override var ownMic: Bool { true }
     override var fps: Double { egg.listening ? 15 : 4 }
@@ -228,14 +229,16 @@ final class Memo: App {
         }
         guard i >= 0, i < list.count else { s.emo(233, 130, "🎤", 66); s.para(list.isEmpty ? "Halten und sprechen. Loslassen beendet die Aufnahme." : "Halten für ein neues Memo.", 32, C.white, y: 214); if !list.isEmpty { s.text(233, 346, "\(list.count) gespeichert", 26, C.sub, 400) }; s.tabs(next: !list.isEmpty); return }
         let r = list[i]; s.text(233, 92, "\(dayText(r.at)), \(clockText(r.at))", 25, C.acc, 500); s.para(r.text.isEmpty ? "Ohne Text" : r.text, 30, r.text.isEmpty ? C.sub : C.white, y: 140, until: 270); s.pause(180, 338, playing, r: 34); s.hit(180, 338, 44) { [self] in press() }
-        s.pill(300, 338, 130, 50, "Löschen", C.dark, 24) { [self] in try? FileManager.default.removeItem(at: Self.dir.appendingPathComponent("\(r.id).caf")); list.remove(at: i); Store.set("memos", list); i = min(i, list.count - 1) }; s.tabs()
+        s.pill(300, 338, 130, 50, "Löschen", C.dark, 24) { [self] in guard egg.card.inside || r.mute == true else { egg.note(CardError.out.localizedDescription); return }; try? FileManager.default.removeItem(at: Self.url(r.id)); list.remove(at: i); Store.set("memos", list); i = min(i, list.count - 1) }; s.tabs()
     }
     override func micUp() {
         let secs = -egg.sound.began.timeIntervalSinceNow; let id = UUID(); guard egg.sound.taken else { egg.note(egg.sound.problem ?? "Zu kurz"); return }
-        try? FileManager.default.copyItem(at: egg.sound.clip, to: Self.dir.appendingPathComponent("\(id).caf")); list.insert(Rec(id: id, secs: secs, text: ""), at: 0); i = 0; Store.set("memos", list)
+        // the egg writes while it records (32 KB/s), so nothing is left to wait for at the end
+        let kept = egg.card.inside && (try? FileManager.default.copyItem(at: egg.sound.clip, to: Self.url(id))) != nil; if !kept { egg.note("Ohne Karte nur als Text") }
+        list.insert(Rec(id: id, secs: secs, text: "", mute: kept ? nil : true), at: 0); i = 0; Store.set("memos", list)
         run { [self] in let t = try await egg.sound.understood(); if let k = list.firstIndex(where: { $0.id == id }) { list[k].text = t; Store.set("memos", list) } }
     }
-    override func press() { if i < 0 { i = list.isEmpty ? -1 : 0; return }; if playing { egg.sound.stopTone(); playing = false } else if i < list.count { playing = true; egg.sound.play(file: Self.dir.appendingPathComponent("\(list[i].id).caf")) { [weak self] in self?.playing = false; self?.egg.dirty = true } } }
+    override func press() { if i < 0 { i = list.isEmpty ? -1 : 0; return }; if playing { egg.sound.stopTone(); playing = false } else if i < list.count { guard list[i].mute != true else { egg.note("Nur der Text ist da"); return }; guard egg.card.inside else { egg.note(CardError.out.localizedDescription); return }; playing = true; egg.sound.play(file: Self.url(list[i].id)) { [weak self] in self?.playing = false; self?.egg.dirty = true } } }
     override func more(_ k: Int?) -> More { guard i >= 0, i < list.count else { return More(title: "Memo", acts: (list.isEmpty ? [] : [Act("▶️", "Letztes Memo") { [self] in i = 0; if !playing { press() } }]) + [Act("✏️", "Skizze") { [egg] in egg.open("sketch") }, Act("✅", "Aufgaben") { [egg] in egg.open("tasks") }], common: false) }; let r = list[i]; return More(title: dayText(r.at), acts: [Act("▶️", "Abspielen") { [self] in if !playing { press() } }], text: r.text, common: !r.text.isEmpty) }
     override func next() { playing = false; egg.sound.stopTone(); if !list.isEmpty { i = (i + 1) % list.count } }
 }

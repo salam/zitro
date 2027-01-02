@@ -8,6 +8,7 @@ struct Cab: Codable, Equatable {
     /// Only for people with a disability: never offered as the next best taxi.
     var care: Bool?
     var place: CLLocation { CLLocation(latitude: lat, longitude: lon) }
+    var id: String { "\(name) \(lat) \(lon)" }
 }
 
 /// Reads the register. Everybody can write there, so names are only text and numbers have to prove that they are numbers.
@@ -72,11 +73,13 @@ final class Taxi: App {
     /// `odd`: with a number that is shown but never dialled.
     private(set) var call: [Cab] = [], odd: [Cab] = [], stands: [Cab] = []
     var page = Page.call, sheet = 0, pick: Cab?, spot: Weather.Spot?, street = "", town = "", me: CLLocation?, rough = 0.0, seen = Date(), at: Date?, busy = false, trouble = "", demo = false
-    private var turn = 0, started = false; private(set) lazy var zoom = Zoom(egg)
+    private var turn = 0, started = false; var zoom: Zoom { map.zoom }
+    private lazy var map: MapView = { let m = MapView(egg); m.onPin = { [unowned self] id in pick = all.first { $0.id == id }; return false }; m.onField = { [unowned self] _ in if pick != nil { page = .call } }; return m }()
+    override var mapView: MapView? { page == .map && me != nil ? map : nil }
     private var all: [Cab] { call + odd + stands }
     private func can(_ c: Cab) -> Bool { demo ? c.phone != nil : Cabs.link(c.phone) != nil }
     private var shown: Cab? { pick ?? call.first { $0.care != true } }
-    override var fps: Double { page == .map && zoom.moving ? 30 : busy || zoom.loading ? 6 : 2 }
+    override var fps: Double { busy ? 6 : 2 }
 
     // ---- what was said
     private static let word = /\b(taxis?|taxist(and|ände|änden|ands)|taxizentralen?|taxinummern?|taxiruf|taxifahrt)\b/
@@ -163,15 +166,15 @@ final class Taxi: App {
         if let f = stands.first { page = .map; aim(f) } else if !all.isEmpty { page = .list; sheet = 0 } else { load(fresh: true) }
     }
     override func next() {
-        switch page { case .call: guard !all.isEmpty else { return }; page = .list; sheet = 0; case .list: if (sheet + 1) * 4 < all.count { sheet += 1 } else { page = .map; aim(pick ?? stands.first ?? call.first) }; case .map: page = .call; pick = nil }
+        switch page { case .call: guard !all.isEmpty else { return }; page = .list; sheet = 0; case .list: if (sheet + 1) * 4 < all.count { sheet += 1 } else { page = .map; aim(pick ?? stands.first ?? call.first) }; case .map: fill(); map.next(); pick = all.first { $0.id == map.pick } }
     }
-    override func back() -> Bool { switch page { case .map: page = .list; sheet = 0; return true; case .list: if sheet > 0 { sheet -= 1 } else { page = .call; pick = nil }; return true; case .call: if pick != nil { pick = nil; page = .list; return true }; return false } }
+    override func back() -> Bool { switch page { case .map: if map.home() { return true }; page = .list; sheet = 0; return true; case .list: if sheet > 0 { sheet -= 1 } else { page = .call; pick = nil }; return true; case .call: if pick != nil { pick = nil; page = .list; return true }; return false } }
     override func swipe(_ dx: Int, _ dy: Int) { if dx + dy < 0 { next() } else if page != .call { _ = back() } }
     override func more(_ i: Int?) -> More {
         let c = i.flatMap { $0 < all.count ? all[$0] : nil } ?? shown; var a: [Act] = []
         if let c, can(c) { a.append(Act("📞", "Anrufen") { [self] in dial(c) }) }; if let c { a.append(Act("🗺️", "Auf der Karte") { [self] in page = .map; aim(c) }) }
         a.append(Act("🔄", "Neu suchen") { [self] in load(fresh: true) }); if spot != nil { a.append(Act("📍", "Bei mir") { [self] in spot = nil; page = .call; load() }) }
-        return More(title: c?.name ?? "Taxi", acts: a, text: gist)
+        if mapView != nil { a += map.acts }; return More(title: c?.name ?? "Taxi", acts: a, text: gist)
     }
     override var gist: String? {
         if busy { return "Ich suche Taxis." }; if !trouble.isEmpty { return trouble }; let here = spot != nil || whole.isEmpty ? "" : !Self.old(seen).isEmpty ? " Ich weiss nicht, wo du jetzt bist. Zuletzt, \(Self.old(seen)), warst du etwa hier: \(whole)." : sure ? " Du bist hier: \(whole)." : " Du bist ungefähr hier: \(whole). Schau auf ein Strassenschild, bevor du die Adresse sagst."
@@ -214,39 +217,13 @@ final class Taxi: App {
         credit(s, 412)
     }
 
-    // ---- the map: the same one as in «Ort»
-    private var from = CGPoint.zero, last = CGPoint.zero, slid = false, apart = 1.0
-    private func aim(_ c: Cab?) {
-        guard let me else { return }; pick = c; let p = me.coordinate; guard let c else { zoom.goHome(Zoom.Cam(lat: p.latitude, lon: p.longitude, z: Zoom.level(4)), fly: false); return }
-        let m = max(0.9, c.place.distance(from: me) / 175); zoom.goHome(Zoom.Cam(lat: (p.latitude + c.lat) / 2 + 40 * m / Gaze.earth * 180 / .pi * (egg.worn ? 1 : -1), lon: (p.longitude + c.lon) / 2, z: Zoom.level(m)), fly: false)
+    // ---- the map
+    private func fill() {
+        map.hint = all.isEmpty ? trouble.isEmpty ? "Taxis suchen …" : "Nichts gefunden" : "Tippe auf ein Taxi"; map.note = demo ? "Beispiel" : "© OpenStreetMap"; map.noteColor = demo ? C.acc : C.sub
+        map.show(all.map { c in Pin(id: c.id, lat: c.lat, lon: c.lon, emoji: can(c) ? "📞" : "🚕", name: c.name, line: off(c) + (can(c) ? ", Nummer" : ""), color: can(c) ? C.green : C.key) }, me: spot == nil ? me?.coordinate : nil, rough: rough, focus: me?.coordinate)
     }
-    override func tick() { if page == .map { let m = zoom.moving; zoom.step(); if m { egg.dirty = true } } }
-    private func chart(_ s: Canvas) {
-        let top: CGFloat = egg.worn ? 60 : 318; zoom.draw(s, taken: [CGRect(x: 75, y: top, width: 316, height: 84)]); let g = zoom.gaze
-        if let me, let o = g.screen(me.coordinate.latitude, me.coordinate.longitude), spot == nil { let r = rough / g.metres; if r > 15, r < 900 { s.dot(o, r, C.btn.withAlphaComponent(0.20)); s.arc(r, 0, 360, C.btn, 3, centre: o) }; s.dot(o, 13, C.white); s.dot(o, 9, C.btn) }
-        for (i, c) in all.enumerated().reversed() where c != pick { mark(s, g, c, i, false) }; if let c = pick, let i = all.firstIndex(of: c) { mark(s, g, c, i, true) }
-        s.rect(75, top, 391, top + 84, UIColor(white: 0, alpha: 0.8), 24); if let c = pick { s.text(233, top + 34, c.name, 29, C.white, 600, fit: 290); s.text(233, top + 68, off(c) + (can(c) ? ", Nummer" : ""), 25, C.acc, 600, fit: 280) } else { s.text(233, top + 52, all.isEmpty ? trouble.isEmpty ? "Taxis suchen …" : "Nichts gefunden" : "Tippe auf ein Taxi", 27, C.white, 600, fit: 290) }
-        let y: CGFloat = egg.worn ? 428 : 62; s.rect(133, y - 24, 333, y + 8, UIColor(white: 0, alpha: 0.7), 16); credit(s, y); s.tabs()
-    }
-    private func mark(_ s: Canvas, _ g: Gaze, _ c: Cab, _ i: Int, _ on: Bool) { guard let p = g.screen(c.lat, c.lon), hypot(p.x - 233, p.y - 233) < 250 else { return }; s.dot(p, on ? 25 : 17, C.ink); s.dot(p, on ? 22 : 14, can(c) ? C.green : C.acc); let q = s.quiet; s.quiet = true; s.emo(p.x, p.y, can(c) ? "📞" : "🚕", on ? 30 : 19); s.quiet = q }
-    /// One finger moves the map, a short one picks the taxi under it; the field below opens its page.
-    override func drag(_ d: Drag) -> Bool {
-        guard page == .map else { return false }
-        switch d {
-        case .began(let p): from = p; last = p; slid = false
-        case .moved(let p): if hypot(p.x - from.x, p.y - from.y) > 12, !slid { slid = true; last = p }; if slid { zoom.touch(true); zoom.pan(p.x - last.x, p.y - last.y); last = p }
-        case .ended(let p): zoom.touch(false); if slid { return true }; let g = zoom.gaze, top: CGFloat = egg.worn ? 60 : 318
-            if p.y > top, p.y < top + 84, p.x > 75, p.x < 391 { if pick != nil { page = .call }; return true }
-            let near = all.compactMap { c in g.screen(c.lat, c.lon).map { (c, hypot($0.x - p.x, $0.y - p.y)) } }.min { $0.1 < $1.1 }; if let (c, r) = near, r < 40 { pick = c; egg.motor.buzz([0.03]) }
-        }
-        return true
-    }
-    override func drop() { zoom.touch(false) }
-    override func pinch(_ d: Pinch) -> Bool {
-        guard page == .map else { return false }
-        switch d { case .began(let m, let w): last = m; apart = max(20, w); zoom.touch(true); case .moved(let m, let w): zoom.touch(true); zoom.zoom(-1.6 * log2(max(20, w) / apart), at: last, to: m); zoom.cam.z = min(11, zoom.cam.z); last = m; apart = max(20, w); case .ended: zoom.touch(false) }
-        return true
-    }
+    private func aim(_ c: Cab?) { guard me != nil else { return }; pick = c; fill(); map.choose(c?.id) }
+    private func chart(_ s: Canvas) { fill(); map.draw(s); s.tabs() }
 
     /// A filled example for the study list and the picture tests. The number cannot exist.
     static func sample(_ e: Egg) -> Taxi {

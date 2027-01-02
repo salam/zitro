@@ -9,7 +9,9 @@ final class Events: App {
     static let kmChoices: [(Double, String)] = [(10, "10 km"), (25, "25 km"), (50, "50 km"), (400, "Schweiz")]
     static let pages: [[EventKind?]] = [[.music, .party, .stage, .art, .fair], [.kids, .food, .sport, .nature, nil]]      // nil: costs nothing
 
-    private(set) var stage = Stage.overview
+    private(set) var stage = Stage.overview { didSet { if stage == .overview || stage == .ask(0) { only = nil } } }
+    /// A place on the map with several events: then the list holds only these.
+    private var only: Set<String>?
     var taste: EventTaste = Store.get("eventTaste", EventTaste()) { didSet { if !demo { Store.set("eventTaste", taste) } } }
     private var asked: Bool = Store.get("eventAsked", false) { didSet { if !demo { Store.set("eventAsked", asked) } } }
     private(set) var kept: [Happening] = Vault.get("events-kept.json", []) { didSet { if !demo { Vault.set("events-kept.json", kept) } } }
@@ -54,7 +56,7 @@ final class Events: App {
         if !fresh, stage != .overview { let old = Dictionary(rows.enumerated().map { ($1.id, $0) }, uniquingKeysWith: { a, _ in a }); l = l.enumerated().sorted { (old[$0.element.id] ?? 9999, $0.offset) < (old[$1.element.id] ?? 9999, $1.offset) }.map(\.element) }
         rows = l; if let s = sel, let x = l.first(where: { $0.id == s.id }) { sel = x }; cursor = min(cursor, max(0, rows.count - 1)); egg.dirty = true
     }
-    private var list: [Happening] { justKept ? kept.filter { !$0.over(Date()) }.sorted { $0.start < $1.start } : rows }
+    private var list: [Happening] { justKept ? kept.filter { !$0.over(Date()) }.sorted { $0.start < $1.start } : only.map { a in rows.filter { a.contains($0.id) } } ?? rows }
 
     // ---- life
     override func open() {
@@ -147,6 +149,14 @@ final class Events: App {
     }
     /// The way there, to a town of the official register: nothing that an organiser wrote is ever taken for a sentence somebody said.
     private func way(_ e: Happening, _ egg: Egg) { guard let p = e.spot else { egg.note("Ort unbekannt"); return }; let d = Directions(egg); egg.open(d, id: "directions"); d.heard("nach " + EventTowns.near(p)) }
+    /// All of the list on the map, or one. Events at the same spot, often only the middle of a town, share a pin that says how many they are.
+    func chart(_ one: Happening?) {
+        let l = one.map { [$0] } ?? list, groups = Dictionary(grouping: l.filter { $0.spot != nil }) { "\(Int(($0.lat! * 5000).rounded())) \(Int(($0.lon! * 5000).rounded()))" }; guard !groups.isEmpty else { egg.note("Ort unbekannt"); return }; var seen = Set<String>(); var pins: [Pin] = []
+        for e in l { guard let p = e.spot else { continue }; let k = "\(Int((e.lat! * 5000).rounded())) \(Int((e.lon! * 5000).rounded()))"; guard seen.insert(k).inserted, pins.count < 30, let g = groups[k] else { continue }
+            pins.append(Pin(id: k, lat: p.coordinate.latitude, lon: p.coordinate.longitude, emoji: e.topics.first?.emoji ?? "🎪", name: g.count == 1 ? e.title : e.town.isEmpty ? EventTowns.near(p) : e.town, line: g.count == 1 ? line(e, 290) : "\(g.count) Anlässe", color: g.count == 1 ? C.key : C.btn)) }
+        let rough = l.contains { $0.centre == true }, page = MapPage(egg, one?.title ?? "Anlässe \(region)", pins, me: demo || egg.place.last != nil ? here.coordinate : nil, pick: one == nil ? nil : pins.first?.id, note: demo ? "Beispiel" : rough ? one == nil ? "teils nur Ortsmitte" : "nur Ortsmitte" : "", shares: true, open: { [weak self] k in
+            guard let self, let g = groups[k] else { return }; egg.fall(to: self); open(); if g.count == 1 { show(g[0]) } else { only = Set(g.map(\.id)); justKept = false; cursor = 0; stage = .list; egg.dirty = true } }); egg.open(page)
+    }
     private func answer(_ yes: Bool) { pending = nil; stage = yes ? .got : .detail; page = 0; egg.dirty = true }
     private func wider() { if wish?.town != nil { wish!.town = nil; wish!.at = nil } else if let n = Self.kmChoices.map(\.0).first(where: { $0 > taste.km }) { taste.km = n } else { taste.when = .fortnight; wish?.days = nil }; load() }
 
@@ -218,6 +228,7 @@ final class Events: App {
             if has("ticket|kaufen|buchen|reservier") { tickets(e); return }; if has(#"\bmerk"#) { if !kept.contains(where: { $0.id == e.id }) { keep(e) }; return }
             if open == nil { show(e); return }; if has("vorles|lies|worum|erzähl") { speakNow(); return }
         }
+        if has(#"\bkarte\b"#), Words.list(t).count <= 5, !list.isEmpty { chart(open); return }
         if has("gemerkt") { justKept = true; cursor = 0; stage = .list; return }
         if has("interessen|auswahl ändern|^ändern|andere themen") { stage = .ask(0); on = -1; return }
         if has("neu laden|aktualisier|nochmals suchen") { stage = .overview; load(force: true); return }; if has("^(alles|alle anlässe|ohne filter)") { wish = nil; place = nil; stage = .overview; load(); return }
@@ -231,9 +242,9 @@ final class Events: App {
     override func more(_ i: Int?) -> More {
         if let e = i.flatMap({ $0 < list.count && (stage == .list || stage == .overview) ? list[$0] : nil }) ?? ([.detail, .buy].contains(stage) ? sel : nil) {
             let k = kept.contains { $0.id == e.id }
-            return More(title: e.title, acts: [Act("📅", "In den Kalender") { [self] in plan(e) }, Act("⭐", k ? "Nicht merken" : "Merken") { [self] in keep(e) }, Act("🙈", "Weg damit") { [self] in dismiss(e) }, Act("🚆", "Weg dorthin") { [self] in way(e, egg) }], text: said(e) + ". " + e.text)
+            return More(title: e.title, acts: [Act("📅", "In den Kalender") { [self] in plan(e) }, Act("⭐", k ? "Nicht merken" : "Merken") { [self] in keep(e) }, Act("🙈", "Weg damit") { [self] in dismiss(e) }, Act("🚆", "Weg dorthin") { [self] in way(e, egg) }] + (e.spot == nil ? [] : [Act("🗺️", "Auf der Karte") { [self] in chart(e) }]), text: said(e) + ". " + e.text)
         }
-        var a = [Act("🎯", "Ändern") { [self] in stage = .ask(0); on = -1 }, Act("🔄", "Neu laden") { [self] in load(force: true) }]; if !kept.isEmpty { a.append(Act("⭐", "Gemerkte") { [self] in justKept = true; cursor = 0; stage = .list }) }; if hidden != nil { a.append(Act("👀", "Zurückholen") { [self] in unhide() }) }
+        var a = [Act("🎯", "Ändern") { [self] in stage = .ask(0); on = -1 }, Act("🔄", "Neu laden") { [self] in load(force: true) }]; if list.contains(where: { $0.spot != nil }) { a.append(Act("🗺️", "Auf der Karte") { [self] in chart(nil) }) }; if !kept.isEmpty { a.append(Act("⭐", "Gemerkte") { [self] in justKept = true; cursor = 0; stage = .list }) }; if hidden != nil { a.append(Act("👀", "Zurückholen") { [self] in unhide() }) }
         return More(title: "Anlässe", acts: a, text: gist)
     }
 

@@ -39,16 +39,17 @@ enum Pinch { case began(CGPoint, Double), moved(CGPoint, Double), ended }
     func micUp() {}                                 // only with ownMic
     var deaf: Bool { false }                        // true: the front button and the slide do not open the microphone now
     var wire: ((AVAudioPCMBuffer) -> Void)? { nil } // a call takes the sound as it comes: nothing is recognised, and no file is written
-    func drag(_ d: Drag) -> Bool { false }          // true: the finger belongs to the app, no tap follows
+    var mapView: MapView? { nil }                   // the map, while it is on the screen: it gets time and fingers by itself (Sources/MapView.swift)
+    func drag(_ d: Drag) -> Bool { mapView?.drag(d) ?? false }          // true: the finger belongs to the app, no tap follows
     func swipe(_ dx: Int, _ dy: Int) {}
-    func pinch(_ d: Pinch) -> Bool { false }        // true: the program zooms with two fingers
+    func pinch(_ d: Pinch) -> Bool { mapView?.pinch(d) ?? false }        // true: the program zooms with two fingers
     func double(_ p: CGPoint) -> Bool { false }
     var wantsDouble: Bool { false }
     var nameNext: String { "Menü" }                 // what holding the upper buttons does, shown while they are held; empty: nothing
     var nameBack: String { "Start" }
     func more(_ i: Int?) -> More { More() }         // what a long touch offers; i: the thing under the finger, as registered while drawing
     func hush() { egg.sound.stopTalk() }            // a click of the front button stops the voice, and nothing else
-    func drop() {}                                  // the finger that drag() took turned out to be a long touch
+    func drop() { mapView?.drop() }                                  // the finger that drag() took turned out to be a long touch
     var patience: Double { 0.55 }                   // seconds until a touch is long, and how far the finger may move
     var slack: CGFloat { 16 }
     func tick() {}
@@ -179,9 +180,9 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
         }
         if !asleep, !listening, !thinking, alert == nil, !base.awake, funk.talk == nil, now.timeIntervalSince(touched) > timeout { sleep() }
         if let q = quietAt, q < now { quietAt = nil; sound.stopStream(); sound.stopTalk(); sound.stopBed(); dirty = true }
-        watch.pulse(now); funk.pulse(now); if !asleep { base.tick() }
+        watch.pulse(now); funk.pulse(now); if !asleep { base.tick(); base.mapView?.step() }
         if let (p, t) = finger, -t.timeIntervalSinceNow > top.patience { long(p) }
-        let wait = bTimer != nil || cTimer != nil || pair != nil || finger != nil ? 0.03 : listening || thinking || alert != nil ? 0.06 : asleep ? 9e9 : 1 / top.fps
+        let wait = bTimer != nil || cTimer != nil || pair != nil || finger != nil ? 0.03 : listening || thinking || alert != nil ? 0.06 : asleep ? 9e9 : 1 / max(top.fps, top.mapView?.fps ?? 0)
         if dirty || now.timeIntervalSince(drawn) >= wait { dirty = false; drawn = now; picture = render() }
     }
     /// Dark until any button is pressed, whose press then only wakes; programs with secrets lock themselves.
@@ -283,7 +284,7 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
         if app.ownMic { app.micUp(); return }
         thinking = true
         heardTask = Task {
-            do { let t = try await sound.understood(); if Task.isCancelled { return }; thinking = false; if t.isEmpty { note(sound.problem ?? "Nichts verstanden") } else if app === top { spoke = began; app.heard(t); spoke = nil } }
+            do { let t = try await sound.understood(); if Task.isCancelled { return }; thinking = false; if t.isEmpty { note(sound.problem ?? "Nichts verstanden") } else if app === top { spoke = began; if app.mapView?.heard(t) != true { app.heard(t) }; spoke = nil } }
             catch { thinking = false; if !Task.isCancelled { note(error.localizedDescription) } }
             touched = Date(); dirty = true
         }

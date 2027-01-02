@@ -37,6 +37,8 @@ struct Happening: Codable, Equatable {
     var timed = true
     var place = "", zip = "", town = ""
     var lat: Double?, lon: Double?
+    /// True: only the middle of the town, worked out from the postcode.
+    var centre: Bool?
     var topics: [EventKind] = []
     var text = ""
     /// As the source writes it; nil: not known.
@@ -56,7 +58,7 @@ struct Happening: Codable, Equatable {
     /// The same event from two sources, or on two evenings.
     var name: String { title.lowercased().filter { $0.isLetter || $0.isNumber } }
     func over(_ now: Date) -> Bool { let c = Calendar.current; return timed ? (end ?? start.addingTimeInterval(3 * 3600)) <= now : max(end ?? start, c.date(byAdding: .day, value: 1, to: c.startOfDay(for: start))!) <= now }
-    mutating func settle() { if lat == nil, let t = EventTowns.at(zip) { lat = t.1.coordinate.latitude; lon = t.1.coordinate.longitude; if town.isEmpty { town = t.0 } } }
+    mutating func settle() { if lat == nil, let t = EventTowns.at(zip) { lat = t.1.coordinate.latitude; lon = t.1.coordinate.longitude; centre = true; if town.isEmpty { town = t.0 } } }
 }
 
 /// Swiss postcodes with their places, from the official register (swisstopo), so that nobody has to be asked where something is.

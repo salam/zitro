@@ -13,7 +13,7 @@ Alles ist in Swift nachgebaut, die Firmware läuft nicht mit.
 | Links (C) | zurück | Startbild (auf dem Startbild: zuletzt benutzt) |
 | Beide oben | Schnellzugriff: Ton, Netz, 5 Minuten, Sperren | Sperren |
 | Finger auf dem Glas | antippen | Rad mit dem, was hier passt |
-| Zwei Finger auf der Karte | zoomen | |
+| Zwei Finger auf der Karte | zoomen, in jedem Programm mit Karte | |
 
 Schieber unten links: Mikrofon bleibt an. Nach einer Pause weckt der erste Druck nur auf.
 Beim Zeichnen wechseln die Seitenknöpfe die Farbe.
@@ -54,6 +54,15 @@ Englisch üben an der Theke, wie auf dem Stick ([docs/features/shop.md](../../..
 - iOS bringt nur eine britische Männerstimme mit. Für Frauen und Kinder spricht die irische oder australische, bis in den iOS-Einstellungen eine britische Frauenstimme geladen ist.
 
 Englisch ohne Geld bleibt der Normalfall. Am Anfang oder per Stimme wählbar: Deutsch (Brötli, Gipfeli, Rüebli) und Geld. «Mit Franken» zählt ganze Franken, «Mit Rappen» geht in 10-Rappen-Schritten bis 20 Franken. Beim Verkaufen gibt das Kind Rückgeld, beim Einkaufen legt es den Betrag hin. Stimmt er nicht, sagt das Ei, wie viel fehlt oder zu viel ist. Die Preise sind erfunden, Münzen und Noten selbst gezeichnet.
+
+## Die Karte als Plugin
+
+`Sources/MapView.swift` ist eine Karte, die jedes Programm verwenden kann: Nadeln, eigener Ort mit Kreis, Feld für die gewählte Nadel. Finden, Taxi und Ausflug zeigen sie als Seite (`mapView`), Anlässe öffnet sie als eigenes Programm (`MapPage`). «Ort» hat seine eigene, bis zu den Planeten.
+
+- **Finger:** zwei zoomen, von der Strasse bis zur Weltkugel und zurück. Einer verschiebt, zweimal tippen zoomt hinein. Eine Nadel antippen wählt sie, das Feld oder ein zweites Tippen öffnet sie; bei Ausflug öffnet schon das erste.
+- **Ohne zweiten Finger:** «Zoom rein», «Zoom raus», «Weltkugel». Links klicken führt zuerst zurück zum Ausschnitt. Rechts klicken geht von Nadel zu Nadel, bei Ausflug zur nächsten Seite.
+- **Nadeln am selben Ort** rücken auseinander. Anlässe im selben Ort teilen sich eine mit Anzahl; ihr Ort ist oft nur die Ortsmitte, das steht dann dabei.
+- **Privates:** Das öffnende Programm bestimmt, ob eine Stimme aus dem Netz oder eine KI die Namen auf der Karte kennen darf. Ohne Angabe: keine Stimme aus dem Netz.
 
 ## Karte, Weltkugel und Planeten
 
@@ -100,7 +109,11 @@ Im Normalfall aus. Eingeschaltet bleiben Fragen und Antworten höchstens 30 Tage
 
 ## Finden
 
-Spontane Wünsche unterwegs: «Günstigste Pasta in der Nähe von Josefstrasse und Militärstrasse, alles was gerade offen ist», «Welche Apotheke in Bern hat offen?», «Wo ist das nächste WC?». Rund 30 Arten von Orten, ohne KI verstanden. «Und Kebab?» sucht am selben Ort weiter.
+Spontane Wünsche unterwegs: «Günstigste Pasta in der Nähe von Josefstrasse und Militärstrasse, alles was gerade offen ist», «Welche Apotheke in Bern hat offen?», «Wo ist das nächste WC?». Rund 40 Arten von Orten, ohne KI verstanden. «Und Kebab?» sucht am selben Ort weiter. Ohne Frage zeigt das Programm zwei Seiten zum Antippen. Nach der letzten Liste kommt die Karte.
+
+- **Wenn es eilt:** WC (mit Preis, Rollstuhl, Wickeltisch), Trinkwasser und Brunnen, Polizei, Spital, Arzt, Kinderarzt, Zahnarzt, Tierarzt, Defibrillator, Notfalltreffpunkt. Ein Wort genügt. Hier zählt die Nähe, nicht ob Zeiten bekannt sind. Die letzten Antworten bleiben auf dem Gerät und erscheinen ohne Netz mit ihrem Datum, aber nur, wenn dort schon einmal gesucht wurde.
+- **Was das Verzeichnis nicht weiss, steht da:** «ob trinkbar, unbekannt», «Notfall unbekannt». Wer nach Trinkwasser fragt, sieht nur als trinkbar Eingetragenes. Notfalltreffpunkte sind nur im Ernstfall besetzt. Die Liste ist nicht amtlich und kann Lücken haben.
+- **Notfallnummern** (144, 117, 112) stehen auf den Seiten für Notfälle. Gewählt wird nur nach Antippen im Rad, iOS fragt nach. Die Kindersperre für Anrufe gilt hier nicht. Das echte Ei hat nur Daten und **kann bisher niemanden anrufen**.
 
 - **Orte und Öffnungszeiten** kommen aus OpenStreetMap. Was jetzt offen ist, rechnet das Ei selbst (`Sources/Hours.swift`). Was es nicht versteht, heisst «Zeiten unklar», und an Tagen, die nur in manchen Kantonen Feiertage sind, steht ein Fragezeichen. Um Josefstrasse und Militärstrasse hatten am 2. Januar 2027 138 von 163 Lokalen Zeiten, 136 davon versteht das Ei.
 - **Preise** sucht OpenAI im Web, nur wenn nach «günstig» gefragt wird und ein Schlüssel von OpenAI gespeichert ist. Die Liste steht schon da, die Preise kommen nach. Ein Preis zählt nur mit einer Seite, die bei der Suche wirklich vorkam; «Quelle» öffnet sie. Ohne solche Seite heisst es «Preis unbestätigt». An OpenAI gehen die Frage, Strasse und Stadt und die Namen der Lokale, keine Koordinaten. Eine Suche kostet mindestens 1 US-Cent, meist mehrere.

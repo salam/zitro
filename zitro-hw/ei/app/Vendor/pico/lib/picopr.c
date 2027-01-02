@@ -49,7 +49,7 @@ extern "C" {
 
 #define PR_TRACE_MEM      FALSE
 #define PR_TRACE_MAX_MEM  FALSE
-#define PR_TRACE_PATHCOST TRUE
+#define PR_TRACE_PATHCOST FALSE /* changed for Zitro: the trace filled a fixed buffer without checking its length */
 
 #define PR_WORK_MEM_SIZE  10000
 #define PR_DYN_MEM_SIZE   7000

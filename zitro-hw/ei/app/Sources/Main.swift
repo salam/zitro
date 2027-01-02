@@ -17,6 +17,23 @@ struct Cell: View {
     let n: Int, low: Bool, charging: Bool
     var body: some View { HStack(spacing: 1.5) { HStack(spacing: 2) { ForEach(0..<3, id: \.self) { i in RoundedRectangle(cornerRadius: 1).fill(i < n ? (charging ? Color.green : low ? .red : .primary) : Color.primary.opacity(0.18)).frame(width: 6, height: 9) } }.padding(2.5).overlay(RoundedRectangle(cornerRadius: 3.5).stroke(Color.primary.opacity(0.5), lineWidth: 1.2)); RoundedRectangle(cornerRadius: 1).fill(Color.primary.opacity(0.5)).frame(width: 2, height: 5) }.accessibilityElement() }
 }
+/// Opens from the battery above the egg: sets the charge and the cable, and says what is being used right now.
+struct Power: View {
+    @ObservedObject var egg: Egg
+    private var rest: String { guard let h = egg.hours else { return "–" }; return h >= 48 ? "\(Int(h / 24)) Tage" : h >= 2 ? "\(Int(h.rounded())) Stunden" : "\(Int((h * 60).rounded())) Minuten" }
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { _ in
+            VStack(alignment: .leading, spacing: 14) {
+                HStack { Text("Akku").font(.headline); Spacer(); Text("\(egg.percent) %").font(.title2.monospacedDigit().weight(.semibold)) }
+                Slider(value: Binding(get: { egg.charge / 4.8 }, set: { egg.fill($0.rounded()) }), in: 0...100).accessibilityLabel("Ladung")
+                HStack(spacing: 6) { ForEach([0, 10, 50, 100], id: \.self) { p in Button { egg.fill(Double(p)) } label: { Text("\(p) %").font(.subheadline).lineLimit(1).fixedSize().frame(maxWidth: .infinity) }.buttonStyle(.bordered).controlSize(.small) } }
+                Toggle("Am Kabel", isOn: Binding(get: { egg.charging }, set: { egg.charging = $0 }))
+                LabeledContent(egg.charging ? "Lädt mit" : "Braucht jetzt", value: "\(Int((egg.charging ? 240 : egg.draw).rounded())) mA"); LabeledContent(egg.charging ? "Voll in" : "So noch", value: rest)
+                Text("Gerechnet, nicht gemessen. Bei 0 % läuft das Ei hier weiter.").font(.footnote).foregroundStyle(.secondary)
+            }.padding(18).frame(width: 300)
+        }
+    }
+}
 /// The phone around the egg: network, size, rating. None of it exists on the device.
 struct Bench: View {
     @ObservedObject var egg: Egg
@@ -25,11 +42,13 @@ struct Bench: View {
     @State private var sheet: Sheet?
     @State private var voted: Bool?
     @State private var note = ""
+    @State private var power = false
     private var signal: Image { switch egg.net.mode { case .off: Image(systemName: "wifi.slash"); case .wifi: Image(systemName: "wifi", variableValue: Double(egg.net.level) / 3); default: Image(systemName: "cellularbars", variableValue: Double(egg.net.level) / 4) } }
     private var nets: some View { Menu { ForEach(Net.Mode.allCases, id: \.self) { m in Button(m.rawValue) { egg.net.mode = m; egg.state += 1; egg.dirty = true } } } label: { signal.font(.title3).foregroundStyle(Color.primary).frame(minWidth: 44, minHeight: 44, alignment: .leading) }.accessibilityLabel("Netz: \(egg.net.mode.rawValue)") }
     private var meter: some View {
         let sent = ByteCountFormatter.string(fromByteCount: Int64(egg.net.total), countStyle: .file)
-        return HStack(spacing: 10) { Cell(n: egg.cells, low: egg.percent < 15, charging: egg.charging).accessibilityLabel("Akku \(egg.percent) Prozent"); Text(sent).font(.footnote.monospacedDigit()).foregroundStyle(.secondary).accessibilityLabel("Übertragen: \(sent)") }
+        return HStack(spacing: 10) { Button { power = true } label: { HStack(spacing: 5) { Cell(n: egg.cells, low: egg.percent < 15, charging: egg.charging); Text("\(egg.percent) %").font(.footnote.monospacedDigit()) }.frame(minHeight: 44).contentShape(Rectangle()) }.accessibilityLabel("Akku \(egg.percent) Prozent")
+            .popover(isPresented: $power) { Power(egg: egg).presentationCompactAdaptation(.popover) }; Text(sent).font(.footnote.monospacedDigit()).foregroundStyle(.secondary).accessibilityLabel("Übertragen: \(sent)") }
     }
     /// The knit is busy: what lies on it gets a frosted strip to be readable.
     @ViewBuilder private var frost: some View { if side == .neck { Capsule().fill(.regularMaterial).padding(.horizontal, 6) } }
@@ -87,6 +106,9 @@ struct DiaryView: View {
 struct Settings: View {
     @ObservedObject var egg: Egg; @Environment(\.dismiss) private var dismiss
     @State private var wifi = 400.0
+    @State private var cardIn = true
+    @State private var cardPace = Card.Pace.safe
+    @State private var cardGB = 32
     @State private var timeout = 30.0
     @State private var gps = false
     @State private var sim = Cells.net
@@ -118,12 +140,20 @@ struct Settings: View {
         Section { NavigationLink { DataView(egg: egg) } label: { Label("Daten holen und verbinden", systemImage: "square.and.arrow.down") }; NavigationLink { MailSetup(egg: egg) } label: { Label("Mail", systemImage: "envelope") }; NavigationLink { ChatSettings(egg: egg) } label: { Label("Chat-Konten", systemImage: "bubble.left.and.bubble.right") }; NavigationLink { McpSetup(egg: egg) } label: { Label("MCP-Dienste", systemImage: "powerplug") } }
         Section { LabeledContent("4G", value: "80 KB/s, 75 ms"); LabeledContent("4G schwach", value: "15 KB/s, 350 ms"); VStack(alignment: .leading) { Text("WLAN: \(Int(wifi)) KB/s"); Slider(value: $wifi, in: 50...1500, step: 50) }.onChange(of: wifi) { egg.net.wifiKB = wifi } } header: { Text("Netz") } footer: { Text("4G folgt der Studie. Der WLAN-Wert ist eine Annahme, bisher nicht gemessen.") }
         Section {
+            Toggle("Karte eingesteckt", isOn: $cardIn).onChange(of: cardIn) { egg.card.inside = cardIn; egg.dirty = true }
+            if cardIn {
+                Picker("Grösse", selection: $cardGB) { ForEach([8, 16, 32], id: \.self) { Text("\($0) GB") } }.onChange(of: cardGB) { egg.card.giga = cardGB }
+                Picker("Takt", selection: $cardPace) { ForEach(Card.Pace.allCases, id: \.self) { Text($0.rawValue) } }.onChange(of: cardPace) { egg.card.pace = cardPace }
+                let c = Card.Pace.allCases.first { $0 == cardPace }!.wire; LabeledContent("Lesen / Schreiben", value: String(format: "%.1f / %.1f MB/s", c * 3.66 / 5e6, c * 2.74 / 5e6).replacingOccurrences(of: ".", with: ","))
+            }
+        } header: { Text("microSD") } footer: { Text("Eine Datenleitung, wie auf dem Board. Das Tempo ist aus einer fremden Messung am gleichen Chip gerechnet, auf dem Ei ist es noch nicht gemessen. Die Firmware soll mit 20 MHz beginnen. Auf der Karte liegen Bücher und Memos. Ziehst du sie, bleiben die Dateien auf dem iPhone erhalten.") }
+        Section {
             Toggle("Klang des Ei-Lautsprechers", isOn: $speaker).onChange(of: speaker) { EggSpeaker.on = speaker; Store.set("eggSpeaker", speaker) }
             Picker("Bildschirm aus nach", selection: $timeout) { ForEach([15.0, 30, 60, 120], id: \.self) { Text("\(Int($0)) s").tag($0) } }.onChange(of: timeout) { egg.timeout = timeout }
             Toggle("Vibration", isOn: $motor).onChange(of: motor) { egg.motor.on = motor; egg.motor.buzz([0.2]) }
             Toggle("GPS und Kompass eingebaut", isOn: $gps).onChange(of: gps) { egg.place.gps = gps }
             if !gps { Picker("SIM-Karte", selection: $sim) { ForEach(Cells.nets, id: \.self) { Text($0) } }.onChange(of: sim) { if Cells.net != sim { Cells.net = sim; egg.place.forget() } }; if let f = egg.place.fix { LabeledContent("Ortung aus Funkzellen", value: "± \(Where.far(f.radius))"); if let o = egg.place.off { LabeledContent("Abstand zum iPhone jetzt", value: Where.far(o)) } } }
-            Toggle("Am Kabel", isOn: $charging).onChange(of: charging) { egg.charging = charging }; Button("Akku füllen (\(egg.percent) %)") { egg.fillUp() }
+            Toggle("Am Kabel", isOn: $charging).onChange(of: charging) { egg.charging = charging }; Button("Akku füllen (\(egg.percent) %)") { egg.fill(100) }
         } header: { Text("Gerät") } footer: { Text("Ohne GPS schätzt das Ei seinen Ort aus Funkzellen. iOS verrät Apps die echten Zellen nicht: Die App rechnet mit den Antennen des BAKOM (nur Schweiz) nach, was das Modem hören würde, und fragt dafür geo.admin.ch nach Antennen in einem auf etwa 2 km gerundeten Umkreis. Die Strassenkarte zeichnet zitro.spot aus Daten von © swisstopo, ohne Schlüssel und im Ausland Apple; der gezeigte Ausschnitt geht dafür dorthin. Die Adresse kommt von Apple. Atlas: Natural Earth. Erde: NASA Blue Marble. Sonne, Mond und Planeten: Solar System Scope, CC BY 4.0, verkleinert. Der Klang folgt dem Datenblatt des vorgesehenen Lautsprechers (20 × 14 mm, 1 W, mono): kaum Bass unter 400 Hz. Am genauesten klingt es mit Kopfhörern, weil der Lautsprecher des iPhones selbst mitfärbt.") }
         Section { Toggle("Kinderschutz", isOn: Binding(get: { g.on }, set: { on in if on { g.on = true } else if Secret.get("pin") == nil { g.on = false } else { ask = true } }))
             if g.on { Toggle("Geld und Codes sperren", isOn: $g.money).disabled(locked); Toggle("Anrufe und Chat sperren", isOn: $g.calls).disabled(locked); Toggle("Schwere Nachrichten weglassen", isOn: $g.news).disabled(locked); Toggle("Nur ausgewählte Websites", isOn: $g.web).disabled(locked); Toggle("Ruhezeit", isOn: $g.hours).disabled(locked)
@@ -142,7 +172,7 @@ struct Settings: View {
         Section { SecureField(Secret.get("aiKey") == nil ? "Schlüssel" : "Schlüssel gespeichert", text: $ai); TextField("Adresse", text: $aiURL).textInputAutocapitalization(.never); TextField("Modell", text: $aiModel).textInputAutocapitalization(.never)
             Button("Speichern") { if !ai.isEmpty { Secret.set("aiKey", ai); ai = "" }; Store.set("aiURL", aiURL); Store.set("aiModel", aiModel) }; if Secret.get("aiKey") != nil { Button("Schlüssel löschen", role: .destructive) { Secret.set("aiKey", nil); egg.state += 1 } }
         } header: { Text("KI für Fragen") } footer: { Text("Ohne Schlüssel antwortet Apple Intelligence auf dem iPhone, falls es eingeschaltet ist. Der Schlüssel bleibt im Schlüsselbund dieses iPhones.") }
-    }.onAppear { wifi = egg.net.wifiKB; speaker = EggSpeaker.on; timeout = egg.timeout; gps = egg.place.gps; motor = egg.motor.on; charging = egg.charging; people = Store.get("people", Contacts.start).joined(separator: ", "); tokens = Codes.all; passes = Store.get("passes", []); g = egg.guardian; aiURL = Store.get("aiURL", "https://api.openai.com/v1/chat/completions"); aiModel = Egg.aiModel }       // on the form, so that going to the import page saves and coming back reads again
+    }.onAppear { wifi = egg.net.wifiKB; cardIn = egg.card.inside; cardPace = egg.card.pace; cardGB = egg.card.giga; speaker = EggSpeaker.on; timeout = egg.timeout; gps = egg.place.gps; motor = egg.motor.on; charging = egg.charging; people = Store.get("people", Contacts.start).joined(separator: ", "); tokens = Codes.all; passes = Store.get("passes", []); g = egg.guardian; aiURL = Store.get("aiURL", "https://api.openai.com/v1/chat/completions"); aiModel = Egg.aiModel }       // on the form, so that going to the import page saves and coming back reads again
         .onDisappear { let l = people.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }; Store.set("people", l.isEmpty ? ["Mama"] : l) }
         .navigationTitle("Einstellungen").toolbar { Button("Fertig") { dismiss() } }
         .onChange(of: phase) { if phase != .active { cOpen = false } }

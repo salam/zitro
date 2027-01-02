@@ -54,8 +54,10 @@ final class Reader: Scroller {
     private func load() {
         let b = book; file = b.file; Store.set("bookFile", file); lines = []; let f = Vault.url(b.file)
         run { [self] in
-            if !FileManager.default.fileExists(atPath: f.path), let n = b.id { try await egg.net.get("https://www.gutenberg.org/cache/epub/\(n)/pg\(n).txt", most: 900_000).write(to: f) }
-            let raw = (try? String(contentsOf: f, encoding: .utf8)) ?? "", text = await Task.detached { Reader.clean(raw) }.value; guard b.file == file else { return }; set(text); y = Store.get("read-\(b.file)", 0) }
+            let d: Data; if egg.card.inside, FileManager.default.fileExists(atPath: f.path) { try await egg.card.read(Card.size(f)); d = try Data(contentsOf: f) }
+            else if let n = b.id { d = try await egg.net.get("https://www.gutenberg.org/cache/epub/\(n)/pg\(n).txt", most: 900_000); if egg.card.inside { do { try await egg.card.write(d.count); try d.write(to: f) } catch { egg.note(error.localizedDescription) } } }        // without a card it is read from the network each time
+            else { throw egg.card.inside ? EggError.empty : CardError.out }
+            let raw = String(data: d, encoding: .utf8) ?? "", text = await Task.detached { Reader.clean(raw) }.value; guard b.file == file else { return }; set(text); y = Store.get("read-\(b.file)", 0) }
     }
     /// A title or an author: searched at Project Gutenberg, German books only.
     override func heard(_ t: String) {
@@ -76,11 +78,11 @@ final class Reader: Scroller {
             for (i, x) in Self.books.dropFirst(page * 3).prefix(3).enumerated() { let y = 160 + CGFloat(i) * 82; if x.file == file { s.rect(46, y - 40, 420, y + 36, C.dark, 34) }; s.text(233, y - 4, x.title, 33, fit: 340); s.text(233, y + 24, x.by, 22, C.sub, 400, fit: 330); s.hit(CGRect(x: 40, y: y - 40, width: 386, height: 78), id: page * 3 + i) { [self] in choose = false; egg.sound.stopTalk(); if file != x.file || lines.isEmpty { file = x.file; load() } } }
             s.tabs(next: Self.books.count > 3); return
         }
-        if lines.isEmpty { s.text(233, 210, book.title, 38, fit: 400); s.text(233, 256, "lädt …", 28, C.sub, 400) } else { text(s) }; if egg.sound.speaking || demo && lit >= 0 { s.rect(222, 66, 229, 94, C.white, 3); s.rect(237, 66, 244, 94, C.white, 3) }
+        if lines.isEmpty { s.text(233, 210, book.title, 38, fit: 400); s.text(233, 256, book.id == nil && !egg.card.inside ? "Keine Speicherkarte" : "lädt …", 28, C.sub, 400) } else { text(s) }; if egg.sound.speaking || demo && lit >= 0 { s.rect(222, 66, 229, 94, C.white, 3); s.rect(237, 66, 244, 94, C.white, 3) }
         s.hit(CGRect(x: 0, y: 0, width: 466, height: 466)) { [self] in if egg.sound.speaking { aloud() } }; s.tabs()
     }
     override func more(_ i: Int?) -> More {
-        if choose { guard let i, i < Self.books.count else { return More(title: "Bücher", common: false) }; let b = Self.books[i]; return More(title: b.title, acts: [Act("⬆️", "Zuerst") { [self] in Self.books.insert(Self.books.remove(at: i), at: 0); page = 0 }] + (Self.books.count > 1 && b.file != file ? [Act("🗑️", "Entfernen") { [self] in try? FileManager.default.removeItem(at: Vault.url(b.file)); Self.books.removeAll { $0.file == b.file }; page = 0 }] : []), common: false) }
+        if choose { guard let i, i < Self.books.count else { return More(title: "Bücher", common: false) }; let b = Self.books[i]; return More(title: b.title, acts: [Act("⬆️", "Zuerst") { [self] in Self.books.insert(Self.books.remove(at: i), at: 0); page = 0 }] + (Self.books.count > 1 && b.file != file ? [Act("🗑️", "Entfernen") { [self] in guard egg.card.inside else { egg.note(CardError.out.localizedDescription); return }; try? FileManager.default.removeItem(at: Vault.url(b.file)); Self.books.removeAll { $0.file == b.file }; page = 0 }] : []), common: false) }
         let k = "mark-\(file)", m = Store.get(k, -1.0 as CGFloat); return More(title: book.title, acts: [Act("🔖", "Merkzeichen") { [self] in Store.set(k, y); egg.note("Stelle gemerkt") }] + (m >= 0 ? [Act("↩️", "Zum Zeichen") { [self] in y = m; moved() }] : []) + [Act("⏮️", "Zum Anfang") { [self] in y = 0; moved() }], text: visible) }
     override func moved() { if !demo { Store.set("read-\(file)", y) } }
     override func next() { if choose { page = (page + 1) * 3 < Self.books.count ? page + 1 : 0 } else { super.next() } }

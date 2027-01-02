@@ -10,12 +10,6 @@ struct MailPart: Sendable {
         let p = Mime.join(params), m = Mime.join(more); self.type = type.lowercased(); charset = p["charset"]; flowed = p["format"]?.lowercased() == "flowed"; delsp = p["delsp"]?.lowercased() == "yes"
         self.enc = enc.lowercased().trimmingCharacters(in: .whitespaces); self.size = Mime.sane(size); self.path = path; name = Mime.line(Mime.words(m["filename"] ?? p["name"] ?? "")).trimmingCharacters(in: CharacterSet(charactersIn: "\" ")); attached = disposition.lowercased() == "attachment"; self.kids = kids; self.data = data
     }
-    enum Kind { case picture, pdf, pass, text, other }
-    /// A guess from type and name, before anything is loaded; afterwards the content decides.
-    var kind: Kind {
-        let e = name.lowercased().split(separator: ".").last.map(String.init) ?? ""; if type == "application/pdf" || e == "pdf" { return .pdf }; if type.contains("pkpass") && !type.contains("pkpasses") || e == "pkpass" { return .pass }
-        if type.hasPrefix("image/") && type != "image/svg+xml" || ["jpg", "jpeg", "png", "heic", "gif", "webp", "tif", "tiff", "bmp"].contains(e) { return .picture }; return type == "text/plain" || e == "txt" ? .text : .other
-    }
     /// What is read as the mail itself, and what hangs on it.
     var split: (texts: [MailPart], files: [MailPart]) {
         if type == "message/rfc822" || type.hasPrefix("multipart/") && type != "multipart/alternative" { return kids.reduce(into: ([], [])) { let s = $1.split; $0.0 += s.texts; $0.1 += s.files } }

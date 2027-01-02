@@ -63,6 +63,8 @@ actor Imap {
     private final class Once: Sendable { private let done = Mutex(false); func first() -> Bool { done.withLock { let f = !$0; $0 = true; return f } } }
     private static func trouble(_ e: NWError) -> MailTrouble { if case .tls(let s) = e { return s == errSSLClosedAbort || s == errSSLClosedGraceful || s == errSSLClosedNoNotify ? .closed : .certificate }; if case .posix(let p) = e, p == .ECONNRESET || p == .ECONNREFUSED || p == .ENODATA || p == .ECANCELED { return .closed }; return .offline }
     func hang() { line?.cancel(); line = nil }
+    /// A line that nobody cancels stays open until the app ends.
+    deinit { line?.cancel() }
     private func send(_ t: String) async throws {
         guard let c = line else { throw MailTrouble.closed }; let d = Data(t.utf8); moved += d.count
         try await withCheckedThrowingContinuation { (k: CheckedContinuation<Void, Error>) in c.send(content: d, completion: .contentProcessed { e in e == nil ? k.resume() : k.resume(throwing: MailTrouble.closed) }) }

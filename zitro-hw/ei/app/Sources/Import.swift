@@ -13,10 +13,10 @@ enum Vault {
     static func set<T: Codable>(_ n: String, _ v: T) { try? JSONEncoder().encode(v).write(to: url(n), options: [.atomic, .completeFileProtection]) }
 }
 
-/// Reads ZIP archives (EPUB books, Wallet passes).
+/// Reads ZIP archives (EPUB books, Wallet passes, files of Office). `want`: only these are unpacked and counted; the names of all are there.
 struct Zip {
-    private(set) var files: [String: Data] = [:]
-    init?(_ d: Data, most: Int = 60_000_000) {
+    private(set) var files: [String: Data] = [:], names: Set<String> = []
+    init?(_ d: Data, most: Int = 60_000_000, want: (String) -> Bool = { _ in true }) {
         let b = [UInt8](d); func n(_ i: Int, _ c: Int) -> Int { i + c <= b.count ? (0..<c).reduce(0) { $0 | Int(b[i + $1]) << (8 * $1) } : 0 }
         guard b.count > 22, var e = stride(from: b.count - 22, through: max(0, b.count - 66_000), by: -1).first(where: { n($0, 4) == 0x06054b50 }) else { return nil }
         let count = n(e + 10, 2); e = n(e + 16, 4); var total = 0
@@ -24,7 +24,7 @@ struct Zip {
             guard n(e, 4) == 0x02014b50 else { return nil }
             let how = n(e + 10, 2), packed = n(e + 20, 4), size = n(e + 24, 4), ln = n(e + 28, 2), at = n(e + 42, 4); guard e + 46 + ln <= b.count else { return nil }
             let name = String(decoding: b[(e + 46)..<(e + 46 + ln)], as: UTF8.self), from = at + 30 + n(at + 26, 2) + n(at + 28, 2)
-            e += 46 + ln + n(e + 30, 2) + n(e + 32, 2); total += max(size, packed); guard total < most, how != 0 || packed == size, from + packed <= b.count else { return nil }
+            e += 46 + ln + n(e + 30, 2) + n(e + 32, 2); names.insert(name); guard want(name) else { continue }; total += max(size, packed); guard total < most, how != 0 || packed == size, from + packed <= b.count else { return nil }
             if how == 0 { files[name] = Data(b[from..<(from + packed)]) }
             else if how == 8, size > 0 {
                 var out = [UInt8](repeating: 0, count: size)

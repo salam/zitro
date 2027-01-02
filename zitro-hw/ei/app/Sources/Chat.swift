@@ -10,7 +10,16 @@ struct ChatMessage: Codable, Equatable, Identifiable {
     var state: State?, seen: Bool?, pic: String?, card: ChatCard?, offers: [ChatOffer]?, marks: [ChatMark]?, to: String?
     /// Of real services: its name there, the address of who wrote it, and what stands instead of words that cannot be shown.
     var remote: String?, from: String?, info: String?
+    /// Something one can open. It is fetched only then, and never kept.
+    var file: ChatFile?
+    /// When it has to vanish, as the one who wrote it or the chat decided.
+    var until: Date?
     var mine: Bool { who.isEmpty }
+}
+/// Where a service has a file, in its own words, and what the sender says about it.
+struct ChatFile: Codable, Equatable { var key: String, name: String, mime: String, size: Int
+    /// What stands in the bubble. A long name loses its middle, so that the message itself keeps its place; the end says what it is.
+    static func line(_ what: String, _ name: String) -> String { "\(what)\(name.isEmpty ? "" : " " + (name.count > 26 ? "\(name.prefix(14))…\(name.suffix(9))" : name)), antippen zum Öffnen" }
 }
 /// A reaction; `who` is empty for one's own. `from` and `remote` as in a message.
 struct ChatMark: Codable, Equatable { var who: String, sign: String, from: String? = nil, remote: String? = nil }
@@ -21,8 +30,8 @@ struct ChatThread: Codable, Identifiable {
     enum Kind: String, Codable { case person, group, firm, stranger, phone }
     let id: String; var name: String, face: String, kind: Kind, list: [ChatMessage], typing: String? = nil
     /// `service`: whose mark it bears. `by`: the account it came through, empty for the demo and the iPhone. `room`: its address there. `whom`: the address of
-    /// the other side, which nobody can choose as freely as a name. `lock`: encrypted, so nothing may be written here. `wrote`: when one last wrote oneself.
-    var service: String? = nil, by: String? = nil, room: String? = nil, whom: String? = nil, lock: Bool? = nil, wrote: Date? = nil
+    /// the other side, which nobody can choose as freely as a name. `lock`: encrypted, so nothing may be written here. `wrote`: when one last wrote oneself. `deny`: why one cannot write here although it can be read.
+    var service: String? = nil, by: String? = nil, room: String? = nil, whom: String? = nil, lock: Bool? = nil, wrote: Date? = nil, deny: String? = nil
     var demo: Bool { by == nil && kind != .phone }
     var mark: ChatService { .of(kind == .phone ? "phone" : service) }
     /// What the draft names: also when another service only comes in over a bridge.
@@ -120,7 +129,7 @@ enum ChatError: LocalizedError { case cancelled, failed, unable, unclear, secret
     var threads: [ChatThread], past: [String: Data] = [:]; let demo = ChatDemo(), sheet = ChatSheet(); private let keeps: Bool
     private(set) var accounts: [ChatAccount] = []
     /// Something came from an account since `take` was last asked; true: somebody wrote.
-    private var news: Bool?
+    private var news: Bool?, swept = Date.distantPast
     init(keeps: Bool) {
         self.keeps = keeps
         if keeps, let k = Vault.get(Self.file, nil as Kept?), !k.threads.isEmpty { threads = k.threads; demo.due = k.due ?? []; past = k.past ?? [:] } else { threads = Self.people(Date()) }
@@ -140,7 +149,7 @@ enum ChatError: LocalizedError { case cancelled, failed, unable, unclear, secret
     }
     /// Messages of real services are kept for a limited time and number.
     private func trim() {
-        let old = Date().addingTimeInterval(-Self.days * 86400); for i in threads.indices { if threads[i].by != nil { threads[i].list.removeAll { $0.at < old } }; if threads[i].list.count > Self.most { threads[i].list = Array(threads[i].list.suffix(Self.most)) } }
+        let old = Date().addingTimeInterval(-Self.days * 86400); for i in threads.indices { if threads[i].by != nil { threads[i].list.removeAll { $0.at < old || $0.until.map { $0 <= Date() } == true } }; if threads[i].list.count > Self.most { threads[i].list = Array(threads[i].list.suffix(Self.most)) } }
         func last(_ t: ChatThread) -> Date { t.list.last?.at ?? .distantPast }
         let real = threads.filter { $0.by != nil }.sorted { last($0) > last($1) }; if real.count > Self.chats { let out = Set(real.dropFirst(Self.chats).map(\.id)); threads.removeAll { out.contains($0.id) } }
     }
@@ -150,6 +159,8 @@ enum ChatError: LocalizedError { case cancelled, failed, unable, unclear, secret
     /// All accounts listen on their own: what stops one leaves the others alone.
     func start(_ egg: Egg) { guard ChatWeb.open(egg) else { stop(); return }; for a in accounts { a.start(self, egg) } }
     func stop() { for a in accounts { a.stop() } }
+    /// Which chat is open, for the services that fetch its messages only then.
+    func look(at id: String?) { let t = id.flatMap { at($0) }.map { threads[$0] }; for a in accounts { a.look(at: t?.by == a.id ? t?.room : nil) } }
     /// One step of an account: its messages and the place from where it goes on, in one write.
     func merge(_ id: String, _ f: () -> (Bool, Data?)) { guard accounts.contains(where: { $0.id == id }) else { return }; let (wrote, state) = f(); past[id] = state; trim(); news = wrote || news == true; save() }
 
@@ -160,7 +171,7 @@ enum ChatError: LocalizedError { case cancelled, failed, unable, unclear, secret
     /// Goes on when the program is left: what became of it stands in the conversation. Whoever calls this has asked the person.
     /// `again`: the message that is tried once more; it keeps its number, by which a service knows that it is the same one.
     func send(_ text: String, to: String? = nil, again: UUID? = nil, _ id: String, _ egg: Egg) {
-        guard let i = at(id), threads[i].lock != true, let c = carrier(threads[i]) else { egg.note("Nicht gesendet"); return }; let t = threads[i]; var m = ChatMessage(text: text, state: .waiting, to: to)
+        guard let i = at(id), threads[i].lock != true, threads[i].deny == nil, let c = carrier(threads[i]) else { egg.note("Nicht gesendet"); return }; let t = threads[i]; var m = ChatMessage(text: text, state: .waiting, to: to)
         if let again { m.id = again; threads[i].list.removeAll { $0.id == again } }; threads[i].wrote = m.at; put(m, id)
         Task { do { m.state = try await c.send(.message(m), in: t, egg) } catch { if case ChatError.unclear = error { m.state = .unclear } else { m.state = .failed }; if at(id) != nil { egg.note((error as? LocalizedError)?.errorDescription ?? "Nicht gesendet") } }; settle(m, id); egg.dirty = true }
     }
@@ -177,6 +188,7 @@ enum ChatError: LocalizedError { case cancelled, failed, unable, unclear, secret
     func drop(_ m: UUID, _ id: String) { guard let i = at(id) else { return }; threads[i].list.removeAll { $0.id == m }; save() }
     /// True if somebody wrote, nil if nothing happened.
     func take(_ now: Date) -> Bool? {
+        if now.timeIntervalSince(swept) > 1 { swept = now; if threads.contains(where: { $0.by != nil && $0.list.contains { $0.until.map { $0 <= now } == true } }) { trim(); news = news ?? false; save() } }
         var wrote = news; news = nil; let l = demo.news(now); guard !l.isEmpty else { return wrote }; wrote = wrote ?? false
         for (_, id, e) in l { guard let i = at(id) else { continue }
             switch e {

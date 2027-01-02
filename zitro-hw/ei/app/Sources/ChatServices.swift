@@ -5,7 +5,7 @@ import UIKit
 struct ChatService: Equatable {
     let id, name, sign: String, color: UIColor
     /// What the egg speaks itself. Everything else can only come in over a bridge, on a Matrix server.
-    static let direct: Set<String> = ["matrix", "xmpp", "rcs", "sms", "phone"]
+    static let direct: Set<String> = ["matrix", "xmpp", "telegram", "rcs", "sms", "phone"]
     /// The ids behind the first five are those the mautrix bridges write into a room, without the «go» that some of them carry at the end.
     static let all = [
         ChatService(id: "matrix", name: "Matrix", sign: "Ma", color: rgb(0, 118, 98)), ChatService(id: "xmpp", name: "XMPP", sign: "Xm", color: rgb(128, 78, 176)), ChatService(id: "rcs", name: "RCS", sign: "Rc", color: rgb(40, 102, 190)),
@@ -39,11 +39,21 @@ struct ChatService: Equatable {
     var fresh: Bool { get }
     func start(_ b: ChatBook, _ egg: Egg)
     func stop()
+    /// The address of the chat that is open, or nothing. Asked at every beat.
+    func look(at room: String?)
+    /// The reactions that this service allows.
+    var signs: [String] { get }
     /// Forgets the key at once, then tells the server; false if the server did not confirm.
     func leave(_ egg: Egg) async -> Bool
+    func fetch(_ f: ChatFile, _ egg: Egg, _ progress: (Double) -> Void) async throws -> Data
+}
+extension ChatAccount {
+    func look(at room: String?) {}
+    var signs: [String] { Messenger.signs }
+    func fetch(_ f: ChatFile, _ egg: Egg, _ progress: (Double) -> Void) async throws -> Data { throw ChatError.unable }
 }
 @MainActor enum ChatAccounts {
-    static func saved() -> [ChatAccount] { [ChatMatrix.saved as ChatAccount?, ChatXmpp.saved].compactMap { $0 } }
+    static func saved() -> [ChatAccount] { [ChatMatrix.saved as ChatAccount?, ChatXmpp.saved, ChatTelegram.saved].compactMap { $0 } }
 }
 
 // ---------------------------------------------------------------- the net, for keys and passwords
@@ -87,8 +97,9 @@ enum ChatWeb {
     private final class Taker: NSObject, URLSessionDataDelegate, @unchecked Sendable {
         let most: Int, follows: Bool; var done: CheckedContinuation<ChatReply, Error>?, have = Data(), code = 0, big = false
         init(_ m: Int, _ f: Bool) { most = m; follows = f }
-        /// Refused, the redirect itself is the answer: a key or a password stays with the server it belongs to.
-        func urlSession(_ s: URLSession, task: URLSessionTask, willPerformHTTPRedirection h: HTTPURLResponse, newRequest r: URLRequest) async -> URLRequest? { follows && r.url.map { ChatWeb.safe($0) } == true ? r : nil }
+        /// Refused, the redirect itself is the answer. Followed, a key still stays with the server it belongs to.
+        func urlSession(_ s: URLSession, task: URLSessionTask, willPerformHTTPRedirection h: HTTPURLResponse, newRequest r: URLRequest) async -> URLRequest? {
+            guard follows, let u = r.url, ChatWeb.safe(u) else { return nil }; var r = r; if let o = task.originalRequest?.url, o.scheme != u.scheme || o.host != u.host || o.port != u.port { r.setValue(nil, forHTTPHeaderField: "Authorization") }; return r }
         func urlSession(_ s: URLSession, dataTask t: URLSessionDataTask, didReceive r: URLResponse) async -> URLSession.ResponseDisposition { code = (r as? HTTPURLResponse)?.statusCode ?? 0; if r.expectedContentLength > Int64(most) { big = true; return .cancel }; return .allow }
         func urlSession(_ s: URLSession, dataTask t: URLSessionDataTask, didReceive d: Data) { if have.count + d.count > most { big = true; t.cancel() } else { have.append(d) } }
         func urlSession(_ s: URLSession, task: URLSessionTask, didCompleteWithError e: Error?) {

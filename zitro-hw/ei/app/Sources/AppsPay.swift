@@ -20,7 +20,7 @@ import CoreImage.CIFilterBuiltins
             if del { s.text(p.x, p.y + 11, k, 32, font: .systemFont(ofSize: 32)) } else { s.text(p.x, p.y + 15, k, 42, wait > 0 ? C.grey : C.white) }
         }
         for i in 0..<4 { s.dot(233 + (CGFloat(i) - 1.5) * 42, dots, 12, i < typed.count ? C.white : C.key) }
-        s.text(233, hint, !Codes.mayChoose ? "Zahnrad, Mail" : wait > 0 ? "Warte \(wait) s" : wrong ? Codes.hasPin ? "Falsche PIN" : "Nicht gleich" : idle ?? (!Codes.hasPin ? "4 Ziffern" : ""), 26, wait > 0 || wrong ? C.red : C.sub, 400)
+        s.text(233, hint, !Codes.mayChoose ? Codes.all.isEmpty ? "Zahnrad, Mail" : "Zahnrad, Codes" : wait > 0 ? "Warte \(wait) s" : wrong ? Codes.hasPin ? "Falsche PIN" : "Nicht gleich" : idle ?? (!Codes.hasPin ? "4 Ziffern" : ""), 26, wait > 0 || wrong ? C.red : C.sub, 400)
     }
 }
 

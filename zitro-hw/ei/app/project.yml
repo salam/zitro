@@ -26,6 +26,7 @@ targets:
         NSMicrophoneUsageDescription: Das Mikrofon hört nur, solange du Knopf A hältst oder den Schieber einschaltest.
         NSSpeechRecognitionUsageDescription: Wandelt um, was du dem Ei sagst.
         NSCameraUsageDescription: Liest QR-Codes für 2FA-Konten und MATI-Boards. Das Ei selbst hat keine Kamera.
+        NSFaceIDUsageDescription: Prüft, dass du es bist, wenn du die erste PIN für Codes und Mails festlegst.
         NSLocationWhenInUseUsageDescription: Für Wetter, Haltestellen, Anlässe, Sehenswertes und Wege in deiner Nähe.
         NSCalendarsFullAccessUsageDescription: Zeigt deine nächsten Termine auf dem Ei und trägt Anlässe ein, die du dir merkst.
         NSRemindersFullAccessUsageDescription: Holt deine offenen Erinnerungen als Aufgaben auf das Ei.

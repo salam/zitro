@@ -1,3 +1,4 @@
+import LocalAuthentication
 import SwiftUI
 
 @main struct ZitroEi: SwiftUI.App {
@@ -101,7 +102,7 @@ struct Settings: View {
     @State private var cAsk = false
     @State private var cReset = false
     @State private var cText = ""
-    @State private var cNew = ""
+    @State private var cNew = ""; @State private var cNo = false
     @Environment(\.scenePhase) private var phase
     @State private var passes: [Pass] = []
     @State private var pTitle = ""
@@ -133,7 +134,7 @@ struct Settings: View {
         Section {
             if Codes.hasPin, !cOpen { Button("Konten anzeigen und ändern") { cText = ""; cAsk = true }; Button("PIN vergessen", role: .destructive) { cReset = true } }
             else { ForEach(tokens) { t in LabeledContent(t.name, value: t.account ?? "") }.onDelete { for i in $0 { Codes.remove(tokens[i]) }; tokens = Codes.all }
-                if !Codes.mayChoose { Text("Zuerst unter «Mail» eine PIN festlegen.").foregroundStyle(.secondary) }; SecureField(Codes.hasPin ? "Neue PIN (4 Ziffern)" : "PIN festlegen (4 Ziffern)", text: $cNew).keyboardType(.numberPad); Button("Codes-PIN speichern") { cOpen = Codes.setPin(cNew); cNew = "" }.disabled(!Codes.isPin(cNew) || !Codes.mayChoose) }
+                if !Codes.mayChoose { Text(cNo ? "Das hat nicht geklappt. Das iPhone muss selbst einen Code haben und dich erkennen." : "Ohne PIN zeigt das Ei die Codes und Mails nicht.").foregroundStyle(cNo ? .red : .secondary) }; SecureField(Codes.hasPin ? "Neue PIN (4 Ziffern)" : "PIN festlegen (4 Ziffern)", text: $cNew).keyboardType(.numberPad); Button("Codes-PIN speichern") { let p = cNew; cNew = ""; if Codes.mayChoose { cOpen = Codes.setPin(p) } else { Task { cOpen = await Owner.here() && Codes.setPin(p, owner: true); cNo = !cOpen; egg.dirty = true } } }.disabled(!Codes.isPin(cNew)) }
             Scanner { tokens = Codes.all; egg.dirty = true }
             TextField("Name", text: $tName); SecureField("Schlüssel (Base32)", text: $tKey); Button("Hinzufügen") { do { tBad = try Codes.add(Token(name: tName), tKey) ? "" : "Dieses Konto ist schon da."; tName = ""; tKey = ""; tokens = Codes.all } catch { tBad = error.localizedDescription } }.disabled(tName.isEmpty || Codes.base32(tKey) == nil); if !tBad.isEmpty { Text(tBad).foregroundStyle(.red) }
         } header: { Text("Codes (2FA)") } footer: { Text("Authy kann nicht exportieren. Beim neuen Einrichten eines Kontos wird der alte Code meist ungültig: Scanne den neuen QR-Code mit Authy und mit dem Ei, bevor du bestätigst, und bewahre die Notfallcodes auf. Aus Google Authenticator geht «Konten übertragen», aus 2FAS und Aegis die Sicherung ohne Passwort. Die Schlüssel liegen nur auf diesem iPhone, nicht im Backup. Wird diese App gelöscht, sind die Konten hier weg.") }
@@ -156,4 +157,12 @@ struct Settings: View {
 /// One of our own pictures in the iPhone's settings; the emoji itself where there is none yet.
 struct Symbol: View { let e: String; var size: CGFloat = 26
     var body: some View { if let n = Canvas.icon(e), let i = UIImage(named: n) { Image(uiImage: i).resizable().scaledToFit().frame(width: size, height: size).accessibilityHidden(true) } else { Text(e) } }
+}
+
+/// Is the owner of the iPhone holding it? Face, finger or the code of the iPhone; without a code anybody is.
+enum Owner {
+    static func here() async -> Bool {
+        let c = LAContext(); var e: NSError?; guard c.canEvaluatePolicy(.deviceOwnerAuthentication, error: &e) else { return false }          // an iPhone without a code cannot tell who holds it
+        return (try? await c.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Damit nur du die erste PIN festlegst.")) ?? false
+    }
 }

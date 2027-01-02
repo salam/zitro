@@ -85,7 +85,7 @@ extension Egg {
         if has("nachrichten", "news", "tenor"), TenorWheel.aloud(t + " ") { let a = TenorWheel(self); open(a, id: "tenor"); if let k = TenorFeed.editions.firstIndex(where: { $0.words.contains { t.contains($0) } }) { TenorFeed.which = k }; a.listen(); return }
         if w.count <= 5, let e = Catalog.all.first(where: { $0.words.contains { k in w.contains(k) || (k.contains(" ") && t.contains(k)) } }) { open(e.id); return }
         if has("wie ist das wetter", "wie wird das wetter", "regnet es", "wie warm", "wie kalt") { open("weather"); return }
-        let a = Answer(self, text, about: hasAI ? Egg.foreign(base.knows) : ""); open(a, id: "ask")
+        let a = Answer(self, text, about: hasAI && !sealed ? Egg.foreign(base.knows) : ""); open(a, id: "ask")
     }
     /// Phrases that a public source answers better than an AI.
     private func world(_ text: String, _ t: String) -> Bool {
@@ -179,6 +179,8 @@ final class Answer: App {
     override func press() { egg.sound.speaking ? egg.sound.stopTalk() : egg.tell(a) }
     override func heard(_ t: String) { if about.isEmpty { egg.command(t) } else { q = t; load() } }
     override func close() { egg.sound.stopTalk() }
+    /// An answer about somebody's mail is as private as the mail: it is not handed on, or a second question would carry it along.
+    override func more(_ i: Int?) -> More { keeps ? More() : More(title: "Antwort", acts: a.isEmpty ? [] : [Act("🔊", "Vorlesen") { [self] in egg.tell(a) }], common: false) }
 }
 
 // ---------------------------------------------------------------- calendar, tasks

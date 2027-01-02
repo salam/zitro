@@ -39,7 +39,7 @@ final class TinyServer: @unchecked Sendable {
 
 /// Plays a Matrix home server for one person. `since` counts the steps that were handed out.
 final class TinyMatrix: @unchecked Sendable {
-    let web: TinyServer; var steps: [[String: Any]] = [], secret: Set<String> = [], sent: [(txn: String, kind: String, body: [String: Any], room: String)] = [], put = "ok", other: String?, state = "ok", login: [String: Any] = [:], redirect: String?, flows = ["m.login.password"], syncCode = 200, base: String?
+    let web: TinyServer; var steps: [[String: Any]] = [], secret: Set<String> = [], sent: [(txn: String, kind: String, body: [String: Any], room: String)] = [], put = "ok", other: String?, state = "ok", login: [String: Any] = [:], redirect: String?, flows = ["m.login.password"], syncCode = 200, base: String?, media: [String: Data] = [:], asked: [String] = [], old = false, cdn: String?
     private var n = 0
     var me: String { "@ich:127.0.0.1:\(web.port)" }; var home: String { "127.0.0.1:\(web.port)" }
     init() async throws { web = try await TinyServer(); web.answer = { [unowned self] a in self.say(a) } }
@@ -48,7 +48,9 @@ final class TinyMatrix: @unchecked Sendable {
         let p = a.path; if p == "/.well-known/matrix/client" { return .json(200, ["m.homeserver": ["base_url": base ?? "http://127.0.0.1:\(web.port)"]]) }
         if p.hasSuffix("/versions") { return .json(200, ["versions": ["v1.11"]]) }
         if p.hasSuffix("/login") { if a.method == "GET" { return .json(200, ["flows": flows.map { ["type": $0] }]) }; guard a.body["password"] as? String == "geheim" else { return .json(403, ["errcode": "M_FORBIDDEN"]) }; return .json(200, ["access_token": "schluessel", "device_id": "EI", "user_id": other ?? me, "well_known": ["m.homeserver": ["base_url": "http://127.0.0.1:1"]]]) }
+        if old, p.hasPrefix("/_matrix/media/v3/download/") { asked.append("alt " + (a.key ?? "ohne")); return .raw(200, [], media[p.components(separatedBy: "/").last!] ?? Data()) }
         guard a.key == "Bearer schluessel" else { return .json(401, ["errcode": "M_MISSING_TOKEN"]) }; if let redirect { return .raw(302, ["Location: \(redirect)\(p)"], Data()) }
+        if p.contains("/v1/media/download/") { if old { return .json(404, ["errcode": "M_UNRECOGNIZED"]) }; asked.append(p); if let cdn { return .raw(307, ["Location: \(cdn)"], Data()) }; return media[p.components(separatedBy: "/").last!].map { .raw(200, [], $0) } ?? .json(404, ["errcode": "M_NOT_FOUND"]) }
         if p.hasSuffix("/logout") { return .json(200, [:]) }
         if p.hasSuffix("/sync") {
             if syncCode == 401 { return .json(401, ["errcode": "M_UNKNOWN_TOKEN"]) }; if syncCode != 200 { return .json(syncCode, [:]) }; if syncCode == 200, state == "big" { return .raw(200, [], Data(repeating: 32, count: 5_000_000)) }
@@ -91,6 +93,20 @@ final class TinyMatrix: @unchecked Sendable {
     private func ready(own: Bool = true) async throws -> Messenger { mx.add(start()); try await signIn(); let m = chat(); await until("first step") { self.thread("!nora")?.list.count == 2 }; if own { matrix.trust("@whatsappbot:" + mx.home, true, book) }; return m }
     private var matrix: ChatMatrix { book.accounts[0] as! ChatMatrix }
 
+    /// A file is fetched when somebody opens it, with the key only for its own server, and it is shown by the same viewers as in a mail.
+    func testFiles() async throws {
+        let m = try await ready(); mx.web.set { mx.media = ["tab1": Data("Was;Preis\nBrot;4".utf8), "gross": Data(count: 11_000_000)] }
+        mx.add(["join": ["!nora": room([ev("m.room.message", nora, ["msgtype": "m.file", "body": "Einkauf, wie besprochen", "filename": "preise.csv", "url": "mxc://firma.example/tab1", "info": ["mimetype": "text/csv", "size": 16]]), ev("m.room.message", nora, ["msgtype": "m.file", "body": "x.csv", "url": "mxc://firma.example/../../secret"]), ev("m.room.message", nora, ["msgtype": "m.video", "body": "x.mp4", "url": "mxc://firma.example/v"]), ev("m.room.message", nora, ["msgtype": "m.file", "body": "gross.csv", "url": "mxc://firma.example/gross"])])]]); await until("files") { self.thread("!nora")?.list.count == 6 }
+        let l = thread("!nora")!.list; XCTAssertEqual(l.map { $0.file != nil }, [false, false, true, false, false, true]); XCTAssertEqual(l[2].text, "Einkauf, wie besprochen"); XCTAssertEqual(l[4].info, "Video, nicht geladen"); XCTAssertTrue(mx.asked.isEmpty)
+        m.enter(thread("!nora")!.id); for _ in 0..<40 where m.now?.id != l[2].id { m.swipe(0, 1) }; XCTAssertEqual(m.now?.id, l[2].id)
+        func open() async { m.more(nil).acts.first { $0.name == "Öffnen" }!.act(); await until("viewer") { (self.egg.top as? FileApp).map { !$0.gist!.contains("lädt noch") } == true } }
+        await open(); XCTAssertTrue((egg.top as? FileApp)?.view is FileTable, egg.top.gist ?? ""); XCTAssertEqual(mx.asked, ["/_matrix/client/v1/media/download/firma.example/tab1"]); XCTAssertNil(egg.top.knows); egg.leave(); XCTAssertTrue(egg.top === m)
+        // sent on to another house, the key stays at home
+        let other = try await TinyServer(); defer { other.stop() }; other.set { other.answer = { _ in .raw(200, [], Data("Was;Preis\nSalz;1".utf8)) } }; mx.web.set { mx.cdn = "http://127.0.0.1:\(other.port)/x" }; await open(); XCTAssertTrue((egg.top as? FileApp)?.view?.words?.contains("Salz") == true); XCTAssertEqual(other.asks.count, 1); XCTAssertNil(other.asks[0].key); egg.leave()
+        // an old server, which needs no key, and a file without an announced size that is too large
+        mx.web.set { mx.cdn = nil; mx.old = true; mx.asked = [] }; await open(); XCTAssertTrue((egg.top as? FileApp)?.view is FileTable); XCTAssertEqual(mx.asked, ["alt ohne"]); egg.leave(); mx.web.set { mx.old = false }
+        for _ in 0..<40 where m.now?.id != l[5].id { m.swipe(0, -1) }; await open(); XCTAssertNil((egg.top as? FileApp)?.view); egg.leave()
+    }
     /// Signing in, all in one list, the demo gone, the mark of the real service, answering.
     func testMatrix() async throws {
         XCTAssertTrue(book.threads.contains(where: \.demo)); let m = try await ready(); XCTAssertFalse(book.threads.contains(where: \.demo)); XCTAssertEqual(book.threads.filter { $0.by != nil }.count, 3); XCTAssertTrue(book.threads.contains { $0.kind == .phone })
@@ -102,7 +118,7 @@ final class TinyMatrix: @unchecked Sendable {
             ev("m.room.message", nora, ["msgtype": "m.text", "body": "* x", "m.new_content": ["msgtype": "m.text", "body": "Kommst du mit?"], "m.relates_to": ["rel_type": "m.replace", "event_id": "$b"]]), ev("m.room.message", "@boese:x.example", ["msgtype": "m.text", "body": "* x", "m.new_content": ["msgtype": "m.text", "body": "Falsch"], "m.relates_to": ["rel_type": "m.replace", "event_id": "$a"]])],
             passing: [["type": "m.typing", "content": ["user_ids": [nora]]], ["type": "m.receipt", "content": ["$mine" + id.uuidString: ["m.read": [nora: ["ts": 1]]]]]])]])
         await until("read") { self.thread("!nora")?.list.last?.state == .read }; let l = thread("!nora")!.list; XCTAssertEqual(l.count, 3, "its own echo is not a second message"); XCTAssertEqual(l.map(\.text), ["Hallo", "Kommst du mit?", "Ja, ich komme gern"]); XCTAssertEqual(l[2].marks?.map(\.sign), ["👍"]); XCTAssertEqual(thread("!nora")?.typing, "Nora")
-        mx.add(["join": ["!nora": room([ev("m.room.redaction", nora, [:], more: ["redacts": "$a"]), ev("m.room.message", nora, ["msgtype": "m.image", "body": "foto.jpg", "url": "mxc://x/y"])])]]); await until("picture") { self.thread("!nora")?.list.count == 4 }; XCTAssertEqual(thread("!nora")!.list[0].info, "Gelöscht"); XCTAssertEqual(thread("!nora")!.list[3].info, "Bild, nicht geladen"); XCTAssertNil(thread("!nora")!.list[3].pic)
+        mx.add(["join": ["!nora": room([ev("m.room.redaction", nora, [:], more: ["redacts": "$a"]), ev("m.room.message", nora, ["msgtype": "m.image", "body": "foto.jpg", "url": "mxc://x/y"])])]]); await until("picture") { self.thread("!nora")?.list.count == 4 }; XCTAssertEqual(thread("!nora")!.list[0].info, "Gelöscht"); XCTAssertEqual(thread("!nora")!.list[3].info, "Bild foto.jpg, antippen zum Öffnen"); XCTAssertNil(thread("!nora")!.list[3].pic); XCTAssertTrue(mx.asked.isEmpty, "nichts wird von selbst geholt")
         XCTAssertFalse(mx.web.asks.contains { $0.path.contains("media") || $0.path.contains("receipt") || $0.path.contains("typing") || $0.path.contains("join/") }, "nothing is loaded, confirmed or accepted by itself")
         mx.add(["leave": ["!nora": [:]]]); await until("left") { self.thread("!nora") == nil }; m.tick(); XCTAssertEqual(m.view, .list)
     }

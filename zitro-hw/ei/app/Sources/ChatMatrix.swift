@@ -115,7 +115,7 @@ import Foundation
         switch type {
         case "m.room.redaction":                                   // the home server lets only those through who may
             guard let x = ChatJson.text(e["redacts"]) ?? ChatJson.text(c["redacts"]) else { return nil }
-            for j in t.list.indices { if t.list[j].remote == x { t.list[j].text = ""; t.list[j].info = "Gelöscht"; t.list[j].marks = nil } else { t.list[j].marks?.removeAll { $0.remote == x } } }; return nil
+            for j in t.list.indices { if t.list[j].remote == x { t.list[j].text = ""; t.list[j].info = "Gelöscht"; t.list[j].file = nil; t.list[j].marks = nil } else { t.list[j].marks?.removeAll { $0.remote == x } } }; return nil
         case "m.reaction":
             guard let x = ChatJson.text(rel["event_id"]), let s = ChatText.name(rel["key"]), let j = t.list.firstIndex(where: { $0.remote == x }) else { return nil }; let sign = ChatText.cap(s, 8)
             var l = t.list[j].marks ?? []; l.removeAll { $0.sign == sign && (mine ? $0.who.isEmpty : $0.from == from) }; l.append(ChatMark(who: who, sign: sign, from: from, remote: eid)); t.list[j].marks = Array(l.suffix(30)); return nil
@@ -123,21 +123,32 @@ import Foundation
         case "m.room.message": break
         default: return nil }
         if type == "m.room.message", rel["rel_type"] as? String == "m.replace" {          // corrected, by the one who wrote it
-            if let x = ChatJson.text(rel["event_id"]), let j = t.list.firstIndex(where: { $0.remote == x && ($0.from ?? key.user) == from }) { (t.list[j].text, t.list[j].info) = Self.words(ChatJson.dict(c["m.new_content"]), called(from, r)) }; return nil
+            if let x = ChatJson.text(rel["event_id"]), let j = t.list.firstIndex(where: { $0.remote == x && ($0.from ?? key.user) == from }) { (t.list[j].text, t.list[j].info) = Self.words(ChatJson.dict(c["m.new_content"]), called(from, r)); t.list[j].file = Self.file(ChatJson.dict(c["m.new_content"])) }; return nil
         }
         if t.list.contains(where: { $0.remote == eid }) { return nil }
         if mine, let x = (ChatJson.dict(e["unsigned"])["transaction_id"] as? String).flatMap(UUID.init), let j = t.list.firstIndex(where: { $0.id == x }) { t.list[j].remote = eid; t.list[j].from = from; if [.waiting, .unclear, .failed].contains(t.list[j].state) { t.list[j].state = .sent }; return nil }
         guard type == "m.room.encrypted" || !c.isEmpty else { return nil }; let (text, info) = type == "m.room.encrypted" ? ("", "Verschlüsselt, hier nicht lesbar") : Self.words(c, called(from, r))
-        let m = ChatMessage(who: who, text: text, at: ChatJson.time(e["origin_server_ts"]), state: mine ? .sent : nil, remote: eid, from: from, info: info); t.list.append(m); if mine { t.wrote = max(t.wrote ?? .distantPast, m.at); return nil }; return m.id
+        let m = ChatMessage(who: who, text: text, at: ChatJson.time(e["origin_server_ts"]), state: mine ? .sent : nil, remote: eid, from: from, info: info, file: type == "m.room.encrypted" ? nil : Self.file(c)); t.list.append(m); if mine { t.wrote = max(t.wrote ?? .distantPast, m.at); return nil }; return m.id
     }
     /// Words as words; of everything else only what it is. Nothing is fetched.
     private static func words(_ c: [String: Any], _ who: String) -> (String, String?) {
         var b = ChatText.cap(c["body"] as? String ?? "", 4000); let type = c["msgtype"] as? String
         if !ChatJson.dict(ChatJson.dict(c["m.relates_to"])["m.in_reply_to"]).isEmpty, b.hasPrefix("> ") { b = b.components(separatedBy: "\n").drop { $0.hasPrefix(">") }.joined(separator: "\n") }          // the quoted one stands above anyway
         b = ChatText.clean(b).trimmingCharacters(in: .whitespaces)
-        if let w = ["m.image": "Bild", "m.video": "Video", "m.audio": "Ton", "m.file": "Datei", "m.sticker": "Bild"][type ?? ""] { let f = c["filename"] as? String; return (f != nil && f != c["body"] as? String ? b : "", "\(w), nicht geladen") }
+        if let w = ["m.image": "Bild", "m.video": "Video", "m.audio": "Ton", "m.file": "Datei", "m.sticker": "Bild"][type ?? ""] { let f = c["filename"] as? String; let x = file(c); return (f != nil && f != c["body"] as? String ? b : "", x.map { ChatFile.line(w, $0.name) } ?? "\(w), nicht geladen") }
         switch type { case "m.text", "m.notice": return b.isEmpty ? ("", "Leere Nachricht") : (b, nil); case "m.emote": return (who + " " + b, nil); case "m.location": return ("", "Ein Ort, hier nicht gezeigt"); default: return ("", "Kann das Ei nicht zeigen") }
     }
+    /// A file the viewers of the egg may be able to show. In encrypted rooms it has no open address, and there is none here.
+    private static func file(_ c: [String: Any]) -> ChatFile? {
+        guard ["m.image", "m.audio", "m.file", "m.sticker"].contains(c["msgtype"] as? String ?? ""), let u = ChatJson.text(c["url"]), address(u) != nil else { return nil }; let i = ChatJson.dict(c["info"]), n = ChatText.name(c["filename"]) ?? ChatText.name(c["body"]) ?? ""
+        let f = ChatFile(key: u, name: n, mime: ChatJson.text(i["mimetype"], 100) ?? "", size: ChatJson.int(i["size"], 0...2_000_000_000) ?? 0); return FileItem(f.name, f.mime, size: f.size) { _ in Data() }.kind == nil && !["", "application/octet-stream"].contains(f.mime) ? nil : f }
+    /// "mxc://server/id"
+    private static func address(_ u: String) -> (String, String)? { u.wholeMatch(of: /mxc:\/\/([A-Za-z0-9.:\-\[\]]{1,230})\/([A-Za-z0-9_\-]{1,200})/).map { (String($0.1), String($0.2)) } }
+    /// Newer servers want the key for it; older ones only know the old address, which needs none.
+    func fetch(_ f: ChatFile, _ egg: Egg, _ progress: (Double) -> Void) async throws -> Data {
+        guard !gone, let (s, i) = Self.address(f.key) else { throw ChatError.failed }; let path = "/download/\(ChatWeb.code(s))/\(ChatWeb.code(i))"; func get(_ u: String, _ k: String?) async throws -> ChatReply { try await ChatWeb.ask(egg, "GET", key.server + u + path, key: k, most: FileItem.most, timeout: 60, follows: true) }
+        var r = try await get("/_matrix/client/v1/media", key.token); if r.code == 404, r.json["errcode"] as? String == "M_UNRECOGNIZED" { r = try await get("/_matrix/media/v3", nil) }; guard r.code == 200 else { throw ChatError.failed }
+        let n = r.data.count; var at = 0; while at < n { let p = min(100_000, n - at); try await egg.net.pay(p); at += p; progress(Double(at) / Double(n)) }; guard !gone, ChatWeb.open(egg) else { throw ChatError.barred }; return r.data }
     private func passing(_ e: [String: Any], _ r: Room, _ t: inout ChatThread) {
         let c = ChatJson.dict(e["content"]); guard e["type"] as? String == "m.receipt" else { if e["type"] as? String == "m.typing" { t.typing = (c["user_ids"] as? [Any] ?? []).prefix(20).compactMap { ChatJson.text($0) }.first { $0 != key.user }.map { called($0, r) } }; return }
         for (x, v) in c.prefix(200) { guard let j = t.list.lastIndex(where: { $0.remote == x }) else { continue }

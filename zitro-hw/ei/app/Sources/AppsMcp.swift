@@ -324,12 +324,14 @@ final class McpApp: App {
         switch p {
         case .text(let h, let t): head(h); sheet(s, t, top: 124, rows: 7, px: 30, lh: 40, column: 320, middle: true)
         case .tree(let h, let j): head(h); tree(s, j)
-        case .picture(let i, let t): sheets = 1; let k = min(290 / i.size.width, 270 / i.size.height), w = i.size.width * k, hh = i.size.height * k; s.image(i, CGRect(x: 233 - w / 2, y: 250 - hh / 2, width: w, height: hh)); if !t.isEmpty { put(s, 233, 84, t, 24, C.sub, 500, fit: 200) }
+        case .picture(let i, let t, let f): sheets = 1; let k = min(290 / i.size.width, 270 / i.size.height), w = i.size.width * k, hh = i.size.height * k; s.image(i, CGRect(x: 233 - w / 2, y: 250 - hh / 2, width: w, height: hh)); s.hit(CGRect(x: 233 - w / 2, y: 250 - hh / 2, width: w, height: hh), id: 0) { [weak self] in self?.show(f) }; if !t.isEmpty { put(s, 233, 84, t, 24, C.sub, 500, fit: 200) }
+        case .file(let f): sheets = 1; FileApp.plate(s, f); s.pill(233, 352, 190, 60, "Öffnen", C.btn) { [weak self] in self?.show(f) }
         case .sound(let d): sheets = 1; head(""); s.emo(233, 200, "🔊", 90); s.pill(233, 330, 200, 60, "Abspielen", C.btn) { [weak self] in self?.play(d) }
         case .link(let t, let u): sheets = 1; head("Link"); let l = McpShow.lines(u.host ?? "?", 34, 330).prefix(2); for (i, x) in l.enumerated() { put(s, 233, 142 + CGFloat(i) * 40, x, 34, C.acc, 600, fit: 370) }; s.para(McpText.breakable(t), 28, C.white, y: 150 + CGFloat(l.count) * 40, lh: 36, until: 330); s.pill(233, 372, 190, 56, "Öffnen", C.btn) { Self.browse(u) }
         case .source(let x): sheets = 1; head("Inhalt"); s.emo(233, 150, "📄", 60); s.para(McpText.breakable(x.title), 32, C.white, 500, y: 230, lh: 40, until: 320); s.pill(233, 372, 190, 56, "Holen", C.btn) { [weak self] in self?.pick(x) } }
         let all = pages.count > 1, more = sheets > 1 || { if case .result = view { return all }; return false }(); put(s, 233, 420, sheets > 1 ? place.isEmpty ? "\(page + 1) von \(sheets)" : "Teil \(pi + 1), Blatt \(page + 1) von \(sheets)" : place, 22, C.sub, 400, fit: 250); s.tabs(next: more)
     }
+    private func show(_ f: FileItem) { egg.sound.stopTone(); egg.open(FileApp(egg, [f])) }
     private func tree(_ s: Canvas, _ j: Js) {
         let per = 4, l: [(String, String, McpPage?)] = (j.pairs.map { p in p.map { x in let t = McpForm.show(x.v), deep = !(x.v.pairs ?? []).isEmpty || (x.v.list ?? []).contains { $0.pairs != nil || $0.list != nil }; return (McpShow.noEmoji(t), McpText.pretty(x.k), deep ? McpShow.tree(McpText.pretty(x.k), x.v) : t.count > 24 ? .text(McpText.pretty(x.k), McpShow.plain(x.v.string ?? t)) : nil) } } ?? (j.list ?? []).enumerated().map { i, x in let (a, b) = McpShow.name(x, i); return (McpShow.noEmoji(a), McpShow.noEmoji(b), x.pairs != nil || x.list != nil ? McpShow.tree(a, x) : a.count > 24 ? .text("", a) : nil) })
         if l.isEmpty { put(s, 233, 250, "Leer", 32, C.white, 400) }; sheets = max(1, (l.count + per - 1) / per); page = min(page, sheets - 1); let names = j.pairs != nil

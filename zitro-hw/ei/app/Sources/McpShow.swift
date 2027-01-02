@@ -4,11 +4,11 @@ import UIKit
 enum McpPage {
     case text(String, String)                        // heading, text
     case tree(String, Js)                            // an object ("name: value") or a list
-    case picture(UIImage, String), sound(Data), link(String, URL), source(McpSource)
+    case picture(UIImage, String, FileItem), file(FileItem), sound(Data), link(String, URL), source(McpSource)
     /// In words, for reading aloud, for questions and for the long touch.
     var words: String {
         switch self {
-        case .text(let h, let t): h.isEmpty ? t : "\(h). \(t)"; case .tree(let h, let j): "\(h.isEmpty ? "" : h + ". ")\(McpShow.tell(j))"; case .picture(_, let t): t.isEmpty ? "Ein Bild." : "Bild: \(t)"; case .sound: "Ein Ton."
+        case .text(let h, let t): h.isEmpty ? t : "\(h). \(t)"; case .tree(let h, let j): "\(h.isEmpty ? "" : h + ". ")\(McpShow.tell(j))"; case .picture(_, let t, _): t.isEmpty ? "Ein Bild." : "Bild: \(t)"; case .file(let f): "Datei: \(f.title), \(f.line)"; case .sound: "Ein Ton."
         case .link(let t, let u): "Link auf \(u.host ?? "?"): \(t)"; case .source(let s): "Inhalt: \(s.title)" }
     }
 }
@@ -18,9 +18,12 @@ enum McpShow {
         var l: [McpPage] = [], texts: [String] = []
         func text(_ t: String, _ head: String) { let t = t.trimmingCharacters(in: .whitespacesAndNewlines); guard !t.isEmpty else { return }; texts.append(t); if t.hasPrefix("{") || t.hasPrefix("["), let j = Js.parse(t) { l.append(tree(head, j)) } else { l.append(.text(head, plain(t))); l += links(t).prefix(12).map { .link($0.0, $0.1) } } }
         func content(_ u: Js, _ head: String) {
-            let kind = u["mimeType"]?.string ?? ""; if let t = u["text"]?.string { text(t, head) } else if let b = u["blob"]?.string { blob(b, kind, head) }
+            let kind = u["mimeType"]?.string ?? "", last = (u["uri"]?.string ?? "").split(separator: "/").last.map(String.init) ?? "", name = last.removingPercentEncoding ?? last
+            if let t = u["text"]?.string { let f = FileItem(name, kind, Data(t.utf8), charset: "utf-8"); if let k = f.kind, ["table", "date", "person", "page"].contains(k.id) { l.append(.file(f)) } else { text(t, head) } } else if let b = u["blob"]?.string { blob(b, kind, head, name) }
         }
-        func blob(_ b: String, _ kind: String, _ head: String) { guard b.utf8.count < 6_000_000, let d = Data(base64Encoded: b, options: .ignoreUnknownCharacters) else { l.append(.text(head, "Die Beilage ist beschädigt.")); return }; if let i = McpPicture.load(d, 700) { l.append(.picture(i, head)) } else if sound(d) != nil { l.append(.sound(d)) } else { l.append(.text(head, "Eine Datei, die das Ei nicht zeigen kann (\(McpText.line(kind.isEmpty ? "unbekannt" : kind, 40)), \(d.count / 1000) KB).")) } }
+        /// Everything that is a file goes to the viewers, like the attachments of a mail; a picture is seen at once.
+        func blob(_ b: String, _ kind: String, _ head: String, _ name: String = "") { guard b.utf8.count < 6_000_000, let d = Data(base64Encoded: b, options: .ignoreUnknownCharacters) else { l.append(.text(head, "Die Beilage ist beschädigt.")); return }; 
+            let f = FileItem(name, kind, d), k = FileKind.of(d, f)?.id; if k == "picture", let i = McpPicture.load(d, 700) { l.append(.picture(i, head, f)) } else if k == "sound" { l.append(.sound(d)) } else if k == "text" { text(Csv.text(d, nil), head) } else if k != nil { l.append(.file(f)) } else { l.append(.text(head, "Eine Datei, die das Ei nicht zeigen kann (\(McpText.line(kind.isEmpty ? "unbekannt" : kind, 40)), \(FileItem.size(d.count))).")) } }
         func block(_ c: Js, _ head: String) {
             switch c["type"]?.string {
             case "text": text(c["text"]?.string ?? "", head)

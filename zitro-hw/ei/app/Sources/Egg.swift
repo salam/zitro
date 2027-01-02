@@ -28,6 +28,7 @@ enum Pinch { case began(CGPoint, Double), moved(CGPoint, Double), ended }
     var firm: Bool { false }                        // true: a firm click (up to 0.45 s), which already opened the microphone, still counts as a click
     var gist: String? { nil }                       // what a double click of the front button reads aloud; nil: a summary of the picture
     var knows: String? { nil }                      // what the program knows, as plain text: goes along with a question asked in it, marked as foreign
+    var sealed: Bool { false }                      // true: nothing of it may go to an AI, not even when asked; also nothing that was opened from it
     func holdNext() { egg.menu() }
     func holdBack() { egg.home() }
     func heard(_ t: String) { egg.command(t) }
@@ -94,6 +95,8 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
     var worn: Bool { get { canvas.worn } set { if newValue != worn { canvas.worn = newValue; dirty = true } } }
 
     // ---- programs
+    /// Something open here may not go to an AI, and so neither may what was opened from it. Every way to one asks this.
+    var sealed: Bool { stack.contains(where: \.sealed) }
     func open(_ app: App, id: String? = nil, look: Bool = false) {
         unsum(); over = nil; top.close(); stack.append(app); if let id { openID = id; if !look, Catalog.all.contains(where: { $0.id == id }) { lastID = id }; looking = look; use(true); if !look { count(id) } }
         app.open(); dirty = true; state += 1
@@ -256,7 +259,7 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
         if silent { note("Ton ist aus"); return }; if let g = base.gist { top.hush(); over(g); return }        // its own words: it knows itself what stays secret
         let m = base.more(nil); if m.secret, !m.common { note("Bleibt geheim"); return }; top.hush()
         let t = TenorFeed.spoken((m.text ?? canvas.spoken.joined(separator: ", ")).trimmingCharacters(in: .whitespacesAndNewlines)); guard !t.isEmpty else { note("Nichts zum Vorlesen"); return }
-        guard hasAI, !m.secret, t.count > 160 else { over(t); return }
+        guard hasAI, !m.secret, !sealed, t.count > 160 else { over(t); return }
         let a = top; thinking = true; summing = true; heardTask = Task {
             let g = try? await ask("Fasse das in höchstens zwei kurzen Sätzen zusammen, zum Vorlesen. Nenne nur, was dasteht.", about: "Auf dem Bildschirm steht: \(t.prefix(3000))")
             if Task.isCancelled { return }; thinking = false; dirty = true; touched = Date(); if a === top, ok { over(g ?? t) } }
@@ -289,7 +292,7 @@ struct Entry { let id: String, name: String, emoji: String, group: String, words
     private func common(_ m: More, _ words: [String]) -> [Act] {
         guard m.common else { return [] }; let t = (m.text ?? words.joined(separator: ", ")).trimmingCharacters(in: .whitespacesAndNewlines); guard !t.isEmpty else { return [] }
         let read = Act("🔊", "Vorlesen") { [self] in sound.say(TenorFeed.spoken(t)) }; if m.secret { return [read] }
-        return [read] + (hasAI ? [Act("💬", "Erklären") { [self] in open(Answer(self, "Erklär mir das kurz.", about: "Auf dem Bildschirm steht: \(t.prefix(1500))")) }] : []) + [Act("🧩", "Ans Board") { [self] in open(MatiNote(self, String(t.prefix(300)))) }, Act("✅", "Merken") { [self] in var l: [Item] = Store.get("tasks", []); l.insert(Item(t: String(t.prefix(80))), at: 0); Store.set("tasks", l); note("Bei den Aufgaben") }]
+        return [read] + (hasAI && !sealed ? [Act("💬", "Erklären") { [self] in open(Answer(self, "Erklär mir das kurz.", about: "Auf dem Bildschirm steht: \(t.prefix(1500))")) }] : []) + (sealed ? [] : [Act("🧩", "Ans Board") { [self] in open(MatiNote(self, String(t.prefix(300)))) }]) + [Act("✅", "Merken") { [self] in var l: [Item] = Store.get("tasks", []); l.insert(Item(t: String(t.prefix(80))), at: 0); Store.set("tasks", l); note("Bei den Aufgaben") }]
     }
     func touch(_ d: Drag) {
         touched = Date(); guard ok else { return }; dirty = true; if case .began = d { unsum(); if click != nil { clicked(); picture = render() } }          // the finger meets what the click left, not what was there before

@@ -27,7 +27,10 @@ final class Messenger: App {
     private var sheet: Bool { thread.kind == .phone }
     private var real: Bool { view == .list || view == .filter ? !book.accounts.isEmpty : !thread.demo }
     private var bridge: Bool { thread.by == "matrix" && thread.service != "matrix" }
-    private var shut: Bool { thread.lock == true }
+    private var shut: Bool { thread.lock == true || thread.deny != nil }; private var why: String { thread.deny ?? "Verschlüsselter Chat" }
+    /// The terms of Telegram do not allow an AI to work with what comes from there, over a bridge as well. A chat that has vanished counts too: a file of it may still be open.
+    override var sealed: Bool { view != .list && view != .filter && (thread.service == "telegram" || thread.id.isEmpty) }
+    private var signs: [String] { (book.carrier(thread) as? ChatAccount)?.signs ?? Self.signs }
     private func go(_ v: View) { view = v; page = 0; egg.dirty = true }
     /// Opens a conversation at the first message that is new.
     func enter(_ t: String) { guard book.at(t) != nil else { return }; id = t; to = nil; view = .talk; focus = (thread.list.first { !$0.mine && $0.seen != true } ?? thread.list.last)?.id; go(.talk); see(); let w = pending, who = asked; pick = []; pending = nil; asked = nil; if sheet { to = who }; if let w, !shut { w.isEmpty ? go(.answer) : write(w) } }
@@ -37,7 +40,7 @@ final class Messenger: App {
     override func close() { book.stop(); reads = nil }
     override func lock() { book.stop() }
     override func tick() {
-        book.start(egg); if let r = reads, book.accounts.allSatisfy(\.fresh) || -r.timeIntervalSinceNow > 15 { reads = nil; readNew() }
+        book.start(egg); book.look(at: view == .list || view == .filter ? nil : id); if let r = reads, book.accounts.allSatisfy(\.fresh) || -r.timeIntervalSinceNow > 15 { reads = nil; readNew() }
         if view != .list, view != .filter, book.at(id) == nil { words = ""; sign = nil; id = ""; go(.list); egg.note("Dieser Chat ist weg") }
         let last = now?.id == thread.list.last?.id; guard let wrote = book.take(Date()) else { return }; egg.dirty = true
         if wrote { egg.motor.buzz([0.06, 0.06]); if view == .talk, last, page >= pages.count - 1 { focus = thread.list.last?.id; page = 0; see() } }          // who reads an older one stays there
@@ -69,7 +72,7 @@ final class Messenger: App {
         case .link: if let k = o.link.flatMap({ ChatLink($0) }) { link = k; go(.link) } else { egg.note("Kein gültiger Link") }
         case .date: if let d = o.date, d > Date() { offer = o; go(.date) } else { egg.note("Schon vorbei") } }
     }
-    private func write(_ t: String) { guard !shut else { egg.note("Verschlüsselter Chat"); return }; words = t; sign = nil; redo = nil; go(.draft) }
+    private func write(_ t: String) { guard !shut else { egg.note(why); return }; words = t; sign = nil; redo = nil; go(.draft) }
     /// The green field. The only place from which something goes out.
     func confirm() {
         guard !locked else { return }
@@ -153,12 +156,15 @@ final class Messenger: App {
         case .pic(let p, let l): bubble(l.isEmpty ? 200 : 208); let r = CGRect(x: x0 + 6, y: y0 + 6, width: 312, height: l.isEmpty ? 188 : 150); Self.picture(s, p, r, 25); for (i, k) in l.enumerated() { s.text(x0 + 18, r.maxY + 34 + CGFloat(i) * 36, k, 29, C.white, 400, .left, fit: 290) }
         case .card(let c, let l): let h = 66 + CGFloat(l.count) * 33 + (c.pic == nil ? 0 : 78); bubble(h); var y = y0 + 12; if let p = c.pic { face(s, (x0 + x1) / 2, y + 36, p, 72); y += 78 }; s.text((x0 + x1) / 2, y + 30, c.title, 32, C.white, 600, fit: 290); for (i, k) in l.enumerated() { s.text((x0 + x1) / 2, y + 65 + CGFloat(i) * 33, k, 27, C.white, 400) } }
         if let k = m.marks, !k.isEmpty { let w = CGFloat(min(4, k.count)) * 38 + 14, x = m.mine ? x0 + 22 : x1 - 22 - w; s.rect(x - 3, y1 - 17, x + w + 3, y1 + 29, C.black, 23); s.rect(x, y1 - 14, x + w, y1 + 26, C.key, 20); for (i, z) in k.prefix(4).enumerated() { s.emo(x + 26 + CGFloat(i) * 38, y1 + 6, z.sign, 30) } }
-        s.mark(CGRect(x: 40, y: 110, width: 386, height: 240), 0); s.hit(CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0), id: 0) { [self] in if page < pages.count - 1 { page += 1 } else { press() } }
+        s.mark(CGRect(x: 40, y: 110, width: 386, height: 240), 0); s.hit(CGRect(x: x0, y: y0, width: x1 - x0, height: y1 - y0), id: 0) { [self] in if page < pages.count - 1 { page += 1 } else if m.file != nil { look(m) } else { press() } }
         let time = Calendar.current.isDateInToday(m.at) ? clockText(m.at) : dayText(m.at), st = Self.word(m, real: real, sheet: sheet, bridge: bridge), line = [all.count > 1 ? "\(page + 1)/\(all.count)" : "", time, st].filter { !$0.isEmpty }.joined(separator: "  "), w = min(300, Canvas.width(line, 23, 400)), two = [.delivered, .read].contains(m.state) || m.state == .sent && !bridge
         s.text(233 - (two ? 17 : 0), 378, line, 23, m.state == .failed || m.state == .unclear ? C.acc : C.sub, 400, fit: 300); if two, let st = m.state { ticks(s, 233 - 17 + w / 2 + 9, 378, st) }
         if let who = t.typing { let a = "\(who) schreibt", w = Canvas.width(Self.short(a, 26, 190), 26, 600); s.text(221, 412, Self.short(a, 26, 190), 26, C.acc, 600); for i in 0..<3 { s.dot(221 + min(190, w) / 2 + 12 + CGFloat(i) * 11, 407, 2.5 + 1.5 * abs(sin(Date().timeIntervalSince1970 * 4 + Double(i) * 0.7)), C.acc) } }
-        else { s.text(233, 412, shut ? "Nur ansehen" : [.failed, .unclear].contains(m.state) ? "Nochmals" : m.mine ? "Schreiben" : t.kind == .stranger ? "Ansehen" : "Antworten", 26, shut ? C.sub : C.acc, 600) }; s.tabs(next: t.list.count > 1 || all.count > 1)
+        else { s.text(233, 412, shut ? thread.deny ?? "Nur ansehen" : [.failed, .unclear].contains(m.state) ? "Nochmals" : m.mine ? "Schreiben" : t.kind == .stranger ? "Ansehen" : "Antworten", 26, shut ? C.sub : C.acc, 600) }; s.tabs(next: t.list.count > 1 || all.count > 1)
     }
+    /// A file of a message, in the shared viewers.
+    private func look(_ m: ChatMessage) {
+        guard let f = m.file, let by = thread.by else { return }; egg.open(FileApp(egg, [FileItem(f.name, f.mime, size: f.size) { [book, egg] p in guard let a = book.accounts.first(where: { $0.id == by }) else { throw ChatError.out }; return try await a.fetch(f, egg, p) }])) }
     private func answer(_ s: Canvas) {
         head(s, sheet ? to.map { "An \($0)" } ?? "Schreiben" : thread.kind == .stranger ? thread.name : "An \(thread.name)"); let l = offers, k = max(1, (l.count + Self.per - 1) / Self.per); page = min(page, k - 1)
         for (i, o) in l.dropFirst(page * Self.per).prefix(Self.per).enumerated() {
@@ -176,7 +182,7 @@ final class Messenger: App {
     }
     static let signs = ["👍", "❤️", "😂", "😮", "😢", "🎉"]
     private func react(_ s: Canvas) {
-        for (i, x) in Self.signs.enumerated() { let a = CGFloat(i) * 60 + 30, p = at(148, a); s.sector(100, 196, a - 30, a + 30, now?.marks?.contains(ChatMark(who: "", sign: x)) == true ? C.btn : C.dark) { [self] in words = ""; sign = x; go(.draft) }; s.emo(p.x, p.y, x, 62) }
+        for (i, x) in signs.enumerated() { let a = CGFloat(i) * 60 + 30, p = at(148, a); s.sector(100, 196, a - 30, a + 30, now?.marks?.contains(ChatMark(who: "", sign: x)) == true ? C.btn : C.dark) { [self] in words = ""; sign = x; go(.draft) }; s.emo(p.x, p.y, x, 62) }
         s.rect(187, 200, 279, 234, real ? C.green : C.acc, 17); s.text(233, 226, real ? "ECHT" : "DEMO", 24, C.ink, 700); s.text(233, 266, "Reagieren", 27, C.white, 600); s.tabs(next: false)
     }
     private func link(_ s: Canvas) {
@@ -204,7 +210,7 @@ final class Messenger: App {
         switch view {
         case .list: enter(thread.id)
         case .filter: egg.note("Tipp auf einen Dienst")
-        case .talk: if shut { egg.note("Verschlüsselter Chat") } else if let m = now, [.failed, .unclear].contains(m.state) { to = m.to; write(m.text); redo = m } else { go(.answer) }
+        case .talk: if shut { egg.note(why) } else if let m = now, [.failed, .unclear].contains(m.state) { to = m.to; write(m.text); redo = m } else { go(.answer) }
         case .react: egg.note("Tipp auf ein Bild")
         default: if let g = gist { egg.sound.say(g) } }
     }
@@ -238,7 +244,7 @@ final class Messenger: App {
         let l = goals(who, on); guard !l.isEmpty else { egg.note(Self.short(on.map { "Kein Chat mit \(who) auf \(ChatService.of($0).name)" } ?? "Kein Chat mit \(who)", 27, 280)); return }
         let used = l.filter { wrote($0, who) != nil }.max { wrote($0, who)! < wrote($1, who)! }
         guard let t = l.count == 1 ? l[0] : used else { pick = l.map(\.id); pending = text; asked = who; only = nil; id = l[0].id; go(.list); egg.note("Welcher Chat?"); return }
-        pick = []; pending = nil; asked = nil; enter(t.id); focus = thread.list.last?.id; if t.kind == .phone { to = who }; if t.lock == true { egg.note("Verschlüsselter Chat") } else { text.isEmpty ? go(.answer) : write(text) }
+        pick = []; pending = nil; asked = nil; enter(t.id); focus = thread.list.last?.id; if t.kind == .phone { to = who }; if shut { egg.note(why) } else { text.isEmpty ? go(.answer) : write(text) }
     }
     /// Reads what is new, of all services, and counts only what was read as seen.
     private func readNew() {
@@ -280,8 +286,8 @@ final class Messenger: App {
     override func more(_ i: Int?) -> More {
         let title = real ? "ECHT" : "DEMO", read = Act("🔊", "Vorlesen") { [self] in if let g = gist { egg.sound.say(g) } }; guard !locked else { return More(common: false) }
         if view == .list || view == .filter { return More(title: title, acts: [read, Act("🔎", "Filter") { [self] in go(.filter) }, Act("📣", "Neue lesen") { [self] in reads = Date() }] + (book.accounts.isEmpty ? [Act("🔄", "Demo neu") { [self] in book.again(); show(nil) }] : []) + [Act("🏠", "Start") { [egg] in egg.home() }], common: false) }
-        guard view == .talk, let m = now else { return More(title: title, acts: [read], common: false) }; var l = [read]
-        if !m.mine { if book.carrier(thread)?.can.contains(.marks) == true, thread.kind != .stranger, !shut, thread.by == nil || m.remote != nil { l.append(Act("👍", "Reagieren") { [self] in go(.react) }) }; if egg.hasAI, !m.text.isEmpty || m.card != nil { l.append(Act("💬", "Erklären") { [egg] in egg.open(Answer(egg, "Erklär mir diese Nachricht kurz.", about: ChatText.foreign(m))) }) } }
+        guard view == .talk, let m = now else { return More(title: title, acts: [read], common: false) }; var l = (m.file == nil ? [] : [Act("📎", "Öffnen") { [self] in look(m) }]) + [read]
+        if !m.mine { if book.carrier(thread)?.can.contains(.marks) == true, thread.kind != .stranger, !shut, thread.by == nil || m.remote != nil { l.append(Act("👍", "Reagieren") { [self] in go(.react) }) }; if egg.hasAI, !sealed, !m.text.isEmpty || m.card != nil { l.append(Act("💬", "Erklären") { [egg] in egg.open(Answer(egg, "Erklär mir diese Nachricht kurz.", about: ChatText.foreign(m))) }) } }
         l.append(Act("🗑️", "Löschen") { [self] in let j = index; book.drop(m.id, id); focus = thread.list.isEmpty ? nil : thread.list[min(j, thread.list.count - 1)].id; page = 0; egg.note("Nur hier gelöscht") }); return More(title: title, acts: l, common: false)
     }
 

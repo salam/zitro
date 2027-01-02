@@ -26,9 +26,9 @@ enum Codes {
 
     // ---- the PIN: four digits, its own, not the one of the child protection
     static var hasPin: Bool { Secret.get("codesPin") != nil }
-    /// A mailbox without a PIN (from before it had one): whoever finds the egg could choose it and read the mails. So the first one takes the password of the mailbox, in the settings.
-    @MainActor static var mayChoose: Bool { hasPin || MailAccount.now == nil }
-    @MainActor static func setPin(_ p: String, mail: String? = nil) -> Bool { guard isPin(p), mayChoose || mail != nil && mail == Secret.get(MailAccount.key) else { return false }; Secret.set("codesPin", p); tries = 0; return Secret.get("codesPin") == p }
+    /// Codes or a mailbox that are there before the PIN: whoever finds the egg could choose one and see them. So the first PIN then takes the settings: the lock of the iPhone, or the password of the mailbox.
+    @MainActor static var mayChoose: Bool { hasPin || MailAccount.now == nil && all.isEmpty }
+    @MainActor static func setPin(_ p: String, mail: String? = nil, owner: Bool = false) -> Bool { guard isPin(p), mayChoose || owner || mail != nil && mail == Secret.get(MailAccount.key) else { return false }; Secret.set("codesPin", p); tries = 0; return Secret.get("codesPin") == p }
     static func isPin(_ p: String) -> Bool { p.count == 4 && p.allSatisfy { "0123456789".contains($0) } }
     private static var tries: Int { get { Store.get("codesTries", 0) } set { Store.set("codesTries", newValue) } }
     /// Seconds until the next try. After five wrong ones 30 s, then twice as long each time, up to an hour; closing the app does not help.

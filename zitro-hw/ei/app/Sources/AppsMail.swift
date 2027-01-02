@@ -74,6 +74,9 @@ final class Mail: App {
     func letter(_ h: MailHead) async throws -> MailLetter { if shut { throw MailTrouble.gone }; if let demo { return demo[h.id] ?? MailLetter() }; guard let box else { throw MailTrouble.gone }; let l = try await box.letter(h); box.opened.insert(h.id); return l }
     func file(_ p: MailPart, _ h: MailHead, _ progress: @escaping (Double) -> Void) async throws -> Data { if shut { throw MailTrouble.gone }; if let d = p.data { return Mime.bytes(d, p.enc) }; guard let box else { throw MailTrouble.gone }; return try await box.file(p, of: h.id, progress: progress) }
 
+    /// An attachment for the viewers. Its bytes come through here, so that nothing arrives any more once the mailbox is locked.
+    func item(_ p: MailPart, _ h: MailHead) -> FileItem { FileItem(p.name, p.type, size: p.bytes, charset: p.charset) { [self] in try await file(p, h, $0) } }
+
     // ---- the list
     private func show(_ i: Int, read: Bool = false) { guard !shut, i < list.count else { return }; sel = i; let p = MailPage(egg, self, list[i]); p.loud = read; egg.open(p) }
     override func draw(_ s: Canvas) {
@@ -169,7 +172,7 @@ final class MailPage: Scroller {
         guard let l = letter else { return }; lines = []; paint = [:]; bold = [:]; add(mail.from, C.acc)
         if !mail.address.isEmpty, mail.address != mail.from { space(); let a = mail.address; paint[lines.count - 1] = { s, b in s.text(233, b - 4, MailRows.tail(a, 24, 320), 24, C.sub, 400) } }
         add(mail.subject, C.white); space()
-        if l.files.count == 1 { pill(MailFiles.emoji(l.files[0]), l.files[0].name.isEmpty ? MailFiles.kind(l.files[0]) : l.files[0].name) { [self] in files() }; space() } else if l.files.count > 1 { pill("📎", "\(l.files.count) Anhänge") { [self] in files() }; space() }
+        if l.files.count == 1 { let f = owner.item(l.files[0], mail); pill(f.emoji, f.title) { [self] in files() }; space() } else if l.files.count > 1 { pill("📎", "\(l.files.count) Anhänge") { [self] in files() }; space() }
         // more than some forty sheets of paper would hold up the fingers while it is laid out
         let t = l.pieces.filter { unfold || !$0.old }, all = t.map(\.text).joined(separator: "\n"), short = all.utf8.count <= 100_000 ? all : String(String(decoding: all.utf8.prefix(100_000), as: UTF8.self).dropLast()); if t.isEmpty { add(l.files.isEmpty ? "Diese Mail hat keinen Text." : "Kein Text, nur Anhänge.") } else { add(short) }
         if l.cut || short.utf8.count < all.utf8.count { space(); add("Hier ist die Mail gekürzt. Sie ist zu lang für das Ei.", C.sub) }
@@ -192,7 +195,7 @@ final class MailPage: Scroller {
     override func next() { if letter == nil || y >= bottom - 1 { go(1) } else { super.next() } }
     func go(_ d: Int) { owner.beside(mail, d) { [self] h in egg.sound.stopTalk(); lit = -1; mail = h; load(); egg.dirty = true } }
     override func press() { if letter == nil { if trouble != nil { load() } } else { super.press() } }
-    private func files() { guard let l = letter, !l.files.isEmpty else { egg.note("Kein Anhang"); return }; if l.files.count == 1 { egg.open(MailFile(egg, owner, mail, l.files, 0)) } else { egg.open(MailFiles(egg, owner, mail, l.files)) } }
+    private func files() { guard let l = letter, !l.files.isEmpty else { egg.note("Kein Anhang"); return }; let f = l.files.map { owner.item($0, mail) }; egg.open(f.count == 1 ? FileApp(egg, f) : FileList(egg, f)) }
 
     // ---- what is said about it
     /// For the AI, only when somebody asks: marked as foreign.
@@ -239,107 +242,11 @@ final class MailLinkAsk: App {
 }
 
 // ---------------------------------------------------------------- attachments
-final class MailFiles: MailRows {
-    private let owner: Mail, head: MailHead, files: [MailPart]; init(_ e: Egg, _ o: Mail, _ h: MailHead, _ f: [MailPart]) { owner = o; head = h; files = f; super.init(e) }
+/// Several files one below the other; which viewer opens one, `FileKind` knows.
+final class FileList: MailRows {
+    private let files: [FileItem], what: (String, String); init(_ e: Egg, _ f: [FileItem], _ one: String = "Anhang", _ many: String = "Anhänge") { files = f; what = (one, many); super.init(e) }
     override var count: Int { files.count }
-    override var title: String { count == 1 ? "1 Anhang" : "\(count) Anhänge" }
-    override func row(_ i: Int) -> (emoji: String, name: String, sub: String, odd: Bool) { let p = files[i]; return (Self.emoji(p), p.name.isEmpty ? Self.kind(p) : p.name, p.kind == .other ? "\(Self.size(p.bytes)), nicht lesbar" : "\(Self.kind(p)), \(Self.size(p.bytes))", false) }
-    override func choose(_ i: Int) { egg.open(MailFile(egg, owner, head, files, i)) }
-    static func emoji(_ p: MailPart) -> String { switch p.kind { case .picture: "🖼️"; case .pdf: "📄"; case .pass: "🎟️"; case .text: "📝"; case .other: "📎" } }
-    static func kind(_ p: MailPart) -> String { switch p.kind { case .picture: "Bild"; case .pdf: "PDF"; case .pass: "Ticket"; case .text: "Text"; case .other: "Datei" } }
-    static func size(_ n: Int) -> String { n >= 999_500 ? String(format: "%.1f MB", Double(n) / 1e6).replacing(".", with: ",").replacing(",0 MB", with: " MB") : n >= 1000 ? "\((n + 500) / 1000) KB" : "\(n) Byte" }
-}
-
-/// A text in the large letters of the reader: a page of a PDF or a text file.
-final class MailText: Scroller {
-    let name: String; init(_ e: Egg, _ n: String, _ t: String) { name = n; super.init(e); px = 31; append(String(t.prefix(60_000))) }
-    override func draw(_ s: Canvas) { text(s, top: 158); s.rect(100, 0, 366, 108, C.black); s.text(233, 88, name, 24, C.sub, 500, fit: 210); s.tabs() }
-    override var gist: String? { String(visible.prefix(220)) }
-    override func more(_ i: Int?) -> More { More(title: name, acts: [Act("🔊", "Vorlesen") { [self] in aloud() }], common: false) }
-}
-
-/// One attachment: picture, PDF or ticket. What it is, its content decides, not its name.
-final class MailFile: App {
-    private enum Look { case asks, loads, shows, fails(String) }
-    private let owner: Mail, head: MailHead, files: [MailPart]; private(set) var i: Int; private var look = Look.asks, part = 0.0, task: Task<Void, Never>?, pic: UIImage?, pdf: PDFDocument?, ticket: (pass: Pass, rows: [(String, String)], state: String)?, kept = false
-    private(set) var page = 0; private var scale: CGFloat = 1, mid = CGPoint.zero, last = CGPoint.zero, grip: (CGFloat, Double)?
-    private var p: MailPart { files[i] }
-    init(_ e: Egg, _ o: Mail, _ h: MailHead, _ f: [MailPart], _ i: Int) { owner = o; head = h; files = f; self.i = i; super.init(e) }
-    override var fps: Double { if case .loads = look { 12 } else { 4 } }
-    override func open() { if case .asks = look, task == nil { begin() } }
-    override func close() { if !egg.keeps(self) { task?.cancel() }; egg.sound.stopTalk() }
-    /// Small ones come at once, large ones only when asked for, ones too large not at all.
-    private func begin() { task?.cancel(); task = nil; pic = nil; pdf = nil; ticket = nil; kept = false; page = 0; part = 0; fit(); look = .asks; if p.kind == .other { look = .fails("Das kann das Ei nicht zeigen.") } else if p.bytes > MailBox.mostFile { look = .fails("Zu gross für das Ei: Mehr als \(MailFiles.size(MailBox.mostFile)) gehen nicht.") } else if p.bytes < 1_000_000 { load() } }
-    private func load() {
-        look = .loads; let p = p, n = i; task = Task { do { let d = try await owner.file(p, head) { [weak self] x in self?.part = x; self?.egg.dirty = true }; guard !Task.isCancelled, n == i else { return }; try await take(d); if !Task.isCancelled, n == i { look = .shows } } catch { if !Task.isCancelled, n == i { look = .fails((error as? MailTrouble)?.localizedDescription ?? (error as? Importer.Bad)?.t ?? EggError.offline.localizedDescription) } }; egg.dirty = true } }
-    private func take(_ d: Data) async throws {
-        if d.starts(with: Array("PK".utf8)) { guard let z = Zip(d, most: 20_000_000), let j = z.files["pass.json"] else { throw Importer.Bad("Das kann das Ei nicht zeigen.") }; let x = try Importer.pass(j); ticket = (x, Self.fields(j), Self.state(j)); code = Ticket.matrix(x); guard !code.isEmpty else { throw Importer.Bad("Diesen Code kann das Ei nicht zeigen.") } }
-        else if d.prefix(1024).range(of: Data("%PDF".utf8)) != nil { guard let x = PDFDocument(data: d), x.pageCount > 0 else { throw Importer.Bad("Das PDF lässt sich nicht lesen.") }; if x.isLocked { throw Importer.Bad("Das PDF hat ein Passwort. Das Ei kann es nicht öffnen.") }; pdf = x; await turn(0) }
-        else if p.kind == .text { look = .shows; egg.leave(); egg.open(MailText(egg, p.name.isEmpty ? "Text" : p.name, Mime.clean(Mime.text(d, p.charset).replacing("\r\n", with: "\n")))) }
-        else { guard let x = await Task.detached(operation: { Self.picture(d) }).value else { throw Importer.Bad("Das Bild lässt sich nicht lesen.") }; pic = x }
-    }
-    /// Scaled while it is decoded: a small file can unfold to a picture that fills the memory.
-    nonisolated static func picture(_ d: Data) -> UIImage? {
-        guard let s = CGImageSourceCreateWithData(d as CFData, nil), let a = CGImageSourceCopyPropertiesAtIndex(s, 0, nil) as? [CFString: Any], let w = a[kCGImagePropertyPixelWidth] as? Int, let h = a[kCGImagePropertyPixelHeight] as? Int, w > 0, h > 0, w < 30_000, h < 30_000, w * h < 80_000_000 else { return nil }
-        return CGImageSourceCreateThumbnailAtIndex(s, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: 1600] as CFDictionary).map { UIImage(cgImage: $0) }
-    }
-    private func turn(_ n: Int) async {
-        guard let pdf, let g = pdf.page(at: n) else { return }; page = n; fit(); let b = g.bounds(for: .cropBox).size, t = g.rotation % 180 == 0 ? b : CGSize(width: b.height, height: b.width), k = 1600 / max(t.width, t.height, 1); nonisolated(unsafe) let q = g
-        let im = await Task.detached { q.thumbnail(of: CGSize(width: max(1, t.width * k), height: max(1, t.height * k)), for: .cropBox) }.value; if page == n { pic = im; egg.dirty = true } }
-
-    // ---- the ticket
-    private var code: [[Bool]] = []
-    private static func fields(_ d: Data) -> [(String, String)] {
-        guard let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any], let k = ["boardingPass", "eventTicket", "coupon", "storeCard", "generic"].compactMap({ j[$0] as? [String: Any] }).first else { return [] }
-        return ["primaryFields", "headerFields", "secondaryFields", "auxiliaryFields"].flatMap { k[$0] as? [[String: Any]] ?? [] }.compactMap { f in let v = Mime.line((f["value"] as? String) ?? (f["value"] as? NSNumber)?.stringValue ?? "", most: 60), l = Mime.line(f["label"] as? String ?? "", most: 30); return v.isEmpty ? nil : (l.contains("_") ? "" : l, when(v)) } }
-    private static func when(_ v: String) -> String { ISO8601DateFormatter().date(from: v).map { "\(dayText($0)), \(clockText($0))" } ?? v }
-    private static func state(_ d: Data) -> String { guard let j = try? JSONSerialization.jsonObject(with: d) as? [String: Any] else { return "" }; if j["voided"] as? Bool == true { return "Nicht mehr gültig" }; if let t = (j["expirationDate"] as? String).flatMap({ ISO8601DateFormatter().date(from: $0) }), t < Date() { return "Abgelaufen" }; return "" }
-    private func keep() { guard let t = ticket, !kept else { return }; if Store.get("passes", [Pass]()).contains(where: { $0.code == t.pass.code && $0.title == t.pass.title }) { kept = true; egg.note("Schon bei den Tickets"); return }; do { _ = try Importer.ticket(t.pass); kept = true; egg.motor.buzz([0.06]); egg.note("Bei den Tickets") } catch { egg.note("Code nicht sicher lesbar") } }
-
-    // ---- drawing
-    private var size: CGSize { pic?.size ?? CGSize(width: 1, height: 1) }
-    /// The whole picture inside the circle; of a PDF a little less, for the number of the page.
-    private var base: CGFloat { (pdf == nil ? 452 : 400) / max(1, hypot(size.width, size.height)) }
-    private func fit() { scale = 1; mid = .zero }
-    private func hold() { let w = size.width * base * scale / 2, h = size.height * base * scale / 2; mid.x = min(w, max(-w, mid.x)); mid.y = min(h, max(-h, mid.y)) }
-    private func zoom(_ k: CGFloat, _ at: CGPoint = CGPoint(x: 233, y: 233)) { let n = min(8, max(1, k)), f = n / scale, x = at.x - 233, y = at.y - 233; mid = CGPoint(x: x - (x - mid.x) * f, y: y - (y - mid.y) * f); scale = n; if n == 1 { mid = .zero }; hold() }
-    private var wide: CGFloat { 466 / max(1, size.width * base) }
-    override func draw(_ s: Canvas) {
-        switch look {
-        case .asks: plate(s); s.text(233, 300, "etwa \(Words.lasts(max(1, Double(p.size) / max(1, egg.net.rate))))", 25, C.sub, 400, fit: 360); s.pill(233, 350, 180, 60, "Laden", C.btn) { [self] in load() }; s.tabs(next: files.count > 1)
-        case .loads: plate(s); s.rect(113, 300, 353, 312, C.dark, 6); s.rect(113, 300, 113 + 240 * max(0.05, part), 312, C.acc, 6); s.text(233, 352, "lädt", 26, C.sub, 400); s.tabs(next: false)
-        case .fails(let t): plate(s); s.para(t, 28, C.white, y: 312, lh: 36, until: 380); s.tabs(next: files.count > 1)
-        case .shows:
-            if let t = ticket { page == 1 ? barcode(s, t.pass) : details(s, t); return }
-            if let pic { let w = pic.size.width * base * scale, h = pic.size.height * base * scale; s.image(pic, CGRect(x: 233 + mid.x - w / 2, y: 233 + mid.y - h / 2, width: w, height: h)) }
-            if scale == 1 { if let n = pdf?.pageCount { s.text(233, egg.worn ? 430 : 52, "\(page + 1) / \(n)", 24, C.sub, 500) }; s.tabs(next: (pdf?.pageCount ?? 1) > 1 || files.count > 1) } }
-    }
-    private func plate(_ s: Canvas) { s.emo(233, 108, MailFiles.emoji(p), 76); s.para(p.name.isEmpty ? MailFiles.kind(p) : p.name.count > 44 ? p.name.prefix(24) + "… " + p.name.suffix(16) : p.name, 31, C.white, 600, y: 192, lh: 38, until: 232); s.text(233, 264, "\(MailFiles.kind(p)), \(MailFiles.size(p.bytes))", 25, C.sub, 400) }
-    private func details(_ s: Canvas, _ t: (pass: Pass, rows: [(String, String)], state: String)) {
-        s.emo(233, 74, "🎟️", 54); s.text(233, 136, Mime.line(t.pass.title), 33, fit: 360); s.text(233, 170, t.state.isEmpty ? t.pass.note : t.state, 25, t.state.isEmpty ? C.sub : C.red, t.state.isEmpty ? 400 : 600, fit: 380)
-        for (k, r) in t.rows.prefix(3).enumerated() { let y = 214 + CGFloat(k) * 38; if r.0.isEmpty { s.text(233, y, r.1, 27, fit: 390) } else { s.text(222, y, r.0, 24, C.sub, 400, .right, fit: 160); s.text(238, y, r.1, 27, C.white, 500, .left, fit: 176) } }
-        s.pill(233, 352, 250, 62, kept ? "Gespeichert" : "Zu den Tickets", kept ? C.key : C.btn, 28) { [self] in keep() }; s.tabs() }
-    private func barcode(_ s: Canvas, _ p: Pass) { s.rect(0, 0, 466, 466, C.white); Ticket.paint(s, code); s.text(233, 72, Mime.line(p.title), 28, C.black, 600, fit: 260); s.text(233, 418, kept ? "Gespeichert" : "Nur angeschaut", 24, rgb(70, 70, 70), 400, fit: 240) }
-
-    // ---- buttons and fingers
-    private func step(_ d: Int) { if ticket != nil, page + d == 0 || page + d == 1 { page += d; return }; if let pdf, page + d >= 0, page + d < pdf.pageCount { Task { await turn(page + d) }; return }; guard files.count > 1 else { if let pdf, pdf.pageCount > 1, d > 0 { Task { await turn(0) } } else if ticket != nil { page = 0 }; return }; i = (i + d + files.count) % files.count; begin() }
-    override func next() { step(1) }
-    override func back() -> Bool { if scale > 1 { fit(); return true }; return false }
-    /// Reads a page of a PDF; loads what waits; shows the code of a ticket.
-    override func press() { switch look { case .asks: load(); case .loads: break; case .fails: if p.kind != .other, p.bytes <= MailBox.mostFile { load() }; case .shows: if ticket != nil { page = 1 - page } else if let t = words { egg.sound.say(t) } else { scale > 1 ? fit() : zoom(wide) } } }
-    private var words: String? { guard let t = pdf?.page(at: page)?.string.map(Mime.clean)?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty else { return nil }; return Mime.unwrap(t) }
-    override func swipe(_ dx: Int, _ dy: Int) { step(dx + dy < 0 ? 1 : -1) }
-    private var still: Bool { if case .shows = look, ticket == nil, pic != nil { return true }; return false }
-    override func drag(_ d: Drag) -> Bool { guard still, scale > 1 else { return false }; switch d { case .began(let p): last = p; case .moved(let p): mid.x += p.x - last.x; mid.y += p.y - last.y; last = p; hold(); case .ended(let p): if tapped(p) { return true } }; return true }
-    private var tap = (Date.distantPast, CGPoint.zero)
-    /// While the finger moves the picture, two quick touches have to be recognised here.
-    private func tapped(_ p: CGPoint) -> Bool { let was = tap; tap = (Date(), p); guard -was.0.timeIntervalSinceNow < 0.35, hypot(p.x - was.1.x, p.y - was.1.y) < 40 else { return false }; tap.0 = .distantPast; fit(); return true }
-    override var wantsDouble: Bool { still }
-    override func double(_ p: CGPoint) -> Bool { guard still else { return false }; scale > 1 ? fit() : zoom(max(2.6, wide), p); return true }
-    override func pinch(_ d: Pinch) -> Bool { guard still else { return false }; switch d { case .began(_, let r): grip = (scale, max(1, r)); case .moved(let p, let r): if let g = grip { zoom(g.0 * CGFloat(r / g.1), p) }; case .ended: grip = nil }; return true }
-    override var gist: String? { let n = p.name.isEmpty ? MailFiles.kind(p) : p.name; switch look { case .asks: return "\(n), \(MailFiles.size(p.bytes)). Zum Laden den Knopf drücken."; case .loads: return "\(n) lädt noch."; case .fails(let t): return "\(n). \(t)"; case .shows: if let t = ticket { return "Ticket: \(t.pass.title). \(t.state.isEmpty ? t.pass.note : t.state)" }; return pdf.map { "\(n), Seite \(page + 1) von \($0.pageCount). \(words?.prefix(200) ?? "Die Seite hat keinen Text.")" } ?? "Bild \(n)." } }
-    override func heard(_ t: String) { let l = t.lowercased(); if l.contains("vorlesen") || l.firstMatch(of: /\blies\b/) != nil { if let w = words { egg.sound.say(w) } else { egg.sound.say(gist!) } } else if l.hasPrefix("nächste") || l.hasPrefix("weiter") { step(1) } else if l.contains("speicher") || l.contains("zu den tickets"), ticket != nil { keep() } else { egg.command(t) } }
-    override func more(_ k: Int?) -> More {
-        guard case .shows = look else { return More(title: p.name, common: false) }; if ticket != nil { return More(title: "Ticket", acts: [Act("🎟️", "Speichern") { [self] in keep() }, Act("🔳", page == 0 ? "Code" : "Angaben") { [self] in page = 1 - page }], common: false) }
-        return More(title: p.name, acts: (words == nil ? [] : [Act("🔊", "Vorlesen") { [self] in press() }, Act("📝", "Als Text") { [self] in if let w = words { egg.open(MailText(egg, "Seite \(page + 1)", w)) } }]) + [Act("🔍", scale > 1 ? "Ganz" : "Grösser") { [self] in scale > 1 ? fit() : zoom(max(2.6, wide)) }] + ((pdf?.pageCount ?? 1) > 1 || files.count > 1 ? [Act("⏭️", "Weiter") { [self] in step(1) }] : []), common: false) }
+    override var title: String { count == 1 ? "1 \(what.0)" : "\(count) \(what.1)" }
+    override func row(_ i: Int) -> (emoji: String, name: String, sub: String, odd: Bool) { let f = files[i]; return (f.emoji, f.title, f.kind == nil ? "\(FileItem.size(f.size)), nicht lesbar" : f.line, false) }
+    override func choose(_ i: Int) { egg.open(FileApp(egg, files, i)) }
 }

@@ -49,6 +49,7 @@ final class Reader: Scroller {
     static let start = [Book(title: "Die Verwandlung", by: "Franz Kafka", file: "buch22367.txt", id: 22367), Book(title: "Alice im Wunderland", by: "Lewis Carroll", file: "buch19778.txt", id: 19778), Book(title: "Effi Briest", by: "Theodor Fontane", file: "buch5323.txt", id: 5323)]
     static var books: [Book] = Store.get("books", start) { didSet { Store.set("books", books) } }
     var file: String = Store.get("bookFile", Reader.start[0].file), choose = false, page = 0, demo = false
+    override var shares: Bool { book.id != nil }          // an own file stays here
     private var book: Book { Self.books.first { $0.file == file } ?? Self.books.first ?? Self.start[0] }
     override func open() { if !demo, !Egg.testing { load() } }
     private func load() {

@@ -156,14 +156,18 @@ final class Launcher: App {
 }
 
 final class Answer: App {
+    /// An answer can repeat what it was made from: the start picture with the next appointment, a board, a sketch, or what was asked about before. Only if all of that is nobody's secret may a service read it aloud.
+    override var shares: Bool { keeps && harmless }
+    private var harmless = false
+    private func weigh(_ before: [Turn]) { let l = egg.stack.filter { $0 !== self && !($0 is Home) && !($0 is Launcher) }; harmless = before.allSatisfy(\.open) && pics.isEmpty && (about.isEmpty || !l.isEmpty) && l.allSatisfy(\.shares) }
     var q: String, a = "", about = "", page = 0, pic: UIImage?, pics: [UIImage] = []; private var pages = 1
     /// False: what this is about, as somebody's mail, must not go along with later questions about something else, and nobody hears the answer once this is closed.
     var keeps = true
     init(_ e: Egg, _ q: String, about: String = "", answer: String = "") { self.q = q; self.about = about; a = answer; super.init(e) }
     override var fps: Double { a.isEmpty ? 12 : 4 }
-    override func open() { if a.isEmpty { load() } }
+    override func open() { if a.isEmpty { load() } else { weigh(egg.before(Date())) } }
     override var gist: String? { a.isEmpty ? "Ich denke noch nach." : a }
-    private func load() { let q = q, before = egg.before(egg.spoke ?? Date()), keep = TalkBook.open(egg) ? q : nil; run { [self] in a = ""; page = 0; let t = try await egg.ask(q, about: about, pics: pics, before: before); if egg.hasAI, keeps { egg.remember(about.isEmpty ? q : "\(Egg.short(about))\n\nFrage: \(q)", t, keep: keep) }; guard q == self.q, keeps || egg.keeps(self) else { return }; a = t; egg.motor.buzz([0.06]); egg.tell(t) } }
+    private func load() { let q = q, before = egg.before(egg.spoke ?? Date()), keep = TalkBook.open(egg) ? q : nil; weigh(before); let open = shares; run { [self] in a = ""; page = 0; let t = try await egg.ask(q, about: about, pics: pics, before: before); if egg.hasAI, keeps { egg.remember(about.isEmpty ? q : "\(Egg.short(about))\n\nFrage: \(q)", t, keep: keep, open: open) }; guard q == self.q, keeps || egg.keeps(self) else { return }; a = t; egg.motor.buzz([0.06]); egg.tell(t) } }
     override func draw(_ s: Canvas) {
         let top: CGFloat = pic == nil ? 104 : 184
         if let pic { s.dot(233, 89, 55, C.paper); s.cg.saveGState(); s.cg.addEllipse(in: CGRect(x: 178, y: 34, width: 110, height: 110)); s.cg.clip(); s.image(pic, CGRect(x: 178, y: 34, width: 110, height: 110)); s.cg.restoreGState() }
@@ -337,6 +341,7 @@ final class Reminder: App {
 
 // ---------------------------------------------------------------- on the way
 final class Departures: App {
+    override var shares: Bool { true }
     struct Row { let line: String, to: String, at: Date, train: Bool }
     var stop = "", rows: [Row] = [], page = 0, demo = false, busy = false; private var near: [String] = [], loaded = Date.distantPast
     override func open() { if !demo, !Egg.testing { if !stop.isEmpty { load(); return }; let s = Store.get("stop", ""); find(s.isEmpty ? nil : s) } }

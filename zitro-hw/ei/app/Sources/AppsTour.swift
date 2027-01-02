@@ -3,6 +3,7 @@ import MapKit
 
 /// Sights along the way by car: the five best that are reached soon, all of them on a map, and a page for each. Wikipedia and Wikivoyage say what there is (Sources/TourData.swift).
 final class Tour: App {
+    override var shares: Bool { true }
     /// Only sentences that ask for sights; `heard` must understand every one of them, or the question would come back here for ever.
     static func takes(_ t: String) -> Bool {
         let w = Words.list(t), s = Set(w), l = w.joined(separator: " "); guard !w.isEmpty, w.count <= 14 else { return false }

@@ -4,6 +4,7 @@ import CoreLocation
 /// What is on nearby: three questions about what one likes, then a short overview, a list in the order of how well things fit, and for each one
 /// the calendar and the way to the seller's own checkout. What somebody likes, keeps or waves away stays on the device.
 final class Events: App {
+    override var shares: Bool { true }
     enum Stage: Equatable { case ask(Int), overview, list, detail, buy, asked, got, added(Bool) }
     static let kmChoices: [(Double, String)] = [(10, "10 km"), (25, "25 km"), (50, "50 km"), (400, "Schweiz")]
     static let pages: [[EventKind?]] = [[.music, .party, .stage, .art, .fair], [.kids, .food, .sport, .nature, nil]]      // nil: costs nothing

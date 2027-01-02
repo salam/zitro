@@ -3,6 +3,7 @@ import MapKit
 
 /// The weather of this place or another one: eleven pages, a list of places, and answers by voice. The numbers and sentences are made in WeatherData and WeatherWords.
 final class Weather: App {
+    override var shares: Bool { true }
     enum Page: Int, CaseIterable { case now, days, rain, wind, uv, sun, cloud, damp, air, station, places }
     var d: Data?, page = Page.now
     /// Which day the pages of `daily` show; above 0 only these can be leafed through.
@@ -124,7 +125,7 @@ final class Weather: App {
     }
     private func answer(_ a: WeatherAsk, _ t: String) {
         guard let d else { return }; if a.hard, egg.hasAI { egg.open(Answer(egg, t, about: Egg.foreign(knows)), id: "ask"); return }; show(a); last = a.topic
-        let s = (age.map { [$0] } ?? []) + WeatherTalk.reply(a.topic ?? .all, a.when, d, town: place == nil ? nil : d.town); egg.sound.say(s.joined(separator: " ")); egg.remember(t, s.joined(separator: " "), keep: t)
+        let s = (age.map { [$0] } ?? []) + WeatherTalk.reply(a.topic ?? .all, a.when, d, town: place == nil ? nil : d.town); egg.sound.say(s.joined(separator: " ")); egg.remember(t, s.joined(separator: " "), keep: t, open: true)
     }
     /// Said before the values if they are older than an hour.
     private var age: String? { guard let d, -d.at.timeIntervalSinceNow > 3600 else { return nil }; return "Der letzte Stand ist von \(d.say(d.at.timeIntervalSince1970))\(Calendar.current.isDateInToday(d.at) ? "" : ", \(dayText(d.at, short: false))")." }

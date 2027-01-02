@@ -147,6 +147,25 @@ Zahlen mit PIN und ohne Telefon, nur im Testmodus von Stripe und mit erfundenen 
 
 Statt Emojis zeichnet `Canvas.icon` eigene Bilder aus `Resources/icons` (Papierschnitt mit Gouache). Der Dateiname ist der Unicode-Wert, `icon-twins.json` nennt Varianten, die dasselbe Bild nutzen. Fehlt ein Bild, erscheint das Emoji. Einkauf und MATI tragen die Zeichen von foodally.org und mati.sala.ch.
 
+## Stimme
+
+Im Zahnrad unter «Stimme» wählst du, wer vorliest, und hörst eine Probe:
+
+| Stimme | Wo sie rechnet | Gut zu wissen |
+|---|---|---|
+| iPhone | iOS | Normalfall |
+| Pico | auf dem Gerät, ohne Netz | PicoTTS, Apache-2.0, 16 kHz, liegt in `Vendor/pico` |
+| Sano | auf dem Gerät, ohne Netz | sanoTTS, 24 kHz, klingt natürlicher. Das Ei holt es beim ersten Start selbst |
+| Remote | Dienst im Netz | Azure Speech mit eigenem Schlüssel. Ohne Azure liest OpenAI mit dem Schlüssel für Fragen, aber nur bis 6. Januar 2027: dann schaltet OpenAI diese Modelle ab |
+
+- Pico und Sano können Deutsch, Englisch, Französisch und Italienisch. Andere Sprachen, die Gäste im Verkäuferlis und die Ansagen der laufenden Stoppuhr spricht das iPhone.
+- Geht eine Stimme nicht, liest die des iPhones ab diesem Satz weiter. Bei gesperrtem iPhone hält iOS Sano an.
+- **Privates bleibt auf dem Gerät:** Bei «Remote» gehen nur Programme mit Allgemeinem an den Dienst (`shares` in `Sources/Egg.swift`). Alles andere liest Pico, auch eine Antwort, in die vorher eine Nachricht, ein Board, eine Skizze oder der Startbildschirm eingeflossen ist.
+- **Sano holen** (`SanoFiles` in `Sources/Voices.swift`): 12 MB, im Hintergrund ab dem ersten Start, auf die Speicherkarte. Geladen wird eine feste Fassung direkt vom Urheber, jede Datei wird gegen `Resources/sano.sum` geprüft. Nach einem Unterbruch geht es bei der nächsten Datei weiter. Die mobilen Daten des iPhones werden dafür nicht benutzt. Bis alles da ist oder wenn die Karte fehlt, liest das iPhone. Es ist die Fassung für Browser, die für den Chip ist kleiner.
+- **Pico ist eingebaut**, damit Privates auch ohne Netz und Karte auf dem Gerät gelesen werden kann.
+- **Lizenz von Sano:** Die deutsche Stimme und die Umwandlung in Laute stehen unter GPL-3.0. Darum liegen die Dateien weder in diesem Repository noch in der App. Vor einem Verkauf des Eis mit Sano muss das trotzdem geklärt sein.
+- Auf dem iPhone rechnet der Prozessor des iPhones. Wie schnell die beiden auf dem ESP32-S3 des Eis sind, ist nicht gemessen.
+
 ## Was simuliert ist
 
 - **Ortung aus Funkzellen:** «Wo bin ich?», Wetter und Haltestellen nehmen ohne GPS den Ort aus Funkzellen. iOS zeigt Apps die echten Zellen nicht. Die App rechnet darum aus dem Ort des iPhones und den echten Antennen, was das Modem hören würde (`Sources/Cells.swift`), und schätzt daraus den Ort wie später ein Server. Der Kreis fasst den wahren Ort in etwa drei bis vier von fünf Fällen. Gerechnet, nicht gemessen: Mitte rund 100 m daneben in Zürich, 500 m in Aarau, 2 km in den Bergen. Die Karte zeigt das geschätzte Zentrum, den Kreis und die nächste Adresse («nahe …», sobald der Kreis grösser als 50 m ist). Kleine Punkte sind die Antennen, aus denen der Ort geschätzt ist, gelb die eigene Zelle, violett die Nachbarn; wer weiter weg steht, erscheint beim Herauszoomen. Die Karte zeichnet zitro.spot wie für das echte Gerät, im Stil der Landeskarte ([docs/EGG_LOCATION.md](../../../docs/EGG_LOCATION.md)); dafür braucht die App einen Schlüssel (`EGG_KEY=…` einfügen, er liegt im Schlüsselbund) und schickt den angezeigten Ort an zitro.spot, gespeichert wird er dort nicht. Ohne Schlüssel, im Ausland oder wenn der Server schweigt, springt Apples Karte ein. Die Adresse kommt von Apple. Der Server kann auch WLAN-Ortung, die iOS Apps nicht erlaubt. Ausserhalb der Schweiz ein 2-km-Raster. Für das echte Gerät braucht es ein Verzeichnis mit Zellnummern (zum Beispiel OpenCelliD), das BAKOM nennt keine.

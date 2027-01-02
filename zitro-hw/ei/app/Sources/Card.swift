@@ -36,9 +36,9 @@ enum CardError: LocalizedError { case out, full, bad
     /// Seconds for one file.
     func time(_ bytes: Double, write: Bool = false) -> Double { Self.seek + bytes / (write ? writes : reads) }
 
-    // ---- what lies on it: books and recordings
-    static var files: [URL] { Reader.books.map { Vault.url($0.file) } + Store.get("memos", [Memo.Rec]()).map { Memo.url($0.id) } }
-    static func size(_ u: URL) -> Int { (try? FileManager.default.attributesOfItem(atPath: u.path)[.size] as? Int) ?? 0 }
+    // ---- what lies on it: books, recordings and a voice
+    static var files: [URL] { Reader.books.map { Vault.url($0.file) } + Store.get("memos", [Memo.Rec]()).map { Memo.url($0.id) } + SanoFiles.all.map(\.url) }
+    nonisolated static func size(_ u: URL) -> Int { (try? FileManager.default.attributesOfItem(atPath: u.path)[.size] as? Int) ?? 0 }
     var used: Double { Double(Self.files.reduce(0) { $0 + Self.size($1) }) }
     var left: Double { max(0, Double(giga) * 1e9 - used) }
     static func show(_ b: Double) -> String { let (v, u) = b >= 1e9 ? (b / 1e9, "GB") : b >= 1e6 ? (b / 1e6, "MB") : (b / 1000, "KB"); return String(format: v >= 100 || u == "KB" ? "%.0f" : "%.1f", v).replacingOccurrences(of: ".", with: ",") + " " + u }

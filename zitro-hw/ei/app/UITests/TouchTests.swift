@@ -25,6 +25,13 @@ import XCTest
         at(a, 0, -40).tap(); XCTAssertTrue(battery(10).waitForExistence(timeout: 4)); shot("5-akku-zehn"); battery(10).tap(); a.buttons["100 %"].tap(); at(a, 0, -40).tap(); XCTAssertTrue(battery(100).waitForExistence(timeout: 4))
         a.buttons["Einstellungen"].firstMatch.tap(); let s = a.switches["Karte eingesteckt"]; for _ in 0..<4 where !s.isHittable { a.swipeUp(velocity: .slow) }; shot("6-karte"); s.switches.firstMatch.tap(); XCTAssertEqual(s.value as? String, "0"); s.switches.firstMatch.tap(); XCTAssertEqual(s.value as? String, "1")
     }
+    /// Who reads aloud is chosen in the settings; only the service asks for a key.
+    func testVoices() {
+        let a = XCUIApplication(); a.launchArguments = ["-real", "YES", "-app", "calc"]; a.launch(); allow(); a.buttons["Einstellungen"].firstMatch.tap(); let s = a.buttons["Stimme"]; XCTAssertTrue(s.waitForExistence(timeout: 4)); s.tap()
+        func row(_ n: String) -> XCUIElement { a.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", n)).firstMatch }
+        XCTAssertTrue(row("Pico").waitForExistence(timeout: 4)); row("Pico").tap(); XCTAssertTrue(row("Pico").isSelected); a.buttons["Probe hören"].tap(); shot("7-stimme-pico"); XCTAssertFalse(a.secureTextFields.firstMatch.exists)
+        row("Remote").tap(); XCTAssertTrue(a.secureTextFields.firstMatch.waitForExistence(timeout: 3)); shot("7-stimme-remote"); row("iPhone").tap(); XCTAssertTrue(row("iPhone").isSelected); XCTAssertFalse(a.secureTextFields.firstMatch.exists)
+    }
     /// A real finger that stays on the glass opens the wheel; a tap on its middle closes it.
     func testLongTouchOnTheGlass() {
         let a = XCUIApplication(); a.launchArguments = ["-real", "YES", "-app", "calc"]; a.launch(); allow(); let e = a.descendants(matching: .any)["egg"]

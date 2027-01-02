@@ -30,7 +30,7 @@ import XCTest
         let a = XCUIApplication(); a.launchArguments = ["-real", "YES", "-app", "calc"]; a.launch(); allow(); a.buttons["Einstellungen"].firstMatch.tap(); let s = a.buttons["Stimme"]; XCTAssertTrue(s.waitForExistence(timeout: 4)); s.tap()
         func row(_ n: String) -> XCUIElement { a.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", n)).firstMatch }
         XCTAssertTrue(row("Pico").waitForExistence(timeout: 4)); row("Pico").tap(); XCTAssertTrue(row("Pico").isSelected); a.buttons["Probe hören"].tap(); shot("7-stimme-pico"); XCTAssertFalse(a.secureTextFields.firstMatch.exists)
-        row("Remote").tap(); XCTAssertTrue(a.secureTextFields.firstMatch.waitForExistence(timeout: 3)); shot("7-stimme-remote"); row("iPhone").tap(); XCTAssertTrue(row("iPhone").isSelected); XCTAssertFalse(a.secureTextFields.firstMatch.exists)
+        XCTAssertTrue(row("Sano").exists); shot("7-stimme-sano"); row("Remote").tap(); XCTAssertTrue(a.secureTextFields.firstMatch.waitForExistence(timeout: 3)); shot("7-stimme-remote"); row("iPhone").tap(); XCTAssertTrue(row("iPhone").isSelected); XCTAssertFalse(a.secureTextFields.firstMatch.exists)
     }
     /// A real finger that stays on the glass opens the wheel; a tap on its middle closes it.
     func testLongTouchOnTheGlass() {

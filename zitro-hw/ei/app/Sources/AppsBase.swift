@@ -42,6 +42,7 @@ import MapKit
         Entry(id: "where", name: "Ort", emoji: "📍", group: "Unterwegs", words: ["standort", "ortung", "position"]) { Where($0) },
         Entry(id: "tour", name: "Ausflug", emoji: "🏰", group: "Unterwegs", words: ["ausflug", "ausflüge", "sehenswürdigkeiten", "reiseführer", "sightseeing"]) { Tour($0) },
         Entry(id: "events", name: "Anlässe", emoji: "🎪", group: "Unterwegs", words: ["anlässe", "anlass", "events", "event", "veranstaltungen"]) { Events($0) },
+        Entry(id: "find", name: "Finden", emoji: "🔎", group: "Unterwegs", words: ["finden", "suchen", "umgebung"]) { Nearest($0) },
         Entry(id: "ride", name: "Taxi", emoji: "🚕", group: "Unterwegs", words: ["taxi", "uber"]) { Taxi($0) },
         Entry(id: "hotspot", name: "Hotspot", emoji: "📶", group: "Unterwegs", words: ["hotspot"]) { Hotspot($0) },
         Entry(id: "bank", name: "Banky", emoji: "🦉", group: "Mehr", words: ["banky", "geld", "ausgaben"]) { BankMonth($0) },
@@ -73,6 +74,7 @@ extension Egg {
         if Events.takes(text) { let a = Events(self); open(a, id: "events"); a.heard(text); return }
         if Mail.takes(text) { guard may("mail") else { return }; let a = Mail(self); open(a, id: "mail"); a.heard(text); return }
         if McpApp.takes(text) { let a = McpApp(self); open(a, id: "mcp"); a.heard(text); return }
+        if Wish.takes(text) { let a = Nearest(self); open(a, id: "find"); a.look(text); return }
         if Taxi.takes(text) { let a = Taxi(self); open(a, id: "ride"); a.heard(text); return }
         if Speakers.takes(text) { let a = Speakers(self); open(a, id: "speakers"); a.heard(text); return }
         if let s = Words.sum(text) { open(CalcVoice(self, s), id: "calc"); return }

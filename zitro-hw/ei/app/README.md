@@ -98,6 +98,14 @@ Fünf Sehenswürdigkeiten, die mit dem Auto bald erreichbar sind, mit Distanz un
 
 Im Normalfall aus. Eingeschaltet bleiben Fragen und Antworten höchstens 30 Tage (500 Fragen) in einer geschützten Datei, hinter derselben PIN wie die Codes. Nach Tagen blättern, lesen, vorlesen, «Weiterreden». «Was hast du gestern gesagt?» sucht ohne KI; Denkfragen gehen mit den passenden Stellen an die KI. Nie behalten: Kinderschutz, Codes, PINs, Zahlungen, Bank, Boards, Chats, Mails, MCP-Dienste. Beim Ausschalten fragt das Ei, ob es löschen soll.
 
+## Finden
+
+Spontane Wünsche unterwegs: «Günstigste Pasta in der Nähe von Josefstrasse und Militärstrasse, alles was gerade offen ist», «Welche Apotheke in Bern hat offen?», «Wo ist das nächste WC?». Rund 30 Arten von Orten, ohne KI verstanden. «Und Kebab?» sucht am selben Ort weiter.
+
+- **Orte und Öffnungszeiten** kommen aus OpenStreetMap. Was jetzt offen ist, rechnet das Ei selbst (`Sources/Hours.swift`). Was es nicht versteht, heisst «Zeiten unklar», und an Tagen, die nur in manchen Kantonen Feiertage sind, steht ein Fragezeichen. Um Josefstrasse und Militärstrasse hatten am 2. Januar 2027 138 von 163 Lokalen Zeiten, 136 davon versteht das Ei.
+- **Preise** sucht OpenAI im Web, nur wenn nach «günstig» gefragt wird und ein Schlüssel von OpenAI gespeichert ist. Die Liste steht schon da, die Preise kommen nach. Ein Preis zählt nur mit einer Seite, die bei der Suche wirklich vorkam; «Quelle» öffnet sie. Ohne solche Seite heisst es «Preis unbestätigt». An OpenAI gehen die Frage, Strasse und Stadt und die Namen der Lokale, keine Koordinaten. Eine Suche kostet mindestens 1 US-Cent, meist mehrere.
+- Mit echten Preisen wurde das noch nicht geprüft, nur mit nachgestellten Antworten.
+
 ## Anlässe
 
 Das Ei fragt, was dich interessiert, wann und wie weit weg, und zeigt dann, was läuft. Oder du fragst: «Gibt es am Wochenende etwas für Kinder?» In den Kalender kommt ein Anlass nur, wenn du es willst. Tickets kaufst du beim Verkäufer; das Ei speichert keine Karte. Ohne eigenen Eventfrog-Schlüssel kennt es vor allem Konzerte.

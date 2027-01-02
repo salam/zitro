@@ -162,6 +162,7 @@ enum Order: Equatable {
 /// What counts is the moment a button goes down, for start, lap and stop alike: that is when one decides, as with the crown of a real one, and how long
 /// the finger rests on it changes nothing. A spoken command counts from its first sound, a countdown from its long tone.
 final class Stopwatch: App, Lit {
+    override var shares: Bool { true }
     let w: Watch; private(set) var page = 0; private var top = 0, flown: (Double, Date)?
     init(_ e: Egg, _ w: Watch? = nil) { self.w = w ?? e.watch; super.init(e) }
     /// True only for sentences that can mean nothing else: «Stopp» alone could be meant for the music.

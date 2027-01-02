@@ -6,8 +6,13 @@ targets:
   ZitroEi:
     type: application
     platform: iOS
-    sources: [Sources, Resources]
-    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: ch.sala.zitroei } }
+    sources:
+      - Sources
+      - Resources
+      - { path: Vendor/pico, excludes: ["lang", "README.md", "lib/NOTICE"], compilerFlags: ["-w", "-O2"] }
+      - { path: Vendor/pico/lang, buildPhase: resources }
+      - { path: Vendor/pico/lib/NOTICE, buildPhase: resources }
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: ch.sala.zitroei, SWIFT_OBJC_BRIDGING_HEADER: Vendor/pico/pico_say.h, HEADER_SEARCH_PATHS: [$(SRCROOT)/Vendor/pico, $(SRCROOT)/Vendor/pico/lib] } }
     info:
       path: build/Info.plist
       properties:

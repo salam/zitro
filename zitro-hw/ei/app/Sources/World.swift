@@ -11,6 +11,7 @@ import UIKit
 
 /// Exchange rates of the European Central Bank through frankfurter.dev, free and without a key.
 final class Money: App {
+    override var shares: Bool { true }
     static let names: [(String, [String], String)] = [("CHF", ["franken", "chf", "stutz"], "Franken"), ("EUR", ["euro", "euros", "eur"], "Euro"), ("USD", ["dollar", "dollars", "usd"], "Dollar"), ("GBP", ["pfund", "gbp"], "Pfund"), ("JPY", ["yen"], "Yen"), ("SEK", ["schwedische"], "schwedische Kronen"), ("NOK", ["norwegische"], "norwegische Kronen"), ("DKK", ["dänische"], "dänische Kronen"), ("CZK", ["tschechische"], "tschechische Kronen"), ("PLN", ["zloty"], "Zloty"), ("TRY", ["lira"], "Lira"), ("HUF", ["forint"], "Forint"), ("CNY", ["yuan"], "Yuan"), ("THB", ["baht"], "Baht"), ("CAD", ["kanadische"], "kanadische Dollar"), ("AUD", ["australische"], "australische Dollar")]
     /// "50 Franken in Euro": amount, from, to. Without a second currency: into francs, or francs into euros.
     static func said(_ t: String) -> (Double, String, String)? {
@@ -34,6 +35,7 @@ final class Money: App {
 
 /// Public and school holidays of every canton, from openholidaysapi.org.
 final class Holidays: App {
+    override var shares: Bool { true }
     static let cantons: [(String, String)] = [("ZH", "Zürich"), ("BE", "Bern"), ("LU", "Luzern"), ("UR", "Uri"), ("SZ", "Schwyz"), ("OW", "Obwalden"), ("NW", "Nidwalden"), ("GL", "Glarus"), ("ZG", "Zug"), ("FR", "Freiburg"), ("SO", "Solothurn"), ("BS", "Basel-Stadt"), ("BL", "Baselland"), ("SH", "Schaffhausen"), ("AR", "Appenzell Ausserrhoden"), ("AI", "Appenzell Innerrhoden"), ("SG", "St. Gallen"), ("GR", "Graubünden"), ("AG", "Aargau"), ("TG", "Thurgau"), ("TI", "Tessin"), ("VD", "Waadt"), ("VS", "Wallis"), ("NE", "Neuenburg"), ("GE", "Genf"), ("JU", "Jura")]
     struct Day { let name: String, from: String, to: String }
     var school = false, canton: String = Store.get("canton", "ZH"), l: [Day] = [], page = 0, busy = false

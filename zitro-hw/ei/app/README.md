@@ -13,7 +13,7 @@ Alles ist in Swift nachgebaut, die Firmware läuft nicht mit.
 | Links (C) | zurück | Startbild (auf dem Startbild: zuletzt benutzt) |
 | Beide oben | Schnellzugriff: Ton, Netz, 5 Minuten, Sperren | Sperren |
 | Finger auf dem Glas | antippen | Rad mit dem, was hier passt |
-| Zwei Finger auf der Karte | zoomen | |
+| Zwei Finger auf der Karte | zoomen, in jedem Programm mit Karte | |
 
 Schieber unten links: Mikrofon bleibt an. Nach einer Pause weckt der erste Druck nur auf.
 Beim Zeichnen wechseln die Seitenknöpfe die Farbe.
@@ -54,6 +54,15 @@ Englisch üben an der Theke, wie auf dem Stick ([docs/features/shop.md](../../..
 - iOS bringt nur eine britische Männerstimme mit. Für Frauen und Kinder spricht die irische oder australische, bis in den iOS-Einstellungen eine britische Frauenstimme geladen ist.
 
 Englisch ohne Geld bleibt der Normalfall. Am Anfang oder per Stimme wählbar: Deutsch (Brötli, Gipfeli, Rüebli) und Geld. «Mit Franken» zählt ganze Franken, «Mit Rappen» geht in 10-Rappen-Schritten bis 20 Franken. Beim Verkaufen gibt das Kind Rückgeld, beim Einkaufen legt es den Betrag hin. Stimmt er nicht, sagt das Ei, wie viel fehlt oder zu viel ist. Die Preise sind erfunden, Münzen und Noten selbst gezeichnet.
+
+## Die Karte als Plugin
+
+`Sources/MapView.swift` ist eine Karte, die jedes Programm verwenden kann: Nadeln, eigener Ort mit Kreis, Feld für die gewählte Nadel. Finden, Taxi und Ausflug zeigen sie als Seite (`mapView`), Anlässe öffnet sie als eigenes Programm (`MapPage`). «Ort» hat seine eigene, bis zu den Planeten.
+
+- **Finger:** zwei zoomen, von der Strasse bis zur Weltkugel und zurück. Einer verschiebt, zweimal tippen zoomt hinein. Eine Nadel antippen wählt sie, das Feld oder ein zweites Tippen öffnet sie; bei Ausflug öffnet schon das erste.
+- **Ohne zweiten Finger:** «Zoom rein», «Zoom raus», «Weltkugel». Links klicken führt zuerst zurück zum Ausschnitt. Rechts klicken geht von Nadel zu Nadel, bei Ausflug zur nächsten Seite.
+- **Nadeln am selben Ort** rücken auseinander. Anlässe im selben Ort teilen sich eine mit Anzahl; ihr Ort ist oft nur die Ortsmitte, das steht dann dabei.
+- **Privates:** Das öffnende Programm bestimmt, ob eine Stimme aus dem Netz oder eine KI die Namen auf der Karte kennen darf. Ohne Angabe: keine Stimme aus dem Netz.
 
 ## Karte, Weltkugel und Planeten
 
@@ -97,6 +106,18 @@ Fünf Sehenswürdigkeiten, die mit dem Auto bald erreichbar sind, mit Distanz un
 ## Gespräche
 
 Im Normalfall aus. Eingeschaltet bleiben Fragen und Antworten höchstens 30 Tage (500 Fragen) in einer geschützten Datei, hinter derselben PIN wie die Codes. Nach Tagen blättern, lesen, vorlesen, «Weiterreden». «Was hast du gestern gesagt?» sucht ohne KI; Denkfragen gehen mit den passenden Stellen an die KI. Nie behalten: Kinderschutz, Codes, PINs, Zahlungen, Bank, Boards, Chats, Mails, MCP-Dienste. Beim Ausschalten fragt das Ei, ob es löschen soll.
+
+## Finden
+
+Spontane Wünsche unterwegs: «Günstigste Pasta in der Nähe von Josefstrasse und Militärstrasse, alles was gerade offen ist», «Welche Apotheke in Bern hat offen?», «Wo ist das nächste WC?». Rund 40 Arten von Orten, ohne KI verstanden. «Und Kebab?» sucht am selben Ort weiter. Ohne Frage zeigt das Programm zwei Seiten zum Antippen. Nach der letzten Liste kommt die Karte.
+
+- **Wenn es eilt:** WC (mit Preis, Rollstuhl, Wickeltisch), Trinkwasser und Brunnen, Polizei, Spital, Arzt, Kinderarzt, Zahnarzt, Tierarzt, Defibrillator, Notfalltreffpunkt. Ein Wort genügt. Hier zählt die Nähe, nicht ob Zeiten bekannt sind. Die letzten Antworten bleiben auf dem Gerät und erscheinen ohne Netz mit ihrem Datum, aber nur, wenn dort schon einmal gesucht wurde.
+- **Was das Verzeichnis nicht weiss, steht da:** «ob trinkbar, unbekannt», «Notfall unbekannt». Wer nach Trinkwasser fragt, sieht nur als trinkbar Eingetragenes. Notfalltreffpunkte sind nur im Ernstfall besetzt. Die Liste ist nicht amtlich und kann Lücken haben.
+- **Notfallnummern** (144, 117, 112) stehen auf den Seiten für Notfälle. Gewählt wird nur nach Antippen im Rad, iOS fragt nach. Die Kindersperre für Anrufe gilt hier nicht. Das echte Ei hat nur Daten und **kann bisher niemanden anrufen**.
+
+- **Orte und Öffnungszeiten** kommen aus OpenStreetMap. Was jetzt offen ist, rechnet das Ei selbst (`Sources/Hours.swift`). Was es nicht versteht, heisst «Zeiten unklar», und an Tagen, die nur in manchen Kantonen Feiertage sind, steht ein Fragezeichen. Um Josefstrasse und Militärstrasse hatten am 2. Januar 2027 138 von 163 Lokalen Zeiten, 136 davon versteht das Ei.
+- **Preise** sucht OpenAI im Web, nur wenn nach «günstig» gefragt wird und ein Schlüssel von OpenAI gespeichert ist. Die Liste steht schon da, die Preise kommen nach. Ein Preis zählt nur mit einer Seite, die bei der Suche wirklich vorkam; «Quelle» öffnet sie. Ohne solche Seite heisst es «Preis unbestätigt». An OpenAI gehen die Frage, Strasse und Stadt und die Namen der Lokale, keine Koordinaten. Eine Suche kostet mindestens 1 US-Cent, meist mehrere.
+- Mit echten Preisen wurde das noch nicht geprüft, nur mit nachgestellten Antworten.
 
 ## Anlässe
 
@@ -146,6 +167,25 @@ Zahlen mit PIN und ohne Telefon, nur im Testmodus von Stripe und mit erfundenen 
 ## Symbole
 
 Statt Emojis zeichnet `Canvas.icon` eigene Bilder aus `Resources/icons` (Papierschnitt mit Gouache). Der Dateiname ist der Unicode-Wert, `icon-twins.json` nennt Varianten, die dasselbe Bild nutzen. Fehlt ein Bild, erscheint das Emoji. Einkauf und MATI tragen die Zeichen von foodally.org und mati.sala.ch.
+
+## Stimme
+
+Im Zahnrad unter «Stimme» wählst du, wer vorliest, und hörst eine Probe:
+
+| Stimme | Wo sie rechnet | Gut zu wissen |
+|---|---|---|
+| iPhone | iOS | Normalfall |
+| Pico | auf dem Gerät, ohne Netz | PicoTTS, Apache-2.0, 16 kHz, liegt in `Vendor/pico` |
+| Sano | auf dem Gerät, ohne Netz | sanoTTS, 24 kHz, klingt natürlicher. Das Ei holt es beim ersten Start selbst |
+| Remote | Dienst im Netz | Azure Speech mit eigenem Schlüssel. Ohne Azure liest OpenAI mit dem Schlüssel für Fragen, aber nur bis 6. Januar 2027: dann schaltet OpenAI diese Modelle ab |
+
+- Pico und Sano können Deutsch, Englisch, Französisch und Italienisch. Andere Sprachen, die Gäste im Verkäuferlis und die Ansagen der laufenden Stoppuhr spricht das iPhone.
+- Geht eine Stimme nicht, liest die des iPhones ab diesem Satz weiter. Bei gesperrtem iPhone hält iOS Sano an.
+- **Privates bleibt auf dem Gerät:** Bei «Remote» gehen nur Programme mit Allgemeinem an den Dienst (`shares` in `Sources/Egg.swift`). Alles andere liest Pico, auch eine Antwort, in die vorher eine Nachricht, ein Board, eine Skizze oder der Startbildschirm eingeflossen ist.
+- **Sano holen** (`SanoFiles` in `Sources/Voices.swift`): 12 MB, im Hintergrund ab dem ersten Start, auf die Speicherkarte. Geladen wird eine feste Fassung direkt vom Urheber, jede Datei wird gegen `Resources/sano.sum` geprüft. Nach einem Unterbruch geht es bei der nächsten Datei weiter. Die mobilen Daten des iPhones werden dafür nicht benutzt. Bis alles da ist oder wenn die Karte fehlt, liest das iPhone. Es ist die Fassung für Browser, die für den Chip ist kleiner.
+- **Pico ist eingebaut**, damit Privates auch ohne Netz und Karte auf dem Gerät gelesen werden kann.
+- **Lizenz von Sano:** Die deutsche Stimme und die Umwandlung in Laute stehen unter GPL-3.0. Darum liegen die Dateien weder in diesem Repository noch in der App. Vor einem Verkauf des Eis mit Sano muss das trotzdem geklärt sein.
+- Auf dem iPhone rechnet der Prozessor des iPhones. Wie schnell die beiden auf dem ESP32-S3 des Eis sind, ist nicht gemessen.
 
 ## Was simuliert ist
 

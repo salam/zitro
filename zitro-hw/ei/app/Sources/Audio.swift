@@ -120,20 +120,45 @@ struct Speaker { var woman = true, pitch: Float = 1, rate: Float = 1 }
         if lang == "de" { return german.filter { $0.gender == (who.woman ? .female : .male) }.max { ($0.quality.rawValue, $0.language == "de-CH" ? 1 : 0) < ($1.quality.rawValue, $1.language == "de-CH" ? 1 : 0) } }
         for (land, any) in [("en-GB", false), ("en-IE", false), ("en-AU", false), ("en-GB", true)] { if let v = english.filter({ $0.language == land && (any || $0.gender == (who.woman ? .female : .male)) }).max(by: { $0.quality.rawValue < $1.quality.rawValue }) { return v } }; return nil
     }
-    /// False: nothing will be heard. `at`: the voice is computed now and begins at that moment.
     /// The last text that was to be read aloud, for the tests, where nothing sounds.
     private(set) var last = ""
-    @discardableResult func say(_ t: String, lang: String = "de", who: Speaker? = nil, at: Date? = nil, range: ((NSRange) -> Void)? = nil, quiet: (() -> Void)? = nil, then: (() -> Void)? = nil) -> Bool {
+    /// False: nothing will be heard. `at`: the voice is computed now and begins at that moment. `by`: this voice instead of the chosen one.
+    /// The voices of iOS speak for the people of the shop game in any case, and when a moment has to be met exactly.
+    @discardableResult func say(_ t: String, lang: String = "de", who: Speaker? = nil, at: Date? = nil, by: VoiceKind? = nil, range: ((NSRange) -> Void)? = nil, quiet: (() -> Void)? = nil, then: (() -> Void)? = nil) -> Bool {
         stopTalk(); last = t; guard !Egg.testing, !egg.silent, !t.isEmpty, ready() else { return false }
-        self.quiet = quiet; speaking = true; turn += 1; let me = turn, u = AVSpeechUtterance(string: t); u.voice = who.flatMap { Self.voice($0, lang) } ?? Self.best(lang) ?? Self.best("de"); words1 = []; if let who { u.pitchMultiplier = who.pitch; u.rate = AVSpeechUtteranceDefaultSpeechRate * who.rate }
+        self.quiet = quiet; speaking = true; turn += 1; let me = turn; words1 = []; defer { if let range { follow(me, range) } }
+        let v = by ?? egg.voice; if v != .phone, v.speaks(lang), who == nil, at == nil { own(t, lang, v, me, range, then); return true }
+        let u = AVSpeechUtterance(string: t); u.voice = who.flatMap { Self.voice($0, lang) } ?? Self.best(lang) ?? Self.best("de"); if let who { u.pitchMultiplier = who.pitch; u.rate = AVSpeechUtteranceDefaultSpeechRate * who.rate }
         let box = Mouth(drive.v); mouth.volume = volume
         voice.write(u, toBufferCallback: { b in
             guard let p = b as? AVAudioPCMBuffer else { return }; let end = p.frameLength == 0, o = end ? nil : box.pass(p), last = box.sum
             Task { @MainActor [weak self] in guard let self, self.turn == me else { return }; if let o { self.hand(o, at) } else if end { self.finish(me, last, then) } }
         }, toMarkerCallback: { l in let rate = box.rate, bytes = box.bytes; let w = l.filter { $0.mark == .word }.map { (at: Double($0.byteSampleOffset) / bytes / rate, range: $0.textRange) }; Task { @MainActor [weak self] in guard let self, self.turn == me else { return }; self.words1 += w } })
-        if let range { Task { [weak self] in var i = 0; while let self, self.turn == me, self.speaking { while i < self.words1.count, self.words1[i].at <= self.spokenFor { range(self.words1[i].range); i += 1 }; try? await Task.sleep(for: .milliseconds(40)) } } }
         return true
     }
+    private func follow(_ me: Int, _ range: @escaping (NSRange) -> Void) { Task { [weak self] in var i = 0; while let self, self.turn == me, self.speaking { while i < self.words1.count, self.words1[i].at <= self.spokenFor { range(self.words1[i].range); i += 1 }; try? await Task.sleep(for: .milliseconds(40)) } } }
+    /// One of the other voices: sentence by sentence, always a little ahead. If it fails, the iPhone's voice reads the rest.
+    private func own(_ t: String, _ lang: String, _ v: VoiceKind, _ me: Int, _ range: ((NSRange) -> Void)?, _ then: (() -> Void)?) {
+        let box = Mouth(drive.v); mouth.volume = volume
+        Task { [weak self] in
+            var sum = 0.0
+            for p in Voices.pieces(t, together: v == .remote ? 240 : 0) {
+                guard let net = self?.egg.net, self?.turn == me else { return }
+                do {
+                    let b = try await Voices.make(p.text, lang, v, net); guard let self, self.turn == me else { return }; guard let o = box.pass(b) else { throw VoiceError.engine }
+                    let from = max(sum, self.mouth.isPlaying ? self.spokenFor : 0), secs = Double(b.frameLength) / b.format.sampleRate; self.hand(o, nil); self.words1 += Voices.words(p, from: from, secs: secs); sum = from + secs; self.spoke = v
+                    while self.turn == me, sum - self.spokenFor > 15 { try? await Task.sleep(for: .milliseconds(200)) }
+                } catch {
+                    while let self, self.turn == me, self.spokenFor < sum { try? await Task.sleep(for: .milliseconds(40)) }
+                    guard let self, self.turn == me else { return }; self.egg.note(error.localizedDescription); let q = self.quiet; self.quiet = nil
+                    let cut = range.map { f in { (r: NSRange) in f(NSRange(location: r.location + p.at, length: r.length)) } }; self.say((t as NSString).substring(from: p.at), lang: lang, by: .phone, range: cut, quiet: q, then: then); return
+                }
+            }
+            self?.finish(me, sum, then)
+        }
+    }
+    /// Which of the other voices spoke last, for the tests.
+    private(set) var spoke: VoiceKind?
     private final class Mouth: @unchecked Sendable { let d: Float; var speaker: EggSpeaker?, rate = 22050.0, bytes = 4.0, sum = 0.0; init(_ d: Float) { self.d = d }
         func pass(_ b: AVAudioPCMBuffer) -> AVAudioPCMBuffer? { rate = b.format.sampleRate; bytes = Double(b.format.streamDescription.pointee.mBytesPerFrame); if speaker == nil { speaker = EggSpeaker(rate: rate) }; sum += Double(b.frameLength) / rate; return EggSpeaker.buffer(b, drive: d, with: speaker) } }
     private var spokenFor: Double { guard let t = mouth.lastRenderTime, let p = mouth.playerTime(forNodeTime: t) else { return 0 }; return Double(p.sampleTime) / p.sampleRate }

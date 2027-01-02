@@ -2,6 +2,7 @@ import UIKit
 import Vision
 
 final class Calc: App {
+    override var shares: Bool { true }
     static var radial: Bool { get { Store.get("calcRadial", true) } set { Store.set("calcRadial", newValue) } }
     var e = "", done = false, view: Bool?
     private var radial: Bool { view ?? Self.radial }
@@ -34,6 +35,7 @@ final class Calc: App {
     override func heard(_ t: String) { if let s = Words.sum(t) { egg.open(CalcVoice(egg, s)) } else { egg.command(t) } }
 }
 final class CalcVoice: App {
+    override var shares: Bool { true }
     let e: String; init(_ g: Egg, _ e: String) { self.e = e; super.init(g) }
     var value: String { Sum.value(e).map(Sum.show) ?? "?" }
     override var gist: String? { value }

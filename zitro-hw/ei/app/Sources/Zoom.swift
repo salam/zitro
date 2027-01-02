@@ -9,11 +9,11 @@ import CoreLocation
     static let near = 0.34, last = 24.0, leaves = 18.3, space = 20.2, skin = 15.5, whole = 16.6
     unowned let egg: Egg
     init(_ e: Egg) { egg = e }
-    var cam = Cam(), home: Cam?, shots: [Plan] = [], loading = false
+    var cam = Cam(), home: Cam?, shots: [Plan] = [], loading = false, failed = false
     /// The user has set out from home; then a new place does not pull the view back.
     var free = false
     private(set) var moved = Date.distantPast
-    private var legs: [(from: Cam, to: Cam, time: Double)] = [], since = Date(), tried: (Double, Double, Double)?, hold = false
+    private var legs: [(from: Cam, to: Cam, time: Double)] = [], since = Date(), tried: (Double, Double, Double)?, triedAt = Date.distantPast, hold = false
     var now: Date = Date()
 
     // ---- scale
@@ -96,7 +96,7 @@ import CoreLocation
     // ---- street maps
     private func fits(_ p: Plan) -> Bool { guard let q = gaze.screen(p.lat, p.lon) else { return false }; let k = p.metres / max(Plan.closest, min(Plan.widest, metres)); return k > 0.8 && k < 1.25 && hypot(q.x - 233, q.y - 233) < 24 }
     private func fetch() {
-        guard street, !loading, !Egg.testing, !shots.contains(where: fits) else { return }; let t = (cam.lat, cam.lon, cam.z); if let o = tried, o == t { return }; tried = t; load(metres)
+        guard street, !loading, !Egg.testing, !shots.contains(where: fits) else { return }; let t = (cam.lat, cam.lon, cam.z); if let o = tried, o == t, -triedAt.timeIntervalSinceNow < 12 { return }; tried = t; triedAt = Date(); load(metres)
     }
     /// The whole screen lies on this map.
     private func covers(_ p: Plan, _ k: Double) -> Bool { guard let q = gaze.screen(p.lat, p.lon) else { return false }; return p.metres / metres * 233 * k > 233 + max(abs(q.x - 233), abs(q.y - 233)) }
@@ -105,8 +105,8 @@ import CoreLocation
     private func load(_ m: Double) {
         loading = true; let at = CLLocationCoordinate2D(latitude: cam.lat, longitude: cam.lon)
         Task { [weak self] in
-            let p = try? await Plan.make(at, metres: m); guard let self else { return }; loading = false; egg.dirty = true; guard let p else { return }
-            do { try await egg.net.connect("zitro"); try await egg.net.pay(p.image.jpegData(compressionQuality: 0.7)?.count ?? 0) } catch { return }
+            let p = try? await Plan.make(at, metres: m); guard let self else { return }; loading = false; failed = p == nil; egg.dirty = true; guard let p else { return }
+            do { try await egg.net.connect("zitro"); try await egg.net.pay(p.image.jpegData(compressionQuality: 0.7)?.count ?? 0) } catch { failed = true; return }
             shots.append(p); if shots.count > 10 { shots.removeFirst() }; egg.dirty = true
         }
     }

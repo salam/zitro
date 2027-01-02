@@ -3,6 +3,7 @@ import MapKit
 
 /// Sights along the way by car: the five best that are reached soon, all of them on a map, and a page for each. Wikipedia and Wikivoyage say what there is (Sources/TourData.swift).
 final class Tour: App {
+    override var shares: Bool { true }
     /// Only sentences that ask for sights; `heard` must understand every one of them, or the question would come back here for ever.
     static func takes(_ t: String) -> Bool {
         let w = Words.list(t), s = Set(w), l = w.joined(separator: " "); guard !w.isEmpty, w.count <= 14 else { return false }
@@ -27,20 +28,20 @@ final class Tour: App {
     }
 
     private(set) var five: [Sight] = [], ways: [String: Way] = [:], stories: [String: Story] = [:], area: Area?
-    var page = 0                                    // 0 the list, 1 the map, then one for each sight
+    var page = 0 { didSet { if page == 1, oldValue != 1 { map.forget() } } }                                    // 0 the list, 1 the map, then one for each sight
     /// What lies over the pages: the question what one likes, or the whole text of a sight.
     enum Sheet { case none, ask, read, source }
     var sheet = Sheet.none
-    private(set) var me: CLLocation?, busy = "", wrong = "", rough = true, plan: Plan?; var demo = false
+    private(set) var me: CLLocation?, busy = "", wrong = "", rough = true; var demo = false
     private var asked: Bool { get { demo || Store.get("tourAsked", false) } set { if !demo { Store.set("tourAsked", newValue) } } }
     var wish: Set<String> = Store.get("tourWish", []) { didSet { if !demo { Store.set("tourWish", wish) } } }
     private(set) var far = false, kept = false, from = 0, text = 0, texts = 1
-    private var chosen: CLLocation?, chosenAt = Date.distantPast, touched = Date.distantPast, polled = Date.distantPast, polling = false, started = false, work: Task<Void, Never>?, again = false, planFor = "", planning = false, planTried = Date.distantPast
+    private var chosen: CLLocation?, chosenAt = Date.distantPast, touched = Date.distantPast, polled = Date.distantPast, polling = false, started = false, work: Task<Void, Never>?, again = false
     private let roads = TourWays()
     var keep: [Sight] { get { Store.get("tourKeep", []) } set { Store.set("tourKeep", newValue) } }
 
     init(_ e: Egg, asked a: Bool = false) { super.init(e); if a { asked = true } }
-    override var fps: Double { !busy.isEmpty || planning ? 6 : egg.sound.speaking ? 4 : 2 }
+    override var fps: Double { !busy.isEmpty ? 6 : egg.sound.speaking ? 4 : 2 }
     override var awake: Bool { calls || page > 0 && egg.sound.speaking }
     override var hints: [String] { five.map(\.name) + ["Burgen", "Museen", "Kirchen", "fahr mich hin", "erzähl mir mehr", "Ansagen ein"] }
     private var shown: [Sight] { kept ? Array(keep.dropFirst(from).prefix(5)) : five }
@@ -57,7 +58,7 @@ final class Tour: App {
     }
     override func tick() {
         guard !Egg.testing, !demo else { return }; if !given { locate() }
-        if page == 1, sheet == .none { chart() }; if let s = open1 { tell(s) }
+        if let s = open1 { tell(s) }
     }
     /// The tests drive by themselves.
     var given = false
@@ -213,36 +214,13 @@ final class Tour: App {
     private var draft: Set<String> { get { choice ?? wish } set { choice = newValue } }
     private func done() { let w = draft; choice = nil; sheet = .none; pick(w) }
 
-    // ---- the map
-    /// The middle of all and the scale at which all fit; one pixel in metres.
-    private var frame: (CLLocationCoordinate2D, Double)? {
-        let l = shown.map(\.place.coordinate) + (me.map { [$0.coordinate] } ?? []); guard let a = l.map(\.latitude).min(), let b = l.map(\.latitude).max(), let c = l.map(\.longitude).min(), let d = l.map(\.longitude).max() else { return nil }
-        let m = CLLocationCoordinate2D(latitude: (a + b) / 2, longitude: (c + d) / 2), r = l.map { hypot(Self.offset(m, $0).0, Self.offset(m, $0).1) }.max()!; return (m, min(Plan.widest, max(4, r / 158)))
-    }
-    private static func offset(_ m: CLLocationCoordinate2D, _ p: CLLocationCoordinate2D) -> (Double, Double) { ((p.longitude - m.longitude) * 111_320 * cos(m.latitude * .pi / 180), (p.latitude - m.latitude) * 110_574) }
-    /// A new map only for other sights, or when the own place has left the old one.
-    private func chart() {
-        guard let (m, k) = frame, !planning, -planTried.timeIntervalSinceNow > 12 || planFor != shown.map(\.id).joined() else { return }; let key = shown.map(\.id).joined()
-        if let p = plan, planFor == key, me.map({ let o = Self.offset(.init(latitude: p.lat, longitude: p.lon), $0.coordinate); return hypot(o.0, o.1) < p.metres * 205 }) ?? true { return }
-        planning = true; planTried = Date(); planFor = key; plan = nil; Task { [weak self] in let p = try? await Plan.make(m, metres: k); guard let self else { return }; defer { planning = false; egg.dirty = true }; guard let p else { return }
-            do { try await egg.net.connect("zitro"); try await egg.net.pay(p.image.jpegData(compressionQuality: 0.7)?.count ?? 0) } catch { return }; if planFor == key { plan = p } }
-    }
-    /// Only for the tests.
-    func lay(_ p: Plan) { plan = p; planFor = shown.map(\.id).joined() }
-    private(set) var pins: [CGPoint] = []
+    // ---- the map: all five with their numbers; a touch opens the page of one
+    private lazy var map: MapView = { let m = MapView(egg, field: false); m.onPin = { [unowned self] id in touched = Date(); if let n = shown.firstIndex(where: { $0.id == id }) { page = n + 2 }; return true }; return m }()
+    override var mapView: MapView? { page == 1 && sheet == .none && !shown.isEmpty ? map : nil }
+    var pins: [CGPoint] { map.drawn }
+    var plan: Plan? { map.zoom.shots.last }
     private func map(_ s: Canvas) {
-        guard let (mid, scale) = frame else { nothing(s); return }; let c = plan.map { CLLocationCoordinate2D(latitude: $0.lat, longitude: $0.lon) } ?? mid, k = plan?.metres ?? scale
-        if let p = plan { s.image(p.image, CGRect(x: 233 - p.at.x, y: 233 - p.at.y, width: p.image.size.width, height: p.image.size.height)) } else { s.rect(0, 0, 466, 466, rgb(34, 40, 48)) }
-        func pt(_ q: CLLocationCoordinate2D) -> CGPoint { let o = Self.offset(c, q), x = o.0 / k, y = o.1 / k, r = hypot(x, y), f = r > 186 ? 186 / r : 1; return CGPoint(x: 233 + x * f, y: 233 - y * f) }
-        let true1 = shown.map { pt($0.place.coordinate) }, own = me.map { pt($0.coordinate) }; var l = true1
-        // pins that cover each other move apart and keep a line to their place
-        for _ in 0..<60 { for i in l.indices { for j in l.indices where j != i { let dx = l[i].x - l[j].x, dy = l[i].y - l[j].y, d = max(0.1, hypot(dx, dy)); if d < 48 { let a = d < 1 ? Double(i) * 1.3 : atan2(dy, dx), m = (48 - d) / 2; l[i].x += m * cos(a); l[i].y += m * sin(a) } }
-            if let o = own { let dx = l[i].x - o.x, dy = l[i].y - o.y, d = hypot(dx, dy); if d < 34 { let a = d < 1 ? Double(i) * 1.3 : atan2(dy, dx); l[i].x += (34 - d) * cos(a); l[i].y += (34 - d) * sin(a) } }
-            let r = hypot(l[i].x - 233, l[i].y - 233); if r > 188 { l[i].x = 233 + (l[i].x - 233) * 188 / r; l[i].y = 233 + (l[i].y - 233) * 188 / r } } }
-        pins = l; for (i, p) in l.enumerated() where hypot(p.x - true1[i].x, p.y - true1[i].y) > 10 { s.line([true1[i], p], C.ink, 3); s.dot(true1[i], 5, C.ink) }
-        if let o = own { if rough, let r = me.map({ max(0, $0.horizontalAccuracy) / k }), r > 15, r < 400 { s.dot(o, r, C.btn.withAlphaComponent(0.18)) }; s.dot(o, 14, C.white); s.dot(o, 10, C.btn) }
-        for (i, p) in l.enumerated() { s.dot(p, 23, C.ink); s.dot(p, 21, C.acc); let q = s.quiet; s.quiet = true; s.text(p.x, p.y + 10, "\(i + 1)", 28, C.ink, 700); s.quiet = q; s.hit(p.x, p.y, 27, id: i) { [self] in touched = Date(); page = i + 2 } }
-        if plan == nil { let t = planning || planTried == .distantPast ? "Karte kommt …" : "Keine Karte"; s.rect(143, 376, 323, 412, UIColor(white: 0, alpha: 0.7), 18); s.text(233, 402, t, 24, C.acc, 600) }; s.tabs()
+        guard !shown.isEmpty else { nothing(s); return }; map.show(shown.enumerated().map { Pin(id: $1.id, lat: $1.place.coordinate.latitude, lon: $1.place.coordinate.longitude, mark: "\($0 + 1)", name: $1.name, line: line($1), color: C.acc) }, me: me?.coordinate, rough: rough ? max(0, me?.horizontalAccuracy ?? 0) : 0); map.draw(s); s.tabs()
     }
 
     // ---- one sight
@@ -283,7 +261,7 @@ final class Tour: App {
     private func turn(_ d: Int) { egg.sound.stopTalk(); let n = shown.count + 2; page = shown.isEmpty ? 0 : (page + d + n) % n }
     override func back() -> Bool {
         touched = Date(); if sheet == .ask { guard asked else { return false }; choice = nil; sheet = .none; return true }; if sheet == .read || sheet == .source { sheet = .none; return true }
-        if page > 0 { egg.sound.stopTalk(); page = 0; return true }; if kept { kept = false; return true }; return false
+        if mapView?.home() == true { return true }; if page > 0 { egg.sound.stopTalk(); page = 0; return true }; if kept { kept = false; return true }; return false
     }
     override func press() {
         touched = Date(); if sheet == .ask { done(); return }; if let x = open1 { read(x); return }; if shown.isEmpty { if !wrong.isEmpty || me != nil { refresh(force: !wrong.isEmpty) }; return }
@@ -296,7 +274,7 @@ final class Tour: App {
     override func more(_ i: Int?) -> More {
         touched = Date(); if let x = i.flatMap({ $0 < shown.count ? shown[$0] : nil }) ?? open1 { let has = keep.contains { $0.id == x.id }
             return More(title: x.name, acts: [Act("🚗", "Hinfahren") { [self] in drive(x) }, Act("⭐", has ? "Vergessen" : "Merken") { [self] in remember(x) }, Act("ℹ️", "Mehr lesen") { [self] in if let n = shown.firstIndex(where: { $0.id == x.id }) { page = n + 2; text = 0; sheet = .read } }], text: "\(x.name). \(words(x))") }
-        return More(title: "Ausflug", acts: [Act("🔎", "Interessen") { [self] in sheet = .ask }, Act("📣", calls ? "Ansagen aus" : "Ansagen ein") { [self] in calls.toggle() }, Act("🧭", far ? "Näher" : "Weiter weg") { [self] in away(!far) }, Act("🔄", "Neu suchen") { [self] in kept = false; polled = .distantPast; refresh(force: true) }, Act("🌟", "Gemerkt") { [self] in show(kept: true) }, Act("🔊", "Vorlesen") { [self] in egg.sound.say(gist ?? "") }], common: false)
+        return More(title: "Ausflug", acts: (mapView?.acts ?? []) + [Act("🔎", "Interessen") { [self] in sheet = .ask }, Act("📣", calls ? "Ansagen aus" : "Ansagen ein") { [self] in calls.toggle() }, Act("🧭", far ? "Näher" : "Weiter weg") { [self] in away(!far) }, Act("🔄", "Neu suchen") { [self] in kept = false; polled = .distantPast; refresh(force: true) }, Act("🌟", "Gemerkt") { [self] in show(kept: true) }, Act("🔊", "Vorlesen") { [self] in egg.sound.say(gist ?? "") }], common: false)
     }
     private func away(_ on: Bool) { far = on; kept = false; page = 0; five = []; refresh() }
     private func show(kept on: Bool) { kept = on; from = 0; page = 0; sheet = .none }

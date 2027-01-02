@@ -51,6 +51,7 @@ struct Edition: Codable { var list: [Topic], lang: String, stamp: String, at: Da
     static func spoken(_ s: String) -> String { String(s.flatMap { c -> [Character] in let u = c.unicodeScalars.first!; return u.properties.isEmojiPresentation || c.unicodeScalars.count > 1 && u.properties.isEmoji && !c.isNumber ? Array(repeating: " ", count: String(c).utf16.count) : [c] }) }
 }
 final class TenorWheel: App {
+    override var shares: Bool { true }
     var sel = 0, page = 0, busy = false
     override var fps: Double { busy ? 8 : 4 }
     override func open() { if !Egg.testing { TenorFeed.drawn = []; load() } }
@@ -81,6 +82,7 @@ final class TenorWheel: App {
     func listen() { run { [self] in try await TenorFeed.load(egg); guard egg.top === self else { return }; egg.open(TenorListen(egg)) } }
 }
 final class TenorStory: App {
+    override var shares: Bool { true }
     var i: Int, page = 0; private var pages = 1, lit = -1; init(_ e: Egg, _ i: Int) { self.i = i; super.init(e) }
     private var l: [Topic] { TenorFeed.shown(egg.guardian) }
     private let per = 6
@@ -107,6 +109,7 @@ final class TenorStory: App {
 }
 /// The whole issue to listen to, also with a dark screen: the recording of Tenor.news, or, if there is none, the voice of the egg.
 final class TenorListen: App {
+    override var shares: Bool { true }
     override var rush: Bool { true }
     enum Way { case look, tape, voice }
     var i = 0, on = true, way = Way.look; private var l: [Topic] { TenorFeed.shown(egg.guardian) }; private var job: Task<Void, Never>?, tapeStamp = ""
